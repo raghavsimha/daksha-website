@@ -66,6 +66,7 @@ collections:
               - { name: slug, label: "Share-link name (optional, English letters and dashes)", widget: string, required: false, pattern: ['^[a-z0-9-]*$', 'Use a-z, 0-9 and dashes only'] }
               - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
+              - { name: ch_offset, label: "Test number offset (books only – Karnataka 0, Indian Geography 100; don't change)", widget: number, value_type: int, required: false }
               - name: chapters
                 label: "Chapters (only for books – shows the book as a folder)"
                 label_singular: "Chapter"

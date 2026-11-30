@@ -5,6 +5,11 @@
   var T = window.TESTS || [];
   var Q = [];
   T.forEach(function (t) { t.qs.forEach(function (q, i) { if (q.pyq) Q.push(Object.assign({ ch: t.ch, chT: t.title, id: t.ch + "-" + i }, q)); }); });
+  function lbl(n) { return (n > 100 ? "ಭಾರತ · ಅಧ್ಯಾಯ " + (n - 100) : "ಅಧ್ಯಾಯ " + n); }
+  function opts(inBook, head) {
+    var o = T.filter(function (t) { return (t.ch > 100) === inBook; }).map(function (t) { var n = Q.filter(function (q) { return q.ch === t.ch; }).length; return n ? '<option value="' + t.ch + '">' + (t.ch > 100 ? t.ch - 100 : t.ch) + ". " + esc(t.title) + " (" + n + ")</option>" : ""; }).join("");
+    return o ? '<optgroup label="' + head + '">' + o + "</optgroup>" : "";
+  }
   function exam(q) { return q.pyq.replace(/\s*\(.*\)$/, "").replace(/\s*\d{4}(\s*\(.*)?$/, "").replace(/\s+\d{4}.*/, "").trim(); }
   function year(q) { var m = q.pyq.match(/(20\d\d|19\d\d)/); return m ? m[1] : ""; }
   Q.forEach(function (q) { q.ex = exam(q); q.yr = year(q); });
@@ -20,7 +25,7 @@
   app.innerHTML = '<div class="filters">' +
     '<label>ಪರೀಕ್ಷೆ<select class="sel" id="f-ex"><option value="">ಎಲ್ಲ ಪರೀಕ್ಷೆಗಳು</option>' + exams.map(function (e) { return '<option value="' + esc(e) + '">' + esc(e) + " (" + Q.filter(function (q) { return q.ex === e; }).length + ")</option>"; }).join("") + "</select></label>" +
     '<label>ವರ್ಷ<select class="sel" id="f-yr"><option value="">ಎಲ್ಲ ವರ್ಷಗಳು</option>' + years.map(function (y) { return "<option>" + y + "</option>"; }).join("") + "</select></label>" +
-    '<label>ವಿಷಯ / ಅಧ್ಯಾಯ<select class="sel" id="f-ch"><option value="">ಕರ್ನಾಟಕ ಭೂಗೋಳ – ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು</option>' + T.map(function (t) { var n = Q.filter(function (q) { return q.ch === t.ch; }).length; return n ? '<option value="' + t.ch + '">' + t.ch + ". " + esc(t.title) + " (" + n + ")</option>" : ""; }).join("") + "</select></label>" +
+    '<label>ವಿಷಯ / ಅಧ್ಯಾಯ<select class="sel" id="f-ch"><option value="">ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು</option>' + opts(false, "ಕರ್ನಾಟಕ ಭೂಗೋಳ") + opts(true, "ಭಾರತದ ಭೂಗೋಳ") + "</select></label>" +
     '<label>ಹುಡುಕಿ<input class="sel" id="f-t" type="search" placeholder="ಪದ / keyword" style="background-image:none"></label></div>' +
     '<div class="toolbar" style="margin-bottom:14px"><p class="count" id="pc" style="margin:0"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line btn-sm" id="reset" type="button">ಫಿಲ್ಟರ್ ತೆರವು</button><a class="btn btn-navy btn-sm" id="practice" href="#">ಈ ಪ್ರಶ್ನೆಗಳ ಅಭ್ಯಾಸ ಟೆಸ್ಟ್ →</a></div></div>' +
     '<div class="pq" id="pl"></div><div class="p-nav" id="pg"></div>';
@@ -47,7 +52,7 @@
     var sl = L.slice((st.page - 1) * PER, st.page * PER);
     $("pl").innerHTML = sl.length ? sl.map(function (q, i) {
       var n = (st.page - 1) * PER + i + 1;
-      return '<div class="qbox rv"><div class="src"><span class="tag pyq">PYQ · ' + esc(q.pyq) + '</span><a class="badge g" href="/tests.html#ch-' + q.ch + '">ಅಧ್ಯಾಯ ' + q.ch + " · " + esc(q.chT) + "</a></div>" +
+      return '<div class="qbox rv"><div class="src"><span class="tag pyq">PYQ · ' + esc(q.pyq) + '</span><a class="badge g" href="/tests.html#ch-' + q.ch + '">' + lbl(q.ch) + " · " + esc(q.chT) + "</a></div>" +
         "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + n + ". " + esc(q.q) + "</h2>" +
         (q.q_en ? '<details class="en-q"><summary>English · ಮೂಲ ಪ್ರಶ್ನೆ</summary><p>' + esc(q.q_en) + "</p>" + (q.o_en ? '<ol type="a">' + q.o_en.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") + "</details>" : "") +
         q.o.map(function (o, k) { return '<div class="opt" data-k="' + k + '" style="cursor:default"><span class="k">' + K[k] + "</span><span>" + esc(o) + "</span></div>"; }).join("") +

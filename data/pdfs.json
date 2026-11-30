@@ -1,6 +1,182 @@
 {
   "items": [
     {
+      "title": "ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)",
+      "title_en": "Indian Geography – Map-based Handbook, Part 1 (Full Book)",
+      "category": "ಭೂಗೋಳ",
+      "description": "213 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 18 ಅಧ್ಯಾಯಗಳು – ಸ್ಥಾನ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳಿಂದ ಸಾರಿಗೆ, ವ್ಯಾಪಾರ ಮತ್ತು ಬುಡಕಟ್ಟುಗಳವರೆಗೆ. ನಕ್ಷೆಗಳು, ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಉಚಿತ ಟೆಸ್ಟ್.",
+      "file": "/assets/pdf/daksha-indian-geography-part1.pdf",
+      "size": "55 MB",
+      "date": "2026-11-30",
+      "cover": "/assets/covers/in-book.webp",
+      "slug": "indian-geography-book",
+      "ch_offset": 100,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಭಾರತ: ಸ್ಥಾನ, ವಿಸ್ತಾರ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳು",
+          "title_en": "India: Location, Extent and Physiographic Divisions",
+          "file": "/assets/book-india/ch01.pdf",
+          "pages": 16,
+          "size": "10.5 MB",
+          "cover": "/assets/covers/in-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಹಿಮಾಲಯ ಪರ್ವತ ವ್ಯವಸ್ಥೆ",
+          "title_en": "The Himalayan Mountain System",
+          "file": "/assets/book-india/ch02.pdf",
+          "pages": 13,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/in-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಪರ್ವತ, ಬೆಟ್ಟ ಮತ್ತು ಪ್ರಸ್ಥಭೂಮಿಗಳು",
+          "title_en": "Peninsular Mountains, Hills and Plateaus",
+          "file": "/assets/book-india/ch03.pdf",
+          "pages": 13,
+          "size": "6.7 MB",
+          "cover": "/assets/covers/in-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಉತ್ತರದ ಮೈದಾನ, ಮರುಭೂಮಿ, ಕರಾವಳಿ ಮತ್ತು ದ್ವೀಪಗಳು",
+          "title_en": "Northern Plains, Desert, Coasts and Islands",
+          "file": "/assets/book-india/ch04.pdf",
+          "pages": 12,
+          "size": "8.1 MB",
+          "cover": "/assets/covers/in-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಭಾರತದ ಕಣಿವೆ ಮಾರ್ಗಗಳು",
+          "title_en": "Mountain Passes of India",
+          "file": "/assets/book-india/ch05.pdf",
+          "pages": 9,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/in-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ನದಿಗಳು ಮತ್ತು ಜಲಾನಯನ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Rivers and Drainage Systems",
+          "file": "/assets/book-india/ch06.pdf",
+          "pages": 14,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/in-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಸರೋವರ, ತೇವಭೂಮಿ ಮತ್ತು ಜಲಪಾತಗಳು",
+          "title_en": "Lakes, Wetlands and Waterfalls",
+          "file": "/assets/book-india/ch07.pdf",
+          "pages": 9,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/in-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಅಣೆಕಟ್ಟು ಮತ್ತು ಬಹುಉದ್ದೇಶ ಯೋಜನೆಗಳು",
+          "title_en": "Dams and Multipurpose Projects",
+          "file": "/assets/book-india/ch08.pdf",
+          "pages": 9,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/in-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಭಾರತದ ವಾಯುಗುಣ",
+          "title_en": "Climate of India",
+          "file": "/assets/book-india/ch09.pdf",
+          "pages": 8,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/in-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಭಾರತದ ಮಣ್ಣುಗಳು",
+          "title_en": "Soils of India",
+          "file": "/assets/book-india/ch10.pdf",
+          "pages": 8,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/in-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಸ್ವಾಭಾವಿಕ ಸಸ್ಯವರ್ಗ ಮತ್ತು ಅರಣ್ಯಗಳು",
+          "title_en": "Natural Vegetation and Forests",
+          "file": "/assets/book-india/ch11.pdf",
+          "pages": 10,
+          "size": "4.7 MB",
+          "cover": "/assets/covers/in-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ವನ್ಯಜೀವಿ ಮತ್ತು ಸಂರಕ್ಷಿತ ಪ್ರದೇಶಗಳು",
+          "title_en": "Wildlife and Protected Areas",
+          "file": "/assets/book-india/ch12.pdf",
+          "pages": 11,
+          "size": "6.9 MB",
+          "cover": "/assets/covers/in-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಜಲಸಂಪನ್ಮೂಲ, ನೀರಾವರಿ ಮತ್ತು ಕೃಷಿ",
+          "title_en": "Water Resources, Irrigation and Agriculture",
+          "file": "/assets/book-india/ch13.pdf",
+          "pages": 13,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/in-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಖನಿಜ ಸಂಪನ್ಮೂಲಗಳು",
+          "title_en": "Mineral Resources",
+          "file": "/assets/book-india/ch14.pdf",
+          "pages": 10,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/in-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಶಕ್ತಿ ಸಂಪನ್ಮೂಲಗಳು",
+          "title_en": "Energy Resources",
+          "file": "/assets/book-india/ch15.pdf",
+          "pages": 14,
+          "size": "6.6 MB",
+          "cover": "/assets/covers/in-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಕೈಗಾರಿಕೆಗಳು",
+          "title_en": "Industries",
+          "file": "/assets/book-india/ch16.pdf",
+          "pages": 12,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/in-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಸಾರಿಗೆ, ಸಂಪರ್ಕ ಮತ್ತು ವ್ಯಾಪಾರ",
+          "title_en": "Transport, Communication and Trade",
+          "file": "/assets/book-india/ch17.pdf",
+          "pages": 14,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/in-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಭಾರತದ ಬುಡಕಟ್ಟುಗಳು ಮತ್ತು ಜನಾಂಗೀಯ ಗುಂಪುಗಳು",
+          "title_en": "Tribes and Ethnic Groups of India",
+          "file": "/assets/book-india/ch18.pdf",
+          "pages": 13,
+          "size": "5.9 MB",
+          "cover": "/assets/covers/in-ch18.webp"
+        }
+      ]
+    },
+    {
       "title": "ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ",
       "title_en": "Karnataka Geography – Through Maps (Full Book)",
       "category": "ಭೂಗೋಳ",

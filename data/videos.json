@@ -1,0 +1,23 @@
+{
+ "channel": "https://www.youtube.com/@dakshacivilsprep",
+ "items": [
+  {
+   "title": "AI ನಲ್ಲಿ ಇಮ್ಮಡಿ ಪುಲಕೇಶಿಯ ವೀರ ಚರಿತ್ರೆ",
+   "title_en": "Immadi Pulakeshi | Karnataka History | Badami Chalukya",
+   "youtube": "h2M9lBsoFb8",
+   "series": "ಇತಿಹಾಸ ಕಥನ",
+   "subject": "ಇತಿಹಾಸ",
+   "duration": "6:54",
+   "related": [
+    {
+     "label": "ಮಧ್ಯಕಾಲೀನ ಯುದ್ಧಗಳ ಅಟ್ಲಾಸ್ (PDF)",
+     "url": "/assets/pdf/medieval-battles-atlas.pdf"
+    },
+    {
+     "label": "ಕದಂಬರು – PYQ (PDF)",
+     "url": "/assets/pdf/kadamba-pyq.pdf"
+    }
+   ]
+  }
+ ]
+}

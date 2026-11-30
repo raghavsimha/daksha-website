@@ -1,0 +1,45 @@
+/* Optional progress tracking — stored only on this device; backup code lets a learner move it to another device. */
+(function () {
+  var D = window.D, esc = D.esc, T = window.TESTS || [];
+  var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist"];
+  var app = document.getElementById("pr-app");
+  function render() {
+    var read = D.get("daksha-read"), last = D.get("daksha-last"), best = D.get("daksha-best"), rev = D.get("daksha-rev"), hist = D.get("daksha-hist");
+    var nRead = T.filter(function (t) { return read[t.ch]; }).length;
+    var nTest = T.filter(function (t) { return last["ch-" + t.ch]; }).length;
+    var nRev = T.filter(function (t) { return rev[t.ch]; }).length;
+    var scores = T.map(function (t) { return best["ch-" + t.ch]; }).filter(function (v) { return v != null; });
+    var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : null;
+    var attempts = (hist.list || []).length;
+    var weak = T.filter(function (t) { var b = best["ch-" + t.ch]; return b != null && b < 60; });
+    var html = '<div class="pgrid"><div><b>' + nRead + "/" + T.length + "</b><span>ಓದಿದ ಅಧ್ಯಾಯಗಳು</span></div><div><b>" + nTest + "/" + T.length + "</b><span>ಬರೆದ ಟೆಸ್ಟ್‌ಗಳು</span></div>" +
+      "<div><b>" + (avg == null ? "—" : avg + "%") + "</b><span>ಸರಾಸರಿ ಉತ್ತಮ ಅಂಕ</span></div><div><b>" + (attempts || nTest) + "</b><span>ಒಟ್ಟು ಪ್ರಯತ್ನಗಳು</span></div></div>";
+    if (!nRead && !nTest) html += '<div class="empty" style="margin-bottom:24px">ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಗತಿ ದಾಖಲಾಗಿಲ್ಲ. <a href="/tests.html">ಮೊದಲ ಅಧ್ಯಾಯದಿಂದ ಆರಂಭಿಸಿ →</a></div>';
+    if (weak.length) html += '<div class="kn-note" style="margin-bottom:22px"><b>ಮತ್ತೆ ಓದಬೇಕಾದ ಅಧ್ಯಾಯಗಳು (60%ಕ್ಕಿಂತ ಕಡಿಮೆ):</b> ' + weak.map(function (t) { return '<a href="/tests.html#rev-' + t.ch + '">' + t.ch + ". " + esc(t.title) + "</a>"; }).join(" · ") + "</div>";
+    html += '<div style="overflow-x:auto"><table class="ptable"><thead><tr><th>ಅಧ್ಯಾಯ</th><th>① ಓದು</th><th>② ಕೊನೆಯ ಅಂಕ</th><th>ಉತ್ತಮ</th><th>③ ಪುನರಾವರ್ತನೆ</th></tr></thead><tbody>' +
+      T.map(function (t) {
+        var l = last["ch-" + t.ch], b = best["ch-" + t.ch];
+        return '<tr><td><a href="/tests.html#ch-' + t.ch + '">' + t.ch + ". " + esc(t.title) + "</a></td><td>" + (read[t.ch] ? "✓" : "—") + "</td><td>" + (l ? l.pct + "%" : "—") + "</td><td>" + (b != null ? b + "%" : "—") + "</td><td>" + (rev[t.ch] ? "✓" : l ? '<a href="/tests.html#rev-' + t.ch + '">ಮಾಡಿ</a>' : "—") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<div class="card" style="padding:22px;margin-top:28px"><h3>ಬೇರೆ ಸಾಧನಕ್ಕೆ ಪ್ರಗತಿ ವರ್ಗಾಯಿಸಿ</h3><p class="muted" style="font-size:.9rem">ನೋಂದಣಿ ಇಲ್ಲದೆ ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಬ್ಯಾಕಪ್ ಕೋಡ್ ನಕಲಿಸಿ, ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ ಇಲ್ಲಿ ಅಂಟಿಸಿ “ಮರುಸ್ಥಾಪಿಸಿ” ಒತ್ತಿ.</p>' +
+      '<textarea class="code" id="code" aria-label="ಬ್ಯಾಕಪ್ ಕೋಡ್" placeholder="ಬ್ಯಾಕಪ್ ಕೋಡ್ ಇಲ್ಲಿ"></textarea><div class="p-nav"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-navy" id="exp" type="button">ಬ್ಯಾಕಪ್ ಕೋಡ್ ಪಡೆಯಿರಿ</button><button class="btn btn-line" id="imp" type="button">ಮರುಸ್ಥಾಪಿಸಿ</button></div><button class="btn btn-line" id="clr" type="button" style="color:var(--red)">ಪ್ರಗತಿ ಅಳಿಸಿ</button></div></div>';
+    app.innerHTML = html;
+    document.getElementById("exp").onclick = function () {
+      var o = {}; KEYS.forEach(function (k) { o[k] = D.get(k); });
+      var c = document.getElementById("code"); c.value = btoa(unescape(encodeURIComponent(JSON.stringify(o)))); c.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(c.value).then(function () { D.toast("ಬ್ಯಾಕಪ್ ಕೋಡ್ ನಕಲಿಸಲಾಗಿದೆ"); }, function () {});
+    };
+    document.getElementById("imp").onclick = function () {
+      try {
+        var o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("code").value.trim()))));
+        KEYS.forEach(function (k) { if (o[k] && typeof o[k] === "object") D.put(k, o[k]); });
+        D.toast("ಪ್ರಗತಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ ✓"); render();
+      } catch (e) { D.toast("ಕೋಡ್ ಸರಿಯಾಗಿಲ್ಲ"); }
+    };
+    document.getElementById("clr").onclick = function () {
+      if (!confirm("ಈ ಸಾಧನದಲ್ಲಿರುವ ನಿಮ್ಮ ಎಲ್ಲ ಪ್ರಗತಿ ಅಳಿಸಲಾಗುವುದು. ಮುಂದುವರಿಯಬೇಕೇ?")) return;
+      KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); render();
+    };
+  }
+  render();
+})();

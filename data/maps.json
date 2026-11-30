@@ -1,0 +1,413 @@
+{
+ "items": [
+  {
+   "id": "c1_india",
+   "region": "india",
+   "chapter": 1,
+   "title": "ಭಾರತದಲ್ಲಿ ಕರ್ನಾಟಕದ ಸ್ಥಾನ",
+   "title_en": "Karnataka in India",
+   "image": "/assets/maps/c1_india.webp",
+   "thumb": "/assets/maps/thumb/c1_india.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 1"
+  },
+  {
+   "id": "c1_extent",
+   "region": "karnataka",
+   "chapter": 1,
+   "title": "ಅಕ್ಷಾಂಶ–ರೇಖಾಂಶ ವಿಸ್ತಾರ",
+   "title_en": "Latitudinal and longitudinal extent",
+   "image": "/assets/maps/c1_extent.webp",
+   "thumb": "/assets/maps/thumb/c1_extent.webp",
+   "practice": "/assets/maps/c1_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 1"
+  },
+  {
+   "id": "c1_neighbours",
+   "region": "karnataka",
+   "chapter": 1,
+   "title": "ನೆರೆಯ ರಾಜ್ಯಗಳು ಮತ್ತು ಗಡಿಗಳು",
+   "title_en": "Neighbouring states and borders",
+   "image": "/assets/maps/c1_neighbours.webp",
+   "thumb": "/assets/maps/thumb/c1_neighbours.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 1"
+  },
+  {
+   "id": "c1_districts",
+   "region": "karnataka",
+   "chapter": 1,
+   "title": "ಆಡಳಿತ ವಿಭಾಗಗಳು ಮತ್ತು ಜಿಲ್ಲೆಗಳು",
+   "title_en": "Administrative divisions and districts",
+   "image": "/assets/maps/c1_districts.webp",
+   "thumb": "/assets/maps/thumb/c1_districts.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 1"
+  },
+  {
+   "id": "c1_formation",
+   "region": "karnataka",
+   "chapter": 1,
+   "title": "ಜಿಲ್ಲೆಗಳ ರಚನೆಯ ಕಾಲಾನುಕ್ರಮ",
+   "title_en": "Formation of districts over time",
+   "image": "/assets/maps/c1_formation.webp",
+   "thumb": "/assets/maps/thumb/c1_formation.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 1"
+  },
+  {
+   "id": "c2_geology",
+   "region": "karnataka",
+   "chapter": 2,
+   "title": "ಭೂವೈಜ್ಞಾನಿಕ ರಚನೆ",
+   "title_en": "Geology and rock systems",
+   "image": "/assets/maps/c2_geology.webp",
+   "thumb": "/assets/maps/thumb/c2_geology.webp",
+   "practice": "/assets/maps/c2_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 2"
+  },
+  {
+   "id": "c3_physio",
+   "region": "karnataka",
+   "chapter": 3,
+   "title": "ಭೌತಿಕ ವಿಭಾಗಗಳು",
+   "title_en": "Physiographic divisions",
+   "image": "/assets/maps/c3_physio.webp",
+   "thumb": "/assets/maps/thumb/c3_physio.webp",
+   "practice": "/assets/maps/c3_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 3"
+  },
+  {
+   "id": "c3_hypso",
+   "region": "karnataka",
+   "chapter": 3,
+   "title": "ಎತ್ತರ ಮತ್ತು ಭೂಸ್ವರೂಪ",
+   "title_en": "Relief and elevation",
+   "image": "/assets/maps/c3_hypso.webp",
+   "thumb": "/assets/maps/thumb/c3_hypso.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 3"
+  },
+  {
+   "id": "c4_ghats",
+   "region": "karnataka",
+   "chapter": 4,
+   "title": "ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು",
+   "title_en": "The Western Ghats",
+   "image": "/assets/maps/c4_ghats.webp",
+   "thumb": "/assets/maps/thumb/c4_ghats.webp",
+   "practice": "/assets/maps/c4_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 4"
+  },
+  {
+   "id": "c4_hills",
+   "region": "karnataka",
+   "chapter": 4,
+   "title": "ಪ್ರಮುಖ ಬೆಟ್ಟಗಳು ಮತ್ತು ಶಿಖರಗಳು",
+   "title_en": "Major hills and peaks",
+   "image": "/assets/maps/c4_hills.webp",
+   "thumb": "/assets/maps/thumb/c4_hills.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 4"
+  },
+  {
+   "id": "c5_coast",
+   "region": "karnataka",
+   "chapter": 5,
+   "title": "ಕರಾವಳಿ ಕರ್ನಾಟಕ",
+   "title_en": "Coastal Karnataka",
+   "image": "/assets/maps/c5_coast.webp",
+   "thumb": "/assets/maps/thumb/c5_coast.webp",
+   "practice": "/assets/maps/c5_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 5"
+  },
+  {
+   "id": "c6_basins",
+   "region": "karnataka",
+   "chapter": 6,
+   "title": "ನದಿ ಜಲಾನಯನ ಪ್ರದೇಶಗಳು",
+   "title_en": "River basins",
+   "image": "/assets/maps/c6_basins.webp",
+   "thumb": "/assets/maps/thumb/c6_basins.webp",
+   "practice": "/assets/maps/c6_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 6"
+  },
+  {
+   "id": "c7_west",
+   "region": "karnataka",
+   "chapter": 7,
+   "title": "ಪಶ್ಚಿಮವಾಹಿನಿ ನದಿಗಳು ಮತ್ತು ಜಲಪಾತಗಳು",
+   "title_en": "West-flowing rivers and waterfalls",
+   "image": "/assets/maps/c7_west.webp",
+   "thumb": "/assets/maps/thumb/c7_west.webp",
+   "practice": "/assets/maps/c7_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 7"
+  },
+  {
+   "id": "c8_climate",
+   "region": "karnataka",
+   "chapter": 8,
+   "title": "ವಾಯುಗುಣ ವಲಯಗಳು",
+   "title_en": "Climatic regions",
+   "image": "/assets/maps/c8_climate.webp",
+   "thumb": "/assets/maps/thumb/c8_climate.webp",
+   "practice": "/assets/maps/c8_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 8"
+  },
+  {
+   "id": "c9_rain",
+   "region": "karnataka",
+   "chapter": 9,
+   "title": "ಮಳೆಯ ಹಂಚಿಕೆ",
+   "title_en": "Rainfall distribution",
+   "image": "/assets/maps/c9_rain.webp",
+   "thumb": "/assets/maps/thumb/c9_rain.webp",
+   "practice": "/assets/maps/c9_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 9"
+  },
+  {
+   "id": "c10_soils",
+   "region": "karnataka",
+   "chapter": 10,
+   "title": "ಮಣ್ಣಿನ ವಿಧಗಳು",
+   "title_en": "Soil types",
+   "image": "/assets/maps/c10_soils.webp",
+   "thumb": "/assets/maps/thumb/c10_soils.webp",
+   "practice": "/assets/maps/c10_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 10"
+  },
+  {
+   "id": "c11_forest",
+   "region": "karnataka",
+   "chapter": 11,
+   "title": "ಅರಣ್ಯ ವಿಧಗಳು",
+   "title_en": "Forest types",
+   "image": "/assets/maps/c11_forest.webp",
+   "thumb": "/assets/maps/thumb/c11_forest.webp",
+   "practice": "/assets/maps/c11_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 11"
+  },
+  {
+   "id": "c12_pa",
+   "region": "karnataka",
+   "chapter": 12,
+   "title": "ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನಗಳು ಮತ್ತು ಅಭಯಾರಣ್ಯಗಳು",
+   "title_en": "Protected areas",
+   "image": "/assets/maps/c12_pa.webp",
+   "thumb": "/assets/maps/thumb/c12_pa.webp",
+   "practice": "/assets/maps/c12_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 12"
+  },
+  {
+   "id": "c13_irrig",
+   "region": "karnataka",
+   "chapter": 13,
+   "title": "ನೀರಾವರಿ ಮತ್ತು ಜಲಾಶಯಗಳು",
+   "title_en": "Irrigation projects and reservoirs",
+   "image": "/assets/maps/c13_irrig.webp",
+   "thumb": "/assets/maps/thumb/c13_irrig.webp",
+   "practice": "/assets/maps/c13_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 13"
+  },
+  {
+   "id": "c14_disputes",
+   "region": "karnataka",
+   "chapter": 14,
+   "title": "ಅಂತರರಾಜ್ಯ ಜಲ ವಿವಾದಗಳು",
+   "title_en": "Inter-state water disputes",
+   "image": "/assets/maps/c14_disputes.webp",
+   "thumb": "/assets/maps/thumb/c14_disputes.webp",
+   "practice": "/assets/maps/c14_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 14"
+  },
+  {
+   "id": "c15_zones",
+   "region": "karnataka",
+   "chapter": 15,
+   "title": "ಕೃಷಿ–ವಾಯುಗುಣ ವಲಯಗಳು",
+   "title_en": "Agro-climatic zones",
+   "image": "/assets/maps/c15_zones.webp",
+   "thumb": "/assets/maps/thumb/c15_zones.webp",
+   "practice": "/assets/maps/c15_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 15"
+  },
+  {
+   "id": "c16_food",
+   "region": "karnataka",
+   "chapter": 16,
+   "title": "ಆಹಾರ ಬೆಳೆಗಳು",
+   "title_en": "Food crops",
+   "image": "/assets/maps/c16_food.webp",
+   "thumb": "/assets/maps/thumb/c16_food.webp",
+   "practice": "/assets/maps/c16_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 16"
+  },
+  {
+   "id": "c17_cash",
+   "region": "karnataka",
+   "chapter": 17,
+   "title": "ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು ಮತ್ತು ತೋಟಗಾರಿಕೆ",
+   "title_en": "Commercial crops and horticulture",
+   "image": "/assets/maps/c17_cash.webp",
+   "thumb": "/assets/maps/thumb/c17_cash.webp",
+   "practice": "/assets/maps/c17_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 17"
+  },
+  {
+   "id": "c18_live",
+   "region": "karnataka",
+   "chapter": 18,
+   "title": "ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ",
+   "title_en": "Livestock and fisheries",
+   "image": "/assets/maps/c18_live.webp",
+   "thumb": "/assets/maps/thumb/c18_live.webp",
+   "practice": "/assets/maps/c18_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 18"
+  },
+  {
+   "id": "c19_min",
+   "region": "karnataka",
+   "chapter": 19,
+   "title": "ಖನಿಜ ಸಂಪನ್ಮೂಲಗಳು",
+   "title_en": "Minerals and mining",
+   "image": "/assets/maps/c19_min.webp",
+   "thumb": "/assets/maps/thumb/c19_min.webp",
+   "practice": "/assets/maps/c19_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 19"
+  },
+  {
+   "id": "c20_energy",
+   "region": "karnataka",
+   "chapter": 20,
+   "title": "ವಿದ್ಯುತ್ ಸ್ಥಾವರಗಳು",
+   "title_en": "Power plants",
+   "image": "/assets/maps/c20_energy.webp",
+   "thumb": "/assets/maps/thumb/c20_energy.webp",
+   "practice": "/assets/maps/c20_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 20"
+  },
+  {
+   "id": "c21_ind",
+   "region": "karnataka",
+   "chapter": 21,
+   "title": "ಕೈಗಾರಿಕಾ ಕೇಂದ್ರಗಳು ಮತ್ತು ಕಾರಿಡಾರ್‌ಗಳು",
+   "title_en": "Industrial centres and corridors",
+   "image": "/assets/maps/c21_ind.webp",
+   "thumb": "/assets/maps/thumb/c21_ind.webp",
+   "practice": "/assets/maps/c21_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 21"
+  },
+  {
+   "id": "c22_trans",
+   "region": "karnataka",
+   "chapter": 22,
+   "title": "ರಸ್ತೆ ಮತ್ತು ರೈಲು ಜಾಲ",
+   "title_en": "Road and rail network",
+   "image": "/assets/maps/c22_trans.webp",
+   "thumb": "/assets/maps/thumb/c22_trans.webp",
+   "practice": "/assets/maps/c22_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 22"
+  },
+  {
+   "id": "c23_ports",
+   "region": "karnataka",
+   "chapter": 23,
+   "title": "ಬಂದರುಗಳು ಮತ್ತು ವಿಮಾನ ನಿಲ್ದಾಣಗಳು",
+   "title_en": "Ports and airports",
+   "image": "/assets/maps/c23_ports.webp",
+   "thumb": "/assets/maps/thumb/c23_ports.webp",
+   "practice": "/assets/maps/c23_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 23"
+  },
+  {
+   "id": "c23_metro",
+   "region": "karnataka",
+   "chapter": 23,
+   "title": "ನಮ್ಮ ಮೆಟ್ರೋ, ಬೆಂಗಳೂರು (ರೇಖಾಚಿತ್ರ)",
+   "title_en": "Namma Metro, Bengaluru (schematic)",
+   "image": "/assets/maps/c23_metro.webp",
+   "thumb": "/assets/maps/thumb/c23_metro.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 23"
+  },
+  {
+   "id": "c24_density",
+   "region": "karnataka",
+   "chapter": 24,
+   "title": "ಜನಸಾಂದ್ರತೆ (2011)",
+   "title_en": "Population density, Census 2011",
+   "image": "/assets/maps/c24_density.webp",
+   "thumb": "/assets/maps/thumb/c24_density.webp",
+   "practice": "/assets/maps/c24_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 24"
+  },
+  {
+   "id": "c24_literacy",
+   "region": "karnataka",
+   "chapter": 24,
+   "title": "ಸಾಕ್ಷರತೆ (2011)",
+   "title_en": "Literacy, Census 2011",
+   "image": "/assets/maps/c24_literacy.webp",
+   "thumb": "/assets/maps/thumb/c24_literacy.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 24"
+  },
+  {
+   "id": "c24_sexratio",
+   "region": "karnataka",
+   "chapter": 24,
+   "title": "ಲಿಂಗಾನುಪಾತ (2011)",
+   "title_en": "Sex ratio, Census 2011",
+   "image": "/assets/maps/c24_sexratio.webp",
+   "thumb": "/assets/maps/thumb/c24_sexratio.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 24"
+  },
+  {
+   "id": "c25_urban",
+   "region": "karnataka",
+   "chapter": 25,
+   "title": "ನಗರೀಕರಣ",
+   "title_en": "Urbanisation",
+   "image": "/assets/maps/c25_urban.webp",
+   "thumb": "/assets/maps/thumb/c25_urban.webp",
+   "practice": "/assets/maps/c25_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 25"
+  },
+  {
+   "id": "c26_tribes",
+   "region": "karnataka",
+   "chapter": 26,
+   "title": "ಬುಡಕಟ್ಟುಗಳು ಮತ್ತು ಭಾಷೆಗಳು",
+   "title_en": "Tribes and languages",
+   "image": "/assets/maps/c26_tribes.webp",
+   "thumb": "/assets/maps/thumb/c26_tribes.webp",
+   "practice": "/assets/maps/c26_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 26"
+  },
+  {
+   "id": "c27_regions",
+   "region": "karnataka",
+   "chapter": 27,
+   "title": "ಪ್ರಾದೇಶಿಕ ವಿಭಾಗಗಳು",
+   "title_en": "Regions of Karnataka",
+   "image": "/assets/maps/c27_regions.webp",
+   "thumb": "/assets/maps/thumb/c27_regions.webp",
+   "practice": "/assets/maps/c27_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 27"
+  },
+  {
+   "id": "c28_tour",
+   "region": "karnataka",
+   "chapter": 28,
+   "title": "ಪ್ರವಾಸಿ ಮತ್ತು ಪಾರಂಪರಿಕ ತಾಣಗಳು",
+   "title_en": "Tourism and heritage sites",
+   "image": "/assets/maps/c28_tour.webp",
+   "thumb": "/assets/maps/thumb/c28_tour.webp",
+   "practice": "/assets/maps/c28_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 28"
+  },
+  {
+   "id": "c29_hazard",
+   "region": "karnataka",
+   "chapter": 29,
+   "title": "ವಿಪತ್ತು ಸಾಧ್ಯತೆಯ ವಲಯಗಳು",
+   "title_en": "Disaster-prone zones",
+   "image": "/assets/maps/c29_hazard.webp",
+   "thumb": "/assets/maps/thumb/c29_hazard.webp",
+   "practice": "/assets/maps/c29_practice.webp",
+   "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 29"
+  }
+ ]
+}

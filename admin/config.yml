@@ -1,5 +1,4 @@
-# Daksha admin panel (Decap CMS)
-# After you push this site to GitHub, change OWNER below to your GitHub username.
+# Daksha admin panel (Decap CMS). Only GitHub accounts with write access to the repo can log in.
 backend:
   name: github
   repo: raghavsimha/daksha-website
@@ -13,18 +12,18 @@ backend:
 local_backend: true
 
 locale: en
-site_url: https://dakshacivilsprep.in
-display_url: https://dakshacivilsprep.in
+site_url: https://dakshacivilsprep.netlify.app
+display_url: https://dakshacivilsprep.netlify.app
 logo_url: /assets/img/logo.jpg
 
 media_folder: assets/pdf
 public_folder: /assets/pdf
 
 collections:
+  # ---------------------------------------------------------------- PDFs
   - name: library
-    label: "Free PDFs"
-    editor:
-      preview: false
+    label: "📚 Free PDFs"
+    editor: { preview: false }
     files:
       - name: pdfs
         label: "Free PDF library"
@@ -32,7 +31,7 @@ collections:
         format: json
         fields:
           - name: items
-            label: "PDFs (top of the list = shown first when dates match)"
+            label: "PDFs (newest date is shown first)"
             label_singular: "PDF"
             widget: list
             summary: "{{fields.title}} · {{fields.date}}"
@@ -57,6 +56,14 @@ collections:
                 widget: string
                 required: false
                 pattern: ['^https://', 'Must start with https://']
+              - name: cover
+                label: "Cover image (optional, portrait JPG/PNG/WebP)"
+                hint: "Leave empty to show an automatic navy-and-gold cover."
+                widget: image
+                required: false
+                media_folder: /assets/covers
+                public_folder: /assets/covers
+              - { name: slug, label: "Share-link name (optional, English letters and dashes)", widget: string, required: false, pattern: ['^[a-z0-9-]*$', 'Use a-z, 0-9 and dashes only'] }
               - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
               - name: chapters
@@ -71,5 +78,166 @@ collections:
                   - { name: title, label: "Title (Kannada)", widget: string }
                   - { name: title_en, label: "Title (English)", widget: string, required: false }
                   - { name: file, label: "Chapter PDF", widget: file, required: false }
+                  - { name: cover, label: "Chapter cover", widget: image, required: false, media_folder: /assets/covers, public_folder: /assets/covers }
                   - { name: pages, label: "Pages", widget: number, value_type: int, required: false }
                   - { name: size, label: "Size (e.g. 4.5 MB)", widget: string, required: false }
+
+  # ---------------------------------------------------------------- Current affairs
+  - name: current_affairs
+    label: "📰 Current Affairs"
+    editor: { preview: false }
+    files:
+      - name: ca
+        label: "Current affairs (daily topics + monthly PDFs)"
+        file: data/current-affairs.json
+        format: json
+        fields:
+          - name: items
+            label: "Daily topics"
+            label_singular: "Topic"
+            widget: list
+            collapsed: true
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
+              - { name: title, label: "Headline (Kannada)", widget: string }
+              - name: category
+                label: "Section"
+                widget: select
+                options: ["ರಾಜ್ಯಶಾಸ್ತ್ರ ಮತ್ತು ಆಡಳಿತ", "ಆರ್ಥಿಕತೆ ಮತ್ತು ಯೋಜನೆಗಳು", "ಪರಿಸರ ಮತ್ತು ಭೂಗೋಳ", "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ", "ಸಮಾಜ, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಕ್ರೀಡೆ", "ರಾಷ್ಟ್ರೀಯ", "ಅಂತರರಾಷ್ಟ್ರೀಯ"]
+              - { name: tags, label: "Tags (e.g. GS II)", widget: list, required: false }
+              - { name: summary, label: "Summary (4–5 lines, Kannada)", widget: text }
+              - { name: source, label: "Source (government release / newspaper)", widget: string, required: false }
+              - { name: pdf, label: "Full note PDF (optional)", widget: file, required: false }
+          - name: monthly
+            label: "Monthly PDF compilations"
+            label_singular: "Monthly PDF"
+            widget: list
+            collapsed: true
+            summary: "{{fields.month}} · {{fields.title}}"
+            fields:
+              - { name: month, label: "Month (YYYY-MM)", widget: string, pattern: ['^\d{4}(-\d{2})?$', 'Use YYYY-MM'] }
+              - { name: title, label: "Title", widget: string }
+              - { name: summary, label: "One-line summary", widget: text, required: false }
+              - { name: pdf, label: "PDF", widget: file }
+              - { name: cover, label: "Cover image", widget: image, required: false, media_folder: /assets/covers, public_folder: /assets/covers }
+              - { name: size, label: "Size (e.g. 1.2 MB)", widget: string, required: false }
+
+  # ---------------------------------------------------------------- Extra tests
+  - name: tests
+    label: "✅ Extra Tests"
+    editor: { preview: false }
+    files:
+      - name: extra
+        label: "Extra tests (shown below the chapter tests)"
+        file: data/extra-tests.json
+        format: json
+        fields:
+          - name: tests
+            label: "Tests"
+            label_singular: "Test"
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: id, label: "Test ID (English, no spaces, e.g. polity-1)", widget: string, pattern: ['^[a-z0-9-]+$', 'Use a-z, 0-9 and dashes only'] }
+              - { name: title, label: "Test title (Kannada)", widget: string }
+              - { name: en, label: "Subtitle (English)", widget: string, required: false }
+              - name: qs
+                label: "Questions"
+                label_singular: "Question"
+                widget: list
+                collapsed: true
+                summary: "{{fields.q}}"
+                fields:
+                  - { name: q, label: "Question", widget: text }
+                  - { name: o1, label: "Option ಅ (1)", widget: string }
+                  - { name: o2, label: "Option ಆ (2)", widget: string }
+                  - { name: o3, label: "Option ಇ (3)", widget: string }
+                  - { name: o4, label: "Option ಈ (4)", widget: string }
+                  - { name: answer, label: "Correct option", widget: select, options: ["1", "2", "3", "4"] }
+                  - { name: x, label: "Explanation (shown after answering)", widget: text, required: false }
+                  - { name: pyq, label: "PYQ label – only if it is a real past question (e.g. KAS Prelims 2024)", widget: string, required: false }
+                  - { name: tag, label: "Topic tag", widget: string, required: false }
+
+  # ---------------------------------------------------------------- Videos
+  - name: videos
+    label: "🎬 Videos"
+    editor: { preview: false }
+    files:
+      - name: videos
+        label: "Video Academy"
+        file: data/videos.json
+        format: json
+        fields:
+          - { name: channel, label: "YouTube channel URL", widget: string }
+          - name: items
+            label: "Videos (top of the list is shown first)"
+            label_singular: "Video"
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Title (Kannada)", widget: string }
+              - { name: title_en, label: "Title (English)", widget: string, required: false }
+              - { name: youtube, label: "YouTube video ID (the 11 characters after watch?v=)", widget: string, pattern: ['^[A-Za-z0-9_-]{11}$', '11-character YouTube ID'] }
+              - { name: series, label: "Series", widget: string, required: false }
+              - { name: subject, label: "Subject (used for the filter)", widget: string, required: false }
+              - { name: duration, label: "Duration (e.g. 12:40)", widget: string, required: false }
+              - name: related
+                label: "Related study material"
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: "Label", widget: string }
+                  - { name: url, label: "Link (/assets/pdf/… or https://…)", widget: string }
+
+  # ---------------------------------------------------------------- Maps
+  - name: maps
+    label: "🗺️ Maps"
+    editor: { preview: false }
+    files:
+      - name: maps
+        label: "Map Academy"
+        file: data/maps.json
+        format: json
+        fields:
+          - name: items
+            label: "Maps"
+            label_singular: "Map"
+            widget: list
+            collapsed: true
+            summary: "{{fields.region}} · {{fields.title}}"
+            fields:
+              - { name: id, label: "Map ID (English, no spaces)", widget: string, pattern: ['^[a-z0-9_-]+$', 'Use a-z, 0-9, _ and - only'] }
+              - { name: region, label: "Region", widget: select, options: ["karnataka", "india", "world"] }
+              - { name: chapter, label: "Book chapter (Karnataka maps)", widget: number, value_type: int, required: false }
+              - { name: title, label: "Title (Kannada)", widget: string }
+              - { name: title_en, label: "Title (English)", widget: string, required: false }
+              - { name: image, label: "Map image (WebP/PNG/JPG)", widget: image, media_folder: /assets/maps, public_folder: /assets/maps }
+              - { name: thumb, label: "Thumbnail (optional)", widget: image, required: false, media_folder: /assets/maps/thumb, public_folder: /assets/maps/thumb }
+              - { name: practice, label: "Blank practice map (optional)", widget: image, required: false, media_folder: /assets/maps, public_folder: /assets/maps }
+              - { name: source, label: "Source / credit", widget: string, required: false }
+
+  # ---------------------------------------------------------------- Settings
+  - name: settings
+    label: "⚙️ Settings"
+    editor: { preview: false }
+    files:
+      - name: site
+        label: "Site settings"
+        file: data/site.json
+        format: json
+        fields:
+          - name: analytics
+            label: "Analytics"
+            widget: object
+            fields:
+              - { name: goatcounter, label: "GoatCounter code (the part before .goatcounter.com; empty = off)", widget: string, required: false, pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and dashes'] }
+          - name: social
+            label: "Social links"
+            widget: object
+            fields:
+              - { name: telegram, label: "Telegram", widget: string }
+              - { name: youtube, label: "YouTube", widget: string }
+              - { name: instagram, label: "Instagram", widget: string }

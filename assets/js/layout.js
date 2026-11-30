@@ -1,0 +1,135 @@
+/* Shared chrome + helpers for every page. Pages set <body data-page="…">. */
+(function () {
+  var I = {
+    home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    lib: '<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 7h6"/>',
+    test: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    pyq: '<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
+    ca: '<path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v10a2 2 0 0 1-2 2"/><path d="M8 8h4M8 12h4M8 16h3"/>',
+    video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    dl: '<path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    gift: '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-9 17z"/><path d="M4 21c4-6 8-9 12-11"/>',
+    lang: '<path d="M4 5h9M8 3v2c0 5-2 9-5 11M6 9c1 3 4 6 7 7M13 21l4-10 4 10M14.5 18h5"/>'
+  };
+  function icon(n, cls) { return '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || "") + "</svg>"; }
+
+  var NAV = [
+    ["home", "/", "ಮುಖಪುಟ"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ"], ["tests", "/tests.html", "ಟೆಸ್ಟ್ ಸರಣಿ"],
+    ["pyq", "/pyq/", "PYQ ಬ್ಯಾಂಕ್"], ["ca", "/current-affairs/", "ಪ್ರಚಲಿತ"], ["videos", "/videos/", "ವಿಡಿಯೋ"],
+    ["maps", "/maps/", "ನಕ್ಷೆಗಳು"], ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು"]
+  ];
+  var SOC = { telegram: "https://t.me/dakshacivilsprep", youtube: "https://www.youtube.com/@dakshacivilsprep", instagram: "https://www.instagram.com/daksha_civilsprep" };
+  var page = document.body.getAttribute("data-page") || "";
+  function cur(k) { return k === page ? ' aria-current="page"' : ""; }
+
+  var hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="hdr"><div class="wrap">' +
+    '<a class="brand" href="/" aria-label="Daksha Civils Prep ಮುಖಪುಟ"><img src="/assets/img/logo.jpg" alt="" width="42" height="42"><span><b>ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್</b><small>Daksha Civils Prep</small></span></a>' +
+    '<nav aria-label="ಮುಖ್ಯ ಮೆನು"><ul class="dnav">' + NAV.map(function (n) { return '<li><a href="' + n[1] + '"' + cur(n[0]) + ">" + n[2] + "</a></li>"; }).join("") + "</ul></nav>" +
+    '<a class="btn btn-navy btn-sm hdr-cta" href="/progress/"' + cur("progress") + ">" + icon("chart") + "ನನ್ನ ಪ್ರಗತಿ</a></div></header>";
+
+  var more = [["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ca"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video"], ["maps", "/maps/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "map"],
+    ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart"], ["tg", SOC.telegram, "Telegram ಸೇರಿ", "ext"]];
+  var inMore = more.some(function (m) { return m[0] === page; });
+  var bnav = '<nav class="bnav" aria-label="ಕೆಳಗಿನ ಮೆನು">' +
+    '<a href="/"' + cur("home") + ">" + icon("home") + "ಮುಖಪುಟ</a>" +
+    '<a href="/library/"' + cur("library") + ">" + icon("lib") + "ಗ್ರಂಥಾಲಯ</a>" +
+    '<a href="/tests.html"' + cur("tests") + ">" + icon("test") + "ಟೆಸ್ಟ್</a>" +
+    '<a href="/pyq/"' + cur("pyq") + ">" + icon("pyq") + "PYQ</a>" +
+    '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (inMore ? ' style="color:var(--gold)"' : "") + ">" + icon("more") + "ಇನ್ನಷ್ಟು</button></nav>" +
+    '<div class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-label="ಇನ್ನಷ್ಟು ವಿಭಾಗಗಳು"><div class="bg"></div><div class="pan"><div class="grab"></div><div class="grid2">' +
+    more.map(function (m) { return '<a href="' + m[1] + '"' + (m[0] === "tg" ? ' target="_blank" rel="noopener"' : "") + ">" + icon(m[3]) + m[2] + "</a>"; }).join("") + "</div></div></div>";
+
+  var ftr = '<footer class="ftr"><div class="wrap"><div class="cols">' +
+    '<div><a class="brand" href="/" style="color:#fff"><img src="/assets/img/logo.jpg" alt="" width="42" height="42" loading="lazy"><span><b style="color:#fff">ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್</b><small>Daksha Civils Prep</small></span></a>' +
+    '<p class="mission-line">Quality Education for Everyone, Completely Free</p><p>ಕನ್ನಡ ಮಾಧ್ಯಮದ UPSC, KPSC, KAS ಮತ್ತು KEA ಆಕಾಂಕ್ಷಿಗಳಿಗಾಗಿ ಉಚಿತ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ. ಜಾಹೀರಾತು ಇಲ್ಲ, ಶುಲ್ಕ ಇಲ್ಲ, ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.</p></div>' +
+    '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests.html">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li></ul></div>' +
+    '<div><h4>ನವೀಕರಣಗಳು</h4><ul><li><a href="/current-affairs/">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a></li><li><a href="/videos/">ವಿಡಿಯೋ ಅಕಾಡೆಮಿ</a></li><li><a href="/progress/">ನನ್ನ ಪ್ರಗತಿ</a></li><li><a href="/about/">ಸಂಸ್ಥಾಪಕರು</a></li></ul></div>' +
+    '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
+    '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ</span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';
+
+  document.body.insertAdjacentHTML("afterbegin", hdr);
+  document.body.insertAdjacentHTML("beforeend", ftr + bnav);
+
+  var sheet = document.getElementById("more-sheet"), mb = document.querySelector(".bnav button");
+  function setSheet(o) { sheet.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); }
+  mb.addEventListener("click", function () { setSheet(!sheet.classList.contains("open")); });
+  sheet.querySelector(".bg").addEventListener("click", function () { setSheet(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setSheet(false); D.closeModal(); } });
+
+  /* ---------- helpers ---------- */
+  var MON = ["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"];
+  var D = window.D = {
+    icon: icon, MON: MON, SOC: SOC,
+    esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); },
+    safe: function (u) { u = String(u || ""); return /^(https:\/\/|\/(?!\/))/.test(u) ? D.esc(u) : "#"; },
+    json: function (url) {
+      return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    },
+    date: function (d) { var t = new Date(d); return isNaN(t) ? D.esc(d) : t.getDate() + " " + MON[t.getMonth()] + " " + t.getFullYear(); },
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } },
+    put: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    toast: function (m) { var t = document.querySelector(".toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 2400); },
+    share: function (title, url) {
+      url = new URL(url, location.origin).href;
+      if (navigator.share) return navigator.share({ title: title, url: url }).catch(function () {});
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { D.toast("ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ · Link copied"); }, function () { prompt("Copy link:", url); });
+      else prompt("Copy link:", url);
+    },
+    modal: function (title, body, foot) {
+      var m = document.getElementById("modal");
+      if (!m) {
+        document.body.insertAdjacentHTML("beforeend", '<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-t"><div class="bg"></div><div class="box"><div class="mh"><h3 id="modal-t"></h3><button class="icon-btn" type="button" aria-label="ಮುಚ್ಚಿ">' + icon("x") + '</button></div><div class="mb"></div><div class="mf"></div></div></div>');
+        m = document.getElementById("modal");
+        m.querySelector(".bg").onclick = D.closeModal; m.querySelector(".mh button").onclick = D.closeModal;
+      }
+      m._ret = document.activeElement;
+      m.querySelector("#modal-t").textContent = title;
+      m.querySelector(".mb").innerHTML = body;
+      m.querySelector(".mf").innerHTML = foot || "";
+      m.querySelector(".mf").style.display = foot ? "" : "none";
+      m.classList.add("open"); document.body.style.overflow = "hidden";
+      m.querySelector(".mh button").focus();
+    },
+    closeModal: function () {
+      var m = document.getElementById("modal"); if (!m || !m.classList.contains("open")) return;
+      m.classList.remove("open"); m.querySelector(".mb").innerHTML = ""; document.body.style.overflow = "";
+      if (m._ret && m._ret.focus) m._ret.focus();
+    },
+    /* PDF preview: inline viewer on desktop; phones open the browser's own viewer */
+    preview: function (title, url, dl) {
+      var mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+      if (mobile || /^https:\/\/(drive|docs)\.google/.test(url)) { window.open(url, "_blank", "noopener"); return; }
+      D.modal(title, '<iframe src="' + D.safe(url) + '#view=FitH" title="' + D.esc(title) + '" loading="lazy"></iframe>',
+        '<a class="btn btn-line" href="' + D.safe(url) + '" target="_blank" rel="noopener">' + icon("ext") + "ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</a>" +
+        (dl ? '<a class="btn btn-navy" href="' + D.safe(url) + '" download>' + icon("dl") + "ಡೌನ್‌ಲೋಡ್</a>" : ""));
+    },
+    reveal: function (root) {
+      var els = (root || document).querySelectorAll(".rv:not(.in)");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -40px" });
+      els.forEach(function (e) { io.observe(e); });
+    }
+  };
+  D.reveal();
+
+  /* privacy-friendly analytics (GoatCounter: no cookies). Enabled when data/site.json has a code. */
+  D.json("/data/site.json").then(function (s) {
+    var c = s && s.analytics && s.analytics.goatcounter;
+    if (c && /^[a-z0-9-]+$/.test(c) && location.hostname !== "localhost") {
+      var sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+      sc.setAttribute("data-goatcounter", "https://" + c + ".goatcounter.com/count"); document.body.appendChild(sc);
+    }
+  }).catch(function () {});
+})();

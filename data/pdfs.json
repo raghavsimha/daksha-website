@@ -15,7 +15,8 @@
           "title_en": "Location, Extent and Administrative Divisions",
           "file": "/assets/book/ch01.pdf",
           "pages": 9,
-          "size": "6.4 MB"
+          "size": "6.4 MB",
+          "cover": "/assets/covers/ch01.webp"
         },
         {
           "n": 2,
@@ -23,7 +24,8 @@
           "title_en": "Geological Structure and Rock Systems",
           "file": "/assets/book/ch02.pdf",
           "pages": 8,
-          "size": "5.3 MB"
+          "size": "5.3 MB",
+          "cover": "/assets/covers/ch02.webp"
         },
         {
           "n": 3,
@@ -31,7 +33,8 @@
           "title_en": "Physiographic Divisions",
           "file": "/assets/book/ch03.pdf",
           "pages": 7,
-          "size": "4.8 MB"
+          "size": "4.8 MB",
+          "cover": "/assets/covers/ch03.webp"
         },
         {
           "n": 4,
@@ -39,7 +42,8 @@
           "title_en": "The Western Ghats (Sahyadri) and Hills",
           "file": "/assets/book/ch04.pdf",
           "pages": 7,
-          "size": "5.1 MB"
+          "size": "5.1 MB",
+          "cover": "/assets/covers/ch04.webp"
         },
         {
           "n": 5,
@@ -47,7 +51,8 @@
           "title_en": "Coastal Karnataka",
           "file": "/assets/book/ch05.pdf",
           "pages": 7,
-          "size": "4.8 MB"
+          "size": "4.8 MB",
+          "cover": "/assets/covers/ch05.webp"
         },
         {
           "n": 6,
@@ -55,7 +60,8 @@
           "title_en": "Drainage I – East-flowing Rivers",
           "file": "/assets/book/ch06.pdf",
           "pages": 6,
-          "size": "5.1 MB"
+          "size": "5.1 MB",
+          "cover": "/assets/covers/ch06.webp"
         },
         {
           "n": 7,
@@ -63,7 +69,8 @@
           "title_en": "Drainage II – West-flowing Rivers and Waterfalls",
           "file": "/assets/book/ch07.pdf",
           "pages": 5,
-          "size": "5.0 MB"
+          "size": "5.0 MB",
+          "cover": "/assets/covers/ch07.webp"
         },
         {
           "n": 8,
@@ -71,7 +78,8 @@
           "title_en": "Climate and Seasons",
           "file": "/assets/book/ch08.pdf",
           "pages": 6,
-          "size": "4.6 MB"
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ch08.webp"
         },
         {
           "n": 9,
@@ -79,7 +87,8 @@
           "title_en": "Rainfall, Monsoon and Drought",
           "file": "/assets/book/ch09.pdf",
           "pages": 5,
-          "size": "4.6 MB"
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ch09.webp"
         },
         {
           "n": 10,
@@ -87,7 +96,8 @@
           "title_en": "Soils of Karnataka",
           "file": "/assets/book/ch10.pdf",
           "pages": 5,
-          "size": "4.3 MB"
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ch10.webp"
         },
         {
           "n": 11,
@@ -95,7 +105,8 @@
           "title_en": "Natural Vegetation and Forests",
           "file": "/assets/book/ch11.pdf",
           "pages": 5,
-          "size": "4.2 MB"
+          "size": "4.2 MB",
+          "cover": "/assets/covers/ch11.webp"
         },
         {
           "n": 12,
@@ -103,7 +114,8 @@
           "title_en": "Wildlife and Protected Areas",
           "file": "/assets/book/ch12.pdf",
           "pages": 6,
-          "size": "4.4 MB"
+          "size": "4.4 MB",
+          "cover": "/assets/covers/ch12.webp"
         },
         {
           "n": 13,
@@ -111,7 +123,8 @@
           "title_en": "Irrigation and Multipurpose Projects",
           "file": "/assets/book/ch13.pdf",
           "pages": 5,
-          "size": "4.9 MB"
+          "size": "4.9 MB",
+          "cover": "/assets/covers/ch13.webp"
         },
         {
           "n": 14,
@@ -119,7 +132,8 @@
           "title_en": "Inter-State River Water Disputes",
           "file": "/assets/book/ch14.pdf",
           "pages": 5,
-          "size": "4.6 MB"
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ch14.webp"
         },
         {
           "n": 15,
@@ -127,7 +141,8 @@
           "title_en": "Agriculture and Agro-climatic Zones",
           "file": "/assets/book/ch15.pdf",
           "pages": 5,
-          "size": "4.5 MB"
+          "size": "4.5 MB",
+          "cover": "/assets/covers/ch15.webp"
         },
         {
           "n": 16,
@@ -135,7 +150,8 @@
           "title_en": "Food Crops",
           "file": "/assets/book/ch16.pdf",
           "pages": 6,
-          "size": "4.3 MB"
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ch16.webp"
         },
         {
           "n": 17,
@@ -143,7 +159,8 @@
           "title_en": "Commercial Crops, Horticulture and Sericulture",
           "file": "/assets/book/ch17.pdf",
           "pages": 5,
-          "size": "5.2 MB"
+          "size": "5.2 MB",
+          "cover": "/assets/covers/ch17.webp"
         },
         {
           "n": 18,
@@ -151,7 +168,8 @@
           "title_en": "Livestock, Dairy and Fisheries",
           "file": "/assets/book/ch18.pdf",
           "pages": 5,
-          "size": "4.4 MB"
+          "size": "4.4 MB",
+          "cover": "/assets/covers/ch18.webp"
         },
         {
           "n": 19,
@@ -159,7 +177,8 @@
           "title_en": "Minerals and Mining",
           "file": "/assets/book/ch19.pdf",
           "pages": 5,
-          "size": "4.3 MB"
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ch19.webp"
         },
         {
           "n": 20,
@@ -167,7 +186,8 @@
           "title_en": "Energy Resources",
           "file": "/assets/book/ch20.pdf",
           "pages": 6,
-          "size": "5.2 MB"
+          "size": "5.2 MB",
+          "cover": "/assets/covers/ch20.webp"
         },
         {
           "n": 21,
@@ -175,7 +195,8 @@
           "title_en": "Industries and Industrial Corridors",
           "file": "/assets/book/ch21.pdf",
           "pages": 5,
-          "size": "4.7 MB"
+          "size": "4.7 MB",
+          "cover": "/assets/covers/ch21.webp"
         },
         {
           "n": 22,
@@ -183,7 +204,8 @@
           "title_en": "Roads and Railways",
           "file": "/assets/book/ch22.pdf",
           "pages": 5,
-          "size": "4.2 MB"
+          "size": "4.2 MB",
+          "cover": "/assets/covers/ch22.webp"
         },
         {
           "n": 23,
@@ -191,7 +213,8 @@
           "title_en": "Ports, Airways, Metro and Communication",
           "file": "/assets/book/ch23.pdf",
           "pages": 6,
-          "size": "5.2 MB"
+          "size": "5.2 MB",
+          "cover": "/assets/covers/ch23.webp"
         },
         {
           "n": 24,
@@ -199,7 +222,8 @@
           "title_en": "Population – Census 2011",
           "file": "/assets/book/ch24.pdf",
           "pages": 5,
-          "size": "4.6 MB"
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ch24.webp"
         },
         {
           "n": 25,
@@ -207,7 +231,8 @@
           "title_en": "Urbanisation and Settlements",
           "file": "/assets/book/ch25.pdf",
           "pages": 5,
-          "size": "4.0 MB"
+          "size": "4.0 MB",
+          "cover": "/assets/covers/ch25.webp"
         },
         {
           "n": 26,
@@ -215,7 +240,8 @@
           "title_en": "Tribes, Languages and Cultural Geography",
           "file": "/assets/book/ch26.pdf",
           "pages": 5,
-          "size": "4.3 MB"
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ch26.webp"
         },
         {
           "n": 27,
@@ -223,7 +249,8 @@
           "title_en": "Regional Geography and Regional Imbalance",
           "file": "/assets/book/ch27.pdf",
           "pages": 6,
-          "size": "4.7 MB"
+          "size": "4.7 MB",
+          "cover": "/assets/covers/ch27.webp"
         },
         {
           "n": 28,
@@ -231,7 +258,8 @@
           "title_en": "Tourism Geography and Heritage Sites",
           "file": "/assets/book/ch28.pdf",
           "pages": 5,
-          "size": "4.2 MB"
+          "size": "4.2 MB",
+          "cover": "/assets/covers/ch28.webp"
         },
         {
           "n": 29,
@@ -239,9 +267,12 @@
           "title_en": "Environment, Disasters and Conservation",
           "file": "/assets/book/ch29.pdf",
           "pages": 5,
-          "size": "4.3 MB"
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ch29.webp"
         }
-      ]
+      ],
+      "cover": "/assets/covers/book.webp",
+      "slug": "karnataka-geography-book"
     },
     {
       "title": "ಕರ್ನಾಟಕ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ – ನವೆಂಬರ್ 2026",
@@ -250,7 +281,9 @@
       "description": "ತಿಂಗಳ ಕರ್ನಾಟಕ ಸುದ್ದಿಗಳು, ಪರೀಕ್ಷೆಗೆ ಬೇಕಾದ ರೂಪದಲ್ಲಿ.",
       "file": "/assets/pdf/karnataka-ca-nov-2026.pdf",
       "size": "0.3 MB",
-      "date": "2026-11-28"
+      "date": "2026-11-28",
+      "cover": "/assets/covers/karnataka-ca-nov-2026.webp",
+      "slug": "karnataka-ca-nov-2026"
     },
     {
       "title": "ಕರ್ನಾಟಕ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026 – 50 ಪರಿಕಲ್ಪನೆಗಳು",
@@ -259,7 +292,9 @@
       "description": "2026ರ ಪ್ರಮುಖ 50 ಪರಿಕಲ್ಪನೆಗಳು ಒಂದೇ ಕಡೆ – ಪುನರಾವರ್ತನೆಗೆ.",
       "file": "/assets/pdf/karnataka-ca-2026-50-concepts.pdf",
       "size": "1.7 MB",
-      "date": "2026-11-28"
+      "date": "2026-11-28",
+      "cover": "/assets/covers/karnataka-ca-2026-50-concepts.webp",
+      "slug": "karnataka-ca-2026-50-concepts"
     },
     {
       "title": "ಮಧ್ಯಕಾಲೀನ ಯುದ್ಧಗಳ ಅಟ್ಲಾಸ್ (712–1739)",
@@ -268,7 +303,9 @@
       "description": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಪ್ರಮುಖ ಯುದ್ಧಗಳು ನಕ್ಷೆಗಳ ಮೂಲಕ.",
       "file": "/assets/pdf/medieval-battles-atlas.pdf",
       "size": "5.6 MB",
-      "date": "2026-11-20"
+      "date": "2026-11-20",
+      "cover": "/assets/covers/medieval-battles-atlas.webp",
+      "slug": "medieval-battles-atlas"
     },
     {
       "title": "ಕದಂಬರು – ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು",
@@ -277,7 +314,9 @@
       "description": "ಕದಂಬ ರಾಜವಂಶದ ಮೇಲೆ ಬಂದ PYQ ಸಂಗ್ರಹ.",
       "file": "/assets/pdf/kadamba-pyq.pdf",
       "size": "0.5 MB",
-      "date": "2026-11-15"
+      "date": "2026-11-15",
+      "cover": "/assets/covers/kadamba-pyq.webp",
+      "slug": "kadamba-pyq"
     },
     {
       "title": "ನದಿಗಳ ಅಭ್ಯಾಸ ಹಾಳೆ",
@@ -286,7 +325,9 @@
       "description": "ನದಿಗಳ ತ್ವರಿತ ಪುನರಾವರ್ತನೆ ಹಾಳೆ.",
       "file": "/assets/pdf/rivers-sheet.pdf",
       "size": "0.3 MB",
-      "date": "2026-11-10"
+      "date": "2026-11-10",
+      "cover": "/assets/covers/rivers-sheet.webp",
+      "slug": "rivers-sheet"
     },
     {
       "title": "ಚಂಡಮಾರುತಗಳು – ನೋಟ್ಸ್",
@@ -295,7 +336,9 @@
       "description": "ಚಂಡಮಾರುತಗಳ ರಚನೆ, ಹೆಸರಿಡುವಿಕೆ ಮತ್ತು ಪರೀಕ್ಷಾ ಅಂಶಗಳು.",
       "file": "/assets/pdf/cyclones-notes.pdf",
       "size": "0.1 MB",
-      "date": "2026-11-05"
+      "date": "2026-11-05",
+      "cover": "/assets/covers/cyclones-notes.webp",
+      "slug": "cyclones-notes"
     }
   ]
 }

@@ -52,6 +52,7 @@
     });
     if (!list.length) { grid.innerHTML = '<div class="empty">ಯಾವುದೇ PDF ಸಿಗಲಿಲ್ಲ.</div>'; return; }
     grid.innerHTML = list.map(function (x) {
+      if (x.chapters && x.chapters.length) return folder(x, now);
       var isNew = x.date && (now - new Date(x.date).getTime()) < 14 * 864e5;
       var ext = !x.file && x.link;
       var url = ext ? x.link : encodeURI(x.file);
@@ -68,6 +69,34 @@
         '<a class="btn btn-navy" href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : " download") + '>⬇ ಡೌನ್‌ಲೋಡ್</a></div></article>';
     }).join("");
   }
+
+  // A book "folder": the complete book first, then every chapter with Read → Test.
+  function folder(x, now) {
+    var isNew = x.date && (now - new Date(x.date).getTime()) < 14 * 864e5;
+    var full = safe(x.file ? encodeURI(x.file) : x.link);
+    var ext = !x.file;
+    var rows = x.chapters.map(function (c) {
+      var f = safe(encodeURI(c.file || ""));
+      return '<li class="ch-row"><span class="ch-n">' + pad(c.n) + "</span>" +
+        '<span class="ch-t"><b>' + esc(c.title) + "</b>" + (c.title_en ? '<span class="en">' + esc(c.title_en) + "</span>" : "") +
+        '<span class="ch-m">' + (c.pages ? c.pages + " ಪುಟ" : "") + (c.size ? " · " + esc(c.size) : "") + "</span></span>" +
+        '<span class="ch-b"><a class="btn btn-line" href="' + f + '" target="_blank" rel="noopener">① ಓದಿ</a>' +
+        '<a class="btn btn-navy" href="/tests.html#ch-' + c.n + '">② ಟೆಸ್ಟ್</a></span></li>';
+    }).join("");
+    return '<article class="pdf folder">' +
+      '<div class="pdf-top"><div class="pdf-ico book">📚</div><div><h3>' + esc(x.title) + "</h3>" +
+      (x.title_en ? '<span class="en">' + esc(x.title_en) + "</span>" : "") + "</div></div>" +
+      "<p>" + esc(x.description || "") + "</p>" +
+      '<div class="pdf-meta">' + (isNew ? '<span class="badge new">ಹೊಸದು</span>' : "") +
+      (x.category ? '<span class="badge">' + esc(x.category) + "</span>" : "") +
+      '<span class="badge g">' + x.chapters.length + " ಅಧ್ಯಾಯ</span>" + "</div>" +
+      '<div class="full"><div><b>📘 ಸಂಪೂರ್ಣ ಪುಸ್ತಕ</b><span class="en">Complete book' + (x.size ? " · " + esc(x.size) : "") + "</span></div>" +
+      '<a class="btn btn-gold" href="' + full + '" target="_blank" rel="noopener"' + (ext ? "" : " download") + ">⬇ ಡೌನ್‌ಲೋಡ್</a></div>" +
+      '<div class="flow"><span>① ಅಧ್ಯಾಯ ಓದಿ</span><i>→</i><span>② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</span><i>→</i><span>③ ತಪ್ಪುಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ</span></div>' +
+      '<details class="chapters"><summary>📂 ಅಧ್ಯಾಯವಾರು PDF (' + x.chapters.length + ")</summary><ol>" + rows + "</ol></details></article>";
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function safe(u) { return /^(https:\/\/|\/)/.test(u || "") ? esc(u) : "#"; }
 
   function fmt(d) {
     var t = new Date(d);

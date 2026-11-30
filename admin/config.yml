@@ -59,3 +59,17 @@ collections:
                 pattern: ['^https://', 'Must start with https://']
               - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
+              - name: chapters
+                label: "Chapters (only for books – shows the book as a folder)"
+                label_singular: "Chapter"
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.n}} · {{fields.title}}"
+                fields:
+                  - { name: n, label: "Chapter no.", widget: number, value_type: int }
+                  - { name: title, label: "Title (Kannada)", widget: string }
+                  - { name: title_en, label: "Title (English)", widget: string, required: false }
+                  - { name: file, label: "Chapter PDF", widget: file, required: false }
+                  - { name: pages, label: "Pages", widget: number, value_type: int, required: false }
+                  - { name: size, label: "Size (e.g. 4.5 MB)", widget: string, required: false }

@@ -7,7 +7,241 @@
       "description": "184 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 29 ಅಧ್ಯಾಯಗಳು, ನಕ್ಷೆಗಳು, ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು ಮತ್ತು MCQ. ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ ಇದೇ ಪುಸ್ತಕ ಆಧಾರಿತ.",
       "link": "https://drive.google.com/file/d/1NPP6VOlxZkZdcoeIKUnRvukPulcmX_-S/view?usp=drivesdk",
       "size": "54 MB",
-      "date": "2026-11-30"
+      "date": "2026-11-30",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಸ್ಥಾನ, ವಿಸ್ತಾರ ಮತ್ತು ಆಡಳಿತ ವಿಭಾಗಗಳು",
+          "title_en": "Location, Extent and Administrative Divisions",
+          "file": "/assets/book/ch01.pdf",
+          "pages": 9,
+          "size": "6.4 MB"
+        },
+        {
+          "n": 2,
+          "title": "ಭೂವೈಜ್ಞಾನಿಕ ರಚನೆ ಮತ್ತು ಶಿಲಾ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Geological Structure and Rock Systems",
+          "file": "/assets/book/ch02.pdf",
+          "pages": 8,
+          "size": "5.3 MB"
+        },
+        {
+          "n": 3,
+          "title": "ಭೌತಿಕ ವಿಭಾಗಗಳು",
+          "title_en": "Physiographic Divisions",
+          "file": "/assets/book/ch03.pdf",
+          "pages": 7,
+          "size": "4.8 MB"
+        },
+        {
+          "n": 4,
+          "title": "ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು ಮತ್ತು ಬೆಟ್ಟಗಳು",
+          "title_en": "The Western Ghats (Sahyadri) and Hills",
+          "file": "/assets/book/ch04.pdf",
+          "pages": 7,
+          "size": "5.1 MB"
+        },
+        {
+          "n": 5,
+          "title": "ಕರಾವಳಿ ಕರ್ನಾಟಕ",
+          "title_en": "Coastal Karnataka",
+          "file": "/assets/book/ch05.pdf",
+          "pages": 7,
+          "size": "4.8 MB"
+        },
+        {
+          "n": 6,
+          "title": "ಜಲಾನಯನ I: ಪೂರ್ವವಾಹಿನಿ ನದಿಗಳು",
+          "title_en": "Drainage I – East-flowing Rivers",
+          "file": "/assets/book/ch06.pdf",
+          "pages": 6,
+          "size": "5.1 MB"
+        },
+        {
+          "n": 7,
+          "title": "ಜಲಾನಯನ II: ಪಶ್ಚಿಮವಾಹಿನಿ ನದಿಗಳು ಮತ್ತು ಜಲಪಾತಗಳು",
+          "title_en": "Drainage II – West-flowing Rivers and Waterfalls",
+          "file": "/assets/book/ch07.pdf",
+          "pages": 5,
+          "size": "5.0 MB"
+        },
+        {
+          "n": 8,
+          "title": "ವಾಯುಗುಣ ಮತ್ತು ಋತುಗಳು",
+          "title_en": "Climate and Seasons",
+          "file": "/assets/book/ch08.pdf",
+          "pages": 6,
+          "size": "4.6 MB"
+        },
+        {
+          "n": 9,
+          "title": "ಮಳೆ, ಮಾನ್ಸೂನ್ ಮತ್ತು ಬರ",
+          "title_en": "Rainfall, Monsoon and Drought",
+          "file": "/assets/book/ch09.pdf",
+          "pages": 5,
+          "size": "4.6 MB"
+        },
+        {
+          "n": 10,
+          "title": "ಕರ್ನಾಟಕದ ಮಣ್ಣುಗಳು",
+          "title_en": "Soils of Karnataka",
+          "file": "/assets/book/ch10.pdf",
+          "pages": 5,
+          "size": "4.3 MB"
+        },
+        {
+          "n": 11,
+          "title": "ಸ್ವಾಭಾವಿಕ ಸಸ್ಯವರ್ಗ ಮತ್ತು ಅರಣ್ಯಗಳು",
+          "title_en": "Natural Vegetation and Forests",
+          "file": "/assets/book/ch11.pdf",
+          "pages": 5,
+          "size": "4.2 MB"
+        },
+        {
+          "n": 12,
+          "title": "ವನ್ಯಜೀವಿ ಮತ್ತು ಸಂರಕ್ಷಿತ ಪ್ರದೇಶಗಳು",
+          "title_en": "Wildlife and Protected Areas",
+          "file": "/assets/book/ch12.pdf",
+          "pages": 6,
+          "size": "4.4 MB"
+        },
+        {
+          "n": 13,
+          "title": "ನೀರಾವರಿ ಮತ್ತು ಬಹೂದ್ದೇಶ ಯೋಜನೆಗಳು",
+          "title_en": "Irrigation and Multipurpose Projects",
+          "file": "/assets/book/ch13.pdf",
+          "pages": 5,
+          "size": "4.9 MB"
+        },
+        {
+          "n": 14,
+          "title": "ಅಂತರರಾಜ್ಯ ಜಲ ವಿವಾದಗಳು",
+          "title_en": "Inter-State River Water Disputes",
+          "file": "/assets/book/ch14.pdf",
+          "pages": 5,
+          "size": "4.6 MB"
+        },
+        {
+          "n": 15,
+          "title": "ಕೃಷಿ ಮತ್ತು ಕೃಷಿ–ವಾಯುಗುಣ ವಲಯಗಳು",
+          "title_en": "Agriculture and Agro-climatic Zones",
+          "file": "/assets/book/ch15.pdf",
+          "pages": 5,
+          "size": "4.5 MB"
+        },
+        {
+          "n": 16,
+          "title": "ಆಹಾರ ಬೆಳೆಗಳು",
+          "title_en": "Food Crops",
+          "file": "/assets/book/ch16.pdf",
+          "pages": 6,
+          "size": "4.3 MB"
+        },
+        {
+          "n": 17,
+          "title": "ವಾಣಿಜ್ಯ ಬೆಳೆ, ತೋಟಗಾರಿಕೆ ಮತ್ತು ರೇಷ್ಮೆ",
+          "title_en": "Commercial Crops, Horticulture and Sericulture",
+          "file": "/assets/book/ch17.pdf",
+          "pages": 5,
+          "size": "5.2 MB"
+        },
+        {
+          "n": 18,
+          "title": "ಪಶುಸಂಗೋಪನೆ, ಹೈನುಗಾರಿಕೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ",
+          "title_en": "Livestock, Dairy and Fisheries",
+          "file": "/assets/book/ch18.pdf",
+          "pages": 5,
+          "size": "4.4 MB"
+        },
+        {
+          "n": 19,
+          "title": "ಖನಿಜ ಸಂಪನ್ಮೂಲ ಮತ್ತು ಗಣಿಗಾರಿಕೆ",
+          "title_en": "Minerals and Mining",
+          "file": "/assets/book/ch19.pdf",
+          "pages": 5,
+          "size": "4.3 MB"
+        },
+        {
+          "n": 20,
+          "title": "ಶಕ್ತಿ ಸಂಪನ್ಮೂಲಗಳು",
+          "title_en": "Energy Resources",
+          "file": "/assets/book/ch20.pdf",
+          "pages": 6,
+          "size": "5.2 MB"
+        },
+        {
+          "n": 21,
+          "title": "ಕೈಗಾರಿಕೆಗಳು",
+          "title_en": "Industries and Industrial Corridors",
+          "file": "/assets/book/ch21.pdf",
+          "pages": 5,
+          "size": "4.7 MB"
+        },
+        {
+          "n": 22,
+          "title": "ರಸ್ತೆ ಮತ್ತು ರೈಲು ಸಾರಿಗೆ",
+          "title_en": "Roads and Railways",
+          "file": "/assets/book/ch22.pdf",
+          "pages": 5,
+          "size": "4.2 MB"
+        },
+        {
+          "n": 23,
+          "title": "ಬಂದರು, ವಾಯುಯಾನ, ಮೆಟ್ರೋ ಮತ್ತು ಸಂವಹನ",
+          "title_en": "Ports, Airways, Metro and Communication",
+          "file": "/assets/book/ch23.pdf",
+          "pages": 6,
+          "size": "5.2 MB"
+        },
+        {
+          "n": 24,
+          "title": "ಜನಸಂಖ್ಯೆ (ಜನಗಣತಿ 2011)",
+          "title_en": "Population – Census 2011",
+          "file": "/assets/book/ch24.pdf",
+          "pages": 5,
+          "size": "4.6 MB"
+        },
+        {
+          "n": 25,
+          "title": "ನಗರೀಕರಣ ಮತ್ತು ವಸತಿಗಳು",
+          "title_en": "Urbanisation and Settlements",
+          "file": "/assets/book/ch25.pdf",
+          "pages": 5,
+          "size": "4.0 MB"
+        },
+        {
+          "n": 26,
+          "title": "ಬುಡಕಟ್ಟು, ಭಾಷೆ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಭೂಗೋಳ",
+          "title_en": "Tribes, Languages and Cultural Geography",
+          "file": "/assets/book/ch26.pdf",
+          "pages": 5,
+          "size": "4.3 MB"
+        },
+        {
+          "n": 27,
+          "title": "ಪ್ರಾದೇಶಿಕ ಭೂಗೋಳ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಅಸಮತೋಲನ",
+          "title_en": "Regional Geography and Regional Imbalance",
+          "file": "/assets/book/ch27.pdf",
+          "pages": 6,
+          "size": "4.7 MB"
+        },
+        {
+          "n": 28,
+          "title": "ಪ್ರವಾಸೋದ್ಯಮ ಭೂಗೋಳ ಮತ್ತು ಪಾರಂಪರಿಕ ತಾಣಗಳು",
+          "title_en": "Tourism Geography and Heritage Sites",
+          "file": "/assets/book/ch28.pdf",
+          "pages": 5,
+          "size": "4.2 MB"
+        },
+        {
+          "n": 29,
+          "title": "ಪರಿಸರ, ವಿಪತ್ತುಗಳು ಮತ್ತು ಸಂರಕ್ಷಣೆ",
+          "title_en": "Environment, Disasters and Conservation",
+          "file": "/assets/book/ch29.pdf",
+          "pages": 5,
+          "size": "4.3 MB"
+        }
+      ]
     },
     {
       "title": "ಕರ್ನಾಟಕ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ – ನವೆಂಬರ್ 2026",

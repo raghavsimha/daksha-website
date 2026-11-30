@@ -82,7 +82,7 @@
       '<button class="t-card mix" data-h="mix" style="margin-top:28px;width:100%"><span class="n">FINAL MOCK</span><h3>ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್ – ' + MIX + " ಪ್ರಶ್ನೆಗಳು</h3>" +
       '<span class="en">All chapters · new random set each time · take it after finishing the book</span>' +
       '<div class="foot"><span>' + total + " ಪ್ರಶ್ನೆಗಳ ಬ್ಯಾಂಕ್</span>" + (bm != null ? '<span class="best">ಉತ್ತಮ ' + bm + "%</span>" : "") + "</div></button>" +
-      '<p class="note">ಪ್ರಶ್ನೆಗಳು ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ KAS (2014–2026) ಮತ್ತು UPSC ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ). ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p>';
+      '<p class="note">ಪ್ರಶ್ನೆಗಳು ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ KAS (2014–2026), UPSC ಪ್ರಿಲಿಮ್ಸ್ ಮತ್ತು KPSC FDA ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ). ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p>';
     app.innerHTML = html;
 
     app.querySelectorAll("[data-read]").forEach(function (a) {

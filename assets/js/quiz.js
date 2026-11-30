@@ -25,6 +25,15 @@
   function pdf(n) { return "/assets/book/ch" + (n < 10 ? "0" : "") + n + ".pdf"; }
   function chap(n) { return T.find(function (x) { return x.ch === n; }); }
   function pyq(q) { return q.pyq ? ' <span class="tag pyq">PYQ · ' + esc(q.pyq) + "</span>" : ""; }
+  /* question text + (for PYQs) the original English question in a fold-out */
+  function qhead(q) {
+    var h = "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + esc(q.q) + "</h2>";
+    if (q.q_en) {
+      h += '<details class="en-q"><summary>English · ಮೂಲ ಪ್ರಶ್ನೆ</summary><p>' + esc(q.q_en) + "</p>" +
+        (q.o_en ? '<ol type="a">' + q.o_en.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
+    }
+    return h;
+  }
 
   /* ---------- routing ---------- */
   function route() {
@@ -73,7 +82,7 @@
       '<button class="t-card mix" data-h="mix" style="margin-top:28px;width:100%"><span class="n">FINAL MOCK</span><h3>ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್ – ' + MIX + " ಪ್ರಶ್ನೆಗಳು</h3>" +
       '<span class="en">All chapters · new random set each time · take it after finishing the book</span>' +
       '<div class="foot"><span>' + total + " ಪ್ರಶ್ನೆಗಳ ಬ್ಯಾಂಕ್</span>" + (bm != null ? '<span class="best">ಉತ್ತಮ ' + bm + "%</span>" : "") + "</div></button>" +
-      '<p class="note">ಪ್ರಶ್ನೆಗಳು ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ. ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p>';
+      '<p class="note">ಪ್ರಶ್ನೆಗಳು ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ KAS ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ, 2014–2024). ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p>';
     app.innerHTML = html;
 
     app.querySelectorAll("[data-read]").forEach(function (a) {
@@ -117,9 +126,9 @@
     var answered = cur.ans.filter(function (a) { return a != null; }).length;
     var html = '<div class="player"><div class="p-top"><span>ಪ್ರಶ್ನೆ <b>' + (cur.i + 1) + "</b> / " + n + "</span><span>ಉತ್ತರಿಸಿದ್ದು " + answered + "/" + n + "</span></div>" +
       '<div class="bar"><i style="width:' + (100 * answered / n) + '%"></i></div>' +
-      '<div class="qbox">' + (q.tag ? '<span class="tag">' + esc(q.tag) + "</span>" : "") +
+      '<div class="qbox">' + (q.tag && !q.pyq ? '<span class="tag">' + esc(q.tag) + "</span>" : "") +
       (q.ch ? ' <span class="tag" style="background:#f0f2f6;color:var(--muted)">ಅಧ್ಯಾಯ ' + q.ch + "</span>" : "") + pyq(q) +
-      "<h2>" + esc(q.q) + "</h2>";
+      qhead(q);
     q.o.forEach(function (o, k) {
       html += '<button class="opt' + (cur.ans[cur.i] === k ? " sel" : "") + '" data-k="' + k + '"><span class="k">' + K[k] + "</span><span>" + esc(o) + "</span></button>";
     });
@@ -211,12 +220,13 @@
     return qs.map(function (q, j) {
       var a = ans[j];
       var h = '<div class="qbox"><span class="tag">' + (onlyMiss ? "" : (j + 1) + " · ") +
-        (a == null ? "ಬಿಟ್ಟದ್ದು" : a === q.a ? "ಸರಿ ✓" : "ತಪ್ಪು ✕") + "</span>" + pyq(q) + "<h2>" + esc(q.q) + "</h2>";
+        (a == null ? "ಬಿಟ್ಟದ್ದು" : a === q.a ? "ಸರಿ ✓" : "ತಪ್ಪು ✕") + "</span>" + pyq(q) + qhead(q);
       q.o.forEach(function (o, k) {
         var c = k === q.a ? " ok" : k === a ? " bad" : "";
         h += '<div class="opt' + c + '" style="cursor:default"><span class="k">' + K[k] + "</span><span>" + esc(o) +
           (k === q.a ? " <b>· ಸರಿ ಉತ್ತರ</b>" : k === a ? " · ನಿಮ್ಮ ಉತ್ತರ" : "") + "</span></div>";
       });
+      if (q.note) h += '<div class="kn-note">ℹ️ ' + esc(q.note) + "</div>";
       return h + "</div>";
     }).join("");
   }

@@ -1,0 +1,50 @@
+# Daksha admin panel (Decap CMS)
+# After you push this site to GitHub, change OWNER below to your GitHub username.
+backend:
+  name: github
+  repo: raghavsimha/daksha-website
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+
+# Lets you test the admin on your own computer: run `npx decap-server` in this folder.
+local_backend: true
+
+locale: en
+site_url: https://dakshacivilsprep.in
+display_url: https://dakshacivilsprep.in
+logo_url: /assets/img/logo.jpg
+
+media_folder: assets/pdf
+public_folder: /assets/pdf
+
+collections:
+  - name: library
+    label: "Free PDFs"
+    editor:
+      preview: false
+    files:
+      - name: pdfs
+        label: "Free PDF library"
+        file: data/pdfs.json
+        format: json
+        fields:
+          - name: items
+            label: "PDFs (top of the list = shown first when dates match)"
+            label_singular: "PDF"
+            widget: list
+            summary: "{{fields.title}} · {{fields.date}}"
+            collapsed: true
+            fields:
+              - { name: title, label: "Title (Kannada)", widget: string }
+              - { name: title_en, label: "Title (English)", widget: string, required: false }
+              - name: category
+                label: "Category"
+                widget: select
+                options: ["ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ಭೂಗೋಳ", "ಇತಿಹಾಸ", "ರಾಜ್ಯಶಾಸ್ತ್ರ", "ಅರ್ಥಶಾಸ್ತ್ರ", "ವಿಜ್ಞಾನ", "ಪರಿಸರ", "PYQ", "ಇತರೆ"]
+              - { name: description, label: "Short description", widget: text, required: false }
+              - { name: file, label: "PDF file", widget: file, media_library: { config: { multiple: false } } }
+              - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
+              - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }

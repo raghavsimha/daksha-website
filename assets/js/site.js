@@ -20,7 +20,7 @@
   fetch("/data/pdfs.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
-      all = (d.items || []).filter(function (x) { return x && x.file && x.title; });
+      all = (d.items || []).filter(function (x) { return x && x.title && (x.file || x.link); });
       all.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
       set("stat-pdf", all.length);
       filters();
@@ -53,7 +53,9 @@
     if (!list.length) { grid.innerHTML = '<div class="empty">ಯಾವುದೇ PDF ಸಿಗಲಿಲ್ಲ.</div>'; return; }
     grid.innerHTML = list.map(function (x) {
       var isNew = x.date && (now - new Date(x.date).getTime()) < 14 * 864e5;
-      var url = encodeURI(x.file);
+      var ext = !x.file && x.link;
+      var url = ext ? x.link : encodeURI(x.file);
+      if (!/^(https:\/\/|\/)/.test(url)) url = "#";
       return '<article class="pdf">' +
         '<div class="pdf-top"><div class="pdf-ico">PDF</div><div><h3>' + esc(x.title) + '</h3>' +
         (x.title_en ? '<span class="en">' + esc(x.title_en) + "</span>" : "") + "</div></div>" +
@@ -62,8 +64,8 @@
         (x.category ? '<span class="badge">' + esc(x.category) + "</span>" : "") +
         (x.size ? '<span class="badge g">' + esc(x.size) + "</span>" : "") +
         (x.date ? '<span class="badge g">' + fmt(x.date) + "</span>" : "") + "</div>" +
-        '<div class="pdf-act"><a class="btn btn-line" href="' + url + '" target="_blank" rel="noopener">ಓದಿ</a>' +
-        '<a class="btn btn-navy" href="' + url + '" download>⬇ ಡೌನ್‌ಲೋಡ್</a></div></article>';
+        '<div class="pdf-act"><a class="btn btn-line" href="' + esc(url) + '" target="_blank" rel="noopener">ಓದಿ</a>' +
+        '<a class="btn btn-navy" href="' + esc(url) + '"' + (ext ? ' target="_blank" rel="noopener"' : " download") + '>⬇ ಡೌನ್‌ಲೋಡ್</a></div></article>';
     }).join("");
   }
 

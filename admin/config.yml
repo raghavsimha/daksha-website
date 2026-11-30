@@ -45,6 +45,17 @@ collections:
                 widget: select
                 options: ["ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ಭೂಗೋಳ", "ಇತಿಹಾಸ", "ರಾಜ್ಯಶಾಸ್ತ್ರ", "ಅರ್ಥಶಾಸ್ತ್ರ", "ವಿಜ್ಞಾನ", "ಪರಿಸರ", "PYQ", "ಇತರೆ"]
               - { name: description, label: "Short description", widget: text, required: false }
-              - { name: file, label: "PDF file", widget: file, media_library: { config: { multiple: false } } }
+              - name: file
+                label: "PDF file (under 20 MB)"
+                hint: "For bigger PDFs leave this empty and paste a Google Drive / Telegram link below."
+                widget: file
+                required: false
+                media_library: { config: { multiple: false } }
+              - name: link
+                label: "External link (for big PDFs)"
+                hint: "Google Drive: Share → General access → 'Anyone with the link' → Copy link."
+                widget: string
+                required: false
+                pattern: ['^https://', 'Must start with https://']
               - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }

@@ -278,7 +278,7 @@
       '<div class="row">' +
       (isCh ? '<a class="btn btn-gold" href="#rev-' + ch + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>' : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
       '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು</a>' +
-      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(location.origin + "/tests.html") + "&text=" +
+      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(location.origin + "/tests") + "&text=" +
       encodeURIComponent("ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ನನಗೆ " + pct + "% ಬಂತು. ನೀವೂ ಪ್ರಯತ್ನಿಸಿ!") + '">ಹಂಚಿಕೊಳ್ಳಿ</a></div></div>';
     if (!isCh) html += '<h2 style="font-size:1.4rem">ಉತ್ತರಗಳ ವಿಮರ್ಶೆ</h2><div class="rev">' + cards(cur.qs, cur.ans, false) + "</div>";
     html += "</div>";

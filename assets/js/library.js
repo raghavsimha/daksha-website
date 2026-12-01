@@ -32,7 +32,7 @@
       var k = off + c.n;
       return '<div class="chap"><img src="' + safe(c.cover || "") + '" alt="" loading="lazy" width="46" height="62"><div><b>' + pad(c.n) + " · " + esc(c.title) + "</b>" +
         '<span class="m">' + (c.title_en ? esc(c.title_en) + " · " : "") + (c.pages ? c.pages + " ಪುಟ" : "") + (c.size ? " · " + esc(c.size) : "") + "</span>" +
-        '<div class="l"><a href="' + safe(encodeURI(c.file || "")) + '" data-chprev="' + k + '" data-chn="' + c.n + '">① ಓದಿ</a><a class="t" href="/tests.html#ch-' + k + '">② ಟೆಸ್ಟ್</a></div></div></div>';
+        '<div class="l"><a href="' + safe(encodeURI(c.file || "")) + '" data-chprev="' + k + '" data-chn="' + c.n + '">① ಓದಿ</a><a class="t" href="/tests#ch-' + k + '">② ಟೆಸ್ಟ್</a></div></div></div>';
     }).join("");
     return '<article class="feature-book rv" id="' + esc(s) + '">' +
       '<div class="cv"><img src="' + safe(x.cover || "/assets/covers/book.webp") + '" alt="' + esc(x.title) + ' ಪುಸ್ತಕದ ಮುಖಪುಟ" width="600" height="850" loading="lazy"></div><div>' +
@@ -41,7 +41,7 @@
       "<p>" + esc(x.description || "") + "</p>" +
       '<div class="flow"><span>① ಅಧ್ಯಾಯ ಓದಿ</span><i>→</i><span>② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</span><i>→</i><span>③ ತಪ್ಪುಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ</span></div>' +
       '<div class="acts"><a class="btn btn-gold" href="' + safe(u) + '" target="_blank" rel="noopener">' + ic("dl") + "ಸಂಪೂರ್ಣ ಪುಸ್ತಕ" + (x.size ? " · " + esc(x.size) : "") + "</a>" +
-      '<a class="btn btn-navy" href="/tests.html' + (off ? "#in" : "") + '">ಟೆಸ್ಟ್ ಸರಣಿ</a><button class="btn btn-line" type="button" data-share="' + esc(s) + '">' + ic("share") + "ಹಂಚಿಕೊಳ್ಳಿ</button></div>" +
+      '<a class="btn btn-navy" href="/tests' + (off ? "#in" : "") + '">ಟೆಸ್ಟ್ ಸರಣಿ</a><button class="btn btn-line" type="button" data-share="' + esc(s) + '">' + ic("share") + "ಹಂಚಿಕೊಳ್ಳಿ</button></div>" +
       '<details class="more"><summary>📂 ಅಧ್ಯಾಯವಾರು PDF (' + x.chapters.length + ")</summary><div class=\"chap-grid\">" + rows + "</div></details></div></article>";
   }
 

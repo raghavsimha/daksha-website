@@ -47,12 +47,12 @@
     var h = new URLSearchParams(); ["ex", "yr", "ch"].forEach(function (k) { if (st[k]) h.set(k, st[k]); });
     history.replaceState(null, "", location.pathname + (h.toString() ? "#" + h.toString() : ""));
     $("pc").textContent = L.length + " ಪ್ರಶ್ನೆಗಳು" + (pages > 1 ? " · ಪುಟ " + st.page + " / " + pages : "");
-    $("practice").href = "/tests.html#pyq" + (h.toString() ? "?" + h.toString() : "");
+    $("practice").href = "/tests#pyq" + (h.toString() ? "?" + h.toString() : "");
     $("practice").style.display = L.length >= 3 ? "" : "none";
     var sl = L.slice((st.page - 1) * PER, st.page * PER);
     $("pl").innerHTML = sl.length ? sl.map(function (q, i) {
       var n = (st.page - 1) * PER + i + 1;
-      return '<div class="qbox rv"><div class="src"><span class="tag pyq">PYQ · ' + esc(q.pyq) + '</span><a class="badge g" href="/tests.html#ch-' + q.ch + '">' + lbl(q.ch) + " · " + esc(q.chT) + "</a></div>" +
+      return '<div class="qbox rv"><div class="src"><span class="tag pyq">PYQ · ' + esc(q.pyq) + '</span><a class="badge g" href="/tests#ch-' + q.ch + '">' + lbl(q.ch) + " · " + esc(q.chT) + "</a></div>" +
         "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + n + ". " + esc(q.q) + "</h2>" +
         (q.q_en ? '<details class="en-q"><summary>English · ಮೂಲ ಪ್ರಶ್ನೆ</summary><p>' + esc(q.q_en) + "</p>" + (q.o_en ? '<ol type="a">' + q.o_en.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") + "</details>" : "") +
         q.o.map(function (o, k) { return '<div class="opt" data-k="' + k + '" style="cursor:default"><span class="k">' + K[k] + "</span><span>" + esc(o) + "</span></div>"; }).join("") +

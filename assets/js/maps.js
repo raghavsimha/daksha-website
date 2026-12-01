@@ -16,7 +16,10 @@
   })
     .catch(function () { g.innerHTML = '<div class="empty err">ನಕ್ಷೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ.</div>'; });
   function tabsR() {
-    tabs.innerHTML = Object.keys(REG).map(function (k) {
+    // a region tab appears only once it has maps (World is hidden until world maps exist)
+    var has = function (k) { return items.some(function (m) { return m.region === k; }); };
+    if (!has(reg)) reg = "karnataka";
+    tabs.innerHTML = Object.keys(REG).filter(has).map(function (k) {
       var n = items.filter(function (m) { return m.region === k; }).length;
       return '<button class="chip" type="button" aria-pressed="' + (k === reg) + '" data-r="' + k + '">' + REG[k] + " (" + n + ")</button>";
     }).join("");
@@ -34,7 +37,7 @@
       '<div class="l"><button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '">' + D.icon("eye") + "ನೋಡಿ</button>" +
       (np ? '<button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '" data-go="pyq">PYQ</button>' : "") +
       (m.practice ? '<button class="btn btn-line btn-sm" type="button" data-prac="' + esc(m.id) + '">ಅಭ್ಯಾಸ ನಕ್ಷೆ</button>' : "") +
-      (m.chapter ? '<a class="btn btn-navy btn-sm" href="/tests.html#ch-' + testCh(m) + '">ಟೆಸ್ಟ್</a>' : "") + "</div></div></article>";
+      (m.chapter ? '<a class="btn btn-navy btn-sm" href="/tests#ch-' + testCh(m) + '">ಟೆಸ್ಟ್</a>' : "") + "</div></div></article>";
   }
   function render() {
     var t = q.value.trim().toLowerCase();
@@ -55,8 +58,8 @@
         var nP = L.filter(function (x) { return isIn(x) && x.chapter === m.chapter; }).reduce(function (s, x) { return s + (x.pyq || []).length; }, 0);
         html += '<div class="mch"><h2><span>ಅಧ್ಯಾಯ ' + m.chapter + "</span> " + esc(CH[m.chapter] || "") + "</h2>" +
           '<div class="mch-l"><a class="btn btn-line btn-sm" href="/library/#indian-geography-book">ಓದಿ</a>' +
-          (nP ? '<a class="btn btn-line btn-sm" href="/tests.html#pyq?ch=' + (100 + m.chapter) + '">PYQ ಅಭ್ಯಾಸ</a>' : "") +
-          '<a class="btn btn-navy btn-sm" href="/tests.html#ch-' + (100 + m.chapter) + '">ಅಧ್ಯಾಯ ಟೆಸ್ಟ್</a></div></div>';
+          (nP ? '<a class="btn btn-line btn-sm" href="/tests#pyq?ch=' + (100 + m.chapter) + '">PYQ ಅಭ್ಯಾಸ</a>' : "") +
+          '<a class="btn btn-navy btn-sm" href="/tests#ch-' + (100 + m.chapter) + '">ಅಧ್ಯಾಯ ಟೆಸ್ಟ್</a></div></div>';
       }
       html += card(m);
     });
@@ -95,7 +98,7 @@
     var body = '<img src="' + D.safe(img) + '" alt="' + esc(title) + '" style="width:100%;max-width:1000px">' +
       (!p && m.caption ? '<p class="mcap">' + esc(m.caption) + "</p>" : "") +
       (hasP ? '<section class="mpyq" id="mpyq"><h4>ಈ ನಕ್ಷೆಗೆ ಸಂಬಂಧಿಸಿದ ಹಿಂದಿನ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳು (' + m.pyq.length + ')</h4><div id="mpyq-l"><div class="skel"></div></div>' +
-        '<p class="mpyq-f"><a class="btn btn-navy btn-sm" href="/tests.html#pyq?ch=' + (100 + m.chapter) + '">ಈ ಅಧ್ಯಾಯದ ಎಲ್ಲ PYQ ಟೆಸ್ಟ್ →</a></p></section>' : "");
+        '<p class="mpyq-f"><a class="btn btn-navy btn-sm" href="/tests#pyq?ch=' + (100 + m.chapter) + '">ಈ ಅಧ್ಯಾಯದ ಎಲ್ಲ PYQ ಟೆಸ್ಟ್ →</a></p></section>' : "");
     var read = isIn(m) ? "/library/#indian-geography-book" : "/library/#karnataka-geography-book";
     D.modal(title, body,
       (m.source ? '<span class="muted" style="font-size:.8rem;margin-right:auto">ಮೂಲ: ' + esc(m.source) + "</span>" : "") +

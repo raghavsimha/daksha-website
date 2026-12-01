@@ -26,7 +26,7 @@
   function icon(n, cls) { return '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || "") + "</svg>"; }
 
   var NAV = [
-    ["home", "/", "ಮುಖಪುಟ"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ"], ["tests", "/tests.html", "ಟೆಸ್ಟ್ ಸರಣಿ"],
+    ["home", "/", "ಮುಖಪುಟ"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ"], ["tests", "/tests", "ಟೆಸ್ಟ್ ಸರಣಿ"],
     ["pyq", "/pyq/", "PYQ ಬ್ಯಾಂಕ್"], ["ca", "/current-affairs/", "ಪ್ರಚಲಿತ"], ["videos", "/videos/", "ವಿಡಿಯೋ"],
     ["maps", "/maps/", "ನಕ್ಷೆಗಳು"], ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು"]
   ];
@@ -45,7 +45,7 @@
   var bnav = '<nav class="bnav" aria-label="ಕೆಳಗಿನ ಮೆನು">' +
     '<a href="/"' + cur("home") + ">" + icon("home") + "ಮುಖಪುಟ</a>" +
     '<a href="/library/"' + cur("library") + ">" + icon("lib") + "ಗ್ರಂಥಾಲಯ</a>" +
-    '<a href="/tests.html"' + cur("tests") + ">" + icon("test") + "ಟೆಸ್ಟ್</a>" +
+    '<a href="/tests"' + cur("tests") + ">" + icon("test") + "ಟೆಸ್ಟ್</a>" +
     '<a href="/pyq/"' + cur("pyq") + ">" + icon("pyq") + "PYQ</a>" +
     '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (inMore ? ' style="color:var(--gold)"' : "") + ">" + icon("more") + "ಇನ್ನಷ್ಟು</button></nav>" +
     '<div class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-label="ಇನ್ನಷ್ಟು ವಿಭಾಗಗಳು"><div class="bg"></div><div class="pan"><div class="grab"></div><div class="grid2">' +
@@ -54,7 +54,7 @@
   var ftr = '<footer class="ftr"><div class="wrap"><div class="cols">' +
     '<div><a class="brand" href="/" style="color:#fff"><img src="/assets/img/logo.jpg" alt="" width="42" height="42" loading="lazy"><span><b style="color:#fff">ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್</b><small>Daksha Civils Prep</small></span></a>' +
     '<p class="mission-line">Quality Education for Everyone, Completely Free</p><p>ಕನ್ನಡ ಮಾಧ್ಯಮದ UPSC, KPSC, KAS ಮತ್ತು KEA ಆಕಾಂಕ್ಷಿಗಳಿಗಾಗಿ ಉಚಿತ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ. ಜಾಹೀರಾತು ಇಲ್ಲ, ಶುಲ್ಕ ಇಲ್ಲ, ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.</p></div>' +
-    '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests.html">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li></ul></div>' +
+    '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li></ul></div>' +
     '<div><h4>ನವೀಕರಣಗಳು</h4><ul><li><a href="/current-affairs/">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a></li><li><a href="/videos/">ವಿಡಿಯೋ ಅಕಾಡೆಮಿ</a></li><li><a href="/progress/">ನನ್ನ ಪ್ರಗತಿ</a></li><li><a href="/about/">ಸಂಸ್ಥಾಪಕರು</a></li></ul></div>' +
     '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
     '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ</span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';

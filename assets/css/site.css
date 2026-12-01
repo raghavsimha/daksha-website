@@ -364,8 +364,12 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .mcard2 .en { font-size: .74rem; color: var(--muted); }
 .mcard2 .l { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
 .mcard2.in button.mi img { object-fit: contain; object-position: center; }
+.mcard2.wide button.mi { aspect-ratio: auto; }
+.mcard2.wide button.mi img { height: auto; }
+@media (min-width: 640px) { .mcard2.wide { grid-column: span 2; } }
 .mcard2 .mtags { display: flex; gap: 6px; flex-wrap: wrap; }
 .badge.pyqb { background: #FCEBD9; color: #9A4A12; }
+.badge.figb { background: #E6EEF6; color: #1D4E7A; }
 .mch { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 18px 0 10px; }
 .mch:first-child { padding-top: 0; }
 .mch h2 { font-size: 1.12rem; margin: 0; }

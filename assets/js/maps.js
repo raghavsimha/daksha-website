@@ -28,8 +28,9 @@
   function testCh(m) { return isIn(m) ? 100 + m.chapter : m.chapter; }
   function card(m) {
     var np = (m.pyq || []).length;
-    return '<article class="mcard2 rv' + (isIn(m) ? " in" : "") + '" id="' + esc(m.id) + '"><button class="mi" type="button" data-id="' + esc(m.id) + '" aria-label="' + esc(m.title) + ' – ದೊಡ್ಡದಾಗಿ ನೋಡಿ"><img src="' + D.safe(m.thumb || m.image) + '" alt="' + esc(m.title) + ' ನಕ್ಷೆ" loading="lazy" width="520" height="790"></button>' +
+    return '<article class="mcard2 rv' + (isIn(m) ? " in" : "") + (m.wide ? " wide" : "") + '" id="' + esc(m.id) + '"><button class="mi" type="button" data-id="' + esc(m.id) + '" aria-label="' + esc(m.title) + ' – ದೊಡ್ಡದಾಗಿ ನೋಡಿ"><img src="' + D.safe(m.thumb || m.image) + '" alt="' + esc(m.title) + ' ನಕ್ಷೆ" loading="lazy" width="520" height="790"></button>' +
       '<div class="mb2"><div class="mtags">' + (m.chapter ? '<span class="badge g">ಅಧ್ಯಾಯ ' + m.chapter + "</span>" : "") +
+      (m.fig ? '<span class="badge figb">ಚಿತ್ರ</span>' : "") +
       (np ? '<span class="badge pyqb">PYQ ' + np + "</span>" : "") + "</div><h3>" + esc(m.title) + "</h3>" + (m.title_en ? '<span class="en">' + esc(m.title_en) + "</span>" : "") +
       '<div class="l"><button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '">' + D.icon("eye") + "ನೋಡಿ</button>" +
       (np ? '<button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '" data-go="pyq">PYQ</button>' : "") +

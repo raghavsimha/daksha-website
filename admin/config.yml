@@ -12,8 +12,8 @@ backend:
 local_backend: true
 
 locale: en
-site_url: https://dakshacivilsprep.netlify.app
-display_url: https://dakshacivilsprep.netlify.app
+site_url: https://dakshacivilsprep.com
+display_url: https://dakshacivilsprep.com
 logo_url: /assets/img/logo.jpg
 
 media_folder: assets/pdf

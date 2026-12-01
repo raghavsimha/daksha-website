@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /progress/
 
-Sitemap: https://dakshacivilsprep.netlify.app/sitemap.xml
+Sitemap: https://dakshacivilsprep.com/sitemap.xml

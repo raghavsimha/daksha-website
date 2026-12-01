@@ -1,0 +1,3 @@
+# Cloudflare Pages / Netlify redirects
+/library  /library/   301
+/tests    /tests.html 301

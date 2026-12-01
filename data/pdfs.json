@@ -5,7 +5,6 @@
       "title_en": "Indian Geography – Map-based Handbook, Part 1 (Full Book)",
       "category": "ಭೂಗೋಳ",
       "description": "214 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 18 ಅಧ್ಯಾಯಗಳು – ಸ್ಥಾನ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳಿಂದ ಸಾರಿಗೆ, ವ್ಯಾಪಾರ ಮತ್ತು ಬುಡಕಟ್ಟುಗಳವರೆಗೆ. ನಕ್ಷೆಗಳು, ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಉಚಿತ ಟೆಸ್ಟ್.",
-      "file": "/assets/pdf/daksha-indian-geography-part1.pdf",
       "size": "62 MB",
       "date": "2026-11-30",
       "cover": "/assets/covers/in-book.webp",
@@ -63,7 +62,7 @@
           "title_en": "Rivers and Drainage Systems",
           "file": "/assets/book-india/ch06.pdf",
           "pages": 14,
-          "size": "7.0 MB",
+          "size": "6.9 MB",
           "cover": "/assets/covers/in-ch06.webp"
         },
         {
@@ -174,7 +173,8 @@
           "size": "6.3 MB",
           "cover": "/assets/covers/in-ch18.webp"
         }
-      ]
+      ],
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-indian-geography-part1.pdf"
     },
     {
       "title": "ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ",
@@ -370,7 +370,7 @@
           "title_en": "Industries and Industrial Corridors",
           "file": "/assets/book/ch21.pdf",
           "pages": 5,
-          "size": "4.6 MB",
+          "size": "4.5 MB",
           "cover": "/assets/covers/ch21.webp"
         },
         {
@@ -448,7 +448,7 @@
       ],
       "cover": "/assets/covers/book.webp",
       "slug": "karnataka-geography-book",
-      "file": "/assets/pdf/daksha-karnataka-geography.pdf"
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-karnataka-geography.pdf"
     },
     {
       "title": "ಕರ್ನಾಟಕ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ – ನವೆಂಬರ್ 2026",

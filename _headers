@@ -1,0 +1,28 @@
+# Same rules as netlify.toml, in the format Cloudflare Pages reads (Netlify reads it too).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+
+/admin/*
+  X-Robots-Tag: noindex
+
+/data/*
+  Cache-Control: no-cache
+
+/assets/js/tests.js
+  Cache-Control: no-cache
+
+/assets/maps/*
+  Cache-Control: public, max-age=604800
+
+/assets/covers/*
+  Cache-Control: public, max-age=604800
+
+/assets/book/*
+  Cache-Control: public, max-age=86400
+
+/assets/book-india/*
+  Cache-Control: public, max-age=86400

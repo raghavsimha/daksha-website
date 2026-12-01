@@ -542,32 +542,6 @@
    "practice": "/assets/maps/in/c1_practice.webp"
   },
   {
-   "id": "in-c2_section",
-   "region": "india",
-   "book": "in",
-   "chapter": 2,
-   "title": "ಹಿಮಾಲಯದ ಉತ್ತರ–ದಕ್ಷಿಣ ಅಡ್ಡಛೇದ",
-   "caption": "ಹಿಮಾಲಯದ ಉತ್ತರ–ದಕ್ಷಿಣ ಅಡ್ಡಛೇದ (ಸ್ಕೀಮ್ಯಾಟಿಕ್). MCT, MBT, HFT – ಮುಖ್ಯ ಒತ್ತಡ ಬಿರುಕುಗಳು (Thrusts).",
-   "image": "/assets/maps/in/c2_section.webp",
-   "thumb": "/assets/maps/in/thumb/c2_section.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ಚಿತ್ರ 2.1",
-   "fig": true,
-   "wide": true
-  },
-  {
-   "id": "in-c2_collision",
-   "region": "india",
-   "book": "in",
-   "chapter": 2,
-   "title": "ಹಿಮಾಲಯದ ಉಗಮ: ಭಾರತೀಯ–ಯುರೇಷಿಯನ್ ಫಲಕಗಳ ಡಿಕ್ಕಿ",
-   "caption": "ಭಾರತೀಯ ಫಲಕ ಉತ್ತರಕ್ಕೆ ಚಲಿಸಿ ಯುರೇಷಿಯನ್ ಫಲಕಕ್ಕೆ ಡಿಕ್ಕಿ ಹೊಡೆದಾಗ ಟೆಥಿಸ್ ಸಮುದ್ರದ ಸಂಚಿತಗಳು ಮಡಿಕೆಯಾಗಿ ಮೇಲೆದ್ದವು.",
-   "image": "/assets/maps/in/c2_collision.webp",
-   "thumb": "/assets/maps/in/thumb/c2_collision.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ಚಿತ್ರ 2.2",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c2_ranges",
    "region": "india",
    "book": "in",
@@ -648,19 +622,6 @@
    ]
   },
   {
-   "id": "in-c3_tilt",
-   "region": "india",
-   "book": "in",
-   "chapter": 3,
-   "title": "ದಖನ್ ಪ್ರಸ್ಥಭೂಮಿಯ ಪಶ್ಚಿಮ–ಪೂರ್ವ ಅಡ್ಡಛೇದ",
-   "caption": "ದಖನ್ ಪ್ರಸ್ಥಭೂಮಿಯ ಪಶ್ಚಿಮ–ಪೂರ್ವ ಅಡ್ಡಛೇದ (ಸ್ಕೀಮ್ಯಾಟಿಕ್). ಪಶ್ಚಿಮ ಅಂಚು ಎತ್ತರ, ಪೂರ್ವಕ್ಕೆ ಇಳಿಜಾರು – ಆದ್ದರಿಂದ ಹೆಚ್ಚಿನ ನದಿಗಳು ಬಂಗಾಳ ಕೊಲ್ಲಿಗೆ.",
-   "image": "/assets/maps/in/c3_tilt.webp",
-   "thumb": "/assets/maps/in/thumb/c3_tilt.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 3 · ಚಿತ್ರ 3.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c3_ranges",
    "region": "india",
    "book": "in",
@@ -711,19 +672,6 @@
    "thumb": "/assets/maps/in/thumb/c3_peaks.webp",
    "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 3 · ನಕ್ಷೆ 3.5",
    "practice": "/assets/maps/in/c3_practice.webp"
-  },
-  {
-   "id": "in-c4_belts",
-   "region": "india",
-   "book": "in",
-   "chapter": 4,
-   "title": "ಉತ್ತರದ ಮೈದಾನದ ಪಟ್ಟಿಗಳು: ಭಾಬರ್, ತರಾಯ್, ಭಂಗರ್, ಖಾದರ್",
-   "caption": "ಶಿವಾಲಿಕ್ ತಪ್ಪಲಿನಿಂದ ನದಿ ದಂಡೆಯ ವರೆಗೆ ಉತ್ತರದ ಮೈದಾನದ ಪಟ್ಟಿಗಳು (ಸ್ಕೀಮ್ಯಾಟಿಕ್).",
-   "image": "/assets/maps/in/c4_belts.webp",
-   "thumb": "/assets/maps/in/thumb/c4_belts.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 4 · ಚಿತ್ರ 4.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c4_plains",
@@ -799,19 +747,6 @@
    ]
   },
   {
-   "id": "in-c5_pass",
-   "region": "india",
-   "book": "in",
-   "chapter": 5,
-   "title": "ಪಾಸ್ (Col) ಎಂದರೇನು",
-   "caption": "ಪಾಸ್ (Col) – ಎರಡು ಶಿಖರಗಳ ನಡುವಿನ ತಗ್ಗು; ಒಂದು ಕಣಿವೆಯಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಸುಲಭ ದಾರಿ (ಸ್ಕೀಮ್ಯಾಟಿಕ್).",
-   "image": "/assets/maps/in/c5_pass.webp",
-   "thumb": "/assets/maps/in/thumb/c5_pass.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 5 · ಚಿತ್ರ 5.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c5_west",
    "region": "india",
    "book": "in",
@@ -849,19 +784,6 @@
    "practice": "/assets/maps/in/c5_practice.webp"
   },
   {
-   "id": "in-c6_patterns",
-   "region": "india",
-   "book": "in",
-   "chapter": 6,
-   "title": "ಚರಂಡಿ ಮಾದರಿಗಳು (Drainage Patterns) ಮತ್ತು ಭಾರತದ ಉದಾಹರಣೆಗಳು",
-   "caption": "ಚರಂಡಿ ಮಾದರಿಗಳು (Drainage Patterns) ಮತ್ತು ಭಾರತದ ಉದಾಹರಣೆಗಳು.",
-   "image": "/assets/maps/in/c6_patterns.webp",
-   "thumb": "/assets/maps/in/thumb/c6_patterns.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ಚಿತ್ರ 6.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c6_drainage",
    "region": "india",
    "book": "in",
@@ -894,19 +816,6 @@
     "ಸಿಂಧೂ ನದಿ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ, ಕೆಳಗಿನ ನಾಲ್ಕು ನದಿಗಳಲ್ಲಿ ಮೂರು ನದಿಗಳು",
     "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಝೀಲಂ ನದಿ ವುಲರ್ ಸರೋವರದ ಮೂಲಕ "
    ]
-  },
-  {
-   "id": "in-c6_prayag",
-   "region": "india",
-   "book": "in",
-   "chapter": 6,
-   "title": "ಅಲಕನಂದಾ ನದಿಯ ಐದು ಸಂಗಮಗಳು (ಮೇಲಿನಿಂದ ಕೆಳಕ್ಕೆ)",
-   "caption": "ಅಲಕನಂದಾ ನದಿಯ ಐದು ಸಂಗಮಗಳು (ಮೇಲಿನಿಂದ ಕೆಳಕ್ಕೆ). ದೇವಪ್ರಯಾಗದಲ್ಲಿ ಭಾಗೀರಥಿ ಸೇರಿದ ನಂತರ ‘ಗಂಗಾ’.",
-   "image": "/assets/maps/in/c6_prayag.webp",
-   "thumb": "/assets/maps/in/thumb/c6_prayag.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ಚಿತ್ರ 6.4",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c6_ganga",
@@ -974,19 +883,6 @@
    "practice": "/assets/maps/in/c6_practice.webp"
   },
   {
-   "id": "in-c7_types",
-   "region": "india",
-   "book": "in",
-   "chapter": 7,
-   "title": "ಉಗಮದ ಆಧಾರದಲ್ಲಿ ಸರೋವರಗಳ ವಿಧಗಳು ಮತ್ತು ಭಾರತದ ಉದಾಹರಣೆಗಳು",
-   "caption": "ಉಗಮದ ಆಧಾರದಲ್ಲಿ ಸರೋವರಗಳ ವಿಧಗಳು ಮತ್ತು ಭಾರತದ ಉದಾಹರಣೆಗಳು.",
-   "image": "/assets/maps/in/c7_types.webp",
-   "thumb": "/assets/maps/in/thumb/c7_types.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 7 · ಚಿತ್ರ 7.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c7_lakes",
    "region": "india",
    "book": "in",
@@ -1036,32 +932,6 @@
    ]
   },
   {
-   "id": "in-c8_multi",
-   "region": "india",
-   "book": "in",
-   "chapter": 8,
-   "title": "ಬಹುಉದ್ದೇಶ ನದಿ ಯೋಜನೆ",
-   "caption": "ಬಹುಉದ್ದೇಶ ನದಿ ಯೋಜನೆ: ಒಂದು ಜಲಾಶಯ – ಆರು ಉಪಯೋಗಗಳು.",
-   "image": "/assets/maps/in/c8_multi.webp",
-   "thumb": "/assets/maps/in/thumb/c8_multi.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 8 · ಚಿತ್ರ 8.1",
-   "fig": true,
-   "wide": true
-  },
-  {
-   "id": "in-c8_types",
-   "region": "india",
-   "book": "in",
-   "chapter": 8,
-   "title": "ರಚನೆಯ ಆಧಾರದಲ್ಲಿ ಅಣೆಕಟ್ಟುಗಳು",
-   "caption": "ರಚನೆಯ ಆಧಾರದಲ್ಲಿ ಅಣೆಕಟ್ಟುಗಳು. ಅಣೆಕಟ್ಟು ನೀರನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ; ಬ್ಯಾರೇಜ್ ಗೇಟುಗಳ ಮೂಲಕ ನೀರಿನ ಮಟ್ಟ ಏರಿಸಿ ಕಾಲುವೆಗೆ ತಿರುಗಿಸುತ್ತದೆ.",
-   "image": "/assets/maps/in/c8_types.webp",
-   "thumb": "/assets/maps/in/thumb/c8_types.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 8 · ಚಿತ್ರ 8.2",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c8_dams",
    "region": "india",
    "book": "in",
@@ -1087,19 +957,6 @@
    "thumb": "/assets/maps/in/thumb/c8_karnataka.webp",
    "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 8 · ನಕ್ಷೆ 8.4",
    "practice": "/assets/maps/in/c8_practice.webp"
-  },
-  {
-   "id": "in-c9_seasons",
-   "region": "india",
-   "book": "in",
-   "chapter": 9,
-   "title": "ಭಾರತ ಹವಾಮಾನ ಇಲಾಖೆ (IMD) ಪ್ರಕಾರ ನಾಲ್ಕು ಋತುಗಳು",
-   "caption": "ಭಾರತ ಹವಾಮಾನ ಇಲಾಖೆ (IMD) ಪ್ರಕಾರ ನಾಲ್ಕು ಋತುಗಳು.",
-   "image": "/assets/maps/in/c9_seasons.webp",
-   "thumb": "/assets/maps/in/thumb/c9_seasons.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 9 · ಚಿತ್ರ 9.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c9_jan",
@@ -1171,19 +1028,6 @@
    ]
   },
   {
-   "id": "in-c10_profile",
-   "region": "india",
-   "book": "in",
-   "chapter": 10,
-   "title": "ಮಣ್ಣಿನ ಪದರಗಳು (Soil Profile) ಮತ್ತು ಆದರ್ಶ ಮಣ್ಣಿನ ಘಟಕಗಳು",
-   "caption": "ಮಣ್ಣಿನ ಪದರಗಳು (Soil Profile) ಮತ್ತು ಆದರ್ಶ ಮಣ್ಣಿನ ಘಟಕಗಳು.",
-   "image": "/assets/maps/in/c10_profile.webp",
-   "thumb": "/assets/maps/in/thumb/c10_profile.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 10 · ಚಿತ್ರ 10.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c10_soils",
    "region": "india",
    "book": "in",
@@ -1198,32 +1042,6 @@
     "ಭಾರತದ ಜಂಬಿಟ್ಟಿಗೆ (laterite) ಮಣ್ಣುಗಳ ಕುರಿತು ಕೆಳಗಿನ ಯಾವ ಹೇಳಿಕೆ",
     "ಭಾರತದ ಕಪ್ಪು ಹತ್ತಿ ಮಣ್ಣು (ರೇಗುರ್) ಯಾವುದರ ಶಿಥಿಲೀಕರಣದಿಂದ ರೂಪುಗೊ"
    ]
-  },
-  {
-   "id": "in-c10_erosion",
-   "region": "india",
-   "book": "in",
-   "chapter": 10,
-   "title": "ಮಣ್ಣಿನ ಸವಕಳಿಯ ನಾಲ್ಕು ವಿಧಗಳು ಮತ್ತು ಎರಡು ಸಂರಕ್ಷಣಾ ವಿಧಾನಗಳು",
-   "caption": "ಮಣ್ಣಿನ ಸವಕಳಿಯ ನಾಲ್ಕು ವಿಧಗಳು ಮತ್ತು ಎರಡು ಸಂರಕ್ಷಣಾ ವಿಧಾನಗಳು.",
-   "image": "/assets/maps/in/c10_erosion.webp",
-   "thumb": "/assets/maps/in/thumb/c10_erosion.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 10 · ಚಿತ್ರ 10.3",
-   "fig": true,
-   "wide": true
-  },
-  {
-   "id": "in-c11_altitude",
-   "region": "india",
-   "book": "in",
-   "chapter": 11,
-   "title": "ಹಿಮಾಲಯದಲ್ಲಿ ಎತ್ತರಕ್ಕೆ ತಕ್ಕಂತೆ ಸಸ್ಯವರ್ಗದ ಪಟ್ಟಿಗಳು",
-   "caption": "ಹಿಮಾಲಯದಲ್ಲಿ ಎತ್ತರಕ್ಕೆ ತಕ್ಕಂತೆ ಸಸ್ಯವರ್ಗದ ಪಟ್ಟಿಗಳು (ಸೂಚಕ; ಎತ್ತರದ ಮಿತಿಗಳು ಸ್ಥಳದಿಂದ ಸ್ಥಳಕ್ಕೆ ಬದಲಾಗುತ್ತವೆ).",
-   "image": "/assets/maps/in/c11_altitude.webp",
-   "thumb": "/assets/maps/in/thumb/c11_altitude.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 11 · ಚಿತ್ರ 11.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c11_forests",
@@ -1261,19 +1079,6 @@
     "ಕೆಳಗಿನ ರಾಜ್ಯಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಛತ್ತೀಸ್‌ಗಢ\n2. ಮಧ್ಯಪ್ರದೇಶ\n3. ",
     "ಕೆಳಗಿನವುಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಗೋಡಂಬಿ\n2. ಪಪ್ಪಾಯಿ\n3. ರಕ್ತಚಂದನ (R"
    ]
-  },
-  {
-   "id": "in-c12_br",
-   "region": "india",
-   "book": "in",
-   "chapter": 12,
-   "title": "ಜೀವಗೋಳ ಮೀಸಲಿನ ಮೂರು ವಲಯಗಳು",
-   "caption": "ಜೀವಗೋಳ ಮೀಸಲಿನ ಮೂರು ವಲಯಗಳು.",
-   "image": "/assets/maps/in/c12_br.webp",
-   "thumb": "/assets/maps/in/thumb/c12_br.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 12 · ಚಿತ್ರ 12.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c12_hotspots",
@@ -1360,19 +1165,6 @@
    ]
   },
   {
-   "id": "in-c13_seasons",
-   "region": "india",
-   "book": "in",
-   "chapter": 13,
-   "title": "ಭಾರತದ ಮೂರು ಬೆಳೆ ಋತುಗಳು",
-   "caption": "ಭಾರತದ ಮೂರು ಬೆಳೆ ಋತುಗಳು – ಖಾರಿಫ್, ರಬಿ, ಝಾಯಿದ್.",
-   "image": "/assets/maps/in/c13_seasons.webp",
-   "thumb": "/assets/maps/in/thumb/c13_seasons.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 13 · ಚಿತ್ರ 13.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c13_irrig",
    "region": "india",
    "book": "in",
@@ -1429,19 +1221,6 @@
     "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಪ್ರದೇಶ – ಯಾವುದರ ಉತ್ಪಾದನೆಗೆ ಪ್ರಸಿ",
     "ಕಳೆದ ಐದು ವರ್ಷಗಳಲ್ಲಿ ಭಾರತದ ಖಾರಿಫ್ ಬೆಳೆ ಕೃಷಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆ"
    ]
-  },
-  {
-   "id": "in-c14_tree",
-   "region": "india",
-   "book": "in",
-   "chapter": 14,
-   "title": "ಖನಿಜಗಳ ವರ್ಗೀಕರಣ",
-   "caption": "ಖನಿಜಗಳ ವರ್ಗೀಕರಣ.",
-   "image": "/assets/maps/in/c14_tree.webp",
-   "thumb": "/assets/maps/in/thumb/c14_tree.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 14 · ಚಿತ್ರ 14.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c14_belts",
@@ -1507,19 +1286,6 @@
    "pyq": [
     "ಕೆಳಗಿನ ಖನಿಜಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಬೆಂಟೊನೈಟ್\n2. ಕ್ರೋಮೈಟ್\n3. ಕಯನೈ"
    ]
-  },
-  {
-   "id": "in-c15_mix",
-   "region": "india",
-   "book": "in",
-   "chapter": 15,
-   "title": "ಭಾರತದ ಸ್ಥಾಪಿತ ವಿದ್ಯುತ್ ಸಾಮರ್ಥ್ಯ",
-   "caption": "ಭಾರತದ ಸ್ಥಾಪಿತ ವಿದ್ಯುತ್ ಸಾಮರ್ಥ್ಯ – ಮೂಲವಾರು ಪಾಲು (ಸ್ಥೂಲ, 2025).",
-   "image": "/assets/maps/in/c15_mix.webp",
-   "thumb": "/assets/maps/in/thumb/c15_mix.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 15 · ಚಿತ್ರ 15.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c15_coal",
@@ -1596,19 +1362,6 @@
    "practice": "/assets/maps/in/c15_practice.webp"
   },
   {
-   "id": "in-c16_tree",
-   "region": "india",
-   "book": "in",
-   "chapter": 16,
-   "title": "ಕೈಗಾರಿಕೆಗಳ ವರ್ಗೀಕರಣ",
-   "caption": "ಕೈಗಾರಿಕೆಗಳ ವರ್ಗೀಕರಣ.",
-   "image": "/assets/maps/in/c16_tree.webp",
-   "thumb": "/assets/maps/in/thumb/c16_tree.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 16 · ಚಿತ್ರ 16.1",
-   "fig": true,
-   "wide": true
-  },
-  {
    "id": "in-c16_steel",
    "region": "india",
    "book": "in",
@@ -1658,19 +1411,6 @@
    "thumb": "/assets/maps/in/thumb/c16_karnataka.webp",
    "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 16 · ನಕ್ಷೆ 16.5",
    "practice": "/assets/maps/in/c16_practice.webp"
-  },
-  {
-   "id": "in-c17_timeline",
-   "region": "india",
-   "book": "in",
-   "chapter": 17,
-   "title": "ಭಾರತದ ಸಾರಿಗೆ ಇತಿಹಾಸದ ಮೈಲಿಗಲ್ಲುಗಳು",
-   "caption": "ಭಾರತದ ಸಾರಿಗೆ ಇತಿಹಾಸದ ಮೈಲಿಗಲ್ಲುಗಳು.",
-   "image": "/assets/maps/in/c17_timeline.webp",
-   "thumb": "/assets/maps/in/thumb/c17_timeline.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 17 · ಚಿತ್ರ 17.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c17_roads",
@@ -1749,19 +1489,6 @@
    "pyq": [
     "ಉದ್ದದ ಜಲಸಾರಿಗೆ ಕಾಲುವೆಯ ಮೂಲಕ ಸಮುದ್ರಕ್ಕೆ ಸಂಪರ್ಕ ಹೊಂದುವ ಕೃತಕ ಒಳ"
    ]
-  },
-  {
-   "id": "in-c18_stshare",
-   "region": "india",
-   "book": "in",
-   "chapter": 18,
-   "title": "ರಾಜ್ಯವಾರು ST ಜನಸಂಖ್ಯೆ",
-   "caption": "ST ಜನಸಂಖ್ಯೆ – ರಾಜ್ಯವಾರು ಪಾಲು ಮತ್ತು ಪ್ರಮಾಣ (ಜನಗಣತಿ 2011).",
-   "image": "/assets/maps/in/c18_stshare.webp",
-   "thumb": "/assets/maps/in/thumb/c18_stshare.webp",
-   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 18 · ಚಿತ್ರ 18.1",
-   "fig": true,
-   "wide": true
   },
   {
    "id": "in-c18_tribes",

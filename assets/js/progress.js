@@ -1,7 +1,7 @@
 /* Optional progress tracking — stored only on this device; backup code lets a learner move it to another device. */
 (function () {
   var D = window.D, esc = D.esc, T = window.TESTS || [];
-  var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist"];
+  var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd"];
   var app = document.getElementById("pr-app");
   function nm(t) { return (t.ch > 100 ? "ಭಾರತ " + (t.ch - 100) : t.ch) + ". " + esc(t.title); }
   function render() {

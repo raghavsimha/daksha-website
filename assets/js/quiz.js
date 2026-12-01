@@ -58,6 +58,7 @@
   function route() {
     stopTick();
     var h = location.hash.replace("#", ""), m;
+    if (h === "daily" && window.DAILY) return startDaily();
     if (h === "mix" || h === "mix-in") return start(h);
     if (h === "in") return list("in");
     if (/^pyq(\?|$)/.test(h)) return startPyq(h.split("?")[1] || "");
@@ -79,7 +80,7 @@
     var npyq = TT.reduce(function (s, t) { return s + t.qs.filter(function (q) { return q.pyq; }).length; }, 0);
     var bm = bestOf(B.mix), p = pref();
 
-    var html = '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
+    var html = dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
       ["ka", "in"].map(function (k) {
         var n = ofBook(k).length;
         return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "in" ? "#in" : "#") + '" style="text-decoration:none">' +
@@ -141,6 +142,22 @@
       });
     });
     app.querySelector(".mix").onclick = function () { location.hash = B.mix; };
+  }
+
+  /* ---------- daily practice (assets/js/daily.js) ---------- */
+  function dailyCard() {
+    var DY = window.DAILY; if (!DY) return "";
+    var d = DY.done(), s = DY.streak();
+    return '<a class="daily-card" href="#daily"><div class="dc-l"><span class="n">ಇಂದಿನ ದೈನಂದಿನ ಟೆಸ್ಟ್ · ' + DY.prettyDate(DY.today()) + "</span>" +
+      "<h3>" + (d ? "ಇಂದು ಮುಗಿದಿದೆ ✓ · " + d.r + "/" + d.n : DY.N + " ಪ್ರಶ್ನೆಗಳು · ಸುಮಾರು 10 ನಿಮಿಷ") + "</h3>" +
+      '<span class="en">5 ಕರ್ನಾಟಕ + 5 ಭಾರತ ಭೂಗೋಳ · ಪ್ರತಿದಿನ ಹೊಸ ಪ್ರಶ್ನೆಗಳು · ಎಲ್ಲರಿಗೂ ಒಂದೇ ಸೆಟ್</span>' + DY.weekHtml() + "</div>" +
+      '<div class="dc-r"><b class="streak">🔥 ' + s + '</b><small>ದಿನಗಳ ಸರಣಿ</small><span class="btn btn-gold btn-sm">' + (d ? "ಮತ್ತೆ ನೋಡಿ" : "ಆರಂಭಿಸಿ →") + "</span></div></a>";
+  }
+  function startDaily() {
+    var DY = window.DAILY, qs = DY.set(), d = DY.done();
+    if (!qs.length) { location.hash = ""; return; }
+    start("daily", null, qs, "ದೈನಂದಿನ ಟೆಸ್ಟ್ · " + DY.prettyDate(DY.today()),
+      qs.length + " ಪ್ರಶ್ನೆಗಳು · ಕರ್ನಾಟಕ + ಭಾರತ ಭೂಗೋಳ" + (d ? " · ಇಂದಿನ ಮೊದಲ ಅಂಕ " + d.r + "/" + d.n + " (ಮರುಪ್ರಯತ್ನ ಸರಣಿಗೆ ಎಣಿಕೆಯಾಗುವುದಿಲ್ಲ)" : ""));
   }
 
   function wrongCount(t, l) {
@@ -255,12 +272,14 @@
       mark("daksha-last", cur.id, { ans: cur.ans, pct: pct, at: Date.now() });
       var rv = get("daksha-rev"); delete rv[ch]; put("daksha-rev", rv); // new attempt → revise again
     }
+    var isDaily = cur.id === "daily", DY = window.DAILY, first = false, streakN = 0;
+    if (isDaily && DY) { first = DY.record(right, n); streakN = DY.streak(); }
     var hist = get("daksha-hist"); hist.list = (hist.list || []).concat([{ id: cur.id, pct: pct, at: Date.now(), secs: secs }]).slice(-200); put("daksha-hist", hist);
 
     /* breakdown by source (book vs exam) or, for mixed tests, by chapter */
     var groups = {}, byCh = !isCh;
     cur.qs.forEach(function (q, j) {
-      var g = byCh && q.ch ? lbl(q.ch) : srcOf(q);
+      var g = isDaily ? (isIn(q.ch) ? "ಭಾರತ ಭೂಗೋಳ" : "ಕರ್ನಾಟಕ ಭೂಗೋಳ") : byCh && q.ch ? lbl(q.ch) : srcOf(q);
       groups[g] = groups[g] || { n: 0, r: 0 }; groups[g].n++; if (cur.ans[j] === q.a) groups[g].r++;
     });
     var gk = Object.keys(groups).sort(function (a, b) { return groups[b].n - groups[a].n; }).slice(0, 10);
@@ -271,20 +290,24 @@
       "<h2>" + right + " / " + n + " ಸರಿ</h2><p>" + msg + "</p>" +
       '<div class="kpis"><div><b style="color:var(--forest)">' + right + "</b><span>ಸರಿ</span></div><div><b style=\"color:var(--red)\">" + wrong + "</b><span>ತಪ್ಪು</span></div>" +
       "<div><b>" + (n - right - wrong) + "</b><span>ಬಿಟ್ಟದ್ದು</span></div><div><b>" + mmss(secs) + "</b><span>ಸಮಯ · ಸರಾಸರಿ " + Math.round(secs / n) + " ಸೆ/ಪ್ರಶ್ನೆ</span></div></div>" +
-      '<div class="breakdown" aria-label="ವಿಭಾಗವಾರು ಫಲಿತಾಂಶ"><b style="font-size:.9rem">' + (byCh ? "ಅಧ್ಯಾಯವಾರು" : "ಮೂಲವಾರು (ಪುಸ್ತಕ / PYQ)") + "</b>" +
+      '<div class="breakdown" aria-label="ವಿಭಾಗವಾರು ಫಲಿತಾಂಶ"><b style="font-size:.9rem">' + (isDaily ? "ಪುಸ್ತಕವಾರು" : byCh ? "ಅಧ್ಯಾಯವಾರು" : "ಮೂಲವಾರು (ಪುಸ್ತಕ / PYQ)") + "</b>" +
       gk.map(function (k) { var g = groups[k], pc = Math.round(100 * g.r / g.n);
         return '<div class="r"><span>' + esc(k) + '</span><div class="bar"><i style="width:' + pc + '%"></i></div><b>' + g.r + "/" + g.n + "</b></div>"; }).join("") + "</div>" +
       (slow && slow.s > 5 ? '<p class="muted" style="font-size:.84rem;margin-top:12px">ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಂಡ ಪ್ರಶ್ನೆ: ' + (slow.j + 1) + " (" + Math.round(slow.s) + " ಸೆ)</p>" : "") +
+      (isDaily ? '<div class="daily-res"><b class="streak">🔥 ' + streakN + "</b><span>" + (streakN > 1 ? streakN + " ದಿನಗಳ ಸರಣಿ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ – ಹೊಸ 10 ಪ್ರಶ್ನೆಗಳು." : "ಸರಣಿ ಆರಂಭವಾಯಿತು! ನಾಳೆ ಮತ್ತೆ ಬಂದು ಮುಂದುವರಿಸಿ.") +
+        (first ? "" : " (ಇದು ಮರುಪ್ರಯತ್ನ; ಇಂದಿನ ಮೊದಲ ಅಂಕವೇ ಉಳಿಯುತ್ತದೆ.)") + "</span>" + DY.weekHtml() +
+        '<div class="row" style="justify-content:center"><span class="muted" style="font-size:.85rem;align-self:center">ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:</span>' +
+        DY.shareLinks(DY.shareText((DY.done() || {}).r != null ? DY.done().r : right, n, streakN)) + "</div></div>" : "") +
       '<div class="row">' +
       (isCh ? '<a class="btn btn-gold" href="#rev-' + ch + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>' : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
       '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು</a>' +
-      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(location.origin + "/tests") + "&text=" +
-      encodeURIComponent("ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ನನಗೆ " + pct + "% ಬಂತು. ನೀವೂ ಪ್ರಯತ್ನಿಸಿ!") + '">ಹಂಚಿಕೊಳ್ಳಿ</a></div></div>';
+      (isDaily ? "" : '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(location.origin + "/tests") + "&text=" +
+      encodeURIComponent("ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ನನಗೆ " + pct + "% ಬಂತು. ನೀವೂ ಪ್ರಯತ್ನಿಸಿ!") + '">ಹಂಚಿಕೊಳ್ಳಿ</a>') + "</div></div>";
     if (!isCh) html += '<h2 style="font-size:1.4rem">ಉತ್ತರಗಳ ವಿಮರ್ಶೆ</h2><div class="rev">' + cards(cur.qs, cur.ans, false) + "</div>";
     html += "</div>";
     app.innerHTML = html;
     var keep = cur;
-    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (keep.id === "mix" || keep.id === "mix-in") start(keep.id); else if (keep.id === "pyq") route(); else start(keep.id, keep.t); };
+    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (keep.id === "mix" || keep.id === "mix-in") start(keep.id); else if (keep.id === "pyq" || keep.id === "daily") route(); else start(keep.id, keep.t); };
     cur = null;
     top();
   }

@@ -363,6 +363,44 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .mcard2 h3 { font-size: .95rem; margin: 0; }
 .mcard2 .en { font-size: .74rem; color: var(--muted); }
 .mcard2 .l { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
+/* ---------- daily practice ---------- */
+.streak { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.6rem; line-height: 1; color: #C2410C; }
+.daily-card { display: flex; gap: 16px; align-items: center; justify-content: space-between; text-decoration: none; color: #CBD5E0; background: linear-gradient(135deg, var(--navy), var(--navy-3)); border-radius: 20px; padding: 18px 22px; margin-bottom: 22px; box-shadow: var(--sh); }
+.daily-card .n { font-family: "Plus Jakarta Sans", sans-serif; font-size: .72rem; letter-spacing: .12em; color: var(--gold); font-weight: 800; }
+.daily-card h3 { color: #fff; margin: 4px 0; font-size: 1.15rem; }
+.daily-card .en { font-size: .82rem; }
+.daily-card .dc-r { display: grid; justify-items: center; gap: 6px; flex: none; text-align: center; }
+.daily-card .dc-r small { font-size: .72rem; }
+.daily-card .streak { color: #FDBA74; }
+.dweek { display: flex; gap: 6px; margin-top: 10px; }
+.dweek span { display: grid; justify-items: center; gap: 2px; }
+.dweek i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .8rem; font-weight: 800; border: 1.5px solid rgba(148,163,184,.55); color: transparent; }
+.dweek span.t i { background: var(--forest); border-color: var(--forest); color: #fff; }
+.dweek span.q i { border-color: var(--gold); color: var(--gold); }
+.dweek span.now i { box-shadow: 0 0 0 2px var(--gold); }
+.dweek small { font-size: .66rem; opacity: .8; }
+.daily-res { display: grid; justify-items: center; gap: 8px; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 16px; padding: 16px; margin: 14px 0 6px; text-align: center; }
+.daily-res .dweek i { border-color: #CBD5E0; }
+.btn-wa { background: #1FA855; color: #fff; border: 0; }
+.btn-tg { background: #229ED9; color: #fff; border: 0; }
+.btn-wa:hover, .btn-tg:hover { filter: brightness(.95); color: #fff; }
+.qotd-sec { padding: 28px 0 6px; }
+.qotd { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--sh); max-width: 860px; margin: 0 auto; }
+.qotd .skel { height: 220px; }
+.qotd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.qotd-top h2 { font-size: 1.25rem; margin: 4px 0 0; }
+.qotd-st { display: grid; justify-items: center; flex: none; }
+.qotd-st small { font-size: .7rem; color: var(--muted); }
+.qotd-tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+.qotd-q { white-space: pre-line; font-weight: 600; font-size: 1.05rem; line-height: 1.6; margin: 8px 0 14px; }
+.qotd-hint { font-size: .85rem; color: var(--muted); margin: 6px 0 0; }
+.qotd-next { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+@media (max-width: 600px) {
+  .daily-card { flex-direction: column; align-items: stretch; }
+  .daily-card .dc-r { grid-template-columns: auto auto 1fr; align-items: center; justify-items: start; }
+  .daily-card .dc-r .btn { justify-self: end; }
+  .qotd { padding: 16px; }
+}
 .mcard2.in button.mi img { object-fit: contain; object-position: center; }
 .mcard2.wide button.mi { aspect-ratio: auto; }
 .mcard2.wide button.mi img { height: auto; }

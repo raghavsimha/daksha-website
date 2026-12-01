@@ -9,6 +9,35 @@
   set("st-q", all.length);
   set("st-pyq", all.filter(function (q) { return q.pyq; }).length);
 
+  /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */
+  var qb = document.getElementById("qotd"), DY = window.DAILY;
+  if (qb && DY) {
+    var KK = ["ಅ", "ಆ", "ಇ", "ಈ"], Q = DY.qotd();
+    var qlbl = function (n) { return (n > 100 ? "ಭಾರತ · ಅಧ್ಯಾಯ " + (n - 100) : "ಕರ್ನಾಟಕ · ಅಧ್ಯಾಯ " + n); };
+    var drawQ = function () {
+      var a = DY.qotdAnswer(), s = DY.streak(), dd = DY.done();
+      var h = '<div class="qotd-top"><div><span class="kicker" style="margin:0">Question of the Day</span><h2 id="qotd-h">ಇಂದಿನ ಪ್ರಶ್ನೆ · ' + DY.prettyDate(DY.today()) + "</h2></div>" +
+        '<div class="qotd-st"><b class="streak">🔥 ' + s + "</b><small>ದಿನಗಳ ಸರಣಿ</small></div></div>" +
+        '<div class="qotd-tags"><span class="tag pyq">PYQ · ' + esc(Q.pyq) + '</span><span class="tag" style="background:#f0f2f6;color:var(--muted)">' + qlbl(Q.ch) + "</span></div>" +
+        '<p class="qotd-q">' + esc(Q.q) + "</p>";
+      Q.o.forEach(function (o, k) {
+        var c = a == null ? "" : k === Q.a ? " ok" : k === a ? " bad" : "";
+        h += '<button class="opt' + c + '" data-k="' + k + '"' + (a == null ? "" : " disabled") + '><span class="k">' + KK[k] + "</span><span>" + esc(o) + "</span></button>";
+      });
+      if (a != null) {
+        h += '<div class="' + (a === Q.a ? "expl" : "kn-note") + '"><b>' + (a === Q.a ? "ಸರಿ ✓ ಅಭಿನಂದನೆಗಳು!" : "ತಪ್ಪು ✕ · ಸರಿ ಉತ್ತರ: " + KK[Q.a] + ") " + esc(Q.o[Q.a])) + "</b>" +
+          (Q.x ? "<br>" + esc(Q.x) : "") + "</div>" + (Q.note ? '<div class="kn-note">ℹ️ ' + esc(Q.note) + "</div>" : "") +
+          '<div class="qotd-next"><a class="btn btn-gold" href="/tests#daily">' + (dd ? "ಇಂದಿನ ಟೆಸ್ಟ್ ಮುಗಿದಿದೆ ✓ " + dd.r + "/" + dd.n : "ಇಂದಿನ " + DY.N + " ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ →") + "</a>" +
+          DY.shareLinks("ದಕ್ಷ · ಇಂದಿನ ಪ್ರಶ್ನೆ (" + Q.pyq + ")\n" + Q.q.slice(0, 160) + (Q.q.length > 160 ? "…" : "") + "\nನಿಮ್ಮ ಉತ್ತರ ಏನು? 👇", location.origin + "/") + "</div>";
+      } else {
+        h += '<p class="qotd-hint">ಒಂದು ಆಯ್ಕೆ ಒತ್ತಿ – ಉತ್ತರ ತಕ್ಷಣ ಕಾಣುತ್ತದೆ. ನಂತರ ಇಂದಿನ ' + DY.N + ' ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.</p>';
+      }
+      qb.innerHTML = h;
+      qb.querySelectorAll(".opt:not([disabled])").forEach(function (b) { b.onclick = function () { DY.answerQotd(+b.dataset.k); drawQ(); }; });
+    };
+    if (Q) drawQ(); else qb.parentNode.parentNode.style.display = "none";
+  }
+
   D.json("/data/maps.json").then(function (m) { set("st-map", (m.items || []).length); }).catch(function () { set("st-map", "—"); });
 
   var grid = document.getElementById("home-pdf");

@@ -120,6 +120,10 @@ section.dark h2, section.dark h3 { color: #fff; }
 .hero .lead { font-size: 1.1rem; max-width: 600px; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(197,160,89,.14); color: var(--gold); font-weight: 700; font-size: .84rem; border: 1px solid rgba(197,160,89,.35); margin-bottom: 18px; }
 .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #5BD08A; box-shadow: 0 0 0 4px rgba(91,208,138,.2); }
+a.daily-pill { display: flex; width: fit-content; max-width: 100%; text-decoration: none; background: rgba(255,120,60,.16); border-color: rgba(255,140,70,.5); color: #FFB37A; margin-bottom: 10px; }
+a.daily-pill:hover { background: rgba(255,120,60,.26); }
+a.daily-pill .dot { background: #FF8A4C; box-shadow: 0 0 0 4px rgba(255,138,76,.22); }
+#qotd-sec { scroll-margin-top: 80px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 30px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 620px; }
 .stats div { border-left: 2px solid var(--gold); padding: 2px 0 2px 12px; }

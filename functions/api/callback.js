@@ -23,7 +23,8 @@ export async function onRequestGet({ request, env }) {
         headers: { Accept: "application/json", "Content-Type": "application/json", "User-Agent": "daksha-cms-auth" },
         body: JSON.stringify({
           client_id: env.GITHUB_CLIENT_ID,
-          client_secret: env.GITHUB_CLIENT_SECRET,
+          // The Cloudflare secret was saved under the name "Secret"; GITHUB_CLIENT_SECRET wins if added later.
+          client_secret: env.GITHUB_CLIENT_SECRET || env.Secret,
           code,
           redirect_uri: `${url.origin}/api/callback`,
         }),

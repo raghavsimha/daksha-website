@@ -363,6 +363,24 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .mcard2 h3 { font-size: .95rem; margin: 0; }
 .mcard2 .en { font-size: .74rem; color: var(--muted); }
 .mcard2 .l { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
+.mcard2.in button.mi img { object-fit: contain; object-position: center; }
+.mcard2 .mtags { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge.pyqb { background: #FCEBD9; color: #9A4A12; }
+.mch { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 18px 0 10px; }
+.mch:first-child { padding-top: 0; }
+.mch h2 { font-size: 1.12rem; margin: 0; }
+.mch h2 span { color: var(--gold-2); font-size: .82rem; display: block; font-weight: 700; letter-spacing: .02em; }
+.mch-l { display: flex; gap: 6px; flex-wrap: wrap; }
+.mcap { font-size: .9rem; color: var(--muted); margin: 12px 0 0; }
+.mpyq { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 16px; text-align: left; }
+.mpyq h4 { margin: 0 0 12px; font-size: 1rem; }
+.mpq { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; background: #fff; }
+.mpq-q { white-space: pre-line; margin: 8px 0; font-weight: 600; font-size: .95rem; }
+.mpq-o { margin: 0 0 10px; padding-left: 1.4em; list-style: lower-alpha; }
+.mpq-o li { padding: 3px 6px; border-radius: 6px; }
+.mpq.shown .mpq-o li[data-ok="1"] { background: #E4F3E8; color: #1F6B3A; font-weight: 700; }
+.mpq.shown .mpq-o li[data-ok="1"]::after { content: " ✓"; }
+.mpyq-f { margin: 4px 0 0; }
 .region-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .soon { background: #fff; border: 1px dashed var(--line-2); border-radius: 18px; padding: 30px; text-align: center; color: var(--muted); }
 

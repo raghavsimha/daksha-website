@@ -408,6 +408,1145 @@
    "thumb": "/assets/maps/thumb/c29_hazard.webp",
    "practice": "/assets/maps/c29_practice.webp",
    "source": "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ”, ಅಧ್ಯಾಯ 29"
+  },
+  {
+   "id": "in-c1_globe",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಭೂಗೋಳದ ಮೇಲೆ ಭಾರತ",
+   "caption": "ಭೂಗೋಳದ ಮೇಲೆ ಭಾರತ – ಸಂಪೂರ್ಣವಾಗಿ ಉತ್ತರ ಮತ್ತು ಪೂರ್ವ ಗೋಳಾರ್ಧದಲ್ಲಿ; ಕರ್ಕಾಟಕ ಸಂಕ್ರಾಂತಿ ವೃತ್ತ ದೇಶವನ್ನು ಸುಮಾರು ಎರಡು ಭಾಗ ಮಾಡುತ್ತದೆ.",
+   "image": "/assets/maps/in/c1_globe.webp",
+   "thumb": "/assets/maps/in/thumb/c1_globe.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.1",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_tropic",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಕರ್ಕಾಟಕ ಸಂಕ್ರಾಂತಿ ವೃತ್ತ ಹಾದುಹೋಗುವ 8 ರಾಜ್ಯಗಳು (ಪಶ್ಚಿಮ → ಪೂರ್ವ ಸಂಖ್ಯೆ)",
+   "caption": "ಕರ್ಕಾಟಕ ಸಂಕ್ರಾಂತಿ ವೃತ್ತ ಹಾದುಹೋಗುವ 8 ರಾಜ್ಯಗಳು (ಪಶ್ಚಿಮ → ಪೂರ್ವ ಸಂಖ್ಯೆ). ಪ್ರಮಾಣಿತ ರೇಖಾಂಶ 82°30′ ಪೂ ಇದನ್ನು ಛತ್ತೀಸ್‌ಗಢದಲ್ಲಿ ಛೇದಿಸುತ್ತದೆ.",
+   "image": "/assets/maps/in/c1_tropic.webp",
+   "thumb": "/assets/maps/in/thumb/c1_tropic.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.2",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_political",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ರಾಜ್ಯಗಳು, ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು ಮತ್ತು ನಾಲ್ಕು ತುತ್ತತುದಿಗಳು",
+   "caption": "ರಾಜ್ಯಗಳು, ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು, ನಾಲ್ಕು ತುತ್ತತುದಿಗಳು, ಕರ್ಕಾಟಕ ವೃತ್ತ ಮತ್ತು ಪ್ರಮಾಣಿತ ರೇಖಾಂಶ. (ರಾಜ್ಯ ಗಡಿಗಳು ಸೂಚಕ ಮಾತ್ರ.)",
+   "image": "/assets/maps/in/c1_political.webp",
+   "thumb": "/assets/maps/in/thumb/c1_political.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.3",
+   "practice": "/assets/maps/in/c1_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಒಂದು ರಾಜ್ಯವು ಈ ಕೆಳಗಿನ ಲಕ್ಷಣಗಳನ್ನು ಹೊಂದಿದೆ:\n1. ಉತ್ತರ ರಾ",
+    "‘ಹತ್ತು ಡಿಗ್ರಿ ಕಾಲುವೆ’ (Ten Degree Channel) ಯಾವ ಎರಡು ದ್ವೀಪಗಳನ",
+    "ಕೆಳಗಿನ ಯಾವ ಜೋಡಿ ಭಾರತದ ಅತ್ಯಂತ ಪೂರ್ವದ ಮತ್ತು ಅತ್ಯಂತ ಪಶ್ಚಿಮದ ರಾಜ",
+    "ಕೊಹಿಮಾದಿಂದ ಕೊಟ್ಟಾಯಂಗೆ ರಸ್ತೆಯ ಮೂಲಕ ಪ್ರಯಾಣಿಸಿದರೆ, ಹೊರಡುವ ಮತ್ತು",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ರಾಜ್ಯ – ವಿವರಣೆ):\nI. ಅರುಣಾಚಲ ಪ್ರದ"
+   ]
+  },
+  {
+   "id": "in-c1_neighbours",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಭಾರತ ಮತ್ತು 7 ಭೂ ನೆರೆ ದೇಶಗಳು",
+   "caption": "ಭಾರತ ಮತ್ತು 7 ಭೂ ನೆರೆ ದೇಶಗಳು; ಶ್ರೀಲಂಕಾ, ಮಾಲ್ಡೀವ್ಸ್ ಸಮುದ್ರ ನೆರೆ ದೇಶಗಳು.",
+   "image": "/assets/maps/in/c1_neighbours.webp",
+   "thumb": "/assets/maps/in/thumb/c1_neighbours.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.4",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_coast",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಕರಾವಳಿ ಹೊಂದಿರುವ 9 ರಾಜ್ಯಗಳು ಮತ್ತು ಪಶ್ಚಿಮ–ಪೂರ್ವ ಕರಾವಳಿ ಮೈದಾನಗಳು",
+   "caption": "ಕರಾವಳಿ ಹೊಂದಿರುವ 9 ರಾಜ್ಯಗಳು ಮತ್ತು ಪಶ್ಚಿಮ–ಪೂರ್ವ ಕರಾವಳಿ ಮೈದಾನಗಳು.",
+   "image": "/assets/maps/in/c1_coast.webp",
+   "thumb": "/assets/maps/in/thumb/c1_coast.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.5",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_andaman",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಅಂಡಮಾನ್–ನಿಕೋಬಾರ್: ಕಾಲುವೆಗಳು ಮತ್ತು ಜ್ವಾಲಾಮುಖಿಗಳು",
+   "caption": "ಅಂಡಮಾನ್–ನಿಕೋಬಾರ್: ಕಾಲುವೆಗಳು ಮತ್ತು ಜ್ವಾಲಾಮುಖಿಗಳು.",
+   "image": "/assets/maps/in/c1_andaman.webp",
+   "thumb": "/assets/maps/in/thumb/c1_andaman.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.6",
+   "practice": "/assets/maps/in/c1_practice.webp",
+   "pyq": [
+    "‘ಹತ್ತು ಡಿಗ್ರಿ ಕಾಲುವೆ’ (Ten Degree Channel) ಯಾವ ಎರಡು ದ್ವೀಪಗಳನ"
+   ]
+  },
+  {
+   "id": "in-c1_lakshadweep",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಲಕ್ಷದ್ವೀಪ: 8°, 9°, 11° ಕಾಲುವೆಗಳು",
+   "caption": "ಲಕ್ಷದ್ವೀಪ: 8°, 9°, 11° ಕಾಲುವೆಗಳು.",
+   "image": "/assets/maps/in/c1_lakshadweep.webp",
+   "thumb": "/assets/maps/in/thumb/c1_lakshadweep.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.7",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_palk",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಪಾಕ್ ಕೊಲ್ಲಿ, ಪಾಕ್ ಜಲಸಂಧಿ, ರಾಮಸೇತು ಮತ್ತು ಮನ್ನಾರ್ ಖಾರಿ",
+   "caption": "ಪಾಕ್ ಕೊಲ್ಲಿ, ಪಾಕ್ ಜಲಸಂಧಿ, ರಾಮಸೇತು ಮತ್ತು ಮನ್ನಾರ್ ಖಾರಿ.",
+   "image": "/assets/maps/in/c1_palk.webp",
+   "thumb": "/assets/maps/in/thumb/c1_palk.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.8",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_physio",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಭಾರತದ ಆರು ಭೌತಿಕ ವಿಭಾಗಗಳು",
+   "caption": "ಭಾರತದ ಆರು ಭೌತಿಕ ವಿಭಾಗಗಳು (ಸ್ಕೀಮ್ಯಾಟಿಕ್; ಗಡಿಗಳು ಅಂದಾಜು).",
+   "image": "/assets/maps/in/c1_physio.webp",
+   "thumb": "/assets/maps/in/thumb/c1_physio.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.9",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c1_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 1,
+   "title": "ಕರ್ನಾಟಕ – ನೆರೆ ರಾಜ್ಯಗಳು, ನದಿಗಳು ಮತ್ತು ಶಿಖರಗಳು",
+   "caption": "ಕರ್ನಾಟಕ – ನೆರೆ ರಾಜ್ಯಗಳು, ಪ್ರಮುಖ ನದಿಗಳು ಮತ್ತು ಶಿಖರಗಳು.",
+   "image": "/assets/maps/in/c1_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c1_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 1 · ನಕ್ಷೆ 1.10",
+   "practice": "/assets/maps/in/c1_practice.webp"
+  },
+  {
+   "id": "in-c2_ranges",
+   "region": "india",
+   "book": "in",
+   "chapter": 2,
+   "title": "ಹಿಮಾಲಯದ ಶ್ರೇಣಿಗಳು (ಉತ್ತರ → ದಕ್ಷಿಣ)",
+   "caption": "ಉತ್ತರದಿಂದ ದಕ್ಷಿಣಕ್ಕೆ: ಕಾರಕೋರಂ → ಲಡಾಖ್ → ಜಾಸ್ಕರ್ → ಹಿಮಾದ್ರಿ → ಹಿಮಾಚಲ್ (ಪೀರ್ ಪಂಜಾಲ್, ಧೌಲಾಧರ್) → ಶಿವಾಲಿಕ್. ಈಶಾನ್ಯದಲ್ಲಿ ಪೂರ್ವಾಂಚಲ ಬೆಟ್ಟಗಳು. (ಶ್ರೇಣಿಗಳ ರೇಖೆಗಳು ಸೂಚಕ.)",
+   "image": "/assets/maps/in/c2_ranges.webp",
+   "thumb": "/assets/maps/in/thumb/c2_ranges.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ನಕ್ಷೆ 2.3",
+   "practice": "/assets/maps/in/c2_practice.webp",
+   "pyq": [
+    "ಬ್ರಹ್ಮಪುತ್ರಾ, ಇರಾವಡಿ ಮತ್ತು ಮೆಕಾಂಗ್ ನದಿಗಳು ಟಿಬೆಟ್‌ನಲ್ಲಿ ಹುಟ್ಟ",
+    "ಹಿಮಾಲಯಕ್ಕೆ ಪ್ರಯಾಣಿಸಿದಾಗ ನೀವು ಇವುಗಳನ್ನು ನೋಡುತ್ತೀರಿ:\n1. ಆಳವಾದ ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಹಿಮನದಿ – ನದಿ):\n1. ಬಂದರ್‌ಪೂಂಚ್ – ",
+    "ಸಿಯಾಚಿನ್ ಹಿಮನದಿ ಎಲ್ಲಿದೆ?"
+   ]
+  },
+  {
+   "id": "in-c2_riverdiv",
+   "region": "india",
+   "book": "in",
+   "chapter": 2,
+   "title": "ನದಿ ಕಣಿವೆಗಳ ಆಧಾರದಲ್ಲಿ ಹಿಮಾಲಯದ ನಾಲ್ಕು ವಿಭಾಗಗಳು (ಪಶ್ಚಿಮ → ಪೂರ್ವ)",
+   "caption": "ನದಿ ಕಣಿವೆಗಳ ಆಧಾರದಲ್ಲಿ ಹಿಮಾಲಯದ ನಾಲ್ಕು ವಿಭಾಗಗಳು (ಪಶ್ಚಿಮ → ಪೂರ್ವ).",
+   "image": "/assets/maps/in/c2_riverdiv.webp",
+   "thumb": "/assets/maps/in/thumb/c2_riverdiv.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ನಕ್ಷೆ 2.4",
+   "practice": "/assets/maps/in/c2_practice.webp",
+   "pyq": [
+    "ಬ್ರಹ್ಮಪುತ್ರಾ, ಇರಾವಡಿ ಮತ್ತು ಮೆಕಾಂಗ್ ನದಿಗಳು ಟಿಬೆಟ್‌ನಲ್ಲಿ ಹುಟ್ಟ"
+   ]
+  },
+  {
+   "id": "in-c2_peaks",
+   "region": "india",
+   "book": "in",
+   "chapter": 2,
+   "title": "ಪ್ರಮುಖ ಹಿಮಾಲಯ ಶಿಖರಗಳು (ಎತ್ತರ ಮೀಟರ್‌ಗಳಲ್ಲಿ)",
+   "caption": "ಪ್ರಮುಖ ಹಿಮಾಲಯ ಶಿಖರಗಳು (ಎತ್ತರ ಮೀಟರ್‌ಗಳಲ್ಲಿ). ಕೆಂಪು – ಭಾರತದ ಅಧಿಕೃತ ನಕ್ಷೆಯೊಳಗೆ; ಕಂದು – ವಿದೇಶದಲ್ಲಿ.",
+   "image": "/assets/maps/in/c2_peaks.webp",
+   "thumb": "/assets/maps/in/thumb/c2_peaks.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ನಕ್ಷೆ 2.5",
+   "practice": "/assets/maps/in/c2_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಶಿಖರ – ಪರ್ವತ ಪ್ರದೇಶ):\n1. ನಾಮ್ಚಾ "
+   ]
+  },
+  {
+   "id": "in-c2_glaciers",
+   "region": "india",
+   "book": "in",
+   "chapter": 2,
+   "title": "ಪ್ರಮುಖ ಹಿಮನದಿಗಳು",
+   "caption": "ಪ್ರಮುಖ ಹಿಮನದಿಗಳು. ಕಾರಕೋರಂನ ಹಿಮನದಿಗಳು ಧ್ರುವ ಪ್ರದೇಶದ ಹೊರಗೆ ವಿಶ್ವದ ಅತಿ ಉದ್ದದವುಗಳಲ್ಲಿ ಸೇರಿವೆ.",
+   "image": "/assets/maps/in/c2_glaciers.webp",
+   "thumb": "/assets/maps/in/thumb/c2_glaciers.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ನಕ್ಷೆ 2.6",
+   "practice": "/assets/maps/in/c2_practice.webp"
+  },
+  {
+   "id": "in-c2_passes",
+   "region": "india",
+   "book": "in",
+   "chapter": 2,
+   "title": "ರಾಜ್ಯವಾರು ಪ್ರಮುಖ ಕಣಿವೆ ಮಾರ್ಗಗಳು (ಪಶ್ಚಿಮ → ಪೂರ್ವ)",
+   "caption": "ರಾಜ್ಯವಾರು ಪ್ರಮುಖ ಕಣಿವೆ ಮಾರ್ಗಗಳು (ಪಶ್ಚಿಮ → ಪೂರ್ವ).",
+   "image": "/assets/maps/in/c2_passes.webp",
+   "thumb": "/assets/maps/in/thumb/c2_passes.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 2 · ನಕ್ಷೆ 2.7",
+   "practice": "/assets/maps/in/c2_practice.webp",
+   "pyq": [
+    "ಸಿಯಾಚಿನ್ ಹಿಮನದಿ ಎಲ್ಲಿದೆ?"
+   ]
+  },
+  {
+   "id": "in-c3_ranges",
+   "region": "india",
+   "book": "in",
+   "chapter": 3,
+   "title": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಶ್ರೇಣಿಗಳು ಮತ್ತು ಬೆಟ್ಟಗಳು",
+   "caption": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಶ್ರೇಣಿಗಳು ಮತ್ತು ಬೆಟ್ಟಗಳು. ವಿಂಧ್ಯ ನರ್ಮದೆಯ ಉತ್ತರಕ್ಕೆ, ಸಾತ್ಪುರ ನರ್ಮದಾ–ತಾಪಿ ನಡುವೆ. (ಶ್ರೇಣಿ ರೇಖೆಗಳು ಸೂಚಕ.)",
+   "image": "/assets/maps/in/c3_ranges.webp",
+   "thumb": "/assets/maps/in/thumb/c3_ranges.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 3 · ನಕ್ಷೆ 3.2",
+   "practice": "/assets/maps/in/c3_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಏಲಕ್ಕಿ ಬೆಟ್ಟಗಳು (Cardamom Hil",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಯಾತ್ರಾಸ್ಥಳ – ಸ್ಥಾನ):\n1. ಶ್ರೀಶೈಲಂ"
+   ]
+  },
+  {
+   "id": "in-c3_wghats",
+   "region": "india",
+   "book": "in",
+   "chapter": 3,
+   "title": "ಪಶ್ಚಿಮ ಘಟ್ಟ ಮತ್ತು ಪ್ರಮುಖ ಘಾಟ್/ಅಂತರಗಳು",
+   "caption": "ಪಶ್ಚಿಮ ಘಟ್ಟ ಮತ್ತು ಪ್ರಮುಖ ಘಾಟ್/ಅಂತರಗಳು. ಕರ್ನಾಟಕದ ಘಾಟ್‌ಗಳು ಕರಾವಳಿ–ಮಲೆನಾಡು ಸಂಪರ್ಕ.",
+   "image": "/assets/maps/in/c3_wghats.webp",
+   "thumb": "/assets/maps/in/thumb/c3_wghats.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 3 · ನಕ್ಷೆ 3.3",
+   "practice": "/assets/maps/in/c3_practice.webp"
+  },
+  {
+   "id": "in-c3_plateaus",
+   "region": "india",
+   "book": "in",
+   "chapter": 3,
+   "title": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಪ್ರಮುಖ ಪ್ರಸ್ಥಭೂಮಿಗಳು",
+   "caption": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಪ್ರಮುಖ ಪ್ರಸ್ಥಭೂಮಿಗಳು ಮತ್ತು ಈಶಾನ್ಯದ ವಿಸ್ತರಣೆ (ಮೇಘಾಲಯ, ಕಾರ್ಬಿ ಆಂಗ್ಲಾಂಗ್). ನರ್ಮದೆಯ ಉತ್ತರ – ಮಧ್ಯ ಉನ್ನತ ಭೂಮಿ; ದಕ್ಷಿಣ – ದಖನ್.",
+   "image": "/assets/maps/in/c3_plateaus.webp",
+   "thumb": "/assets/maps/in/thumb/c3_plateaus.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 3 · ನಕ್ಷೆ 3.4",
+   "practice": "/assets/maps/in/c3_practice.webp"
+  },
+  {
+   "id": "in-c3_peaks",
+   "region": "india",
+   "book": "in",
+   "chapter": 3,
+   "title": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಶಿಖರಗಳು ಮತ್ತು ಗಿರಿಧಾಮಗಳು",
+   "caption": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಪ್ರಮುಖ ಶಿಖರಗಳು (▲, ಮೀ) ಮತ್ತು ಗಿರಿಧಾಮಗಳು (●).",
+   "image": "/assets/maps/in/c3_peaks.webp",
+   "thumb": "/assets/maps/in/thumb/c3_peaks.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 3 · ನಕ್ಷೆ 3.5",
+   "practice": "/assets/maps/in/c3_practice.webp"
+  },
+  {
+   "id": "in-c4_plains",
+   "region": "india",
+   "book": "in",
+   "chapter": 4,
+   "title": "ಉತ್ತರದ ಮಹಾ ಮೈದಾನ",
+   "caption": "ಉತ್ತರದ ಮೈದಾನ – ಪಂಜಾಬ್–ಹರಿಯಾಣ, ಗಂಗಾ ಮತ್ತು ಬ್ರಹ್ಮಪುತ್ರಾ ಮೈದಾನಗಳು (ಹಸಿರು, ಸೂಚಕ ವ್ಯಾಪ್ತಿ). ದೆಹಲಿ ರಿಡ್ಜ್ ಸಿಂಧೂ ಮತ್ತು ಗಂಗಾ ಜಲಾನಯನಗಳನ್ನು ಬೇರ್ಪಡಿಸುತ್ತದೆ.",
+   "image": "/assets/maps/in/c4_plains.webp",
+   "thumb": "/assets/maps/in/thumb/c4_plains.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 4 · ನಕ್ಷೆ 4.2",
+   "practice": "/assets/maps/in/c4_practice.webp"
+  },
+  {
+   "id": "in-c4_doabs",
+   "region": "india",
+   "book": "in",
+   "chapter": 4,
+   "title": "ಸಿಂಧೂ ಮತ್ತು ಅದರ ಐದು ಉಪನದಿಗಳ ನಡುವಿನ ದೋಆಬ್‌ಗಳು",
+   "caption": "ಸಿಂಧೂ ಮತ್ತು ಅದರ ಐದು ಉಪನದಿಗಳ ನಡುವಿನ ದೋಆಬ್‌ಗಳು. ಸಟ್ಲೆಜ್–ಬಿಯಾಸ್ ಸಂಗಮ ಹರಿಕೆ (ಇಂದಿರಾ ಗಾಂಧಿ ಕಾಲುವೆಯ ಆರಂಭ).",
+   "image": "/assets/maps/in/c4_doabs.webp",
+   "thumb": "/assets/maps/in/thumb/c4_doabs.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 4 · ನಕ್ಷೆ 4.3",
+   "practice": "/assets/maps/in/c4_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಒಂದು ಸ್ಥಳದಲ್ಲಿ ಸಮುದ್ರ ತೀರದಲ್ಲಿ ನಿಂತು ನೋಡಿದರೆ, ದಿನಕ್ಕೆ "
+   ]
+  },
+  {
+   "id": "in-c4_thar",
+   "region": "india",
+   "book": "in",
+   "chapter": 4,
+   "title": "ಥಾರ್ ಮರುಭೂಮಿ",
+   "caption": "ಥಾರ್ ಮರುಭೂಮಿ: ಉಪ್ಪಿನ ಸರೋವರಗಳು (○), ಲೂನಿ ನದಿ, ಇಂದಿರಾ ಗಾಂಧಿ ಕಾಲುವೆ ಮತ್ತು ಕಚ್ ರಣ್.",
+   "image": "/assets/maps/in/c4_thar.webp",
+   "thumb": "/assets/maps/in/thumb/c4_thar.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 4 · ನಕ್ಷೆ 4.4",
+   "practice": "/assets/maps/in/c4_practice.webp",
+   "pyq": [
+    "ಸಮುದ್ರ ಮಟ್ಟದ ಪುನರಾವರ್ತಿತ ಇಳಿಕೆಯಿಂದ ಇಂದಿನ ವಿಸ್ತಾರವಾದ ಜೌಗು ಪ್ರ"
+   ]
+  },
+  {
+   "id": "in-c4_coasts",
+   "region": "india",
+   "book": "in",
+   "chapter": 4,
+   "title": "ಕರಾವಳಿ ಮೈದಾನಗಳು, ಮುಖಜ ಭೂಮಿಗಳು ಮತ್ತು ಸರೋವರಗಳು",
+   "caption": "ಕರಾವಳಿ ಮೈದಾನಗಳು, ಮುಖಜ ಭೂಮಿಗಳು (▼) ಮತ್ತು ಕರಾವಳಿ ಸರೋವರಗಳು (●). ಪಶ್ಚಿಮ ಕರಾವಳಿ ಕಿರಿದು; ಪೂರ್ವ ಕರಾವಳಿ ಅಗಲ.",
+   "image": "/assets/maps/in/c4_coasts.webp",
+   "thumb": "/assets/maps/in/thumb/c4_coasts.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 4 · ನಕ್ಷೆ 4.5",
+   "practice": "/assets/maps/in/c4_practice.webp"
+  },
+  {
+   "id": "in-c4_andaman",
+   "region": "india",
+   "book": "in",
+   "chapter": 4,
+   "title": "ಉತ್ತರ, ಮಧ್ಯ ಮತ್ತು ದಕ್ಷಿಣ ಅಂಡಮಾನ್",
+   "caption": "ಉತ್ತರ, ಮಧ್ಯ ಮತ್ತು ದಕ್ಷಿಣ ಅಂಡಮಾನ್ – ರಾಜಧಾನಿ, ಹೊಸ ಹೆಸರಿನ ದ್ವೀಪಗಳು ಮತ್ತು ಪ್ರಮುಖ ತಾಣಗಳು.",
+   "image": "/assets/maps/in/c4_andaman.webp",
+   "thumb": "/assets/maps/in/thumb/c4_andaman.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 4 · ನಕ್ಷೆ 4.6",
+   "practice": "/assets/maps/in/c4_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಭೌಗೋಳಿಕವಾಗಿ ಗ್ರೇಟ್ ನಿಕೋಬಾರ್‌ಗೆ ಅತಿ ಸಮೀಪದಲ್ಲಿರ",
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಬ್ಯಾರನ್ ದ್ವೀಪದ ಜ್ವಾಲಾಮುಖಿ ಭ"
+   ]
+  },
+  {
+   "id": "in-c5_west",
+   "region": "india",
+   "book": "in",
+   "chapter": 5,
+   "title": "ಪಶ್ಚಿಮ ಹಿಮಾಲಯದ ಪಾಸ್‌ಗಳು",
+   "caption": "ಪಶ್ಚಿಮ ಹಿಮಾಲಯದ ಪಾಸ್‌ಗಳು – ಬಣ್ಣ ರಾಜ್ಯ/ಕೇಂ.ಪ್ರ. ಸೂಚಿಸುತ್ತದೆ: ನೇರಳೆ – ಲಡಾಖ್, ಕೆಂಪು – ಜ–ಕಾ, ನೀಲಿ – ಹಿಮಾಚಲ, ಹಸಿರು – ಉತ್ತರಾಖಂಡ.",
+   "image": "/assets/maps/in/c5_west.webp",
+   "thumb": "/assets/maps/in/thumb/c5_west.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 5 · ನಕ್ಷೆ 5.2",
+   "practice": "/assets/maps/in/c5_practice.webp"
+  },
+  {
+   "id": "in-c5_east",
+   "region": "india",
+   "book": "in",
+   "chapter": 5,
+   "title": "ಪೂರ್ವ ಹಿಮಾಲಯದ ಪಾಸ್‌ಗಳು",
+   "caption": "ಪೂರ್ವ ಹಿಮಾಲಯದ ಪಾಸ್‌ಗಳು: ನೇರಳೆ – ಸಿಕ್ಕಿಂ, ಹಸಿರು – ಅರುಣಾಚಲ. ಮಣಿಪುರದ ಮೋರೆ – ಮ್ಯಾನ್ಮಾರ್‌ಗೆ ಭೂ ಮಾರ್ಗ.",
+   "image": "/assets/maps/in/c5_east.webp",
+   "thumb": "/assets/maps/in/thumb/c5_east.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 5 · ನಕ್ಷೆ 5.3",
+   "practice": "/assets/maps/in/c5_practice.webp"
+  },
+  {
+   "id": "in-c5_pen",
+   "region": "india",
+   "book": "in",
+   "chapter": 5,
+   "title": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಘಾಟ್/ಅಂತರಗಳು (ಉತ್ತರ → ದಕ್ಷಿಣ)",
+   "caption": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಘಾಟ್/ಅಂತರಗಳು (ಉತ್ತರ → ದಕ್ಷಿಣ).",
+   "image": "/assets/maps/in/c5_pen.webp",
+   "thumb": "/assets/maps/in/thumb/c5_pen.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 5 · ನಕ್ಷೆ 5.4",
+   "practice": "/assets/maps/in/c5_practice.webp"
+  },
+  {
+   "id": "in-c6_drainage",
+   "region": "india",
+   "book": "in",
+   "chapter": 6,
+   "title": "ಅರಬ್ಬೀ ಸಮುದ್ರ ಮತ್ತು ಬಂಗಾಳ ಕೊಲ್ಲಿಗೆ ಹರಿಯುವ ನದಿಗಳು",
+   "caption": "ಕಂದು – ಅರಬ್ಬೀ ಸಮುದ್ರಕ್ಕೆ ಹರಿಯುವ ನದಿಗಳು; ನೀಲಿ – ಬಂಗಾಳ ಕೊಲ್ಲಿಗೆ. ಪಶ್ಚಿಮ ಘಟ್ಟ, ಅರಾವಳಿ ಮತ್ತು ದೆಹಲಿ ರಿಡ್ಜ್ – ಮುಖ್ಯ ಜಲವಿಭಾಜಕಗಳು.",
+   "image": "/assets/maps/in/c6_drainage.webp",
+   "thumb": "/assets/maps/in/thumb/c6_drainage.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ನಕ್ಷೆ 6.2",
+   "practice": "/assets/maps/in/c6_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ನದಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ವಂಶಧಾರಾ\n2. ಇಂದ್ರಾವತಿ\n3. ಪ್ರಾಣಹ",
+    "ಇತ್ತೀಚೆಗೆ ಕೆಳಗಿನ ಯಾವ ನದಿಗಳ ಜೋಡಣೆ ಕೈಗೊಳ್ಳಲಾಯಿತು?",
+    "ಕೆಳಗಿನ ನದಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಬ್ರಾಹ್ಮಣಿ\n2. ನಾಗಾವಳಿ\n3. ಸುವರ್ಣ",
+    "ದಕ್ಷಿಣ ಭಾರತದ ಗಂಡಿಕೋಟ ಕಣಿವೆ (canyon) ಯಾವ ನದಿಯಿಂದ ರೂಪುಗೊಂಡಿದೆ?"
+   ]
+  },
+  {
+   "id": "in-c6_indus",
+   "region": "india",
+   "book": "in",
+   "chapter": 6,
+   "title": "ಸಿಂಧೂ ಮತ್ತು ಐದು ಪಂಜಾಬ್ ನದಿಗಳು",
+   "caption": "ಸಿಂಧೂ ಮತ್ತು ಐದು ಪಂಜಾಬ್ ನದಿಗಳು. ಸಟ್ಲೆಜ್–ಚೆನಾಬ್ ಸೇರಿ ಪಂಜನದ ಆಗಿ ಮಿಠಾನ್‌ಕೋಟ್ ಬಳಿ ಸಿಂಧೂಗೆ ಸೇರುತ್ತದೆ.",
+   "image": "/assets/maps/in/c6_indus.webp",
+   "thumb": "/assets/maps/in/thumb/c6_indus.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ನಕ್ಷೆ 6.3",
+   "practice": "/assets/maps/in/c6_practice.webp",
+   "pyq": [
+    "ಸಿಂಧೂ ನದಿ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ, ಕೆಳಗಿನ ನಾಲ್ಕು ನದಿಗಳಲ್ಲಿ ಮೂರು ನದಿಗಳು",
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಝೀಲಂ ನದಿ ವುಲರ್ ಸರೋವರದ ಮೂಲಕ "
+   ]
+  },
+  {
+   "id": "in-c6_ganga",
+   "region": "india",
+   "book": "in",
+   "chapter": 6,
+   "title": "ಗಂಗಾ ನದಿ ವ್ಯವಸ್ಥೆ",
+   "caption": "ಗಂಗಾ ವ್ಯವಸ್ಥೆ: ಎಡದಂಡೆ (ಉತ್ತರ) – ಹಿಮಾಲಯದ ಉಪನದಿಗಳು; ಬಲದಂಡೆ (ದಕ್ಷಿಣ) – ಪರ್ಯಾಯ ದ್ವೀಪದ ಉಪನದಿಗಳು. (ಗೋಮತಿ, ರಾಮಗಂಗಾ, ದಾಮೋದರ್ ರೇಖೆಗಳು ಸೂಚಕ.)",
+   "image": "/assets/maps/in/c6_ganga.webp",
+   "thumb": "/assets/maps/in/thumb/c6_ganga.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ನಕ್ಷೆ 6.5",
+   "practice": "/assets/maps/in/c6_practice.webp",
+   "pyq": [
+    "ಪ್ರಯಾಗರಾಜ್‌ನ ಕೆಳಭಾಗದಲ್ಲಿ ಗಂಗೆಯನ್ನು ಸೇರುವ ಹಿಮಾಲಯದ ನದಿಗಳ ಪಶ್ಚಿ"
+   ]
+  },
+  {
+   "id": "in-c6_brahma",
+   "region": "india",
+   "book": "in",
+   "chapter": 6,
+   "title": "ಬ್ರಹ್ಮಪುತ್ರಾ ನದಿ ವ್ಯವಸ್ಥೆ",
+   "caption": "ಬ್ರಹ್ಮಪುತ್ರಾ: ಟಿಬೆಟ್‌ನಲ್ಲಿ ಪೂರ್ವಕ್ಕೆ, ನಾಮ್ಚಾ ಬರ್ವಾ ಬಳಿ ‘U’ ತಿರುವು, ಅರುಣಾಚಲದಲ್ಲಿ ಸಿಯಾಂಗ್, ಅಸ್ಸಾಂನಲ್ಲಿ ಬ್ರಹ್ಮಪುತ್ರಾ, ಬಾಂಗ್ಲಾದಲ್ಲಿ ಜಮುನಾ. (ಸುಬನ್‌ಸಿರಿ, ಮಾನಸ್, ದಿಬಾಂಗ್ ರೇಖೆಗಳು ಸೂಚಕ.)",
+   "image": "/assets/maps/in/c6_brahma.webp",
+   "thumb": "/assets/maps/in/thumb/c6_brahma.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ನಕ್ಷೆ 6.6",
+   "practice": "/assets/maps/in/c6_practice.webp",
+   "pyq": [
+    "ಎರಡು ಪ್ರಮುಖ ನದಿಗಳು – ಒಂದು ಜಾರ್ಖಂಡ್‌ನಲ್ಲಿ ಹುಟ್ಟುವ (ಒಡಿಶಾದಲ್ಲಿ",
+    "ಕೆಳಗಿನ ನದಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಬರಾಕ್\n2. ಲೋಹಿತ್\n3. ಸುಬನ್‌ಸಿರಿ\n",
+    "ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು/ಯಾವುವು ಬ್ರಹ್ಮಪುತ್ರಾದ ಉಪನದಿ/ಗಳು?\n1. ದಿಬ",
+    "ತೀಸ್ತಾ ನದಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ತ"
+   ]
+  },
+  {
+   "id": "in-c6_pen",
+   "region": "india",
+   "book": "in",
+   "chapter": 6,
+   "title": "ಪರ್ಯಾಯ ದ್ವೀಪದ ನದಿಗಳು ಮತ್ತು ಉಗಮ ಸ್ಥಳಗಳು",
+   "caption": "ಪರ್ಯಾಯ ದ್ವೀಪದ ನದಿಗಳು ಮತ್ತು ಅವುಗಳ ಉಗಮ ಸ್ಥಳಗಳು (ಕೆಂಪು ಚುಕ್ಕೆ). ಪಶ್ಚಿಮ ಘಟ್ಟದಲ್ಲಿ ಹುಟ್ಟಿ ಪೂರ್ವಕ್ಕೆ ಹರಿಯುತ್ತವೆ.",
+   "image": "/assets/maps/in/c6_pen.webp",
+   "thumb": "/assets/maps/in/thumb/c6_pen.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ನಕ್ಷೆ 6.7",
+   "practice": "/assets/maps/in/c6_practice.webp",
+   "pyq": [
+    "ಬಹುತೇಕ ದೊಡ್ಡ ಪರ್ಯಾಯ ದ್ವೀಪದ ನದಿಗಳು ಪೂರ್ವಕ್ಕೆ ಹರಿದರೆ ನರ್ಮದಾ ಪಶ",
+    "ಕೆಳಗಿನ ನದಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ವಂಶಧಾರಾ\n2. ಇಂದ್ರಾವತಿ\n3. ಪ್ರಾಣಹ",
+    "ಇತ್ತೀಚೆಗೆ ಕೆಳಗಿನ ಯಾವ ನದಿಗಳ ಜೋಡಣೆ ಕೈಗೊಳ್ಳಲಾಯಿತು?",
+    "ದಕ್ಷಿಣ ಭಾರತದ ಗಂಡಿಕೋಟ ಕಣಿವೆ (canyon) ಯಾವ ನದಿಯಿಂದ ರೂಪುಗೊಂಡಿದೆ?"
+   ]
+  },
+  {
+   "id": "in-c6_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 6,
+   "title": "ಕರ್ನಾಟಕದ ನದಿಗಳು, ಅಣೆಕಟ್ಟುಗಳು ಮತ್ತು ಜಲಪಾತಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ನದಿಗಳು, ಅಣೆಕಟ್ಟುಗಳು ಮತ್ತು ಜಲಪಾತಗಳು. (ಸಣ್ಣ ನದಿಗಳ ರೇಖೆಗಳು ಸೂಚಕ.)",
+   "image": "/assets/maps/in/c6_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c6_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 6 · ನಕ್ಷೆ 6.8",
+   "practice": "/assets/maps/in/c6_practice.webp"
+  },
+  {
+   "id": "in-c7_lakes",
+   "region": "india",
+   "book": "in",
+   "chapter": 7,
+   "title": "ಭಾರತದ ಪ್ರಮುಖ ಸರೋವರಗಳು",
+   "caption": "ಭಾರತದ ಪ್ರಮುಖ ಸರೋವರಗಳು – ಬಣ್ಣ ಸರೋವರದ ವಿಧವನ್ನು ತೋರಿಸುತ್ತದೆ.",
+   "image": "/assets/maps/in/c7_lakes.webp",
+   "thumb": "/assets/maps/in/thumb/c7_lakes.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 7 · ನಕ್ಷೆ 7.2",
+   "practice": "/assets/maps/in/c7_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಕೃತಕ ಸರೋವರ ಯಾವುದು?",
+    "ಭಾರತಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ದಿಡ್ವಾನಾ, ಕುಚಾಮನ್, ಸರ್ಗೋಲ್ ಮತ್ತು ಖಾಟು "
+   ]
+  },
+  {
+   "id": "in-c7_ramsar",
+   "region": "india",
+   "book": "in",
+   "chapter": 7,
+   "title": "ಆಯ್ದ ರಾಮ್ಸರ್ ತಾಣಗಳು",
+   "caption": "ಆಯ್ದ ಪ್ರಮುಖ ರಾಮ್ಸರ್ ತಾಣಗಳು (ಹಸಿರು) ಮತ್ತು ಕರ್ನಾಟಕದ ನಾಲ್ಕು ತಾಣಗಳು (ಕೆಂಪು).",
+   "image": "/assets/maps/in/c7_ramsar.webp",
+   "thumb": "/assets/maps/in/thumb/c7_ramsar.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 7 · ನಕ್ಷೆ 7.3",
+   "practice": "/assets/maps/in/c7_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ತೇವಭೂಮಿಗಳಿಗೆ (wetlands) ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ತೇವಭೂಮಿ – ನದಿಗಳ ಸಂಗಮ):\n1. ಹರಿಕೆ ",
+    "ಭಾರತಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ದಿಡ್ವಾನಾ, ಕುಚಾಮನ್, ಸರ್ಗೋಲ್ ಮತ್ತು ಖಾಟು ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ತೇವಭೂಮಿ/ಸರೋವರ – ಸ್ಥಳ):\n1. ಹೋಕೆರಾ"
+   ]
+  },
+  {
+   "id": "in-c7_falls",
+   "region": "india",
+   "book": "in",
+   "chapter": 7,
+   "title": "ಭಾರತದ ಪ್ರಮುಖ ಜಲಪಾತಗಳು",
+   "caption": "ಭಾರತದ ಪ್ರಮುಖ ಜಲಪಾತಗಳು. ಪಶ್ಚಿಮ ಘಟ್ಟದ ತೀಕ್ಷ್ಣ ಇಳಿಜಾರು ಮತ್ತು ಛೋಟಾ ನಾಗಪುರ ಪ್ರಸ್ಥಭೂಮಿಯ ಅಂಚು – ಜಲಪಾತಗಳ ಎರಡು ಮುಖ್ಯ ವಲಯಗಳು.",
+   "image": "/assets/maps/in/c7_falls.webp",
+   "thumb": "/assets/maps/in/thumb/c7_falls.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 7 · ನಕ್ಷೆ 7.4",
+   "practice": "/assets/maps/in/c7_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಮಾಹಿತಿಯನ್ನು ಪರಿಗಣಿಸಿ (ಜಲಪಾತ – ಪ್ರದೇಶ – ನದಿ):\n1. ಧುವಾಂ"
+   ]
+  },
+  {
+   "id": "in-c8_dams",
+   "region": "india",
+   "book": "in",
+   "chapter": 8,
+   "title": "ಭಾರತದ ಪ್ರಮುಖ ಅಣೆಕಟ್ಟುಗಳು ಮತ್ತು ಬ್ಯಾರೇಜ್‌ಗಳು",
+   "caption": "ಭಾರತದ ಪ್ರಮುಖ ಅಣೆಕಟ್ಟುಗಳು ಮತ್ತು ಬ್ಯಾರೇಜ್‌ಗಳು (ಕೆಂಪು ಚೌಕ). ಹೆಸರಿನ ಜೊತೆ ನದಿ ನೆನಪಿಟ್ಟುಕೊಳ್ಳಿ.",
+   "image": "/assets/maps/in/c8_dams.webp",
+   "thumb": "/assets/maps/in/thumb/c8_dams.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 8 · ನಕ್ಷೆ 8.3",
+   "practice": "/assets/maps/in/c8_practice.webp",
+   "pyq": [
+    "ಅಲಿಯಾರ್, ಇಸಾಪುರ್ ಮತ್ತು ಕಂಗ್ಸಾಬತಿ ಎಂದು ಕರೆಯಲ್ಪಡುವ ಸ್ಥಳಗಳಿಗೆ ಸ"
+   ]
+  },
+  {
+   "id": "in-c8_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 8,
+   "title": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಅಣೆಕಟ್ಟುಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಅಣೆಕಟ್ಟುಗಳು (ಕೆಂಪು ಚೌಕ).",
+   "image": "/assets/maps/in/c8_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c8_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 8 · ನಕ್ಷೆ 8.4",
+   "practice": "/assets/maps/in/c8_practice.webp"
+  },
+  {
+   "id": "in-c9_jan",
+   "region": "india",
+   "book": "in",
+   "chapter": 9,
+   "title": "ಜನವರಿ: ಒತ್ತಡ ಮತ್ತು ಮಾರುತಗಳು",
+   "caption": "ಜನವರಿ: ಭೂಮಿ ತಂಪು – ಅಧಿಕ ಒತ್ತಡ (H); ಗಾಳಿ ನೆಲದಿಂದ ಸಮುದ್ರಕ್ಕೆ.",
+   "image": "/assets/maps/in/c9_jan.webp",
+   "thumb": "/assets/maps/in/thumb/c9_jan.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 9 · ನಕ್ಷೆ 9.2",
+   "practice": "/assets/maps/in/c9_practice.webp"
+  },
+  {
+   "id": "in-c9_jul",
+   "region": "india",
+   "book": "in",
+   "chapter": 9,
+   "title": "ಜುಲೈ: ಒತ್ತಡ, ಮಾರುತಗಳು ಮತ್ತು ITCZ",
+   "caption": "ಜುಲೈ: ವಾಯುವ್ಯ ಭಾರತ ಬಿಸಿ – ಕಡಿಮೆ ಒತ್ತಡ (L); ITCZ ಉತ್ತರಕ್ಕೆ ಸರಿದು ಗಂಗಾ ಮೈದಾನದ ಮೇಲೆ.",
+   "image": "/assets/maps/in/c9_jul.webp",
+   "thumb": "/assets/maps/in/thumb/c9_jul.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 9 · ನಕ್ಷೆ 9.3",
+   "practice": "/assets/maps/in/c9_practice.webp",
+   "pyq": [
+    "ಸಾಗರ ಸರಾಸರಿ ತಾಪಮಾನ (Ocean Mean Temperature – OMT) ಕುರಿತು ಕೆಳ"
+   ]
+  },
+  {
+   "id": "in-c9_monsoon",
+   "region": "india",
+   "book": "in",
+   "chapter": 9,
+   "title": "ನೈಋತ್ಯ ಮಾನ್ಸೂನ್‌ನ ಎರಡು ಶಾಖೆಗಳು",
+   "caption": "ಅರಬ್ಬೀ ಸಮುದ್ರ ಶಾಖೆ (ಕಿತ್ತಳೆ) ಮತ್ತು ಬಂಗಾಳ ಕೊಲ್ಲಿ ಶಾಖೆ (ನೀಲಿ); ನೇರಳೆ ಗೆರೆಗಳು – ಮಾನ್ಸೂನ್ ಆಗಮನದ ಸಾಮಾನ್ಯ ದಿನಾಂಕಗಳು (ಸೂಚಕ).",
+   "image": "/assets/maps/in/c9_monsoon.webp",
+   "thumb": "/assets/maps/in/thumb/c9_monsoon.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 9 · ನಕ್ಷೆ 9.4",
+   "practice": "/assets/maps/in/c9_practice.webp"
+  },
+  {
+   "id": "in-c9_rain",
+   "region": "india",
+   "book": "in",
+   "chapter": 9,
+   "title": "ವಾರ್ಷಿಕ ಮಳೆ ವಲಯಗಳು (ಸರಳೀಕೃತ, ಸೂಚಕ)",
+   "caption": "ವಾರ್ಷಿಕ ಮಳೆ ವಲಯಗಳು (ಸರಳೀಕೃತ, ಸೂಚಕ).",
+   "image": "/assets/maps/in/c9_rain.webp",
+   "thumb": "/assets/maps/in/thumb/c9_rain.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 9 · ನಕ್ಷೆ 9.5",
+   "practice": "/assets/maps/in/c9_practice.webp",
+   "pyq": [
+    "ಸಾಗರ ಸರಾಸರಿ ತಾಪಮಾನ (Ocean Mean Temperature – OMT) ಕುರಿತು ಕೆಳ"
+   ]
+  },
+  {
+   "id": "in-c9_local",
+   "region": "india",
+   "book": "in",
+   "chapter": 9,
+   "title": "ಪಶ್ಚಿಮ ಅಡಚಣೆ, ಈಶಾನ್ಯ ಮಾನ್ಸೂನ್ ಮತ್ತು ಚಂಡಮಾರುತಗಳು",
+   "caption": "ಪಶ್ಚಿಮ ಅಡಚಣೆ, ಈಶಾನ್ಯ ಮಾನ್ಸೂನ್, ಚಂಡಮಾರುತ ವಲಯಗಳು ಮತ್ತು ಮುಂಗಾರು ಪೂರ್ವ ಸ್ಥಳೀಯ ಮಳೆಗಳು.",
+   "image": "/assets/maps/in/c9_local.webp",
+   "thumb": "/assets/maps/in/thumb/c9_local.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 9 · ನಕ್ಷೆ 9.6",
+   "practice": "/assets/maps/in/c9_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಮಾನ್ಸೂನ್ ಮುನ್ಸೂಚನೆಯಲ್ಲಿ ಉಲ್ಲೇಖಗೊಳ್ಳುವ ‘ಹಿಂದೂ ಮಹಾಸಾಗರ ದ"
+   ]
+  },
+  {
+   "id": "in-c10_soils",
+   "region": "india",
+   "book": "in",
+   "chapter": 10,
+   "title": "ಭಾರತದ ಪ್ರಮುಖ ಮಣ್ಣಿನ ವಲಯಗಳು (ಸರಳೀಕೃತ, ಸೂಚಕ)",
+   "caption": "ಭಾರತದ ಪ್ರಮುಖ ಮಣ್ಣಿನ ವಲಯಗಳು (ಸರಳೀಕೃತ, ಸೂಚಕ). ಕಪ್ಪು ಮಣ್ಣು ದಖ್ಖನ್ ಲಾವಾ ಪ್ರಸ್ಥಭೂಮಿಯ ಮೇಲೆ.",
+   "image": "/assets/maps/in/c10_soils.webp",
+   "thumb": "/assets/maps/in/thumb/c10_soils.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 10 · ನಕ್ಷೆ 10.2",
+   "practice": "/assets/maps/in/c10_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಜಂಬಿಟ್ಟಿಗೆ (laterite) ಮಣ್ಣುಗಳ ಕುರಿತು ಕೆಳಗಿನ ಯಾವ ಹೇಳಿಕೆ",
+    "ಭಾರತದ ಕಪ್ಪು ಹತ್ತಿ ಮಣ್ಣು (ರೇಗುರ್) ಯಾವುದರ ಶಿಥಿಲೀಕರಣದಿಂದ ರೂಪುಗೊ"
+   ]
+  },
+  {
+   "id": "in-c11_forests",
+   "region": "india",
+   "book": "in",
+   "chapter": 11,
+   "title": "ಪ್ರಮುಖ ಅರಣ್ಯ ವಿಧಗಳ ಹಂಚಿಕೆ (ಸರಳೀಕೃತ, ಸೂಚಕ)",
+   "caption": "ಪ್ರಮುಖ ಅರಣ್ಯ ವಿಧಗಳ ಹಂಚಿಕೆ (ಸರಳೀಕೃತ, ಸೂಚಕ). ಮಳೆ ನಕ್ಷೆ (ನಕ್ಷೆ 9.5) ಜೊತೆ ಹೋಲಿಸಿ ನೋಡಿ.",
+   "image": "/assets/maps/in/c11_forests.webp",
+   "thumb": "/assets/maps/in/thumb/c11_forests.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 11 · ನಕ್ಷೆ 11.2",
+   "practice": "/assets/maps/in/c11_practice.webp",
+   "pyq": [
+    "ಹಿಮಾಲಯದ ಮೂಲಕ ಪ್ರಯಾಣಿಸಿದರೆ ಕೆಳಗಿನ ಯಾವ ಸಸ್ಯಗಳು ಸ್ವಾಭಾವಿಕವಾಗಿ ಬ",
+    "ಮ್ಯಾಂಗ್ರೋವ್, ನಿತ್ಯಹರಿದ್ವರ್ಣ ಮತ್ತು ಎಲೆಯುದುರುವ ಕಾಡುಗಳ ಸಂಯೋಜನೆ ",
+    "ಭಾರತದಲ್ಲಿ ತೇಗ ಯಾವ ಬಗೆಯ ಕಾಡುಗಳಲ್ಲಿ ಪ್ರಧಾನ ಮರ ಪ್ರಭೇದವಾಗಿದೆ?",
+    "ಕೆಳಗಿನ ರಾಜ್ಯಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಅರುಣಾಚಲ ಪ್ರದೇಶ\n2. ಹಿಮಾಚಲ ಪ್ರ",
+    "ಕೆಳಗಿನ ಮರಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಹಲಸು (Artocarpus heterophyllus)"
+   ]
+  },
+  {
+   "id": "in-c11_cover",
+   "region": "india",
+   "book": "in",
+   "chapter": 11,
+   "title": "ರಾಜ್ಯವಾರು ಅರಣ್ಯ ವ್ಯಾಪ್ತಿ",
+   "caption": "ರಾಜ್ಯವಾರು ಅರಣ್ಯ ವ್ಯಾಪ್ತಿ – ಭೌಗೋಳಿಕ ವಿಸ್ತೀರ್ಣದ ಶೇಕಡಾ (ಸೂಚಕ ವರ್ಗಗಳು). ಜಮ್ಮು–ಕಾಶ್ಮೀರ ಮತ್ತು ಲಡಾಖ್ ಒಟ್ಟಾಗಿ ತೋರಿಸಲಾಗಿದೆ.",
+   "image": "/assets/maps/in/c11_cover.webp",
+   "thumb": "/assets/maps/in/thumb/c11_cover.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 11 · ನಕ್ಷೆ 11.3",
+   "practice": "/assets/maps/in/c11_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಒಂದು ಪ್ರದೇಶದಲ್ಲಿ ಸ್ಥಳೀಯರು ಜೀವಂತ ಮರಗಳ ಬೇರುಗಳನ್ನು ತೊರೆಗಳ",
+    "ಕೆಳಗಿನ ರಾಜ್ಯಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಅರುಣಾಚಲ ಪ್ರದೇಶ\n2. ಹಿಮಾಚಲ ಪ್ರ",
+    "ಕೆಳಗಿನ ರಾಜ್ಯಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಛತ್ತೀಸ್‌ಗಢ\n2. ಮಧ್ಯಪ್ರದೇಶ\n3. ",
+    "ಕೆಳಗಿನವುಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಗೋಡಂಬಿ\n2. ಪಪ್ಪಾಯಿ\n3. ರಕ್ತಚಂದನ (R"
+   ]
+  },
+  {
+   "id": "in-c12_hotspots",
+   "region": "india",
+   "book": "in",
+   "chapter": 12,
+   "title": "ಭಾರತದಲ್ಲಿರುವ ನಾಲ್ಕು ಜೀವವೈವಿಧ್ಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು (ವಿಶ್ವದ 36 ರಲ್ಲಿ)",
+   "caption": "ಭಾರತದಲ್ಲಿರುವ ನಾಲ್ಕು ಜೀವವೈವಿಧ್ಯ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳು (ವಿಶ್ವದ 36 ರಲ್ಲಿ).",
+   "image": "/assets/maps/in/c12_hotspots.webp",
+   "thumb": "/assets/maps/in/thumb/c12_hotspots.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 12 · ನಕ್ಷೆ 12.2",
+   "practice": "/assets/maps/in/c12_practice.webp"
+  },
+  {
+   "id": "in-c12_tigers",
+   "region": "india",
+   "book": "in",
+   "chapter": 12,
+   "title": "ಭಾರತದ 58 ಹುಲಿ ಮೀಸಲುಗಳು (ಮಾರ್ಚ್ 2025)",
+   "caption": "ಭಾರತದ 58 ಹುಲಿ ಮೀಸಲುಗಳು (ಮಾರ್ಚ್ 2025 ರವರೆಗೆ; ಸ್ಥಾನ ಸೂಚಕ). ಕೆಂಪು – ಕರ್ನಾಟಕ.",
+   "image": "/assets/maps/in/c12_tigers.webp",
+   "thumb": "/assets/maps/in/thumb/c12_tigers.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 12 · ನಕ್ಷೆ 12.3",
+   "practice": "/assets/maps/in/c12_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಸಂರಕ್ಷಿತ ಪ್ರದೇಶ – ಪ್ರದೇಶ):\n1. ನೋ",
+    "ಪಾಖುಯಿ ವನ್ಯಜೀವಿ ಅಭಯಾರಣ್ಯ ಯಾವ ರಾಜ್ಯದಲ್ಲಿದೆ?",
+    "ಕೆಳಗಿನ ಹುಲಿ ಮೀಸಲುಗಳಲ್ಲಿ ‘ನಿರ್ಣಾಯಕ ಹುಲಿ ಆವಾಸ’ (Critical Tiger"
+   ]
+  },
+  {
+   "id": "in-c12_parks",
+   "region": "india",
+   "book": "in",
+   "chapter": 12,
+   "title": "ಪ್ರಮುಖ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ / ಧಾಮಗಳು ಮತ್ತು ಪ್ರಾಣಿಗಳು",
+   "caption": "ಪ್ರಮುಖ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ / ಧಾಮಗಳು ಮತ್ತು ಅವುಗಳಿಗೆ ಹೆಸರು ತಂದ ಪ್ರಾಣಿ (ಕಂದು ಅಕ್ಷರ).",
+   "image": "/assets/maps/in/c12_parks.webp",
+   "thumb": "/assets/maps/in/thumb/c12_parks.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 12 · ನಕ್ಷೆ 12.4",
+   "practice": "/assets/maps/in/c12_practice.webp",
+   "pyq": [
+    "ಮರಳು ಮತ್ತು ಉಪ್ಪು ಭೂಮಿಯ ಪ್ರದೇಶವೊಂದು ಭಾರತದ ಒಂದು ಪ್ರಾಣಿ ಪ್ರಭೇದದ",
+    "ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನಗಳು ಮತ್ತು ಅವುಗಳ ಮೂಲಕ ಹರಿಯುವ ನದಿಗಳ ಕೆಳಗಿನ ಜೋಡ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ದಂಪಾ ಹುಲಿ ಮೀಸಲು – ಮಿಜೋರಾಂ\n2. ",
+    "ಸಮೃದ್ಧ ಜೀವವೈವಿಧ್ಯವನ್ನು ಪೋಷಿಸುವ, ತೇಲುವ ಸಸ್ಯವರ್ಗವಿರುವ ಜೌಗು ಪ್ರ",
+    "ಉಷ್ಣವಲಯದಿಂದ ಉಪೋಷ್ಣವಲಯ, ಸಮಶೀತೋಷ್ಣ ಮತ್ತು ಆರ್ಕ್ಟಿಕ್‌ವರೆಗೆ ಬದಲಾಗ",
+    "ಸಂಪೂರ್ಣವಾಗಿ ಸಮಶೀತೋಷ್ಣ ಆಲ್ಪೈನ್ ವಲಯದಲ್ಲಿರುವ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ ಯ",
+    "ಗಟ್ಟಿ ನೆಲದಲ್ಲಿ ಚೆನ್ನಾಗಿ ಬದುಕುವ ಮತ್ತು ಕೇವಲ ಹುಲ್ಲು ತಿನ್ನುವ ಭಾರ",
+    "ಭಾರತದ ಮರುಭೂಮಿ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ (Desert National Park) ಕುರಿತು",
+    "ಕಸ್ತೂರಿ ಮೃಗವನ್ನು (musk deer) ಅದರ ಸ್ವಾಭಾವಿಕ ಆವಾಸದಲ್ಲಿ ಕಾಣುವ ಹ"
+   ]
+  },
+  {
+   "id": "in-c12_biosphere",
+   "region": "india",
+   "book": "in",
+   "chapter": 12,
+   "title": "ಭಾರತದ 18 ಜೀವಗೋಳ ಮೀಸಲುಗಳು (ಘೋಷಣೆಯ ವರ್ಷ)",
+   "caption": "ಭಾರತದ 18 ಜೀವಗೋಳ ಮೀಸಲುಗಳು (ಘೋಷಣೆಯ ವರ್ಷ). ತುಂಬಿದ ವೃತ್ತ – UNESCO ಜಾಲದಲ್ಲಿ.",
+   "image": "/assets/maps/in/c12_biosphere.webp",
+   "thumb": "/assets/maps/in/thumb/c12_biosphere.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 12 · ನಕ್ಷೆ 12.5",
+   "practice": "/assets/maps/in/c12_practice.webp",
+   "pyq": [
+    "ಉಷ್ಣವಲಯದಿಂದ ಉಪೋಷ್ಣವಲಯ, ಸಮಶೀತೋಷ್ಣ ಮತ್ತು ಆರ್ಕ್ಟಿಕ್‌ವರೆಗೆ ಬದಲಾಗ"
+   ]
+  },
+  {
+   "id": "in-c12_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 12,
+   "title": "ಕರ್ನಾಟಕದ ಸಂರಕ್ಷಿತ ಪ್ರದೇಶಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ಹುಲಿ ಮೀಸಲು, ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ, ಆಯ್ದ ಧಾಮ ಮತ್ತು ಪಕ್ಷಿಧಾಮಗಳು.",
+   "image": "/assets/maps/in/c12_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c12_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 12 · ನಕ್ಷೆ 12.6",
+   "practice": "/assets/maps/in/c12_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಸಂರಕ್ಷಿತ ಪ್ರದೇಶ – ಪ್ರದೇಶ):\n1. ನೋ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ದಂಪಾ ಹುಲಿ ಮೀಸಲು – ಮಿಜೋರಾಂ\n2. ",
+    "ಕಸ್ತೂರಿ ಮೃಗವನ್ನು (musk deer) ಅದರ ಸ್ವಾಭಾವಿಕ ಆವಾಸದಲ್ಲಿ ಕಾಣುವ ಹ"
+   ]
+  },
+  {
+   "id": "in-c13_irrig",
+   "region": "india",
+   "book": "in",
+   "chapter": 13,
+   "title": "ಪ್ರಮುಖ ಕಾಲುವೆಗಳು ಮತ್ತು ನೀರಾವರಿ ಪ್ರದೇಶಗಳು",
+   "caption": "ಪ್ರಮುಖ ಕಾಲುವೆಗಳು (ಕೆಂಪು ಚುಕ್ಕೆ – ಉಗಮ) ಮತ್ತು ಕೊಳವೆಬಾವಿ / ಕೆರೆ ನೀರಾವರಿ ಪ್ರಧಾನ ಪ್ರದೇಶಗಳು (ಸ್ಥೂಲ).",
+   "image": "/assets/maps/in/c13_irrig.webp",
+   "thumb": "/assets/maps/in/thumb/c13_irrig.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 13 · ನಕ್ಷೆ 13.2",
+   "practice": "/assets/maps/in/c13_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಕೆಳಗಿನ ಬೆಳೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ನೆಲಗಡಲೆ\n2. ಎಳ್ಳು\n3. ಸಜ್",
+    "ಕಳೆದ ಐದು ವರ್ಷಗಳಲ್ಲಿ ಭಾರತದ ಖಾರಿಫ್ ಬೆಳೆ ಕೃಷಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆ",
+    "ಈ ಬೆಳೆ ಉಪೋಷ್ಣವಲಯದ ಸ್ವಭಾವದ್ದು. ತೀವ್ರ ಹಿಮ (hard frost) ಇದಕ್ಕೆ ",
+    "ಭಾರತದಲ್ಲಿ ಕಬ್ಬು ಕೃಷಿಯ ಇಂದಿನ ಪ್ರವೃತ್ತಿಗಳಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗ",
+    "ಭಾರತದ ಬೇಳೆಕಾಳು ಉತ್ಪಾದನೆಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪ"
+   ]
+  },
+  {
+   "id": "in-c13_crops",
+   "region": "india",
+   "book": "in",
+   "chapter": 13,
+   "title": "ಪ್ರಮುಖ ಬೆಳೆಗಳ ಪ್ರಸಿದ್ಧ ಪ್ರದೇಶಗಳು (ಸ್ಥಾನ ಸೂಚಕ)",
+   "caption": "ಪ್ರಮುಖ ಬೆಳೆಗಳ ಪ್ರಸಿದ್ಧ ಪ್ರದೇಶಗಳು (ಸ್ಥಾನ ಸೂಚಕ).",
+   "image": "/assets/maps/in/c13_crops.webp",
+   "thumb": "/assets/maps/in/thumb/c13_crops.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 13 · ನಕ್ಷೆ 13.3",
+   "practice": "/assets/maps/in/c13_practice.webp",
+   "pyq": [
+    "ಕೆಳ ಗಂಗಾ ಮೈದಾನ ವರ್ಷವಿಡೀ ಹೆಚ್ಚು ತಾಪಮಾನವಿರುವ ಆರ್ದ್ರ ವಾಯುಗುಣ ಹೊ",
+    "ಭಾರತದ ಒಂದು ರಾಜ್ಯವು ಈ ಕೆಳಗಿನ ಲಕ್ಷಣಗಳನ್ನು ಹೊಂದಿದೆ:\n1. ಅದರ ಉತ್ತ",
+    "ಕನಿಷ್ಠ ಉತ್ಪಾದನಾ ವೆಚ್ಚದಲ್ಲಿ ವೈವಿಧ್ಯಮಯ ಆರ್ಕಿಡ್‌ಗಳ ಕೃಷಿಗೆ ಅತ್ಯಂ",
+    "ಭಾರತದ ಕೆಳಗಿನ ಬೆಳೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ನೆಲಗಡಲೆ\n2. ಎಳ್ಳು\n3. ಸಜ್",
+    "ಕೆಳಗಿನ ಬೆಳೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಹತ್ತಿ\n2. ನೆಲಗಡಲೆ\n3. ಭತ್ತ\n4. ಗ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಪ್ರದೇಶ – ಯಾವುದರ ಉತ್ಪಾದನೆಗೆ ಪ್ರಸಿ",
+    "ಈ ಬೆಳೆ ಉಪೋಷ್ಣವಲಯದ ಸ್ವಭಾವದ್ದು. ತೀವ್ರ ಹಿಮ (hard frost) ಇದಕ್ಕೆ ",
+    "ಕೆಳಗಿನ ರಾಜ್ಯಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಆಂಧ್ರಪ್ರದೇಶ\n2. ಕೇರಳ\n3. ಹಿಮಾಚ"
+   ]
+  },
+  {
+   "id": "in-c13_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 13,
+   "title": "ಕರ್ನಾಟಕದ ಜಿಲ್ಲೆಗಳು – ಪ್ರಸಿದ್ಧ ಬೆಳೆಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ಜಿಲ್ಲೆ – ಪ್ರಸಿದ್ಧ ಬೆಳೆ (ಸ್ಥಾನ ಸೂಚಕ).",
+   "image": "/assets/maps/in/c13_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c13_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 13 · ನಕ್ಷೆ 13.4",
+   "practice": "/assets/maps/in/c13_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಕೆಳಗಿನ ಬೆಳೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಅಲಸಂದೆ (Cowpea)\n2. ಹೆಸರ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ಪ್ರದೇಶ – ಯಾವುದರ ಉತ್ಪಾದನೆಗೆ ಪ್ರಸಿ",
+    "ಕಳೆದ ಐದು ವರ್ಷಗಳಲ್ಲಿ ಭಾರತದ ಖಾರಿಫ್ ಬೆಳೆ ಕೃಷಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆ"
+   ]
+  },
+  {
+   "id": "in-c14_belts",
+   "region": "india",
+   "book": "in",
+   "chapter": 14,
+   "title": "ಭಾರತದ ಪ್ರಮುಖ ಖನಿಜ ಪಟ್ಟಿಗಳು (ಸ್ಥೂಲ)",
+   "caption": "ಭಾರತದ ಪ್ರಮುಖ ಖನಿಜ ಪಟ್ಟಿಗಳು (ಸ್ಥೂಲ).",
+   "image": "/assets/maps/in/c14_belts.webp",
+   "thumb": "/assets/maps/in/thumb/c14_belts.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 14 · ನಕ್ಷೆ 14.2",
+   "practice": "/assets/maps/in/c14_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಖನಿಜಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಬೆಂಟೊನೈಟ್\n2. ಕ್ರೋಮೈಟ್\n3. ಕಯನೈ"
+   ]
+  },
+  {
+   "id": "in-c14_metal",
+   "region": "india",
+   "book": "in",
+   "chapter": 14,
+   "title": "ಲೋಹ ಖನಿಜಗಳ ಗಣಿಗಳು",
+   "caption": "ಕಬ್ಬಿಣ, ಮ್ಯಾಂಗನೀಸ್, ಬಾಕ್ಸೈಟ್, ತಾಮ್ರ, ಕ್ರೋಮೈಟ್ ಮತ್ತು ಸೀಸ–ಸತು ಗಣಿಗಳು (ಸ್ಥಾನ ಸೂಚಕ).",
+   "image": "/assets/maps/in/c14_metal.webp",
+   "thumb": "/assets/maps/in/thumb/c14_metal.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 14 · ನಕ್ಷೆ 14.3",
+   "practice": "/assets/maps/in/c14_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ನೈಸರ್ಗಿಕ ಅನಿಲ ಗೊಂಡ್ವಾನಾ ಸ್ತ",
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಭಾರತದಲ್ಲಿ ಕಲ್ಲಿದ್ದಲೇತರ ಗಣಿಗ",
+    "ಭಾರತಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಮೊನಾಜ",
+    "ಭಾರತದ ಕೆಲವು ಕರಾವಳಿ ಪ್ರದೇಶಗಳಲ್ಲಿ ಹೇರಳವಾಗಿ ದೊರೆಯುವ ಇಲ್ಮೆನೈಟ್ ಮ"
+   ]
+  },
+  {
+   "id": "in-c14_other",
+   "region": "india",
+   "book": "in",
+   "chapter": 14,
+   "title": "ಚಿನ್ನ, ಯುರೇನಿಯಂ ಮತ್ತು ಇತರ ಖನಿಜಗಳು",
+   "caption": "ಚಿನ್ನ, ಯುರೇನಿಯಂ, ಮೋನಜೈಟ್, ಅಭ್ರಕ, ವಜ್ರ, ಜಿಪ್ಸಂ, ಅಮೃತಶಿಲೆ, ಸುಣ್ಣದಕಲ್ಲು ಮತ್ತು ಲಿಥಿಯಂ (ಸ್ಥಾನ ಸೂಚಕ).",
+   "image": "/assets/maps/in/c14_other.webp",
+   "thumb": "/assets/maps/in/thumb/c14_other.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 14 · ನಕ್ಷೆ 14.4",
+   "practice": "/assets/maps/in/c14_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ನೈಸರ್ಗಿಕ ಅನಿಲ ಗೊಂಡ್ವಾನಾ ಸ್ತ",
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಭಾರತದಲ್ಲಿ ಕಲ್ಲಿದ್ದಲೇತರ ಗಣಿಗ",
+    "ಭಾರತಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಮೊನಾಜ"
+   ]
+  },
+  {
+   "id": "in-c14_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 14,
+   "title": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಗಣಿ ಪ್ರದೇಶಗಳು (ಸ್ಥಾನ ಸೂಚಕ)",
+   "caption": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಗಣಿ ಪ್ರದೇಶಗಳು (ಸ್ಥಾನ ಸೂಚಕ).",
+   "image": "/assets/maps/in/c14_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c14_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 14 · ನಕ್ಷೆ 14.5",
+   "practice": "/assets/maps/in/c14_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಖನಿಜಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಬೆಂಟೊನೈಟ್\n2. ಕ್ರೋಮೈಟ್\n3. ಕಯನೈ"
+   ]
+  },
+  {
+   "id": "in-c15_coal",
+   "region": "india",
+   "book": "in",
+   "chapter": 15,
+   "title": "ಕಲ್ಲಿದ್ದಲು ಮತ್ತು ಲಿಗ್ನೈಟ್ ಕ್ಷೇತ್ರಗಳು",
+   "caption": "ಗೊಂಡ್ವಾನಾ ಕಲ್ಲಿದ್ದಲು ಪಟ್ಟಿ (ಛಾಯೆ), ಪ್ರಮುಖ ಕ್ಷೇತ್ರಗಳು, ತೃತೀಯ ಯುಗದ ಕಲ್ಲಿದ್ದಲು ಮತ್ತು ಲಿಗ್ನೈಟ್.",
+   "image": "/assets/maps/in/c15_coal.webp",
+   "thumb": "/assets/maps/in/thumb/c15_coal.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 15 · ನಕ್ಷೆ 15.2",
+   "practice": "/assets/maps/in/c15_practice.webp",
+   "pyq": [
+    "‘ಕಲ್ಲಿದ್ದಲು ಸ್ತರ ಮೀಥೇನ್’ (CBM) ಮತ್ತು ‘ಶೇಲ್ ಅನಿಲ’ ಎಂಬ ಎರಡು ಅಸ"
+   ]
+  },
+  {
+   "id": "in-c15_oil",
+   "region": "india",
+   "book": "in",
+   "chapter": 15,
+   "title": "ತೈಲ–ಅನಿಲ ಕ್ಷೇತ್ರಗಳು ಮತ್ತು ಸಂಸ್ಕರಣಾಗಾರಗಳು",
+   "caption": "ಪ್ರಮುಖ ತೈಲ–ಅನಿಲ ಕ್ಷೇತ್ರಗಳು, ಸಂಸ್ಕರಣಾಗಾರಗಳು, ತುರ್ತು ತೈಲ ಸಂಗ್ರಹಗಳು (SPR) ಮತ್ತು ಕೊಳವೆಮಾರ್ಗಗಳು.",
+   "image": "/assets/maps/in/c15_oil.webp",
+   "thumb": "/assets/maps/in/thumb/c15_oil.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 15 · ನಕ್ಷೆ 15.3",
+   "practice": "/assets/maps/in/c15_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಕೆಳಗಿನ ಯಾವ ಪ್ರದೇಶಗಳಲ್ಲಿ ಶೇಲ್ ಅನಿಲ ಸಂಪನ್ಮೂಲಗಳು ಕಂಡುಬಂದಿ"
+   ]
+  },
+  {
+   "id": "in-c15_power",
+   "region": "india",
+   "book": "in",
+   "chapter": 15,
+   "title": "ಪ್ರಮುಖ ಉಷ್ಣ, ಜಲ ಮತ್ತು ಪರಮಾಣು ವಿದ್ಯುತ್ ಸ್ಥಾವರಗಳು",
+   "caption": "ಪ್ರಮುಖ ಉಷ್ಣ, ಜಲ ಮತ್ತು ಪರಮಾಣು ವಿದ್ಯುತ್ ಸ್ಥಾವರಗಳು.",
+   "image": "/assets/maps/in/c15_power.webp",
+   "thumb": "/assets/maps/in/thumb/c15_power.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 15 · ನಕ್ಷೆ 15.4",
+   "practice": "/assets/maps/in/c15_practice.webp",
+   "pyq": [
+    "‘ಕಲ್ಲಿದ್ದಲು ಸ್ತರ ಮೀಥೇನ್’ (CBM) ಮತ್ತು ‘ಶೇಲ್ ಅನಿಲ’ ಎಂಬ ಎರಡು ಅಸ",
+    "ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:\nಹೇಳಿಕೆ-I: ಯುರೇನಿಯಂ ನಿಕ್ಷೇಪಗಳಿದ",
+    "ಭಾರತದ ಕಲ್ಲಿದ್ದಲು ಆಧಾರಿತ ಉಷ್ಣ ವಿದ್ಯುತ್ ಸ್ಥಾವರಗಳ ಕುರಿತು ಕೆಳಗಿನ"
+   ]
+  },
+  {
+   "id": "in-c15_renew",
+   "region": "india",
+   "book": "in",
+   "chapter": 15,
+   "title": "ಸೌರ, ಪವನ, ಉಬ್ಬರವಿಳಿತ ಮತ್ತು ಭೂಶಾಖ ತಾಣಗಳು",
+   "caption": "ಪ್ರಮುಖ ಸೌರ ಉದ್ಯಾನ, ಪವನ ಕ್ಷೇತ್ರ, ಉಬ್ಬರವಿಳಿತ ಮತ್ತು ಭೂಶಾಖ ತಾಣಗಳು.",
+   "image": "/assets/maps/in/c15_renew.webp",
+   "thumb": "/assets/maps/in/thumb/c15_renew.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 15 · ನಕ್ಷೆ 15.5",
+   "practice": "/assets/maps/in/c15_practice.webp"
+  },
+  {
+   "id": "in-c15_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 15,
+   "title": "ಕರ್ನಾಟಕದ ವಿದ್ಯುತ್ ಸ್ಥಾವರಗಳು ಮತ್ತು ತೈಲ ಸಂಗ್ರಹ ತಾಣಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ವಿದ್ಯುತ್ ಸ್ಥಾವರಗಳು ಮತ್ತು ತೈಲ ಸಂಗ್ರಹ ತಾಣಗಳು.",
+   "image": "/assets/maps/in/c15_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c15_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 15 · ನಕ್ಷೆ 15.6",
+   "practice": "/assets/maps/in/c15_practice.webp"
+  },
+  {
+   "id": "in-c16_steel",
+   "region": "india",
+   "book": "in",
+   "chapter": 16,
+   "title": "ಉಕ್ಕು, ಅಲ್ಯೂಮಿನಿಯಂ ಮತ್ತು ತಾಮ್ರ ಘಟಕಗಳು",
+   "caption": "ಸಮಗ್ರ ಉಕ್ಕು ಕಾರ್ಖಾನೆಗಳು (ಸಹಯೋಗ, ವರ್ಷ), ಅಲ್ಯೂಮಿನಿಯಂ ಮತ್ತು ತಾಮ್ರ ಘಟಕಗಳು.",
+   "image": "/assets/maps/in/c16_steel.webp",
+   "thumb": "/assets/maps/in/thumb/c16_steel.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 16 · ನಕ್ಷೆ 16.2",
+   "practice": "/assets/maps/in/c16_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಉಕ್ಕು ಉತ್ಪಾದನಾ ಉದ್ಯಮಕ್ಕೆ ಯಾವುದರ ಆಮದು ಅಗತ್ಯ?"
+   ]
+  },
+  {
+   "id": "in-c16_textile",
+   "region": "india",
+   "book": "in",
+   "chapter": 16,
+   "title": "ಹತ್ತಿ, ಸೆಣಬು, ರೇಷ್ಮೆ, ಉಣ್ಣೆ ಮತ್ತು ಕಾಗದ ಕೈಗಾರಿಕಾ ಕೇಂದ್ರಗಳು",
+   "caption": "ಹತ್ತಿ, ಸೆಣಬು, ರೇಷ್ಮೆ, ಉಣ್ಣೆ ಮತ್ತು ಕಾಗದ ಕೈಗಾರಿಕಾ ಕೇಂದ್ರಗಳು; ನಕ್ಷತ್ರ – PM MITRA ಜವಳಿ ಪಾರ್ಕ್‌ಗಳು.",
+   "image": "/assets/maps/in/c16_textile.webp",
+   "thumb": "/assets/maps/in/thumb/c16_textile.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 16 · ನಕ್ಷೆ 16.3",
+   "practice": "/assets/maps/in/c16_practice.webp"
+  },
+  {
+   "id": "in-c16_regions",
+   "region": "india",
+   "book": "in",
+   "chapter": 16,
+   "title": "ಪ್ರಮುಖ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶಗಳು ಮತ್ತು ಕಾರಿಡಾರ್‌ಗಳು",
+   "caption": "ಭಾರತದ 8 ಪ್ರಮುಖ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶಗಳು (ವೃತ್ತ) ಮತ್ತು ಕೈಗಾರಿಕಾ ಕಾರಿಡಾರ್‌ಗಳು (ಚುಕ್ಕೆ ಗೆರೆ).",
+   "image": "/assets/maps/in/c16_regions.webp",
+   "thumb": "/assets/maps/in/thumb/c16_regions.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 16 · ನಕ್ಷೆ 16.4",
+   "practice": "/assets/maps/in/c16_practice.webp"
+  },
+  {
+   "id": "in-c16_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 16,
+   "title": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಕೈಗಾರಿಕೆಗಳು ಮತ್ತು GI ಕರಕುಶಲ ತಾಣಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಕೈಗಾರಿಕೆಗಳು ಮತ್ತು GI ಕರಕುಶಲ ತಾಣಗಳು.",
+   "image": "/assets/maps/in/c16_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c16_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 16 · ನಕ್ಷೆ 16.5",
+   "practice": "/assets/maps/in/c16_practice.webp"
+  },
+  {
+   "id": "in-c17_roads",
+   "region": "india",
+   "book": "in",
+   "chapter": 17,
+   "title": "ಸುವರ್ಣ ಚತುಷ್ಪಥ, ಕಾರಿಡಾರ್ ಮತ್ತು ಎಕ್ಸ್‌ಪ್ರೆಸ್‌ವೇಗಳು",
+   "caption": "ಸುವರ್ಣ ಚತುಷ್ಪಥ, ಉತ್ತರ–ದಕ್ಷಿಣ ಮತ್ತು ಪೂರ್ವ–ಪಶ್ಚಿಮ ಕಾರಿಡಾರ್, ಪ್ರಮುಖ ಎಕ್ಸ್‌ಪ್ರೆಸ್‌ವೇಗಳು, ಸುರಂಗ–ಸೇತುವೆಗಳು.",
+   "image": "/assets/maps/in/c17_roads.webp",
+   "thumb": "/assets/maps/in/thumb/c17_roads.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 17 · ನಕ್ಷೆ 17.2",
+   "practice": "/assets/maps/in/c17_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ಸಂಪರ್ಕ ಯೋಜನೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿ"
+   ]
+  },
+  {
+   "id": "in-c17_rail",
+   "region": "india",
+   "book": "in",
+   "chapter": 17,
+   "title": "ರೈಲ್ವೆ ವಲಯಗಳು, ಸರಕು ಕಾರಿಡಾರ್ ಮತ್ತು ಕೊಂಕಣ ರೈಲ್ವೆ",
+   "caption": "ರೈಲ್ವೆ ವಲಯ ಕೇಂದ್ರ ಕಚೇರಿಗಳು, ಸರಕು ಕಾರಿಡಾರ್‌ಗಳು, ಕೊಂಕಣ ರೈಲ್ವೆ, ಬುಲೆಟ್ ರೈಲು ಮಾರ್ಗ, ಪ್ರಮುಖ ಸೇತುವೆಗಳು ಮತ್ತು ಪರ್ವತ ರೈಲುಗಳು.",
+   "image": "/assets/maps/in/c17_rail.webp",
+   "thumb": "/assets/maps/in/thumb/c17_rail.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 17 · ನಕ್ಷೆ 17.3",
+   "practice": "/assets/maps/in/c17_practice.webp",
+   "pyq": [
+    "ಭಾರತ ಮತ್ತು ಪೂರ್ವ ಏಷ್ಯಾ ನಡುವಿನ ಜಲಸಾರಿಗೆ ಸಮಯ ಮತ್ತು ದೂರವನ್ನು ಕೆ",
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿ – ಸಂಪರ್ಕಿಸುವ ",
+    "ಭಾರತದ ಸಂಪರ್ಕ ಯೋಜನೆಗಳಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿ"
+   ]
+  },
+  {
+   "id": "in-c17_ports",
+   "region": "india",
+   "book": "in",
+   "chapter": 17,
+   "title": "ಪ್ರಮುಖ ಬಂದರುಗಳು ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಜಲಮಾರ್ಗಗಳು",
+   "caption": "12 ಪ್ರಮುಖ ಬಂದರುಗಳು, ಹೊಸ ಬಂದರುಗಳು ಮತ್ತು ಪ್ರಮುಖ ರಾಷ್ಟ್ರೀಯ ಜಲಮಾರ್ಗಗಳು.",
+   "image": "/assets/maps/in/c17_ports.webp",
+   "thumb": "/assets/maps/in/thumb/c17_ports.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 17 · ನಕ್ಷೆ 17.4",
+   "practice": "/assets/maps/in/c17_practice.webp",
+   "pyq": [
+    "ಉದ್ದದ ಜಲಸಾರಿಗೆ ಕಾಲುವೆಯ ಮೂಲಕ ಸಮುದ್ರಕ್ಕೆ ಸಂಪರ್ಕ ಹೊಂದುವ ಕೃತಕ ಒಳ"
+   ]
+  },
+  {
+   "id": "in-c17_air",
+   "region": "india",
+   "book": "in",
+   "chapter": 17,
+   "title": "ಪ್ರಮುಖ ಮತ್ತು ಹೊಸ ವಿಮಾನ ನಿಲ್ದಾಣಗಳು (ಆಯ್ದವು)",
+   "caption": "ಪ್ರಮುಖ ಮತ್ತು ಹೊಸ ವಿಮಾನ ನಿಲ್ದಾಣಗಳು (ಆಯ್ದವು).",
+   "image": "/assets/maps/in/c17_air.webp",
+   "thumb": "/assets/maps/in/thumb/c17_air.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 17 · ನಕ್ಷೆ 17.5",
+   "practice": "/assets/maps/in/c17_practice.webp",
+   "pyq": [
+    "ಕೆಳಗಿನ ಜೋಡಿಗಳನ್ನು ಪರಿಗಣಿಸಿ (ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿ – ಸಂಪರ್ಕಿಸುವ ",
+    "ಕೆಳಗಿನ ವಿಮಾನ ನಿಲ್ದಾಣಗಳನ್ನು ಪರಿಗಣಿಸಿ:\n1. ಡೋನಿ ಪೋಲೋ ವಿಮಾನ ನಿಲ್"
+   ]
+  },
+  {
+   "id": "in-c17_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 17,
+   "title": "ಕರ್ನಾಟಕದ ವಿಮಾನ ನಿಲ್ದಾಣ, ಬಂದರು, ರೈಲ್ವೆ ಮತ್ತು ಘಟ್ಟ ಮಾರ್ಗಗಳು",
+   "caption": "ಕರ್ನಾಟಕದ ವಿಮಾನ ನಿಲ್ದಾಣ, ಬಂದರು, ರೈಲ್ವೆ ಮತ್ತು ಘಟ್ಟ ಮಾರ್ಗಗಳು.",
+   "image": "/assets/maps/in/c17_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c17_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 17 · ನಕ್ಷೆ 17.6",
+   "practice": "/assets/maps/in/c17_practice.webp",
+   "pyq": [
+    "ಉದ್ದದ ಜಲಸಾರಿಗೆ ಕಾಲುವೆಯ ಮೂಲಕ ಸಮುದ್ರಕ್ಕೆ ಸಂಪರ್ಕ ಹೊಂದುವ ಕೃತಕ ಒಳ"
+   ]
+  },
+  {
+   "id": "in-c18_tribes",
+   "region": "india",
+   "book": "in",
+   "chapter": 18,
+   "title": "ST ಜನಸಂಖ್ಯೆ ಪ್ರಮಾಣ ಮತ್ತು ಪ್ರಮುಖ ಬುಡಕಟ್ಟುಗಳು",
+   "caption": "ರಾಜ್ಯದ ಜನಸಂಖ್ಯೆಯಲ್ಲಿ ST ಪ್ರಮಾಣ (ಛಾಯೆ, 2011) ಮತ್ತು ಪ್ರಮುಖ ಬುಡಕಟ್ಟುಗಳ ವಾಸಸ್ಥಾನ (ಸ್ಥೂಲ).",
+   "image": "/assets/maps/in/c18_tribes.webp",
+   "thumb": "/assets/maps/in/thumb/c18_tribes.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 18 · ನಕ್ಷೆ 18.2",
+   "practice": "/assets/maps/in/c18_practice.webp"
+  },
+  {
+   "id": "in-c18_schedules",
+   "region": "india",
+   "book": "in",
+   "chapter": 18,
+   "title": "5ನೇ ಮತ್ತು 6ನೇ ಅನುಸೂಚಿ ಪ್ರದೇಶಗಳು",
+   "caption": "5ನೇ ಅನುಸೂಚಿ ಪರಿಶಿಷ್ಟ ಪ್ರದೇಶ ಇರುವ ರಾಜ್ಯಗಳು (ರಾಜ್ಯದ ಕೆಲವು ಭಾಗ ಮಾತ್ರ) ಮತ್ತು 6ನೇ ಅನುಸೂಚಿ ರಾಜ್ಯಗಳು.",
+   "image": "/assets/maps/in/c18_schedules.webp",
+   "thumb": "/assets/maps/in/thumb/c18_schedules.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 18 · ನಕ್ಷೆ 18.3",
+   "practice": "/assets/maps/in/c18_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ‘ಚಾಂಗ್ಪಾ’ ಸಮುದಾಯದ ಕುರಿತು ಕೆಳಗಿನ ಹೇಳಿಕೆಗಳನ್ನು ಪರಿಗಣಿಸಿ:"
+   ]
+  },
+  {
+   "id": "in-c18_pvtg",
+   "region": "india",
+   "book": "in",
+   "chapter": 18,
+   "title": "ಆಯ್ದ PVTG ಗಳ ವಾಸಸ್ಥಾನ (ಸ್ಥೂಲ)",
+   "caption": "ಆಯ್ದ PVTG ಗಳ ವಾಸಸ್ಥಾನ (ಸ್ಥೂಲ); ಒಡಿಶಾ – ಅತಿ ಹೆಚ್ಚು PVTG.",
+   "image": "/assets/maps/in/c18_pvtg.webp",
+   "thumb": "/assets/maps/in/thumb/c18_pvtg.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 18 · ನಕ್ಷೆ 18.4",
+   "practice": "/assets/maps/in/c18_practice.webp",
+   "pyq": [
+    "ಭಾರತದ ವಿಶೇಷವಾಗಿ ದುರ್ಬಲ ಬುಡಕಟ್ಟು ಗುಂಪುಗಳ (PVTGs) ಕುರಿತು ಕೆಳಗಿ"
+   ]
+  },
+  {
+   "id": "in-c18_karnataka",
+   "region": "india",
+   "book": "in",
+   "chapter": 18,
+   "title": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಬುಡಕಟ್ಟುಗಳ ವಾಸಸ್ಥಾನ (ಸ್ಥೂಲ)",
+   "caption": "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಬುಡಕಟ್ಟುಗಳ ವಾಸಸ್ಥಾನ (ಸ್ಥೂಲ).",
+   "image": "/assets/maps/in/c18_karnataka.webp",
+   "thumb": "/assets/maps/in/thumb/c18_karnataka.webp",
+   "source": "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ಭಾಗ 1”, ಅಧ್ಯಾಯ 18 · ನಕ್ಷೆ 18.5",
+   "practice": "/assets/maps/in/c18_practice.webp"
   }
- ]
+ ],
+ "in_chapters": {
+  "1": "ಭಾರತ: ಸ್ಥಾನ, ವಿಸ್ತಾರ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳು",
+  "2": "ಹಿಮಾಲಯ ಪರ್ವತ ವ್ಯವಸ್ಥೆ",
+  "3": "ಪರ್ಯಾಯ ದ್ವೀಪದ ಪರ್ವತ, ಬೆಟ್ಟ ಮತ್ತು ಪ್ರಸ್ಥಭೂಮಿಗಳು",
+  "4": "ಉತ್ತರದ ಮೈದಾನ, ಮರುಭೂಮಿ, ಕರಾವಳಿ ಮತ್ತು ದ್ವೀಪಗಳು",
+  "5": "ಭಾರತದ ಕಣಿವೆ ಮಾರ್ಗಗಳು",
+  "6": "ನದಿಗಳು ಮತ್ತು ಜಲಾನಯನ ವ್ಯವಸ್ಥೆ",
+  "7": "ಸರೋವರ, ತೇವಭೂಮಿ ಮತ್ತು ಜಲಪಾತಗಳು",
+  "8": "ಅಣೆಕಟ್ಟು ಮತ್ತು ಬಹುಉದ್ದೇಶ ಯೋಜನೆಗಳು",
+  "9": "ಭಾರತದ ವಾಯುಗುಣ",
+  "10": "ಭಾರತದ ಮಣ್ಣುಗಳು",
+  "11": "ಸ್ವಾಭಾವಿಕ ಸಸ್ಯವರ್ಗ ಮತ್ತು ಅರಣ್ಯಗಳು",
+  "12": "ವನ್ಯಜೀವಿ ಮತ್ತು ಸಂರಕ್ಷಿತ ಪ್ರದೇಶಗಳು",
+  "13": "ಜಲಸಂಪನ್ಮೂಲ, ನೀರಾವರಿ ಮತ್ತು ಕೃಷಿ",
+  "14": "ಖನಿಜ ಸಂಪನ್ಮೂಲಗಳು",
+  "15": "ಶಕ್ತಿ ಸಂಪನ್ಮೂಲಗಳು",
+  "16": "ಕೈಗಾರಿಕೆಗಳು",
+  "17": "ಸಾರಿಗೆ, ಸಂಪರ್ಕ ಮತ್ತು ವ್ಯಾಪಾರ",
+  "18": "ಭಾರತದ ಬುಡಕಟ್ಟುಗಳು ಮತ್ತು ಜನಾಂಗೀಯ ಗುಂಪುಗಳು"
+ }
 }

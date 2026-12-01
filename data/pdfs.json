@@ -4,9 +4,9 @@
       "title": "ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)",
       "title_en": "Indian Geography – Map-based Handbook, Part 1 (Full Book)",
       "category": "ಭೂಗೋಳ",
-      "description": "213 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 18 ಅಧ್ಯಾಯಗಳು – ಸ್ಥಾನ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳಿಂದ ಸಾರಿಗೆ, ವ್ಯಾಪಾರ ಮತ್ತು ಬುಡಕಟ್ಟುಗಳವರೆಗೆ. ನಕ್ಷೆಗಳು, ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಉಚಿತ ಟೆಸ್ಟ್.",
+      "description": "214 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 18 ಅಧ್ಯಾಯಗಳು – ಸ್ಥಾನ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳಿಂದ ಸಾರಿಗೆ, ವ್ಯಾಪಾರ ಮತ್ತು ಬುಡಕಟ್ಟುಗಳವರೆಗೆ. ನಕ್ಷೆಗಳು, ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಉಚಿತ ಟೆಸ್ಟ್.",
       "file": "/assets/pdf/daksha-indian-geography-part1.pdf",
-      "size": "55 MB",
+      "size": "62 MB",
       "date": "2026-11-30",
       "cover": "/assets/covers/in-book.webp",
       "slug": "indian-geography-book",
@@ -17,8 +17,8 @@
           "title": "ಭಾರತ: ಸ್ಥಾನ, ವಿಸ್ತಾರ ಮತ್ತು ಭೌತಿಕ ವಿಭಾಗಗಳು",
           "title_en": "India: Location, Extent and Physiographic Divisions",
           "file": "/assets/book-india/ch01.pdf",
-          "pages": 16,
-          "size": "10.5 MB",
+          "pages": 17,
+          "size": "11.0 MB",
           "cover": "/assets/covers/in-ch01.webp"
         },
         {
@@ -26,8 +26,8 @@
           "title": "ಹಿಮಾಲಯ ಪರ್ವತ ವ್ಯವಸ್ಥೆ",
           "title_en": "The Himalayan Mountain System",
           "file": "/assets/book-india/ch02.pdf",
-          "pages": 13,
-          "size": "6.4 MB",
+          "pages": 12,
+          "size": "6.7 MB",
           "cover": "/assets/covers/in-ch02.webp"
         },
         {
@@ -36,7 +36,7 @@
           "title_en": "Peninsular Mountains, Hills and Plateaus",
           "file": "/assets/book-india/ch03.pdf",
           "pages": 13,
-          "size": "6.7 MB",
+          "size": "7.2 MB",
           "cover": "/assets/covers/in-ch03.webp"
         },
         {
@@ -45,7 +45,7 @@
           "title_en": "Northern Plains, Desert, Coasts and Islands",
           "file": "/assets/book-india/ch04.pdf",
           "pages": 12,
-          "size": "8.1 MB",
+          "size": "8.4 MB",
           "cover": "/assets/covers/in-ch04.webp"
         },
         {
@@ -54,7 +54,7 @@
           "title_en": "Mountain Passes of India",
           "file": "/assets/book-india/ch05.pdf",
           "pages": 9,
-          "size": "4.9 MB",
+          "size": "5.4 MB",
           "cover": "/assets/covers/in-ch05.webp"
         },
         {
@@ -63,7 +63,7 @@
           "title_en": "Rivers and Drainage Systems",
           "file": "/assets/book-india/ch06.pdf",
           "pages": 14,
-          "size": "6.5 MB",
+          "size": "7.0 MB",
           "cover": "/assets/covers/in-ch06.webp"
         },
         {
@@ -72,7 +72,7 @@
           "title_en": "Lakes, Wetlands and Waterfalls",
           "file": "/assets/book-india/ch07.pdf",
           "pages": 9,
-          "size": "4.6 MB",
+          "size": "4.9 MB",
           "cover": "/assets/covers/in-ch07.webp"
         },
         {
@@ -81,7 +81,7 @@
           "title_en": "Dams and Multipurpose Projects",
           "file": "/assets/book-india/ch08.pdf",
           "pages": 9,
-          "size": "4.8 MB",
+          "size": "5.2 MB",
           "cover": "/assets/covers/in-ch08.webp"
         },
         {
@@ -90,7 +90,7 @@
           "title_en": "Climate of India",
           "file": "/assets/book-india/ch09.pdf",
           "pages": 8,
-          "size": "6.2 MB",
+          "size": "6.3 MB",
           "cover": "/assets/covers/in-ch09.webp"
         },
         {
@@ -99,7 +99,7 @@
           "title_en": "Soils of India",
           "file": "/assets/book-india/ch10.pdf",
           "pages": 8,
-          "size": "3.5 MB",
+          "size": "3.9 MB",
           "cover": "/assets/covers/in-ch10.webp"
         },
         {
@@ -108,7 +108,7 @@
           "title_en": "Natural Vegetation and Forests",
           "file": "/assets/book-india/ch11.pdf",
           "pages": 10,
-          "size": "4.7 MB",
+          "size": "5.1 MB",
           "cover": "/assets/covers/in-ch11.webp"
         },
         {
@@ -117,7 +117,7 @@
           "title_en": "Wildlife and Protected Areas",
           "file": "/assets/book-india/ch12.pdf",
           "pages": 11,
-          "size": "6.9 MB",
+          "size": "7.3 MB",
           "cover": "/assets/covers/in-ch12.webp"
         },
         {
@@ -126,7 +126,7 @@
           "title_en": "Water Resources, Irrigation and Agriculture",
           "file": "/assets/book-india/ch13.pdf",
           "pages": 13,
-          "size": "5.7 MB",
+          "size": "6.2 MB",
           "cover": "/assets/covers/in-ch13.webp"
         },
         {
@@ -135,7 +135,7 @@
           "title_en": "Mineral Resources",
           "file": "/assets/book-india/ch14.pdf",
           "pages": 10,
-          "size": "6.4 MB",
+          "size": "6.7 MB",
           "cover": "/assets/covers/in-ch14.webp"
         },
         {
@@ -144,7 +144,7 @@
           "title_en": "Energy Resources",
           "file": "/assets/book-india/ch15.pdf",
           "pages": 14,
-          "size": "6.6 MB",
+          "size": "6.9 MB",
           "cover": "/assets/covers/in-ch15.webp"
         },
         {
@@ -152,8 +152,8 @@
           "title": "ಕೈಗಾರಿಕೆಗಳು",
           "title_en": "Industries",
           "file": "/assets/book-india/ch16.pdf",
-          "pages": 12,
-          "size": "6.8 MB",
+          "pages": 13,
+          "size": "7.3 MB",
           "cover": "/assets/covers/in-ch16.webp"
         },
         {
@@ -161,8 +161,8 @@
           "title": "ಸಾರಿಗೆ, ಸಂಪರ್ಕ ಮತ್ತು ವ್ಯಾಪಾರ",
           "title_en": "Transport, Communication and Trade",
           "file": "/assets/book-india/ch17.pdf",
-          "pages": 14,
-          "size": "6.2 MB",
+          "pages": 13,
+          "size": "6.5 MB",
           "cover": "/assets/covers/in-ch17.webp"
         },
         {
@@ -171,7 +171,7 @@
           "title_en": "Tribes and Ethnic Groups of India",
           "file": "/assets/book-india/ch18.pdf",
           "pages": 13,
-          "size": "5.9 MB",
+          "size": "6.3 MB",
           "cover": "/assets/covers/in-ch18.webp"
         }
       ]
@@ -181,8 +181,7 @@
       "title_en": "Karnataka Geography – Through Maps (Full Book)",
       "category": "ಭೂಗೋಳ",
       "description": "184 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 29 ಅಧ್ಯಾಯಗಳು, ನಕ್ಷೆಗಳು, ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು ಮತ್ತು MCQ. ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ ಇದೇ ಪುಸ್ತಕ ಆಧಾರಿತ.",
-      "link": "https://drive.google.com/file/d/1NPP6VOlxZkZdcoeIKUnRvukPulcmX_-S/view?usp=drivesdk",
-      "size": "54 MB",
+      "size": "55 MB",
       "date": "2026-11-30",
       "chapters": [
         {
@@ -191,7 +190,7 @@
           "title_en": "Location, Extent and Administrative Divisions",
           "file": "/assets/book/ch01.pdf",
           "pages": 9,
-          "size": "6.4 MB",
+          "size": "6.2 MB",
           "cover": "/assets/covers/ch01.webp"
         },
         {
@@ -200,7 +199,7 @@
           "title_en": "Geological Structure and Rock Systems",
           "file": "/assets/book/ch02.pdf",
           "pages": 8,
-          "size": "5.3 MB",
+          "size": "5.2 MB",
           "cover": "/assets/covers/ch02.webp"
         },
         {
@@ -209,7 +208,7 @@
           "title_en": "Physiographic Divisions",
           "file": "/assets/book/ch03.pdf",
           "pages": 7,
-          "size": "4.8 MB",
+          "size": "4.7 MB",
           "cover": "/assets/covers/ch03.webp"
         },
         {
@@ -218,7 +217,7 @@
           "title_en": "The Western Ghats (Sahyadri) and Hills",
           "file": "/assets/book/ch04.pdf",
           "pages": 7,
-          "size": "5.1 MB",
+          "size": "5.0 MB",
           "cover": "/assets/covers/ch04.webp"
         },
         {
@@ -227,7 +226,7 @@
           "title_en": "Coastal Karnataka",
           "file": "/assets/book/ch05.pdf",
           "pages": 7,
-          "size": "4.8 MB",
+          "size": "4.7 MB",
           "cover": "/assets/covers/ch05.webp"
         },
         {
@@ -236,7 +235,7 @@
           "title_en": "Drainage I – East-flowing Rivers",
           "file": "/assets/book/ch06.pdf",
           "pages": 6,
-          "size": "5.1 MB",
+          "size": "5.0 MB",
           "cover": "/assets/covers/ch06.webp"
         },
         {
@@ -245,7 +244,7 @@
           "title_en": "Drainage II – West-flowing Rivers and Waterfalls",
           "file": "/assets/book/ch07.pdf",
           "pages": 5,
-          "size": "5.0 MB",
+          "size": "4.9 MB",
           "cover": "/assets/covers/ch07.webp"
         },
         {
@@ -272,7 +271,7 @@
           "title_en": "Soils of Karnataka",
           "file": "/assets/book/ch10.pdf",
           "pages": 5,
-          "size": "4.3 MB",
+          "size": "4.2 MB",
           "cover": "/assets/covers/ch10.webp"
         },
         {
@@ -290,7 +289,7 @@
           "title_en": "Wildlife and Protected Areas",
           "file": "/assets/book/ch12.pdf",
           "pages": 6,
-          "size": "4.4 MB",
+          "size": "4.3 MB",
           "cover": "/assets/covers/ch12.webp"
         },
         {
@@ -299,7 +298,7 @@
           "title_en": "Irrigation and Multipurpose Projects",
           "file": "/assets/book/ch13.pdf",
           "pages": 5,
-          "size": "4.9 MB",
+          "size": "4.8 MB",
           "cover": "/assets/covers/ch13.webp"
         },
         {
@@ -308,7 +307,7 @@
           "title_en": "Inter-State River Water Disputes",
           "file": "/assets/book/ch14.pdf",
           "pages": 5,
-          "size": "4.6 MB",
+          "size": "4.5 MB",
           "cover": "/assets/covers/ch14.webp"
         },
         {
@@ -317,7 +316,7 @@
           "title_en": "Agriculture and Agro-climatic Zones",
           "file": "/assets/book/ch15.pdf",
           "pages": 5,
-          "size": "4.5 MB",
+          "size": "4.4 MB",
           "cover": "/assets/covers/ch15.webp"
         },
         {
@@ -326,7 +325,7 @@
           "title_en": "Food Crops",
           "file": "/assets/book/ch16.pdf",
           "pages": 6,
-          "size": "4.3 MB",
+          "size": "4.1 MB",
           "cover": "/assets/covers/ch16.webp"
         },
         {
@@ -335,7 +334,7 @@
           "title_en": "Commercial Crops, Horticulture and Sericulture",
           "file": "/assets/book/ch17.pdf",
           "pages": 5,
-          "size": "5.2 MB",
+          "size": "5.1 MB",
           "cover": "/assets/covers/ch17.webp"
         },
         {
@@ -344,7 +343,7 @@
           "title_en": "Livestock, Dairy and Fisheries",
           "file": "/assets/book/ch18.pdf",
           "pages": 5,
-          "size": "4.4 MB",
+          "size": "4.3 MB",
           "cover": "/assets/covers/ch18.webp"
         },
         {
@@ -353,7 +352,7 @@
           "title_en": "Minerals and Mining",
           "file": "/assets/book/ch19.pdf",
           "pages": 5,
-          "size": "4.3 MB",
+          "size": "4.2 MB",
           "cover": "/assets/covers/ch19.webp"
         },
         {
@@ -362,7 +361,7 @@
           "title_en": "Energy Resources",
           "file": "/assets/book/ch20.pdf",
           "pages": 6,
-          "size": "5.2 MB",
+          "size": "5.1 MB",
           "cover": "/assets/covers/ch20.webp"
         },
         {
@@ -371,7 +370,7 @@
           "title_en": "Industries and Industrial Corridors",
           "file": "/assets/book/ch21.pdf",
           "pages": 5,
-          "size": "4.7 MB",
+          "size": "4.6 MB",
           "cover": "/assets/covers/ch21.webp"
         },
         {
@@ -380,7 +379,7 @@
           "title_en": "Roads and Railways",
           "file": "/assets/book/ch22.pdf",
           "pages": 5,
-          "size": "4.2 MB",
+          "size": "4.1 MB",
           "cover": "/assets/covers/ch22.webp"
         },
         {
@@ -389,7 +388,7 @@
           "title_en": "Ports, Airways, Metro and Communication",
           "file": "/assets/book/ch23.pdf",
           "pages": 6,
-          "size": "5.2 MB",
+          "size": "5.0 MB",
           "cover": "/assets/covers/ch23.webp"
         },
         {
@@ -398,7 +397,7 @@
           "title_en": "Population – Census 2011",
           "file": "/assets/book/ch24.pdf",
           "pages": 5,
-          "size": "4.6 MB",
+          "size": "4.5 MB",
           "cover": "/assets/covers/ch24.webp"
         },
         {
@@ -425,7 +424,7 @@
           "title_en": "Regional Geography and Regional Imbalance",
           "file": "/assets/book/ch27.pdf",
           "pages": 6,
-          "size": "4.7 MB",
+          "size": "4.6 MB",
           "cover": "/assets/covers/ch27.webp"
         },
         {
@@ -434,7 +433,7 @@
           "title_en": "Tourism Geography and Heritage Sites",
           "file": "/assets/book/ch28.pdf",
           "pages": 5,
-          "size": "4.2 MB",
+          "size": "4.1 MB",
           "cover": "/assets/covers/ch28.webp"
         },
         {
@@ -443,12 +442,13 @@
           "title_en": "Environment, Disasters and Conservation",
           "file": "/assets/book/ch29.pdf",
           "pages": 5,
-          "size": "4.3 MB",
+          "size": "4.2 MB",
           "cover": "/assets/covers/ch29.webp"
         }
       ],
       "cover": "/assets/covers/book.webp",
-      "slug": "karnataka-geography-book"
+      "slug": "karnataka-geography-book",
+      "file": "/assets/pdf/daksha-karnataka-geography.pdf"
     },
     {
       "title": "ಕರ್ನಾಟಕ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ – ನವೆಂಬರ್ 2026",

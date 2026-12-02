@@ -18,10 +18,35 @@
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function order(n, seed) { var a = [], r = rng(seed), i; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
+  /* Current-affairs PYQs (schemes, budgets, "recently…", dated reports/news) go stale, so they are kept out of the
+     Question of the Day and the daily test. They stay in chapter tests and the PYQ bank. Matched on the start of q_en. */
+  var CA = ["which of the following statements are correct with reference to the blue flag", "consider the following statements about blue flag",
+    "which of the following scheme/programme of the karnataka", "which flagship scheme", "the government of karnataka has recently banned",
+    "name the new species of fish", "the number of tigers in karnataka as per the 2018", "india have added few wetlands",
+    "which of the following waterbodies of karnataka are included in the ramsar", "recently (august, 2024)", "the government of karnataka has launched jalamrutha",
+    "recently, which of the following crop", "which of the following statements are correct? (a) the government of karnataka has been a leader in promotion of millets",
+    "as per the karnataka budget", "consider the following statements about turmeric", "'anugraha koduge'", "a company has modernised and restored",
+    "the ministry of new and renewable energy", "the karnataka renewable energy policy", "in india's electric vehicle", "byalalu in ramanagaram",
+    "as a part of 'make in india'", "the chief minister of karnataka presented the budget", "focusing on rural road development", "karnataka government decided to roll out the 'pragati",
+    "during budget speech", "which of the following statements are correct? (a) european investment bank", "how many cities of karnataka are covered by atal mission",
+    "the constitution (scheduled tribes) order", "which of the below mentioned town is selected under hriday", "india's nomination of the sacred ensembles",
+    "consider the following properties included in the world heritage list", "karez water system", "which of the following statements are correct with reference to 10th karnataka bird",
+    "which of the statement/statements is/are correct about namma smaraka", "recently 'tiger wings'", "the \"natural capital accounting", "recently, linking of which",
+    "recently, which of the following states has explored", "consider the following airports", "as per tiger estimation 2014", "a new species of gecko",
+    "at which of the following places, the karnataka state wildlife board has approved", "which of the following statements are correct about lion-tailed macaque",
+    "consider the following statements about the india's largest helicopter", "consider the following places which are having operational registered vehicle scrapping",
+    "for highways upgradation project", "on the lines of the mumbai-chennai economic corridor", "which of the following ports are being developed under the public-private",
+    "consider the following statements: a. moidams", "consider the following statements about kari ishad"];
+  function isCA(q) {
+    var s = (q.q_en || "").replace(/\s+/g, " ").trim().toLowerCase();
+    for (var i = 0; i < CA.length; i++) if (s.indexOf(CA[i]) === 0) return true;
+    return false;
+  }
+
   function pool(filter) {
     var out = [], seen = {};                    // a few questions sit in two chapters; keep the first copy only
     (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) {
-      if (!filter(t, q) || seen[q.q]) return;
+      if (!filter(t, q) || seen[q.q] || isCA(q)) return;
       seen[q.q] = 1; out.push(Object.assign({ ch: t.ch }, q));
     }); });
     return out;
@@ -67,8 +92,19 @@
     for (var i = 6; i >= 0; i--) { var x = addDays(t, -i); out.push({ date: x, test: d[x] || null, q: q[x] != null }); }
     return out;
   }
-  function answerQotd(k) { var q = get("daksha-qotd"), t = today(); if (q[t] == null) { q[t] = k; put("daksha-qotd", q); } return q[t]; }
-  function qotdAnswer() { var v = get("daksha-qotd")[today()]; return v == null ? null : v; }
+  /* the stored answer remembers which question it was for ({k, id}); an answer saved for a different question
+     (e.g. the day's question was swapped) is ignored, but still counts for the streak */
+  function qid(Q) { return Q ? (Q.q_en || Q.q).slice(0, 40) : ""; }
+  function answerQotd(k) {
+    var q = get("daksha-qotd"), t = today(), id = qid(qotd());
+    if (qotdAnswer() == null) { q[t] = { k: k, id: id }; put("daksha-qotd", q); }
+    return qotdAnswer();
+  }
+  function qotdAnswer() {
+    var v = get("daksha-qotd")[today()];
+    if (v == null || typeof v !== "object" || v.id !== qid(qotd())) return null;
+    return v.k;
+  }
 
   var KN_DAYS = ["ಭಾ", "ಸೋ", "ಮಂ", "ಬು", "ಗು", "ಶು", "ಶ"];
   function weekday(date) { var p = date.split("-"); return KN_DAYS[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }

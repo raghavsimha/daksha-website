@@ -133,9 +133,23 @@
     if (gsent[name]) return; gsent[name] = 1;
     if (window.goatcounter && window.goatcounter.count) gsend([name, title]); else gq.push([name, title]);
   };
-  document.addEventListener("click", function (e) {      // WhatsApp / Telegram share buttons
-    var a = e.target.closest && e.target.closest("a.btn-wa, a.btn-tg");
-    if (a) D.track(a.classList.contains("btn-wa") ? "share-whatsapp" : "share-telegram", a.classList.contains("btn-wa") ? "WhatsApp ಹಂಚಿಕೆ" : "Telegram ಹಂಚಿಕೆ");
+  /* D.shareRow(label, text, url): an invite row with WhatsApp, Telegram and (on phones) the system share sheet */
+  D.shareRow = function (label, text, url) {
+    var e = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    return '<div class="invite">' + (label ? "<span>" + label + "</span>" : "") +
+      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + "\n" + url) + '">WhatsApp</a>' +
+      '<a class="btn btn-tg btn-sm" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(url) + "&text=" + encodeURIComponent(text) + '">Telegram</a>' +
+      (navigator.share ? '<button type="button" class="btn btn-line btn-sm btn-share" data-text="' + e(text) + '" data-url="' + e(url) + '">🔗 ಇತರೆ</button>' : "") + "</div>";
+  };
+  document.addEventListener("click", function (e) {      // share buttons: count them, and open the phone's share sheet
+    var a = e.target.closest && e.target.closest("a.btn-wa, a.btn-tg, .btn-share");
+    if (!a) return;
+    if (a.classList.contains("btn-share")) {
+      D.track("share-other", "ಇತರೆ ಹಂಚಿಕೆ");
+      try { navigator.share({ title: "Daksha Civils Prep", text: a.dataset.text, url: a.dataset.url }).catch(function () {}); } catch (x) {}
+      return;
+    }
+    D.track(a.classList.contains("btn-wa") ? "share-whatsapp" : "share-telegram", a.classList.contains("btn-wa") ? "WhatsApp ಹಂಚಿಕೆ" : "Telegram ಹಂಚಿಕೆ");
   });
   D.json("/data/site.json").then(function (s) {
     var c = s && s.analytics && s.analytics.goatcounter;

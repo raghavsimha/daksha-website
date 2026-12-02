@@ -31,6 +31,8 @@
           DY.shareLinks("ದಕ್ಷ · ಇಂದಿನ ಪ್ರಶ್ನೆ (" + Q.pyq + ")\n" + Q.q.slice(0, 160) + (Q.q.length > 160 ? "…" : "") + "\nನಿಮ್ಮ ಉತ್ತರ ಏನು? 👇", location.origin + "/") + "</div>";
       } else {
         h += '<p class="qotd-hint">ಒಂದು ಆಯ್ಕೆ ಒತ್ತಿ – ಉತ್ತರ ತಕ್ಷಣ ಕಾಣುತ್ತದೆ. ನಂತರ ಇಂದಿನ ' + DY.N + ' ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.</p>';
+        if (window.D && D.shareRow) h += D.shareRow("ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ:",
+          "ದಕ್ಷ · ಇಂದಿನ ಪ್ರಶ್ನೆ (" + Q.pyq + ")\n" + Q.q.slice(0, 160) + (Q.q.length > 160 ? "…" : "") + "\nನಿಮ್ಮ ಉತ್ತರ ಏನು? ಉಚಿತವಾಗಿ ಉತ್ತರಿಸಿ 👇", location.origin + "/");
       }
       qb.innerHTML = h;
       qb.querySelectorAll(".opt:not([disabled])").forEach(function (b) { b.onclick = function () { DY.answerQotd(+b.dataset.k); if (window.D && D.track) D.track("qotd-answer", "ಇಂದಿನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದರು"); drawQ(); }; });

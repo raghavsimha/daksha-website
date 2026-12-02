@@ -388,6 +388,9 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .btn-wa { background: #1FA855; color: #fff; border: 0; }
 .btn-tg { background: #229ED9; color: #fff; border: 0; }
 .btn-wa:hover, .btn-tg:hover { filter: brightness(.95); color: #fff; }
+.invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line, #e3e6ee); }
+.invite > span { font-size: .86rem; color: var(--muted); font-weight: 600; width: 100%; text-align: center; }
+@media (min-width: 640px) { .invite > span { width: auto; } }
 .qotd-sec { padding: 28px 0 6px; }
 .qotd { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--sh); max-width: 860px; margin: 0 auto; }
 .qotd .skel { height: 220px; }

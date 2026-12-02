@@ -210,6 +210,17 @@
     top();
   }
 
+  /* invite link = this exact test (hash route kept), text = its title */
+  function inviteUrl() { return location.origin + "/tests" + (location.hash || ""); }
+  function testName() {
+    var s = title.textContent.replace(/^②\s*ಟೆಸ್ಟ್\s*·\s*/, "");
+    return cur && /^ch-/.test(cur.id) && cur.t && cur.t.title ? s + " · " + cur.t.title : s;
+  }
+  function inviteText() {
+    return (cur && cur.id === "daily" ? "ದಕ್ಷ ದೈನಂದಿನ ಟೆಸ್ಟ್ · ಇಂದಿನ 10 ಪ್ರಶ್ನೆಗಳು" : "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ · " + testName()) +
+      "\nನನ್ನ ಜೊತೆ ಈ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ – ಸಂಪೂರ್ಣ ಉಚಿತ, ಲಾಗಿನ್ ಬೇಡ 👇";
+  }
+
   function logTime() { if (!cur) return; var now = Date.now(); cur.spent[cur.i] += (now - cur.qt) / 1000; cur.qt = now; }
   function go(i) { logTime(); cur.i = i; ask(); }
 
@@ -235,7 +246,8 @@
       return '<button class="' + (cur.ans[j] != null ? "a" : "") + (j === cur.i ? " cur" : "") + '" data-j="' + j + '" aria-label="ಪ್ರಶ್ನೆ ' + (j + 1) + '">' + (j + 1) + "</button>";
     }).join("") + "</div>";
     html += '<div class="p-nav" style="margin-top:24px"><a class="btn btn-line" href="' + backOf(cur) + '">✕ ಟೆಸ್ಟ್ ಬಿಡಿ</a>' +
-      (cur.i < n - 1 ? '<button class="btn btn-line" id="submit2">ಈಗಲೇ ಸಲ್ಲಿಸಿ</button>' : "") + "</div></div>";
+      (cur.i < n - 1 ? '<button class="btn btn-line" id="submit2">ಈಗಲೇ ಸಲ್ಲಿಸಿ</button>' : "") + "</div>" +
+      (window.D && D.shareRow ? D.shareRow("ಈ ಟೆಸ್ಟ್‌ಗೆ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ:", inviteText(), inviteUrl()) : "") + "</div>";
     app.innerHTML = html;
 
     app.querySelectorAll(".opt:not([disabled])").forEach(function (b) {
@@ -303,8 +315,9 @@
       '<div class="row">' +
       (isCh ? '<a class="btn btn-gold" href="#rev-' + ch + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>' : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
       '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು</a>' +
-      (isDaily ? "" : '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(location.origin + "/tests") + "&text=" +
-      encodeURIComponent("ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ನನಗೆ " + pct + "% ಬಂತು. ನೀವೂ ಪ್ರಯತ್ನಿಸಿ!") + '">ಹಂಚಿಕೊಳ್ಳಿ</a>') + "</div></div>";
+      "</div>" +
+      (isDaily || !(window.D && D.shareRow) ? "" : D.shareRow("ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:",
+        "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ · " + testName() + "\nನನಗೆ " + right + "/" + n + " (" + pct + "%) ಬಂತು. ನೀವೂ ಉಚಿತವಾಗಿ ಬರೆಯಿರಿ 👇", inviteUrl())) + "</div>";
     if (!isCh) html += '<h2 style="font-size:1.4rem">ಉತ್ತರಗಳ ವಿಮರ್ಶೆ</h2><div class="rev">' + cards(cur.qs, cur.ans, false) + "</div>";
     html += "</div>";
     app.innerHTML = html;

@@ -33,7 +33,7 @@
         h += '<p class="qotd-hint">ಒಂದು ಆಯ್ಕೆ ಒತ್ತಿ – ಉತ್ತರ ತಕ್ಷಣ ಕಾಣುತ್ತದೆ. ನಂತರ ಇಂದಿನ ' + DY.N + ' ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.</p>';
       }
       qb.innerHTML = h;
-      qb.querySelectorAll(".opt:not([disabled])").forEach(function (b) { b.onclick = function () { DY.answerQotd(+b.dataset.k); drawQ(); }; });
+      qb.querySelectorAll(".opt:not([disabled])").forEach(function (b) { b.onclick = function () { DY.answerQotd(+b.dataset.k); if (window.D && D.track) D.track("qotd-answer", "ಇಂದಿನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದರು"); drawQ(); }; });
     };
     if (Q) drawQ(); else qb.parentNode.parentNode.style.display = "none";
   }

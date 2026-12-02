@@ -125,10 +125,23 @@
   D.reveal();
 
   /* privacy-friendly analytics (GoatCounter: no cookies). Enabled when data/site.json has a code. */
+  /* D.track("daily-finish", "title") records a GoatCounter event (shows under Pages with that name).
+     Events fired before count.js has loaded wait in a queue; each name counts once per page load. */
+  var gq = [], gsent = {};
+  function gsend(e) { try { window.goatcounter.count({ path: e[0], title: e[1] || e[0], event: true }); } catch (x) {} }
+  D.track = function (name, title) {
+    if (gsent[name]) return; gsent[name] = 1;
+    if (window.goatcounter && window.goatcounter.count) gsend([name, title]); else gq.push([name, title]);
+  };
+  document.addEventListener("click", function (e) {      // WhatsApp / Telegram share buttons
+    var a = e.target.closest && e.target.closest("a.btn-wa, a.btn-tg");
+    if (a) D.track(a.classList.contains("btn-wa") ? "share-whatsapp" : "share-telegram", a.classList.contains("btn-wa") ? "WhatsApp ಹಂಚಿಕೆ" : "Telegram ಹಂಚಿಕೆ");
+  });
   D.json("/data/site.json").then(function (s) {
     var c = s && s.analytics && s.analytics.goatcounter;
     if (c && /^[a-z0-9-]+$/.test(c) && location.hostname !== "localhost") {
       var sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+      sc.onload = function () { gq.splice(0).forEach(gsend); };
       sc.setAttribute("data-goatcounter", "https://" + c + ".goatcounter.com/count"); document.body.appendChild(sc);
     }
   }).catch(function () {});

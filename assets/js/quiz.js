@@ -156,6 +156,7 @@
   function startDaily() {
     var DY = window.DAILY, qs = DY.set(), d = DY.done();
     if (!qs.length) { location.hash = ""; return; }
+    if (window.D && D.track) D.track("daily-start", "ದೈನಂದಿನ ಟೆಸ್ಟ್ ಆರಂಭ");
     start("daily", null, qs, "ದೈನಂದಿನ ಟೆಸ್ಟ್ · " + DY.prettyDate(DY.today()),
       qs.length + " ಪ್ರಶ್ನೆಗಳು · ಕರ್ನಾಟಕ + ಭಾರತ ಭೂಗೋಳ" + (d ? " · ಇಂದಿನ ಮೊದಲ ಅಂಕ " + d.r + "/" + d.n + " (ಮರುಪ್ರಯತ್ನ ಸರಣಿಗೆ ಎಣಿಕೆಯಾಗುವುದಿಲ್ಲ)" : ""));
   }
@@ -274,6 +275,7 @@
     }
     var isDaily = cur.id === "daily", DY = window.DAILY, first = false, streakN = 0;
     if (isDaily && DY) { first = DY.record(right, n); streakN = DY.streak(); }
+    if (isDaily && window.D && D.track) D.track("daily-finish", "ದೈನಂದಿನ ಟೆಸ್ಟ್ ಮುಗಿಸಿದರು");
     var hist = get("daksha-hist"); hist.list = (hist.list || []).concat([{ id: cur.id, pct: pct, at: Date.now(), secs: secs }]).slice(-200); put("daksha-hist", hist);
 
     /* breakdown by source (book vs exam) or, for mixed tests, by chapter */

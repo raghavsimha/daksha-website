@@ -1,6 +1,230 @@
 {
   "items": [
     {
+      "title": "ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ",
+      "title_en": "Land Reforms – India and Karnataka (Full Book)",
+      "category": "ಭೂ ಸುಧಾರಣೆ",
+      "description": "135 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 4 ಭಾಗಗಳಲ್ಲಿ 21 ಅಧ್ಯಾಯಗಳು – ಭೂ ಕಂದಾಯ ಇತಿಹಾಸ, ರೈತ ಮತ್ತು ಆದಿವಾಸಿ ಹೋರಾಟಗಳು, ಸ್ವತಂತ್ರ ಭಾರತದ ಭೂ ಕಾಯ್ದೆಗಳು, ಕರ್ನಾಟಕದ ಭೂ ಸುಧಾರಣೆ, ಡಿಜಿಟಲ್ ಭೂ ದಾಖಲೆಗಳು. 72 MCQ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್, ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಉತ್ತರ ಚೌಕಟ್ಟುಗಳು, ಪದಕೋಶ ಮತ್ತು ಪ್ರತಿ ಭಾಗಕ್ಕೆ ಉಚಿತ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್.",
+      "size": "13 MB",
+      "date": "2026-12-03",
+      "cover": "/assets/covers/lr-book.webp",
+      "slug": "land-reforms-book",
+      "tests": "#lr",
+      "file": "/assets/pdf/daksha-land-reforms.pdf",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಭೂಮಿ, ಒಡೆತನ ಮತ್ತು ಸುಧಾರಣೆಯ ಅಗತ್ಯ",
+          "title_en": "Land, Ownership and the Need for Reform",
+          "file": "/assets/book-lr/ch01.pdf",
+          "pages": 4,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/lr-ch01.webp",
+          "test": 201
+        },
+        {
+          "n": 2,
+          "title": "ಪೂರ್ವ-ವಸಾಹತು ಭೂ ವ್ಯವಸ್ಥೆಗಳು",
+          "title_en": "Pre-colonial Land Systems",
+          "file": "/assets/book-lr/ch02.pdf",
+          "pages": 5,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/lr-ch02.webp",
+          "test": 201
+        },
+        {
+          "n": 3,
+          "title": "ವಸಾಹತು ಭೂ ಕಂದಾಯ ವ್ಯವಸ್ಥೆಗಳು",
+          "title_en": "Colonial Land Revenue Systems",
+          "file": "/assets/book-lr/ch03.pdf",
+          "pages": 6,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/lr-ch03.webp",
+          "test": 201
+        },
+        {
+          "n": 4,
+          "title": "ಭೂ ಹೋರಾಟಗಳು – 1: ಬುಡಕಟ್ಟು ದಂಗೆಗಳು",
+          "title_en": "Land Struggles 1: Tribal Revolts",
+          "file": "/assets/book-lr/ch04.pdf",
+          "pages": 6,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/lr-ch04.webp",
+          "test": 201
+        },
+        {
+          "n": 5,
+          "title": "ಭೂ ಹೋರಾಟಗಳು – 2: ರೈತ ಚಳವಳಿಗಳು",
+          "title_en": "Land Struggles 2: Peasant Movements",
+          "file": "/assets/book-lr/ch05.pdf",
+          "pages": 7,
+          "size": "4.7 MB",
+          "cover": "/assets/covers/lr-ch05.webp",
+          "test": 201
+        },
+        {
+          "n": 6,
+          "title": "ಭೂ ಹೋರಾಟಗಳು – 3: ಕರ್ನಾಟಕ ಮತ್ತು ಸ್ವತಂತ್ರ ಭಾರತ",
+          "title_en": "Land Struggles 3: Karnataka and Independent India",
+          "file": "/assets/book-lr/ch06.pdf",
+          "pages": 5,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/lr-ch06.webp",
+          "test": 201
+        },
+        {
+          "n": 7,
+          "title": "ಜಮೀನ್ದಾರಿ ರದ್ದತಿ ಮತ್ತು ಸಂವಿಧಾನ",
+          "title_en": "Zamindari Abolition and the Constitution",
+          "file": "/assets/book-lr/ch07.pdf",
+          "pages": 6,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/lr-ch07.webp",
+          "test": 202
+        },
+        {
+          "n": 8,
+          "title": "ಗೇಣಿ ಸುಧಾರಣೆ",
+          "title_en": "Tenancy Reform",
+          "file": "/assets/book-lr/ch08.pdf",
+          "pages": 5,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/lr-ch08.webp",
+          "test": 202
+        },
+        {
+          "n": 9,
+          "title": "ಭೂಮಿತಿ",
+          "title_en": "Land Ceiling",
+          "file": "/assets/book-lr/ch09.pdf",
+          "pages": 5,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/lr-ch09.webp",
+          "test": 202
+        },
+        {
+          "n": 10,
+          "title": "ಭೂದಾನ, ಗ್ರಾಮದಾನ ಮತ್ತು ಹಿಡುವಳಿ ಕ್ರೋಢೀಕರಣ",
+          "title_en": "Bhoodan, Gramdan and Consolidation of Holdings",
+          "file": "/assets/book-lr/ch10.pdf",
+          "pages": 6,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/lr-ch10.webp",
+          "test": 202
+        },
+        {
+          "n": 11,
+          "title": "ಭೂಸ್ವಾಧೀನ",
+          "title_en": "Land Acquisition",
+          "file": "/assets/book-lr/ch11.pdf",
+          "pages": 5,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/lr-ch11.webp",
+          "test": 202
+        },
+        {
+          "n": 12,
+          "title": "ಆದಿವಾಸಿ ಮತ್ತು ಅರಣ್ಯ ಭೂಮಿ",
+          "title_en": "Tribal and Forest Land",
+          "file": "/assets/book-lr/ch12.pdf",
+          "pages": 5,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/lr-ch12.webp",
+          "test": 202
+        },
+        {
+          "n": 13,
+          "title": "ಮಹಿಳೆಯರು, ದಲಿತರು ಮತ್ತು ಭೂಮಿ",
+          "title_en": "Women, Dalits and Land",
+          "file": "/assets/book-lr/ch13.pdf",
+          "pages": 6,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/lr-ch13.webp",
+          "test": 202
+        },
+        {
+          "n": 14,
+          "title": "ಏಕೀಕರಣಪೂರ್ವ ಒಡೆತನಗಳು ಮತ್ತು ಇನಾಂ ರದ್ದತಿ",
+          "title_en": "Pre-unification Tenures and Inam Abolition",
+          "file": "/assets/book-lr/ch14.pdf",
+          "pages": 5,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/lr-ch14.webp",
+          "test": 203
+        },
+        {
+          "n": 15,
+          "title": "ಕರ್ನಾಟಕ ಭೂ ಸುಧಾರಣಾ ಕಾಯ್ದೆ 1961 / 1974",
+          "title_en": "Karnataka Land Reforms Act 1961 / 1974",
+          "file": "/assets/book-lr/ch15.pdf",
+          "pages": 3,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/lr-ch15.webp",
+          "test": 203
+        },
+        {
+          "n": 16,
+          "title": "ಭೂಮಿತಿ ಮತ್ತು 2020ರ ತಿದ್ದುಪಡಿ",
+          "title_en": "Land Ceiling and the 2020 Amendment",
+          "file": "/assets/book-lr/ch16.pdf",
+          "pages": 6,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/lr-ch16.webp",
+          "test": 203
+        },
+        {
+          "n": 17,
+          "title": "ಪೂರಕ ಕರ್ನಾಟಕ ಕಾನೂನುಗಳು",
+          "title_en": "Allied Karnataka Laws",
+          "file": "/assets/book-lr/ch17.pdf",
+          "pages": 5,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/lr-ch17.webp",
+          "test": 203
+        },
+        {
+          "n": 18,
+          "title": "ಭೂ ದಾಖಲೆಗಳು – ಭೂಮಿಯಿಂದ ಕಾವೇರಿವರೆಗೆ",
+          "title_en": "Land Records: from Bhoomi to Kaveri",
+          "file": "/assets/book-lr/ch18.pdf",
+          "pages": 7,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/lr-ch18.webp",
+          "test": 203
+        },
+        {
+          "n": 19,
+          "title": "ಭಾರತದ ಅತ್ಯುತ್ತಮ ಮಾದರಿಗಳು",
+          "title_en": "Best Models in India",
+          "file": "/assets/book-lr/ch19.pdf",
+          "pages": 6,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/lr-ch19.webp",
+          "test": 204
+        },
+        {
+          "n": 20,
+          "title": "ಅಂತರರಾಷ್ಟ್ರೀಯ ಅನುಭವ",
+          "title_en": "International Experience",
+          "file": "/assets/book-lr/ch20.pdf",
+          "pages": 5,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/lr-ch20.webp",
+          "test": 204
+        },
+        {
+          "n": 21,
+          "title": "ಡಿಜಿಟಲ್ ದಾಖಲೆಗಳು ಮತ್ತು ನಿರ್ಣಾಯಕ ಹಕ್ಕುಪತ್ರ",
+          "title_en": "Digital Records and Conclusive Titling",
+          "file": "/assets/book-lr/ch21.pdf",
+          "pages": 6,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/lr-ch21.webp",
+          "test": 204
+        }
+      ]
+    },
+    {
       "title": "ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)",
       "title_en": "Indian Geography – Map-based Handbook, Part 1 (Full Book)",
       "category": "ಭೂಗೋಳ",

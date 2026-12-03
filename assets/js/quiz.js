@@ -25,17 +25,27 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function top() { window.scrollTo({ top: 0, behavior: "smooth" }); }
-  /* two books: Karnataka geography (ch 1–29) and Indian geography (ch 101–118, shown as 1–18) */
-  function isIn(n) { return n > 100; }
-  function dn(n) { return n > 100 ? n - 100 : n; }
-  function lbl(n) { return (isIn(n) ? "ಭಾರತ · " : "") + "ಅಧ್ಯಾಯ " + dn(n); }
-  function home(n) { return isIn(n) ? "#in" : "#"; }
-  function pdf(n) { var d = dn(n); return (isIn(n) ? "/assets/book-india/ch" : "/assets/book/ch") + (d < 10 ? "0" : "") + d + ".pdf"; }
+  /* three books: Karnataka geography (ch 1–29), Indian geography (ch 101–118, shown as 1–18) and
+     Land Reforms (ch 201–204 = Parts ಎ–ಡಿ; one test per part, read PDF = that part) */
+  function bookOf(n) { return n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  function isIn(n) { return bookOf(n) === "in"; }
+  function dn(n) { return n % 100; }
+  var PL = ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"];
+  function U(n) { return bookOf(n) === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ"; }          // unit word: chapter / part
+  function num(n) { return bookOf(n) === "lr" ? PL[dn(n)] : String(dn(n)); }
+  function lbl(n) { return { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · " }[bookOf(n)] + U(n) + " " + num(n); }
+  function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
+  function pdf(n) {
+    if (bookOf(n) === "lr") return (BOOK[n] || {}).file || "/library/";
+    var d = dn(n); return (isIn(n) ? "/assets/book-india/ch" : "/assets/book/ch") + (d < 10 ? "0" : "") + d + ".pdf";
+  }
   var BK = {
     ka: { name: "ಕರ್ನಾಟಕ ಭೂಗೋಳ", mix: "mix", src: "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ KAS (2014–2026), UPSC ಪ್ರಿಲಿಮ್ಸ್, KPSC FDA ಮತ್ತು KEA PSI ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." },
-    "in": { name: "ಭಾರತದ ಭೂಗೋಳ", mix: "mix-in", src: "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ UPSC ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." }
+    "in": { name: "ಭಾರತದ ಭೂಗೋಳ", mix: "mix-in", src: "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ UPSC ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." },
+    lr: { name: "ಭೂ ಸುಧಾರಣೆ", mix: "mix-lr", src: "ದಕ್ಷ “ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ” ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್‌ನಿಂದ (ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆ ಸಹಿತ). ಪ್ರತಿ ಭಾಗದ ಟೆಸ್ಟ್ ಆ ಭಾಗದ ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳನ್ನು ಒಳಗೊಳ್ಳುತ್ತದೆ." }
   };
-  function ofBook(bk) { return T.filter(function (t) { return isIn(t.ch) === (bk === "in"); }); }
+  var MIXB = { mix: "ka", "mix-in": "in", "mix-lr": "lr" };
+  function ofBook(bk) { return T.filter(function (t) { return bookOf(t.ch) === bk; }); }
   function chap(n) { return T.find(function (x) { return x.ch === n; }); }
   function pyq(q) { return q.pyq ? ' <span class="tag pyq">PYQ · ' + esc(q.pyq) + "</span>" : ""; }
   function srcOf(q) { return q.pyq ? q.pyq.replace(/\s*\(.*\)$/, "").replace(/\s+\d{4}.*$/, "").replace(/\s+(Dec|Re-exam).*$/i, "").trim() : "ದಕ್ಷ ಪುಸ್ತಕ"; }
@@ -59,8 +69,8 @@
     stopTick();
     var h = location.hash.replace("#", ""), m;
     if (h === "daily" && window.DAILY) return startDaily();
-    if (h === "mix" || h === "mix-in") return start(h);
-    if (h === "in") return list("in");
+    if (MIXB[h]) return start(h);
+    if (h === "in" || h === "lr") return list(h);
     if (/^pyq(\?|$)/.test(h)) return startPyq(h.split("?")[1] || "");
     if ((m = h.match(/^t-([\w-]+)$/))) { var x = XT.find(function (t) { return t.id === m[1]; }); if (x) return start("t-" + x.id, x); }
     if ((m = h.match(/^ch-(\d+)$/)) && chap(+m[1])) return start("ch-" + m[1], chap(+m[1]));
@@ -74,26 +84,27 @@
     var B = BK[bk], TT = ofBook(bk);
     title.textContent = "ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ";
     sub.textContent = "ಓದಿ → ಟೆಸ್ಟ್ ಬರೆಯಿರಿ → ತಪ್ಪುಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ. ಲಾಗಿನ್ ಬೇಡ.";
-    document.title = (bk === "in" ? "ಭಾರತದ ಭೂಗೋಳ ಟೆಸ್ಟ್ ಸರಣಿ" : "ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ") + " – Daksha Civils Prep";
+    document.title = (bk === "ka" ? "ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ" : B.name + " ಟೆಸ್ಟ್ ಸರಣಿ") + " – Daksha Civils Prep";
+    var UW = bk === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ";
     var done = TT.filter(function (t) { return revOf(t.ch); }).length;
     var total = TT.reduce(function (s, t) { return s + t.qs.length; }, 0);
     var npyq = TT.reduce(function (s, t) { return s + t.qs.filter(function (q) { return q.pyq; }).length; }, 0);
     var bm = bestOf(B.mix), p = pref();
 
     var html = dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
-      ["ka", "in"].map(function (k) {
+      ["ka", "in", "lr"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
         var n = ofBook(k).length;
-        return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "in" ? "#in" : "#") + '" style="text-decoration:none">' +
-          BK[k].name + " · " + n + " ಅಧ್ಯಾಯ</a>";
+        return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "ka" ? "#" : "#" + k) + '" style="text-decoration:none">' +
+          BK[k].name + " · " + n + " " + (k === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ") + "</a>";
       }).join("") + "</div>" +
       '<div class="steps-intro">' +
-      '<div class="si"><b>①</b><span><b>ಓದಿ</b>ಅಧ್ಯಾಯದ PDF ತೆರೆದು ಓದಿ</span></div>' +
-      '<div class="si"><b>②</b><span><b>ಟೆಸ್ಟ್</b>ಅದೇ ಅಧ್ಯಾಯದ MCQ ಬರೆಯಿರಿ</span></div>' +
+      '<div class="si"><b>①</b><span><b>ಓದಿ</b>' + UW + 'ದ PDF ತೆರೆದು ಓದಿ</span></div>' +
+      '<div class="si"><b>②</b><span><b>ಟೆಸ್ಟ್</b>ಅದೇ ' + UW + 'ದ MCQ ಬರೆಯಿರಿ</span></div>' +
       '<div class="si"><b>③</b><span><b>ಪುನರಾವರ್ತನೆ</b>ತಪ್ಪಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಸರಿ ಉತ್ತರದೊಂದಿಗೆ ಮತ್ತೆ ನೋಡಿ</span></div></div>' +
       '<div class="opts-bar"><b>ಟೆಸ್ಟ್ ಆಯ್ಕೆಗಳು:</b>' +
       '<label class="switch"><input type="checkbox" id="o-timer"' + (p.timer ? " checked" : "") + '> ⏱ ಟೈಮರ್ (ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 1 ನಿಮಿಷ)</label>' +
       '<label class="switch"><input type="checkbox" id="o-inst"' + (p.instant ? " checked" : "") + '> ✓ ಅಭ್ಯಾಸ ಮೋಡ್ (ತಕ್ಷಣ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ)</label></div>' +
-      '<div class="prog"><div><b>ನಿಮ್ಮ ಪ್ರಗತಿ · ' + B.name + "</b> · " + done + " / " + TT.length + ' ಅಧ್ಯಾಯ ಪೂರ್ಣ · <a href="/progress/">ವಿವರ →</a></div><div class="bar"><i style="width:' + (100 * done / Math.max(1, TT.length)) + '%"></i></div></div>' +
+      '<div class="prog"><div><b>ನಿಮ್ಮ ಪ್ರಗತಿ · ' + B.name + "</b> · " + done + " / " + TT.length + " " + UW + ' ಪೂರ್ಣ ·<a href="/progress/">ವಿವರ →</a></div><div class="bar"><i style="width:' + (100 * done / Math.max(1, TT.length)) + '%"></i></div></div>' +
       '<div class="chlist">';
 
     TT.forEach(function (t) {
@@ -101,7 +112,7 @@
       var next = !r ? 1 : !l ? 2 : !v ? 3 : 0;
       var np = t.qs.filter(function (q) { return q.pyq; }).length;
       html += '<div class="chc' + (next === 0 ? " done" : "") + '">' +
-        '<div class="chc-h"><span class="ch-n">' + (dn(n) < 10 ? "0" : "") + dn(n) + "</span><div><h3>" + esc(t.title) + "</h3>" +
+        '<div class="chc-h"><span class="ch-n">' + (bookOf(n) === "lr" ? num(n) : (dn(n) < 10 ? "0" : "") + dn(n)) + "</span><div><h3>" + esc(t.title) + "</h3>" +
         (t.en ? '<span class="en">' + esc(t.en) + "</span>" : "") + "</div>" +
         (b != null ? '<span class="best">ಉತ್ತಮ ' + b + "%</span>" : "") + "</div>" +
         '<div class="stp">' +
@@ -138,7 +149,7 @@
       a.addEventListener("click", function (e) {
         var n = a.dataset.test;
         if (!readOf(n) && !lastOf("ch-" + n) &&
-            !confirm("ಮೊದಲು ಅಧ್ಯಾಯ " + dn(+n) + " ಓದುವುದು ಉತ್ತಮ.\nಓದದೇ ಟೆಸ್ಟ್ ಬರೆಯಬೇಕೇ?")) e.preventDefault();
+            !confirm("ಮೊದಲು " + U(+n) + " " + num(+n) + " ಓದುವುದು ಉತ್ತಮ.\nಓದದೇ ಟೆಸ್ಟ್ ಬರೆಯಬೇಕೇ?")) e.preventDefault();
       });
     });
     app.querySelector(".mix").onclick = function () { location.hash = B.mix; };
@@ -183,12 +194,12 @@
   function start(id, t, preset, ttl, sb) {
     var qs;
     if (preset) { qs = preset; title.textContent = ttl; sub.textContent = sb; }
-    else if (id === "mix" || id === "mix-in") {
+    else if (MIXB[id]) {
       var pool = [];
-      ofBook(id === "mix" ? "ka" : "in").forEach(function (x) { x.qs.forEach(function (q) { pool.push(Object.assign({ ch: x.ch }, q)); }); });
+      ofBook(MIXB[id]).forEach(function (x) { x.qs.forEach(function (q) { pool.push(Object.assign({ ch: x.ch }, q)); }); });
       qs = shuffle(pool).slice(0, MIX);
-      title.textContent = "ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್ · " + BK[id === "mix" ? "ka" : "in"].name;
-      sub.textContent = "ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳಿಂದ " + qs.length + " ಯಾದೃಚ್ಛಿಕ ಪ್ರಶ್ನೆಗಳು";
+      title.textContent = "ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್ · " + BK[MIXB[id]].name;
+      sub.textContent = "ಎಲ್ಲಾ " + (MIXB[id] === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ") + "ಗಳಿಂದ " + qs.length + " ಯಾದೃಚ್ಛಿಕ ಪ್ರಶ್ನೆಗಳು";
     } else if (id.indexOf("t-") === 0) {
       qs = t.qs.slice(); title.textContent = t.title; sub.textContent = (t.en || "") + " · " + qs.length + " ಪ್ರಶ್ನೆಗಳು";
     } else {
@@ -214,7 +225,9 @@
   function inviteUrl() { return location.origin + "/tests" + (location.hash || ""); }
   function testName() {
     var s = title.textContent.replace(/^②\s*ಟೆಸ್ಟ್\s*·\s*/, "");
-    return cur && /^ch-/.test(cur.id) && cur.t && cur.t.title ? s + " · " + cur.t.title : s;
+    if (cur && /^ch-/.test(cur.id) && cur.t && cur.t.title)
+      return bookOf(cur.t.ch) === "lr" ? "ಭೂ ಸುಧಾರಣೆ · " + cur.t.title : s + " · " + cur.t.title;
+    return s;
   }
   function inviteText() {
     return (cur && cur.id === "daily" ? "ದಕ್ಷ ದೈನಂದಿನ ಟೆಸ್ಟ್ · ಇಂದಿನ 10 ಪ್ರಶ್ನೆಗಳು" : "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ · " + testName()) +
@@ -270,7 +283,10 @@
     });
   }
 
-  function backOf(c) { return c && (c.id === "mix-in" || (c.t && c.t.ch && isIn(c.t.ch))) ? "#in" : "#"; }
+  function backOf(c) {
+    var b = c ? (MIXB[c.id] || (c.t && c.t.ch ? bookOf(c.t.ch) : "ka")) : "ka";
+    return b === "ka" ? "#" : "#" + b;
+  }
 
   /* ---------- result + analytics ---------- */
   function result() {
@@ -314,7 +330,7 @@
         DY.shareLinks(DY.shareText((DY.done() || {}).r != null ? DY.done().r : right, n, streakN)) + "</div></div>" : "") +
       '<div class="row">' +
       (isCh ? '<a class="btn btn-gold" href="#rev-' + ch + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>' : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
-      '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು</a>' +
+      '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ' + (backOf(cur) === "#lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ") + "ಗಳು</a>" +
       "</div>" +
       (isDaily || !(window.D && D.shareRow) ? "" : D.shareRow("ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:",
         "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ · " + testName() + "\nನನಗೆ " + right + "/" + n + " (" + pct + "%) ಬಂತು. ನೀವೂ ಉಚಿತವಾಗಿ ಬರೆಯಿರಿ 👇", inviteUrl())) + "</div>";
@@ -322,7 +338,7 @@
     html += "</div>";
     app.innerHTML = html;
     var keep = cur;
-    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (keep.id === "mix" || keep.id === "mix-in") start(keep.id); else if (keep.id === "pyq" || keep.id === "daily") route(); else start(keep.id, keep.t); };
+    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily") route(); else start(keep.id, keep.t); };
     cur = null;
     top();
   }
@@ -334,7 +350,7 @@
     sub.textContent = t.title + (t.en ? " · " + t.en : "");
     document.title = title.textContent + " – Daksha Civils Prep";
     if (!l) {
-      app.innerHTML = '<div class="player"><div class="empty">ಮೊದಲು ಈ ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.<br><br><a class="btn btn-navy" href="#' + id + '">② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</a></div></div>';
+      app.innerHTML = '<div class="player"><div class="empty">ಮೊದಲು ಈ ' + U(t.ch) + 'ದ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.<br><br><a class="btn btn-navy" href="#' + id + '">② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</a></div></div>';
       return top();
     }
     mark("daksha-rev", t.ch, Date.now());
@@ -343,12 +359,12 @@
     var nextCh = chap(t.ch + 1);
     var html = '<div class="player"><div class="rev-sum"><div><b>ಕೊನೆಯ ಅಂಕ ' + l.pct + "%</b><span>" +
       (miss.length ? miss.length + " ಪ್ರಶ್ನೆಗಳನ್ನು ಸರಿ ಉತ್ತರದೊಂದಿಗೆ ಮತ್ತೆ ಓದಿ." : "ಎಲ್ಲಾ ಉತ್ತರಗಳೂ ಸರಿ! 🎉") + "</span></div>" +
-      '<div class="row"><a class="btn btn-line" href="' + pdf(t.ch) + '" target="_blank" rel="noopener">① ಅಧ್ಯಾಯ ಮತ್ತೆ ಓದಿ</a>' +
+      '<div class="row"><a class="btn btn-line" href="' + pdf(t.ch) + '" target="_blank" rel="noopener">① ' + U(t.ch) + ' ಮತ್ತೆ ಓದಿ</a>' +
       '<a class="btn btn-line" href="#' + id + '">② ಮತ್ತೆ ಟೆಸ್ಟ್</a></div></div>';
     if (miss.length) html += '<div class="rev">' + cards(miss, missAns, true) + "</div>";
-    html += '<div class="p-nav" style="margin-top:8px"><a class="btn btn-line" href="' + home(t.ch) + '">← ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು</a>' +
-      (nextCh ? '<a class="btn btn-gold" href="' + pdf(nextCh.ch) + '" target="_blank" rel="noopener" id="nextread">ಮುಂದಿನ ಅಧ್ಯಾಯ ' + dn(nextCh.ch) + " ಓದಿ →</a>"
-              : '<a class="btn btn-gold" href="#' + (isIn(t.ch) ? "mix-in" : "mix") + '">ಅಂತಿಮ ಮಾಕ್ ಟೆಸ್ಟ್ →</a>') + "</div></div>";
+    html += '<div class="p-nav" style="margin-top:8px"><a class="btn btn-line" href="' + home(t.ch) + '">← ಎಲ್ಲಾ ' + U(t.ch) + "ಗಳು</a>" +
+      (nextCh ? '<a class="btn btn-gold" href="' + pdf(nextCh.ch) + '" target="_blank" rel="noopener" id="nextread">ಮುಂದಿನ ' + U(t.ch) + " " + num(nextCh.ch) + " ಓದಿ →</a>"
+              : '<a class="btn btn-gold" href="#' + BK[bookOf(t.ch)].mix + '">ಅಂತಿಮ ಮಾಕ್ ಟೆಸ್ಟ್ →</a>') + "</div></div>";
     app.innerHTML = html;
     var nr = document.getElementById("nextread");
     if (nr) nr.addEventListener("click", function () { mark("daksha-read", nextCh.ch, Date.now()); });

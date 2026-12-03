@@ -70,6 +70,7 @@ collections:
               - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
               - { name: ch_offset, label: "Test number offset (books only – Karnataka 0, Indian Geography 100; don't change)", widget: number, value_type: int, required: false }
+              - { name: tests, label: "Test series link (books only, e.g. #lr; don't change)", widget: string, required: false }
               - name: chapters
                 label: "Chapters (only for books – shows the book as a folder)"
                 label_singular: "Chapter"
@@ -85,6 +86,7 @@ collections:
                   - { name: cover, label: "Chapter cover", widget: image, required: false, media_folder: /assets/covers, public_folder: /assets/covers }
                   - { name: pages, label: "Pages", widget: number, value_type: int, required: false }
                   - { name: size, label: "Size (e.g. 4.5 MB)", widget: string, required: false }
+                  - { name: test, label: "Test number for this chapter (Land Reforms parts 201–204; don't change)", widget: number, value_type: int, required: false }
 
   # ---------------------------------------------------------------- Current affairs
   - name: current_affairs

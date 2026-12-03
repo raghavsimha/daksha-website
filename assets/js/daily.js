@@ -60,7 +60,7 @@
 
   function set(date) {
     var d = dayNo(date || today());
-    var ka = pool(function (t) { return t.ch < 100; }), ind = pool(function (t) { return t.ch > 100; });
+    var ka = pool(function (t) { return t.ch < 100; }), ind = pool(function (t) { return t.ch > 100 && t.ch < 200; });   // geography only (Land Reforms = 201+)
     var a = take(ka, 1729, d * PER_BOOK, PER_BOOK), b = take(ind, 2718, d * PER_BOOK, PER_BOOK), out = [];
     for (var i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); }
     return out;

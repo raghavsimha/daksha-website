@@ -1,0 +1,86 @@
+/* Daksha learner data (device-only, localStorage). Shared by the website and the app.
+   - Stable question id: qid(q) = hash of the question text (survives reordering / new questions; an edited wording = new id).
+   - daksha-qlog  { qid: { ch, c: right, w: wrong, s: skipped, t: seconds, at } }           every answered question
+   - daksha-srs   { qid: { ch, st: 1..6, base: "YYYY-MM-DD", due: "YYYY-MM-DD", first, miss, ok, done } }
+       Smart Revision: a wrong answer schedules the question R1..R6 = 1, 3, 7, 15, 30, 60 days after the mistake (base).
+       Correct at a due revision → next stage; correct at R6 → mastered (done). Wrong again → back to R1, miss++.
+   - daksha-recent [ { k: "pdf"|"test", id, title, url, at } ]  continue learning (newest first, 20 max)
+   - daksha-inprog { id, ... }  a test in progress (resume after an interruption)
+   - daksha-prefs { exams: [], lang: "kn"|"en"|"bi", onboarded: bool }   onboarding choices                     */
+(function () {
+  var DAYS = [0, 1, 3, 7, 15, 30, 60];
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? (d === undefined ? {} : d) : v; } catch (e) { return d === undefined ? {} : d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function today() {
+    try { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); }
+    catch (e) { return new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); }
+  }
+  function addDays(date, k) { var p = date.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + k * 864e5).toISOString().slice(0, 10); }
+  function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function qid(q) {
+    var s = norm(q && (q.q || q.q_en)), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return "q" + (h >>> 0).toString(36) + s.length.toString(36);
+  }
+
+  /* record one test's answers: qs[i] question, ans[i] chosen index or null, ch fallback chapter, spent[i] seconds */
+  function recordTest(qs, ans, spent, ch) {
+    var log = get("daksha-qlog"), srs = get("daksha-srs"), t = today(), now = Date.now();
+    qs.forEach(function (q, i) {
+      var id = qid(q), a = ans[i], c = q.ch || ch || 0, L = log[id] || (log[id] = { ch: c, c: 0, w: 0, s: 0, t: 0 });
+      L.ch = c; L.at = now; L.t = Math.round((L.t || 0) + (spent && spent[i] || 0));
+      if (a == null) { L.s++; return; }
+      var S = srs[id];
+      if (a === q.a) {
+        L.c++;
+        if (S && !S.done && S.due <= t) {           // a revision that was due (or overdue) and is now right → next stage
+          S.ok = (S.ok || 0) + 1;
+          if (S.st >= 6) { S.done = now; } else { S.st++; S.due = addDays(S.base, DAYS[S.st]); }
+        }
+      } else {
+        L.w++;
+        if (!S) srs[id] = { ch: c, st: 1, base: t, due: addDays(t, DAYS[1]), first: now, miss: 1, ok: 0 };
+        else { S.st = 1; S.base = t; S.due = addDays(t, DAYS[1]); S.miss = (S.miss || 0) + 1; delete S.done; }
+      }
+    });
+    put("daksha-qlog", log); put("daksha-srs", srs);
+  }
+
+  function stats() {
+    var log = get("daksha-qlog"), n = 0, c = 0, w = 0, s = 0, secs = 0, byCh = {};
+    Object.keys(log).forEach(function (k) {
+      var L = log[k]; c += L.c; w += L.w; s += L.s; secs += L.t || 0;
+      var b = byCh[L.ch] || (byCh[L.ch] = { c: 0, w: 0, q: 0 }); b.c += L.c; b.w += L.w; b.q++;
+    });
+    n = c + w;
+    var hist = get("daksha-hist").list || [];
+    return { answered: n, right: c, wrong: w, skipped: s, acc: n ? Math.round(100 * c / n) : null, unique: Object.keys(log).length,
+      avgSecs: n ? Math.round(secs / (n + s)) : null, tests: hist.length, byCh: byCh };
+  }
+  function revision() {
+    var srs = get("daksha-srs"), t = today(), due = [], overdue = [], later = [], done = [];
+    Object.keys(srs).forEach(function (id) {
+      var S = srs[id]; S.id = id;
+      if (S.done) done.push(S); else if (S.due < t) overdue.push(S); else if (S.due === t) due.push(S); else later.push(S);
+    });
+    later.sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+    done.sort(function (a, b) { return b.done - a.done; });
+    return { today: t, due: due, overdue: overdue, later: later, mastered: done, all: Object.keys(srs).length };
+  }
+  function recent(item) {
+    var r = get("daksha-recent", []);
+    if (!Array.isArray(r)) r = [];
+    if (item) {
+      r = r.filter(function (x) { return !(x.k === item.k && x.id === item.id); });
+      item.at = Date.now(); r.unshift(item); put("daksha-recent", r.slice(0, 20));
+    }
+    return r;
+  }
+  var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd",
+    "daksha-qlog", "daksha-srs", "daksha-recent", "daksha-prefs", "daksha-pref", "daksha-bm"];
+
+  window.LEARN = { qid: qid, recordTest: recordTest, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+    get: get, put: put, DAYS: DAYS, KEYS: KEYS,
+    prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
+    inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };
+})();

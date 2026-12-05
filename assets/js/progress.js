@@ -1,7 +1,7 @@
 /* Optional progress tracking — stored only on this device; backup code lets a learner move it to another device. */
 (function () {
   var D = window.D, esc = D.esc, T = window.TESTS || [];
-  var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd"];
+  var KEYS = (window.LEARN && window.LEARN.KEYS) || ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd"];
   var app = document.getElementById("pr-app");
   function nm(t) { return (t.ch > 200 ? "ಭೂ ಸುಧಾರಣೆ · " : t.ch > 100 ? "ಭಾರತ " + (t.ch - 100) + ". " : t.ch + ". ") + esc(t.title); }
   function bk(n) { return n > 200 ? "ಭೂ ಸುಧಾರಣೆ" : n > 100 ? "ಭಾರತದ ಭೂಗೋಳ" : "ಕರ್ನಾಟಕ ಭೂಗೋಳ"; }
@@ -35,7 +35,7 @@
     document.getElementById("imp").onclick = function () {
       try {
         var o = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("code").value.trim()))));
-        KEYS.forEach(function (k) { if (o[k] && typeof o[k] === "object") D.put(k, o[k]); });
+        KEYS.forEach(function (k) { if (o[k] && typeof o[k] === "object") D.put(k, o[k]); });   // old codes simply lack the newer keys
         D.toast("ಪ್ರಗತಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ ✓"); render();
       } catch (e) { D.toast("ಕೋಡ್ ಸರಿಯಾಗಿಲ್ಲ"); }
     };

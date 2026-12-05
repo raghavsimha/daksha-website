@@ -54,10 +54,16 @@
     });
   };
   function find(s) { return LIB.items.find(function (x) { return slugOf(x) === s; }); }
+  function remember(title, url, sub) { if (window.LEARN) LEARN.recent({ k: "pdf", id: url, title: title, sub: sub || "", url: url }); }
   LIB.bind = function (root) {
     root.addEventListener("click", function (e) {
       var p = e.target.closest("[data-prev]"), sh = e.target.closest("[data-share]"), cp = e.target.closest("[data-chprev]");
-      if (p) { var x = find(p.dataset.prev); if (x) D.preview(x.title, urlOf(x), !!x.file); }
+      if (cp) {
+        var bk = cp.closest(".feature-book"), bt = bk && bk.querySelector("h2");
+        var row = cp.closest(".chap"), rt = row && row.querySelector("b");
+        remember(rt ? rt.textContent : "ಅಧ್ಯಾಯ " + cp.dataset.chn, cp.getAttribute("href"), bt ? bt.textContent : "");
+      }
+      if (p) { var x = find(p.dataset.prev); if (x) { remember(x.title, urlOf(x), x.category); D.preview(x.title, urlOf(x), !!x.file); } }
       else if (sh) { var y = find(sh.dataset.share); if (y) D.share(y.title, "/library/#" + slugOf(y)); }
       else if (cp && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
         e.preventDefault(); D.preview("ಅಧ್ಯಾಯ " + (cp.dataset.chn || cp.dataset.chprev), cp.getAttribute("href"), true);

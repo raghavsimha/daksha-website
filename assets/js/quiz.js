@@ -68,6 +68,8 @@
   function route() {
     stopTick();
     var h = location.hash.replace("#", ""), m;
+    if (h === "resume") return resume();
+    if (/^srs(-\d+)?$/.test(h)) return startSrs(h);
     if (h === "daily" && window.DAILY) return startDaily();
     if (MIXB[h]) return start(h);
     if (h === "in" || h === "lr") return list(h);
@@ -91,7 +93,7 @@
     var npyq = TT.reduce(function (s, t) { return s + t.qs.filter(function (q) { return q.pyq; }).length; }, 0);
     var bm = bestOf(B.mix), p = pref();
 
-    var html = dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
+    var html = resumeCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
       ["ka", "in", "lr"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
         var n = ofBook(k).length;
         return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "ka" ? "#" : "#" + k) + '" style="text-decoration:none">' +
@@ -140,10 +142,16 @@
       '<p class="note">ಪ್ರಶ್ನೆಗಳು ' + B.src + ' <a href="/pyq/">PYQ ಬ್ಯಾಂಕ್ ನೋಡಿ →</a> ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p>';
     app.innerHTML = html;
 
+    var dp = document.getElementById("drop-inprog");
+    if (dp) dp.onclick = function () { if (confirm("ಅಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಳಿಸಬೇಕೇ? · Discard the unfinished test?")) { LN.inprog(null); list(bk); } };
     document.getElementById("o-timer").onchange = function () { var o = get("daksha-pref"); o.timer = this.checked; put("daksha-pref", o); };
     document.getElementById("o-inst").onchange = function () { var o = get("daksha-pref"); o.instant = this.checked; put("daksha-pref", o); };
     app.querySelectorAll("[data-read]").forEach(function (a) {
-      a.addEventListener("click", function () { mark("daksha-read", a.dataset.read, Date.now()); setTimeout(list, 300); });
+      a.addEventListener("click", function () {
+        var t = chap(+a.dataset.read);
+        if (LN && t) LN.recent({ k: "pdf", id: a.getAttribute("href"), title: lbl(t.ch) + " · " + t.title, sub: BK[bookOf(t.ch)].name, url: a.getAttribute("href") });
+        mark("daksha-read", a.dataset.read, Date.now()); setTimeout(function () { list(bk); }, 300);
+      });
     });
     app.querySelectorAll("[data-test]").forEach(function (a) {
       a.addEventListener("click", function (e) {
@@ -153,6 +161,52 @@
       });
     });
     app.querySelector(".mix").onclick = function () { location.hash = B.mix; };
+  }
+
+  /* ---------- resume an interrupted test (LEARN.inprog, saved after every answer) ---------- */
+  var LN = window.LEARN;
+  function resumeCard() {
+    var p = LN && LN.inprog(); if (!p || !p.qs) return "";
+    var done = p.ans.filter(function (a) { return a != null; }).length;
+    return '<div class="daily-card resume-card"><div class="dc-l"><span class="n">ಅಪೂರ್ಣ ಟೆಸ್ಟ್ · Unfinished test</span><h3>' + esc(p.title) + "</h3>" +
+      '<span class="en">' + done + " / " + p.qs.length + " ಉತ್ತರಿಸಲಾಗಿದೆ · ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಮುಂದುವರಿಸಿ</span></div>" +
+      '<div class="dc-r"><a class="btn btn-gold btn-sm" href="#resume">ಮುಂದುವರಿಸಿ →</a><button type="button" class="btn btn-line btn-sm" id="drop-inprog">ಬಿಡಿ</button></div></div>';
+  }
+  function resume() {
+    var p = LN && LN.inprog();
+    if (!p || !p.qs) { location.hash = ""; return; }
+    title.textContent = p.title; sub.textContent = p.sub || "";
+    document.title = p.title + " – Daksha Civils Prep";
+    var t = p.ch ? chap(p.ch) : null;
+    cur = { id: p.id, t: t, qs: p.qs, ans: p.ans, spent: p.spent, i: p.i || 0, t0: Date.now() - (p.elapsed || 0) * 1000, qt: Date.now(),
+      timer: p.timer, instant: p.instant, limit: p.limit };
+    if (cur.timer) startTick();
+    ask(); top();
+  }
+  function saveProgress() {
+    if (!LN || !cur || !cur.qs || !cur.ans.some(function (a) { return a != null; })) return;
+    LN.inprog({ id: cur.id, ch: cur.t && cur.t.ch, qs: cur.qs, ans: cur.ans, spent: cur.spent, i: cur.i, elapsed: (Date.now() - cur.t0) / 1000,
+      timer: cur.timer, instant: cur.instant, limit: cur.limit, title: title.textContent, sub: sub.textContent, at: Date.now() });
+  }
+
+  /* ---------- Smart Revision test: questions due today / overdue (#srs) or one chapter's pending ones (#srs-N) ---------- */
+  function byQid() {
+    var m = {};
+    T.concat(XT).forEach(function (x) { x.qs.forEach(function (q) { var id = LN.qid(q); if (!m[id]) m[id] = Object.assign({ ch: x.ch }, q); }); });
+    return m;
+  }
+  function startSrs(h) {
+    if (!LN) { location.hash = ""; return; }
+    var R = LN.revision(), M = byQid(), only = h.indexOf("-") > 0 ? +h.split("-")[1] : 0;
+    var list = only ? R.overdue.concat(R.due, R.later).filter(function (s) { return +s.ch === only; }) : R.overdue.concat(R.due);
+    var qs = list.map(function (s) { return M[s.id]; }).filter(Boolean).slice(0, 25);
+    if (!qs.length) {
+      title.textContent = "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ"; sub.textContent = "Smart Revision";
+      app.innerHTML = '<div class="player"><div class="empty">ಇಂದು ಪುನರಾವರ್ತಿಸಬೇಕಾದ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ ✓<br><small>No revisions due today.</small><br><br><a class="btn btn-navy" href="#">ಟೆಸ್ಟ್ ಸರಣಿಗೆ ಹೋಗಿ</a></div></div>';
+      return top();
+    }
+    start("srs", null, shuffle(qs), "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ · Smart Revision",
+      qs.length + " ಪ್ರಶ್ನೆಗಳು · ಹಿಂದೆ ತಪ್ಪಾದವು" + (only ? " · " + lbl(only) : " · ಇಂದು ಬಾಕಿ"));
   }
 
   /* ---------- daily practice (assets/js/daily.js) ---------- */
@@ -211,14 +265,19 @@
     var p = pref();
     cur = { id: id, t: t, qs: qs, ans: qs.map(function () { return null; }), spent: qs.map(function () { return 0; }), i: 0, t0: Date.now(), qt: Date.now(),
       timer: p.timer, instant: p.instant, limit: qs.length * 60 };
-    if (cur.timer) tick = setInterval(function () {
+    if (LN) { LN.inprog(null); if (/^ch-|^t-/.test(id)) LN.recent({ k: "test", id: id, title: title.textContent, url: "/tests#" + id }); }
+    if (cur.timer) startTick();
+    ask();
+    top();
+  }
+  function startTick() {
+    stopTick();
+    tick = setInterval(function () {
       if (!cur) return stopTick();
       var left = cur.limit - (Date.now() - cur.t0) / 1000, el = document.getElementById("tmr");
       if (el) { el.textContent = "⏱ " + mmss(left); el.classList.toggle("low", left < 60); }
       if (left <= 0) { stopTick(); alert("ಸಮಯ ಮುಗಿದಿದೆ. ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ."); result(); }
     }, 1000);
-    ask();
-    top();
   }
 
   /* invite link = this exact test (hash route kept), text = its title */
@@ -235,7 +294,7 @@
   }
 
   function logTime() { if (!cur) return; var now = Date.now(); cur.spent[cur.i] += (now - cur.qt) / 1000; cur.qt = now; }
-  function go(i) { logTime(); cur.i = i; ask(); }
+  function go(i) { logTime(); cur.i = i; saveProgress(); ask(); }
 
   function ask() {
     var q = cur.qs[cur.i], n = cur.qs.length, a = cur.ans[cur.i], locked = cur.instant && a != null;
@@ -258,7 +317,7 @@
     html += '<div class="dots" aria-label="ಪ್ರಶ್ನೆಗಳಿಗೆ ಹೋಗಿ">' + cur.qs.map(function (_, j) {
       return '<button class="' + (cur.ans[j] != null ? "a" : "") + (j === cur.i ? " cur" : "") + '" data-j="' + j + '" aria-label="ಪ್ರಶ್ನೆ ' + (j + 1) + '">' + (j + 1) + "</button>";
     }).join("") + "</div>";
-    html += '<div class="p-nav" style="margin-top:24px"><a class="btn btn-line" href="' + backOf(cur) + '">✕ ಟೆಸ್ಟ್ ಬಿಡಿ</a>' +
+    html += '<div class="p-nav" style="margin-top:24px"><a class="btn btn-line" id="quit" href="' + backOf(cur) + '">✕ ಟೆಸ್ಟ್ ಬಿಡಿ</a>' +
       (cur.i < n - 1 ? '<button class="btn btn-line" id="submit2">ಈಗಲೇ ಸಲ್ಲಿಸಿ</button>' : "") + "</div>" +
       (window.D && D.shareRow ? D.shareRow("ಈ ಟೆಸ್ಟ್‌ಗೆ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ:", inviteText(), inviteUrl()) : "") + "</div>";
     app.innerHTML = html;
@@ -266,11 +325,13 @@
     app.querySelectorAll(".opt:not([disabled])").forEach(function (b) {
       b.onclick = function () {
         cur.ans[cur.i] = +b.dataset.k;
+        saveProgress();
         ask();
         if (!cur.instant && cur.i < n - 1) setTimeout(function () { if (cur && cur.ans[cur.i] != null) go(cur.i + 1); }, 220);
       };
     });
     app.querySelectorAll(".dots button").forEach(function (b) { b.onclick = function () { go(+b.dataset.j); }; });
+    document.getElementById("quit").onclick = function () { if (LN) LN.inprog(null); cur = null; };
     var p = document.getElementById("prev"); if (p && cur.i) p.onclick = function () { go(cur.i - 1); };
     var nx = document.getElementById("next"); if (nx) nx.onclick = function () { go(cur.i + 1); };
     ["submit", "submit2"].forEach(function (id) {
@@ -304,7 +365,8 @@
     var isDaily = cur.id === "daily", DY = window.DAILY, first = false, streakN = 0;
     if (isDaily && DY) { first = DY.record(right, n); streakN = DY.streak(); }
     if (isDaily && window.D && D.track) D.track("daily-finish", "ದೈನಂದಿನ ಟೆಸ್ಟ್ ಮುಗಿಸಿದರು");
-    var hist = get("daksha-hist"); hist.list = (hist.list || []).concat([{ id: cur.id, pct: pct, at: Date.now(), secs: secs }]).slice(-200); put("daksha-hist", hist);
+    var hist = get("daksha-hist"); hist.list = (hist.list || []).concat([{ id: cur.id, pct: pct, at: Date.now(), secs: secs, n: n, r: right, w: wrong }]).slice(-200); put("daksha-hist", hist);
+    if (LN) { LN.recordTest(cur.qs, cur.ans, cur.spent, ch || (cur.t && cur.t.ch)); LN.inprog(null); }
 
     /* breakdown by source (book vs exam) or, for mixed tests, by chapter */
     var groups = {}, byCh = !isCh;
@@ -338,7 +400,7 @@
     html += "</div>";
     app.innerHTML = html;
     var keep = cur;
-    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily") route(); else start(keep.id, keep.t); };
+    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily" || keep.id === "srs") route(); else start(keep.id, keep.t); };
     cur = null;
     top();
   }

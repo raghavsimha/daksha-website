@@ -60,10 +60,43 @@
     '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
     '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ · <a href="/privacy/" style="color:inherit">ಗೌಪ್ಯತಾ ನೀತಿ</a></span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';
 
+  /* ---------- app mode (Android app / installed PWA / /app/): app bar + 5 permanent tabs, no website footer ---------- */
+  var APP = document.documentElement.classList.contains("app");
+  var TAB = { home: "home", "app-home": "home", library: "study", maps: "study", ca: "study", videos: "study", tests: "tests", pyq: "tests",
+    revise: "revise", progress: "profile", about: "profile", privacy: "profile", profile: "profile" };
+  if (APP) {
+    var AI = {
+      study: '<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>',
+      revise: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l2.5 2"/>',
+      profile: I.user
+    };
+    var tabs = [["home", "/app/", "ಮುಖಪುಟ", I.home], ["study", "/app/#study", "ಅಧ್ಯಯನ", AI.study], ["tests", "/tests", "ಟೆಸ್ಟ್", I.test],
+      ["revise", "/app/#revise", "ಪುನರಾವರ್ತನೆ", AI.revise], ["profile", "/app/#profile", "ನಾನು", AI.profile]];
+    var tabOf = function () { return page === "app-home" ? ((location.hash.match(/^#(study|revise|profile)/) || [])[1] || "home") : (TAB[page] || ""); };
+    hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="abar"><a class="abrand" href="/app/" aria-label="Daksha Civils Prep ಮುಖಪುಟ">' +
+      '<img src="/assets/img/app/icon-192.png" alt="" width="34" height="34"><span><b>ದಕ್ಷ</b><small>CIVILS PREP</small></span></a>' +
+      '<a class="aico" href="/app/#search" aria-label="ಹುಡುಕಿ · Search">' + icon("search") + "</a>" +
+      '<a class="aico" href="/app/#profile" aria-label="ನನ್ನ ಪ್ರೊಫೈಲ್ · Profile">' + icon("user") + "</a></header>";
+    bnav = '<nav class="tabs" aria-label="ಆ್ಯಪ್ ಮೆನು">' + tabs.map(function (t) {
+      return '<a href="' + t[1] + '" data-tab="' + t[0] + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        t[3] + "</svg><span>" + t[2] + '</span><i class="tdot" hidden></i></a>';
+    }).join("") + "</nav>";
+    ftr = '<div class="toast" role="status" aria-live="polite"></div>';
+  }
   document.body.insertAdjacentHTML("afterbegin", hdr);
   document.body.insertAdjacentHTML("beforeend", ftr + bnav);
+  function markTab() {
+    if (!APP) return;
+    var cur = tabOf();
+    document.querySelectorAll(".tabs a").forEach(function (a) { if (a.dataset.tab === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    var R = window.LEARN && LEARN.revision(), dot = document.querySelector('.tabs a[data-tab="revise"] .tdot');
+    if (dot && R) dot.hidden = !(R.due.length + R.overdue.length);
+  }
+  markTab();
+  window.addEventListener("hashchange", markTab);
 
-  var sheet = document.getElementById("more-sheet"), mb = document.querySelector(".bnav button");
+  var sheet = document.getElementById("more-sheet") || document.createElement("div"), mb = document.querySelector(".bnav button") || document.createElement("button");
+  if (!sheet.querySelector(".bg")) sheet.innerHTML = '<div class="bg"></div>';
   function setSheet(o) { sheet.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); }
   mb.addEventListener("click", function () { setSheet(!sheet.classList.contains("open")); });
   sheet.querySelector(".bg").addEventListener("click", function () { setSheet(false); });
@@ -72,7 +105,7 @@
   /* ---------- helpers ---------- */
   var MON = ["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"];
   var D = window.D = {
-    icon: icon, MON: MON, SOC: SOC,
+    icon: icon, MON: MON, SOC: SOC, APP: APP, markTab: markTab,
     esc: function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); },
     safe: function (u) { u = String(u || ""); return /^(https:\/\/|\/(?!\/))/.test(u) ? D.esc(u) : "#"; },
     json: function (url) {

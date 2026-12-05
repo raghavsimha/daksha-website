@@ -1,0 +1,398 @@
+/* Daksha app shell (/app/): Home · Study · Revise · Profile (+ Search, Downloads, Welcome).
+   Everything shown comes from the same content files as the website (data/*.json, tests*.js) and from the
+   student's own device data (assets/js/learn.js). No placeholder numbers: a new student sees empty states. */
+(function () {
+  var D = window.D, L = window.LEARN, esc = D.esc, safe = D.safe, ic = D.icon;
+  var V = document.getElementById("aview");
+  var EXAMS = [["upsc", "UPSC ನಾಗರಿಕ ಸೇವೆ", "UPSC Civil Services", "UPSC CSE Prelims"], ["kas", "KPSC KAS", "KPSC KAS", "KAS Prelims"],
+    ["groupc", "KEA ಗ್ರೂಪ್ C", "KEA Group C"], ["fdasda", "FDA / SDA", "FDA / SDA", "KPSC FDA"], ["vao", "ಗ್ರಾಮ ಆಡಳಿತ ಅಧಿಕಾರಿ (VAO)", "VAO"],
+    ["psi", "PSI / ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "PSI / Police Constable", "KEA PSI"], ["forest", "ಅರಣ್ಯ ಇಲಾಖೆ ಪರೀಕ್ಷೆಗಳು", "Forest Department exams"],
+    ["ieo", "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ", "Industrial Extension Officer"], ["other", "ಇತರ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳು", "Other competitive exams"]];
+  var LANGS = [["kn", "ಕನ್ನಡ", "Kannada"], ["en", "English", "English"], ["bi", "ಕನ್ನಡ + English", "Bilingual"]];
+  var data = {};                               // cached JSON: pdfs, maps, ca
+
+  /* ---------- helpers ---------- */
+  function P() { return L.prefs(); }
+  function T(kn, en) {                         // label in the student's language
+    var l = P().lang || "bi";
+    return l === "en" ? esc(en) : l === "kn" ? esc(kn) : esc(kn) + ' <small class="en2">' + esc(en) + "</small>";
+  }
+  function Tp(kn, en) { return (P().lang === "en") ? en : kn; }   // plain text (attributes, titles)
+  function load(name) {
+    if (data[name]) return Promise.resolve(data[name]);
+    return D.json("/data/" + name + ".json").then(function (d) { data[name] = d; return d; });
+  }
+  function num(n) { return n == null ? "—" : Number(n).toLocaleString("en-IN"); }
+  function svg(path) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>"; }
+  var IC = {
+    book: '<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>',
+    pyq: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', test: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    ca: '<path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v10a2 2 0 0 1-2 2"/><path d="M8 8h4M8 12h4M8 16h3"/>',
+    rev: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l2.5 2"/>',
+    dl: '<path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/>', video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    fire: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', chat: '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4.5A8 8 0 1 1 21 12z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+  };
+  function greet() { var h = +new Date().toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" });
+    return h < 12 ? ["ಶುಭೋದಯ", "Good morning"] : h < 17 ? ["ಶುಭ ಮಧ್ಯಾಹ್ನ", "Good afternoon"] : ["ಶುಭ ಸಂಜೆ", "Good evening"]; }
+  function ago(ts) {
+    var d = Math.floor((Date.now() - ts) / 864e5);
+    return d <= 0 ? Tp("ಇಂದು", "today") : d === 1 ? Tp("ನಿನ್ನೆ", "yesterday") : d + Tp(" ದಿನಗಳ ಹಿಂದೆ", " days ago");
+  }
+  function head(kn, en, back) {
+    return '<div class="ahead">' + (back ? '<a class="aback" href="' + back + '" aria-label="ಹಿಂದೆ · Back">' + svg(IC.back) + "</a>" : "") + "<h1>" + T(kn, en) + "</h1></div>";
+  }
+  function row(href, icon, kn, en, sub, extra) {
+    return '<a class="arow" href="' + href + '"><span class="ai">' + svg(icon) + "</span><span class=\"at\"><b>" + T(kn, en) + "</b>" +
+      (sub ? "<small>" + sub + "</small>" : "") + "</span>" + (extra || "") + svg(IC.chev) + "</a>";
+  }
+
+  /* chapter id → name, from the library data (same ids as the tests: KA 1–29, India 101–118, Land Reforms parts 201–204) */
+  var CHN = {};
+  function chapterNames(pdfs) {
+    (pdfs.items || []).forEach(function (b) {
+      (b.chapters || []).forEach(function (c) {
+        var id = +c.test || (+b.ch_offset || 0) + c.n;
+        if (c.test) { if (!CHN[id]) CHN[id] = { kn: "ಭೂ ಸುಧಾರಣೆ · ಭಾಗ " + ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"][id - 200], en: "Land Reforms · Part " + "ABCD"[id - 201] }; }
+        else CHN[id] = { kn: (id > 100 ? "ಭಾರತ " + (id - 100) : id) + ". " + c.title, en: c.title_en || "" };
+      });
+    });
+  }
+  function chName(id) { var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
+
+  /* ---------- router ---------- */
+  var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome };
+  function route() {
+    var h = location.hash.replace(/^#/, "").split("?")[0] || "home";
+    if (h === "home" && !P().onboarded) h = "welcome";
+    (VIEWS[h] || home)();
+    D.markTab();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- Home ---------- */
+  function home() {
+    var g = greet(), S = L.stats(), R = L.revision(), DY = window.DAILY, streak = DY ? DY.streak() : 0, dd = DY && DY.done();
+    var pend = R.due.length + R.overdue.length, ex = (P().exams || []).map(function (k) { var e = EXAMS.find(function (x) { return x[0] === k; }); return e ? e[2] : ""; }).filter(Boolean);
+    var html = '<section class="ahero"><p class="hi">' + T(g[0], g[1]) + "</p><h1>" + T("ಇಂದು ಏನು ಓದೋಣ?", "What shall we study today?") + "</h1>" +
+      (ex.length ? '<p class="goal">' + svg(IC.target) + esc(ex.join(" · ")) + "</p>" : "") +
+      '<a class="asearch" href="#search">' + ic("search") + "<span>" + Tp("ಪುಸ್ತಕ, ಅಧ್ಯಾಯ, PYQ, ನಕ್ಷೆ ಹುಡುಕಿ…", "Search books, chapters, PYQs, maps…") + "</span></a></section>";
+
+    /* preparation summary: real device data only */
+    if (S.answered || S.tests || streak) {
+      html += '<section class="acard stats"><div class="srow">' +
+        stat(streak, "ದಿನಗಳ ಸರಣಿ", "day streak", "🔥") + stat(S.answered, "ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆ", "answered") +
+        stat(S.acc == null ? null : S.acc + "%", "ನಿಖರತೆ", "accuracy") + stat(S.tests, "ಟೆಸ್ಟ್ ಮುಗಿದಿದೆ", "tests done") +
+        "</div>" + (pend ? '<a class="pendbar" href="#revise">' + svg(IC.rev) + "<span>" + pend + " " + Tp("ಪ್ರಶ್ನೆಗಳು ಇಂದು ಪುನರಾವರ್ತನೆಗೆ ಬಾಕಿ", "questions due for revision today") + "</span>" + svg(IC.chev) + "</a>" : "") + "</section>";
+    } else {
+      html += '<section class="acard empty-st"><b>' + T("ನಿಮ್ಮ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಆರಂಭ", "Your journey starts here") + "</b><p>" +
+        T("ಮೊದಲ ಟೆಸ್ಟ್ ಬರೆದ ನಂತರ ನಿಮ್ಮ ಅಂಕ, ನಿಖರತೆ ಮತ್ತು ಪುನರಾವರ್ತನೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.", "Your score, accuracy and revision plan appear here after your first test.") +
+        '</p><div class="flow3"><span>① ' + Tp("ಓದಿ", "Study") + "</span><i>→</i><span>② " + Tp("ಟೆಸ್ಟ್", "Test") + "</span><i>→</i><span>③ " + Tp("ಪುನರಾವರ್ತನೆ", "Revise") + "</span></div></section>";
+    }
+
+    /* continue learning */
+    var ip = L.inprog(), rec = L.recent().slice(0, 3), cont = "";
+    if (ip && ip.qs) {
+      var a = ip.ans.filter(function (x) { return x != null; }).length;
+      cont += '<a class="cont" href="/tests#resume"><span class="ci t">' + svg(IC.test) + '</span><span class="ct"><small>' + Tp("ಅಪೂರ್ಣ ಟೆಸ್ಟ್", "Unfinished test") + "</small><b>" + esc(ip.title) +
+        '</b><span class="mini"><i style="width:' + Math.round(100 * a / ip.qs.length) + '%"></i></span><small>' + a + " / " + ip.qs.length + "</small></span><span class=\"go\">" + Tp("ಮುಂದುವರಿಸಿ", "Resume") + "</span></a>";
+    }
+    rec.forEach(function (r) {
+      cont += '<a class="cont" href="' + safe(r.url) + '"' + (r.k === "pdf" ? ' target="_blank" rel="noopener"' : "") + '><span class="ci">' + svg(r.k === "pdf" ? IC.book : IC.test) +
+        '</span><span class="ct"><small>' + (r.k === "pdf" ? Tp("ಕೊನೆಯ ಬಾರಿ ಓದಿದ್ದು", "Last read") : Tp("ಕೊನೆಯ ಟೆಸ್ಟ್", "Last test")) + " · " + ago(r.at) + "</small><b>" + esc(r.title) + "</b>" +
+        (r.sub ? "<small>" + esc(r.sub) + "</small>" : "") + '</span><span class="go">' + (r.k === "pdf" ? Tp("ಓದಿ", "Open") : Tp("ಮತ್ತೆ", "Again")) + "</span></a>";
+    });
+    if (cont) html += sec("ಮುಂದುವರಿಸಿ", "Continue learning") + '<div class="conts">' + cont + "</div>";
+
+    /* today's challenge (same 10 questions for everyone, from daily.js) */
+    if (DY) {
+      html += sec("ಇಂದಿನ ಸವಾಲು", "Today's challenge") + '<a class="acard chal" href="/tests#daily"><div><small>' + DY.prettyDate(DY.today()) + "</small><b>" +
+        T("ದೈನಂದಿನ PYQ ಟೆಸ್ಟ್", "Daily PYQ quiz") + "</b><span>" + DY.N + " " + Tp("ಪ್ರಶ್ನೆಗಳು · ಸುಮಾರು 10 ನಿಮಿಷ", "questions · about 10 min") + "</span>" + DY.weekHtml() + "</div>" +
+        '<div class="cr">' + (dd ? '<b class="ok">✓ ' + dd.r + "/" + dd.n + "</b><span>" + Tp("ಮುಗಿದಿದೆ", "Done") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆರಂಭಿಸಿ", "Start") + " →</span>") + "</div></a>";
+    }
+
+    /* quick access: only sections that have real content */
+    var Q = [["/library/", IC.book, "ಉಚಿತ ಪುಸ್ತಕಗಳು", "Free books"], ["/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank"], ["/tests", IC.test, "ಟೆಸ್ಟ್ ಸರಣಿ", "Test series"],
+      ["/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy"], ["/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs"], ["#revise", IC.rev, "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ", "Smart Revision"],
+      ["/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons"], ["#downloads", IC.dl, "ಡೌನ್‌ಲೋಡ್‌ಗಳು", "Downloads"]];
+    html += sec("ತ್ವರಿತ ಪ್ರವೇಶ", "Quick access") + '<div class="qgrid">' + Q.map(function (q) {
+      return '<a href="' + q[0] + '"><span>' + svg(q[1]) + "</span><b>" + T(q[2], q[3]) + "</b></a>";
+    }).join("") + "</div>";
+
+    html += sec("ಹೊಸದಾಗಿ ಸೇರಿದ್ದು", "Recent updates") + '<div id="upd"><div class="skel" style="height:140px"></div></div>' +
+      '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely</p>';
+    V.innerHTML = html;
+    document.title = "ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ · Daksha app";
+
+    Promise.all([load("pdfs"), load("current-affairs").catch(function () { return {}; })]).then(function (r) {
+      var books = (r[0].items || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 4);
+      var mon = ((r[1] || {}).monthly || []).slice().sort(function (a, b) { return String(b.month).localeCompare(String(a.month)); })[0];
+      var el = document.getElementById("upd"); if (!el) return;
+      el.innerHTML = '<div class="hscroll">' + books.map(function (b) {
+        var fresh = b.date && Date.now() - new Date(b.date) < 21 * 864e5;
+        return '<a class="ucard" href="/library/#' + esc(b.slug || "") + '"><span class="uc">' + (b.cover ? '<img src="' + safe(b.cover) + '" alt="" loading="lazy" width="120" height="160">' : svg(IC.book)) +
+          (fresh ? '<i class="new">' + Tp("ಹೊಸದು", "New") + "</i>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + esc(b.category || "") + (b.date ? " · " + D.date(b.date) : "") + "</small></a>";
+      }).join("") + "</div>" + (mon ? row("/current-affairs/", IC.ca, mon.title, mon.title, Tp("ಮಾಸಿಕ ಪ್ರಚಲಿತ PDF", "Monthly current affairs PDF") + (mon.size ? " · " + esc(mon.size) : "")) : "");
+    }).catch(function () { var el = document.getElementById("upd"); if (el) el.innerHTML = offlineNote(); });
+  }
+  function stat(v, kn, en, pre) { return '<div class="kv"><b>' + (pre && v ? pre + " " : "") + (v == null || v === 0 ? (v === 0 ? "0" : "—") : esc(String(v))) + "</b><span>" + T(kn, en) + "</span></div>"; }
+  function sec(kn, en, more) { return '<div class="asec"><h2>' + T(kn, en) + "</h2>" + (more || "") + "</div>"; }
+  function pyqHash() { var e = EXAMS.find(function (x) { return x[3] && (P().exams || []).indexOf(x[0]) >= 0; }); return e ? "#ex=" + encodeURIComponent(e[3]) : ""; }
+  function offlineNote() { return '<div class="acard muted">' + T("ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಸಂಪರ್ಕ ಬಂದಾಗ ಇದು ಕಾಣಿಸುತ್ತದೆ.", "You're offline. This appears once you're connected.") + "</div>"; }
+
+  /* ---------- Study ---------- */
+  function study() {
+    V.innerHTML = head("ಅಧ್ಯಯನ", "Study") + '<p class="lede">' + T("ಓದಿ → ಟೆಸ್ಟ್ → ಪುನರಾವರ್ತನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ PDF ಮತ್ತು ಟೆಸ್ಟ್.", "Read → test → revise. Every chapter has a PDF and a test.") + "</p>" +
+      sec("ದಕ್ಷ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ", "Daksha Digital Library", '<a class="more" href="/library/">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + '<div id="books"><div class="skel" style="height:200px"></div></div>' +
+      sec("ಇನ್ನಷ್ಟು ಕಲಿಕೆ", "More to learn") + '<div class="alist">' +
+      row("/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
+      row("/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank", Tp("ಪರೀಕ್ಷೆ, ವರ್ಷ, ಅಧ್ಯಾಯವಾರು", "By exam, year and chapter")) +
+      row("/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs", Tp("ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ", "Karnataka and national")) +
+      row("/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons", "YouTube") +
+      row("#downloads", IC.dl, "ಡೌನ್‌ಲೋಡ್‌ಗಳು", "Downloads", Tp("ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಲಭ್ಯವಿರುವ PDFಗಳು", "PDFs available offline")) + "</div>";
+    document.title = Tp("ಅಧ್ಯಯನ", "Study") + " · Daksha";
+    load("pdfs").then(function (d) {
+      var el = document.getElementById("books"); if (!el) return;
+      var items = (d.items || []).slice().sort(function (a, b) { return (b.chapters ? 1 : 0) - (a.chapters ? 1 : 0) || String(b.date).localeCompare(String(a.date)); });
+      el.innerHTML = '<div class="bgrid">' + items.map(function (b) {
+        var meta = b.chapters ? b.chapters.length + " " + Tp("ಅಧ್ಯಾಯ", "chapters") : (b.size || "PDF");
+        return '<a class="bcard" href="/library/#' + esc(b.slug || "") + '"><span class="bc">' + (b.cover ? '<img src="' + safe(b.cover) + '" alt="" loading="lazy" width="150" height="200">' : svg(IC.book)) +
+          "</span><b>" + esc(b.title) + "</b><small>" + esc(b.category || "") + " · " + meta + "</small></a>";
+      }).join("") + "</div>";
+    }).catch(function () { var el = document.getElementById("books"); if (el) el.innerHTML = offlineNote(); });
+    load("maps").then(function (m) {
+      var n = (m.items || []).length, ka = (m.items || []).filter(function (x) { return x.region === "karnataka"; }).length, el = document.getElementById("mapsn");
+      if (el && n) el.textContent = Tp(n + " ನಕ್ಷೆಗಳು · ಕರ್ನಾಟಕ " + ka + " · ಭಾರತ " + (n - ka), n + " maps · Karnataka " + ka + " · India " + (n - ka));
+    }).catch(function () {});
+  }
+
+  /* ---------- Revise (Smart Revision R1–R6) ---------- */
+  function revise() {
+    var R = L.revision(), S = L.stats(), pend = R.due.length + R.overdue.length;
+    var html = head("ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ", "Smart Revision") +
+      '<p class="lede">' + T("ತಪ್ಪಾದ ಪ್ರತಿಯೊಂದು ಪ್ರಶ್ನೆ ನಿಮ್ಮ ದೋಷ ಪುಸ್ತಕಕ್ಕೆ ಸೇರುತ್ತದೆ ಮತ್ತು 1, 3, 7, 15, 30, 60ನೇ ದಿನ ಮತ್ತೆ ಬರುತ್ತದೆ.",
+        "Every wrong answer goes into your error notebook and comes back on day 1, 3, 7, 15, 30 and 60.") + "</p>";
+    if (!R.all) {
+      V.innerHTML = html + '<div class="acard empty-st"><b>' + T("ದೋಷ ಪುಸ್ತಕ ಖಾಲಿ ಇದೆ", "Your error notebook is empty") + "</b><p>" +
+        T("ಟೆಸ್ಟ್ ಬರೆಯಿರಿ. ತಪ್ಪಾದ ಪ್ರಶ್ನೆಗಳು ಇಲ್ಲಿ ತಾನಾಗಿಯೇ ಸೇರಿ, ಸರಿಯಾದ ದಿನ ಪುನರಾವರ್ತನೆಗೆ ಬರುತ್ತವೆ.", "Take a test. Questions you get wrong are added here automatically and scheduled for revision.") +
+        '</p><a class="btn btn-gold" href="/tests">' + Tp("ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Take a test") + " →</a></div>";
+      document.title = "Smart Revision · Daksha"; return;
+    }
+    html += '<section class="acard revnow"><div class="rn"><b>' + pend + "</b><span>" + T("ಇಂದು ಬಾಕಿ", "due today") + (R.overdue.length ? " · " + R.overdue.length + " " + Tp("ತಡವಾಗಿದೆ", "overdue") : "") + "</span></div>" +
+      (pend ? '<a class="btn btn-gold" href="/tests#srs">' + Tp("ಪುನರಾವರ್ತನೆ ಟೆಸ್ಟ್ ಆರಂಭಿಸಿ", "Start revision test") + " →</a>"
+        : '<span class="okmsg">✓ ' + Tp("ಇಂದಿನ ಪುನರಾವರ್ತನೆ ಮುಗಿದಿದೆ", "All caught up for today") + "</span>") + "</section>";
+
+    /* next 7 days */
+    var days = [], t = R.today;
+    for (var i = 1; i <= 7; i++) { var dte = L.addDays(t, i); days.push({ d: dte, n: R.later.filter(function (s) { return s.due === dte; }).length }); }
+    var mx = Math.max.apply(null, days.map(function (x) { return x.n; }).concat([1]));
+    html += sec("ಮುಂದಿನ 7 ದಿನ", "Next 7 days") + '<div class="acard week7">' + days.map(function (x) {
+      return '<div><i style="height:' + Math.round(6 + 54 * x.n / mx) + 'px"></i><b>' + (x.n || "") + "</b><small>" + x.d.slice(8) + "</small></div>";
+    }).join("") + "</div>";
+
+    /* stage distribution */
+    var st = [0, 0, 0, 0, 0, 0, 0]; R.due.concat(R.overdue, R.later).forEach(function (s) { st[s.st]++; });
+    html += sec("ಹಂತಗಳು", "Revision stages") + '<div class="stages">' + [1, 2, 3, 4, 5, 6].map(function (k) {
+      return '<div><b>' + st[k] + "</b><small>R" + k + " · " + L.DAYS[k] + Tp(" ದಿನ", "d") + "</small></div>";
+    }).join("") + '<div class="m"><b>' + R.mastered.length + "</b><small>" + Tp("ಕರಗತ", "Mastered") + "</small></div></div>";
+
+    /* error notebook by chapter + weak chapters */
+    var by = {}; R.due.concat(R.overdue, R.later).forEach(function (s) { (by[s.ch] = by[s.ch] || { n: 0, miss: 0 }).n++; by[s.ch].miss += s.miss || 1; });
+    var chs = Object.keys(by).sort(function (a, b) { return by[b].n - by[a].n; });
+    var weak = Object.keys(S.byCh).filter(function (c) { var b = S.byCh[c]; return b.c + b.w >= 10 && b.c / (b.c + b.w) < (S.acc || 0) / 100 - 0.1; });
+    html += '<div id="nb"><div class="skel" style="height:120px"></div></div>';
+    V.innerHTML = html;
+    document.title = "Smart Revision · Daksha";
+    load("pdfs").then(chapterNames).catch(function () {}).then(function () {
+      var el = document.getElementById("nb"); if (!el) return;
+      var h = sec("ದೋಷ ಪುಸ್ತಕ", "Error notebook") + '<div class="alist">' + chs.map(function (c) {
+        return row("/tests#srs-" + c, IC.rev, chName(c), chName(c), by[c].n + " " + Tp("ಪ್ರಶ್ನೆಗಳು", "questions") + (by[c].miss > by[c].n ? " · " + (by[c].miss - by[c].n) + " " + Tp("ಬಾರಿ ಮತ್ತೆ ತಪ್ಪು", "repeat mistakes") : ""));
+      }).join("") + "</div>";
+      if (weak.length) h += sec("ದುರ್ಬಲ ಅಧ್ಯಾಯಗಳು", "Weak chapters") + '<div class="acard tip">' + T("ಈ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ನಿಮ್ಮ ನಿಖರತೆ ಒಟ್ಟು ಸರಾಸರಿ (" + S.acc + "%)ಗಿಂತ ಕಡಿಮೆ. ಮುಂದಿನ ಟೆಸ್ಟ್‌ಗೂ ಮೊದಲು ಮತ್ತೆ ಓದಿ.",
+        "Your accuracy here is below your overall average (" + S.acc + "%). Re-read these before your next test.") + "</div>" +
+        '<div class="alist">' + weak.map(function (c) { var b = S.byCh[c]; return row("/tests#rev-" + c, IC.book, chName(c), chName(c), Math.round(100 * b.c / (b.c + b.w)) + "% · " + (b.c + b.w) + " " + Tp("ಉತ್ತರ", "answers")); }).join("") + "</div>";
+      if (R.mastered.length) h += '<p class="muted small">✓ ' + R.mastered.length + " " + Tp("ಪ್ರಶ್ನೆಗಳನ್ನು R6ವರೆಗೆ ಸರಿಯಾಗಿ ಉತ್ತರಿಸಿ ಕರಗತ ಮಾಡಿಕೊಂಡಿದ್ದೀರಿ.", "questions mastered (correct through R6).") + "</p>";
+      el.innerHTML = h;
+    });
+  }
+
+  /* ---------- Profile ---------- */
+  function profile() {
+    var p = P(), S = L.stats(), theme = localStorage.getItem("daksha-theme") || "system";
+    var exs = (p.exams || []).map(function (k) { var e = EXAMS.find(function (x) { return x[0] === k; }); return e ? Tp(e[1], e[2]) : ""; }).filter(Boolean);
+    var lg = LANGS.find(function (x) { return x[0] === (p.lang || "bi"); });
+    V.innerHTML = head("ನನ್ನ ಪ್ರೊಫೈಲ್", "My profile") +
+      '<section class="acard me"><span class="av">' + svg(IC.target) + "</span><div><b>" + (exs.length ? esc(exs.join(" · ")) : T("ಗುರಿ ಪರೀಕ್ಷೆ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ", "No target exam chosen")) + "</b><small>" +
+      T("ಲಾಗಿನ್ ಇಲ್ಲ · ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲೇ", "No login · your data stays on this phone") + "</small></div></section>" +
+      sec("ಸಾಧನೆ", "Performance") + '<div class="acard stats"><div class="srow">' + stat(S.answered, "ಉತ್ತರ", "answered") + stat(S.right, "ಸರಿ", "correct") +
+      stat(S.wrong, "ತಪ್ಪು", "wrong") + stat(S.acc == null ? null : S.acc + "%", "ನಿಖರತೆ", "accuracy") + "</div>" +
+      (S.avgSecs ? '<p class="muted small" style="margin:10px 0 0">' + Tp("ಸರಾಸರಿ ಸಮಯ", "Average time") + ": " + S.avgSecs + Tp(" ಸೆ/ಪ್ರಶ್ನೆ", " s per question") + "</p>" : "") + "</div>" +
+      '<div class="alist">' + row("/progress/", IC.chart, "ಅಧ್ಯಾಯವಾರು ಪ್ರಗತಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ಕೋಡ್", "Chapter progress & backup code", Tp("ಬೇರೆ ಫೋನ್‌ಗೆ ಪ್ರಗತಿ ವರ್ಗಾಯಿಸಿ", "Move your progress to another phone")) + "</div>" +
+      sec("ಆದ್ಯತೆಗಳು", "Preferences") + '<div class="alist">' +
+      row("#welcome", IC.target, "ಗುರಿ ಪರೀಕ್ಷೆ ಮತ್ತು ಭಾಷೆ", "Target exams & language", lg ? esc(lg[1]) : "") + "</div>" +
+      '<div class="acard"><b class="lbl">' + svg(IC.moon) + T("ಥೀಮ್", "Theme") + '</b><div class="seg" role="radiogroup">' +
+      [["system", "ಸಿಸ್ಟಮ್", "System"], ["light", "ಬೆಳಕು", "Light"], ["dark", "ಕತ್ತಲು", "Dark"]].map(function (o) {
+        return '<button type="button" role="radio" aria-checked="' + (theme === o[0]) + '" data-theme-set="' + o[0] + '">' + T(o[1], o[2]) + "</button>";
+      }).join("") + "</div></div>" +
+      sec("ಇನ್ನಷ್ಟು", "More") + '<div class="alist">' +
+      row("#downloads", IC.dl, "ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಸಂಗ್ರಹ", "Downloads & storage") +
+      row(D.SOC.telegram, IC.chat, "ಪ್ರತಿಕ್ರಿಯೆ / ಸಮಸ್ಯೆ ತಿಳಿಸಿ", "Feedback / report a problem", "Telegram") +
+      row("/about/", IC.info, "ಸಂಸ್ಥಾಪಕರ ಬಗ್ಗೆ", "About the founder") +
+      row("/privacy/", IC.shield, "ಗೌಪ್ಯತಾ ನೀತಿ", "Privacy policy") + "</div>" +
+      '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely<br><small>Daksha Civils Prep · ' + Tp("ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ", "a completely free initiative") + "</small></p>";
+    V.querySelectorAll("[data-theme-set]").forEach(function (b) { b.onclick = function () { setTheme(b.dataset.themeSet); profile(); }; });
+    V.querySelector('a[href="' + D.SOC.telegram + '"]').setAttribute("target", "_blank");
+    document.title = Tp("ಪ್ರೊಫೈಲ್", "Profile") + " · Daksha";
+  }
+  function setTheme(v) {
+    try { localStorage.setItem("daksha-theme", v); } catch (e) {}
+    var t = v === "system" ? (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : v;
+    document.documentElement.setAttribute("data-theme", t);
+  }
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if ((localStorage.getItem("daksha-theme") || "system") === "system") setTheme("system"); });
+
+  /* ---------- Welcome / onboarding (skippable, editable later) ---------- */
+  function welcome() {
+    var p = P(), sel = (p.exams || []).slice(), lang = p.lang || "bi";
+    V.innerHTML = '<section class="welcome"><img src="/assets/img/app/icon-192.png" alt="" width="72" height="72"><h1>ದಕ್ಷಕ್ಕೆ ಸ್ವಾಗತ<small>Welcome to Daksha</small></h1>' +
+      "<p>ಉಚಿತ ಪುಸ್ತಕಗಳು, ಟೆಸ್ಟ್, PYQ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ. ಲಾಗಿನ್ ಬೇಡ.<small>Free books, tests, PYQs and Smart Revision. No login.</small></p>" +
+      "<h2>ನೀವು ಯಾವ ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧರಾಗುತ್ತಿದ್ದೀರಿ?<small>Which exams are you preparing for? (choose any)</small></h2><div class=\"chipset\" id=\"exs\">" +
+      EXAMS.map(function (e) { return '<button type="button" class="ochip" aria-pressed="' + (sel.indexOf(e[0]) >= 0) + '" data-ex="' + e[0] + '">' + esc(e[1]) + (e[1] !== e[2] ? "<small>" + esc(e[2]) + "</small>" : "") + "</button>"; }).join("") + "</div>" +
+      "<h2>ಭಾಷೆ<small>Language</small></h2><div class=\"chipset\" id=\"lgs\">" +
+      LANGS.map(function (l) { return '<button type="button" class="ochip" aria-pressed="' + (lang === l[0]) + '" data-lg="' + l[0] + '">' + esc(l[1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="wact"><button type="button" class="btn btn-line" id="skip">ಈಗ ಬೇಡ · Skip</button><button type="button" class="btn btn-gold" id="go">ಮುಂದುವರಿಸಿ · Continue →</button></div></section>';
+    V.querySelectorAll("[data-ex]").forEach(function (b) { b.onclick = function () {
+      var k = b.dataset.ex, i = sel.indexOf(k); if (i >= 0) sel.splice(i, 1); else sel.push(k); b.setAttribute("aria-pressed", i < 0); }; });
+    V.querySelectorAll("[data-lg]").forEach(function (b) { b.onclick = function () {
+      lang = b.dataset.lg; V.querySelectorAll("[data-lg]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }; });
+    document.getElementById("go").onclick = function () { L.prefs({ exams: sel, lang: lang, onboarded: true }); D.track("app-onboarded", "ಆ್ಯಪ್ ಆನ್‌ಬೋರ್ಡಿಂಗ್"); location.replace("/app/#home"); };
+    document.getElementById("skip").onclick = function () { L.prefs({ onboarded: true }); location.replace("/app/#home"); };
+    document.title = "ಸ್ವಾಗತ · Welcome · Daksha";
+  }
+
+  /* ---------- Global search (Kannada + English). Books, chapters, maps and current affairs are searched at once;
+     questions only when asked, so the 680-question bank is not loaded for every search. ---------- */
+  var IDX = null, QIDX = null;
+  function buildIndex() {
+    if (IDX) return Promise.resolve(IDX);
+    return Promise.all([load("pdfs"), load("maps").catch(function () { return {}; }), load("current-affairs").catch(function () { return {}; })]).then(function (r) {
+      var out = [];
+      (r[0].items || []).forEach(function (b) {
+        out.push({ k: "book", t: b.title, s: (b.title_en || "") + " · " + (b.category || ""), u: "/library/#" + (b.slug || ""), x: [b.title, b.title_en, b.category, b.description].join(" ") });
+        (b.chapters || []).forEach(function (c) {
+          out.push({ k: "ch", t: c.n + ". " + c.title, s: b.title + (c.title_en ? " · " + c.title_en : ""), u: c.file, pdf: 1, x: [c.title, c.title_en].join(" ") });
+        });
+      });
+      ((r[1] || {}).items || []).forEach(function (m) { out.push({ k: "map", t: m.title, s: m.title_en || m.source || "", u: "/maps/#" + (m.region === "india" ? "india" : "karnataka"), x: [m.title, m.title_en, m.caption].join(" ") }); });
+      ((r[2] || {}).items || []).forEach(function (c) { out.push({ k: "ca", t: c.title, s: (c.category || "") + " · " + (c.date || ""), u: "/current-affairs/", x: [c.title, c.summary, (c.tags || []).join(" ")].join(" ") }); });
+      out.forEach(function (o) { o.x = String(o.x).toLowerCase(); });
+      return (IDX = out);
+    });
+  }
+  function loadQuestions() {
+    if (QIDX) return Promise.resolve(QIDX);
+    var v = (document.querySelector('script[src*="app.js"]').src.split("?v=")[1] || "");
+    return ["tests.js", "tests-india.js", "tests-lr.js"].reduce(function (pr, f) {
+      return pr.then(function () { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = "/assets/js/" + f + "?v=" + v; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); });
+    }, Promise.resolve()).then(function () {
+      QIDX = [];
+      (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) {
+        QIDX.push({ k: q.pyq ? "pyq" : "q", t: q.q, s: (q.pyq ? "PYQ · " + q.pyq : "") , ch: t.ch, x: (q.q + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase() });
+      }); });
+      return QIDX;
+    });
+  }
+  var KIND = { book: ["ಪುಸ್ತಕ", "Book", IC.book], ch: ["ಅಧ್ಯಾಯ", "Chapter", IC.book], map: ["ನಕ್ಷೆ", "Map", IC.map], ca: ["ಪ್ರಚಲಿತ", "Current affairs", IC.ca],
+    pyq: ["PYQ", "PYQ", IC.pyq], q: ["ಪ್ರಶ್ನೆ", "Question", IC.test] };
+  function search() {
+    var recent = L.get("daksha-srch", []); if (!Array.isArray(recent)) recent = [];
+    var q0 = decodeURIComponent((location.hash.split("?q=")[1] || ""));
+    V.innerHTML = head("ಹುಡುಕಿ", "Search", "/app/") + '<div class="sbox">' + ic("search") + '<input id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="' +
+      esc(Tp("ಉದಾ: ಕಾವೇರಿ, Western Ghats, KAS 2024", "e.g. Kaveri, ಪಶ್ಚಿಮ ಘಟ್ಟ, KAS 2024")) + '" value="' + esc(q0) + '"></div><div id="sr"></div>';
+    var inp = document.getElementById("sq"), out = document.getElementById("sr"), timer;
+    function showRecent() {
+      out.innerHTML = recent.length ? sec("ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು", "Recent searches") + '<div class="chipset">' + recent.map(function (r) { return '<button type="button" class="ochip" data-r="' + esc(r) + '">' + esc(r) + "</button>"; }).join("") + "</div>"
+        : '<p class="muted small">' + T("ಪುಸ್ತಕ, ಅಧ್ಯಾಯ, ನಕ್ಷೆ, ಪ್ರಚಲಿತ ವಿಷಯ ಮತ್ತು PYQ ಪ್ರಶ್ನೆಗಳನ್ನು ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಹುಡುಕಿ.", "Search books, chapters, maps, current affairs and PYQs in Kannada or English.") + "</p>";
+      out.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { inp.value = b.dataset.r; run(); }; });
+    }
+    function remember(s) { recent = [s].concat(recent.filter(function (r) { return r !== s; })).slice(0, 8); L.put("daksha-srch", recent); }
+    function run() {
+      var s = inp.value.trim().toLowerCase();
+      if (s.length < 2) return showRecent();
+      buildIndex().then(function (idx) {
+        var words = s.split(/\s+/), hit = idx.filter(function (o) { return words.every(function (w) { return o.x.indexOf(w) >= 0; }); });
+        var groups = {}; hit.forEach(function (o) { (groups[o.k] = groups[o.k] || []).push(o); });
+        var h = "";
+        ["book", "ch", "map", "ca"].forEach(function (k) {
+          if (!groups[k]) return;
+          h += sec(KIND[k][0] + " · " + groups[k].length, KIND[k][1] + " · " + groups[k].length) + '<div class="alist">' + groups[k].slice(0, 6).map(function (o) {
+            return '<a class="arow" href="' + safe(o.u) + '"' + (o.pdf ? ' target="_blank" rel="noopener" data-pdf="1"' : "") + '><span class="ai">' + svg(KIND[k][2]) + '</span><span class="at"><b>' + esc(o.t) + "</b><small>" + esc(o.s) + "</small></span>" + svg(IC.chev) + "</a>";
+          }).join("") + "</div>";
+        });
+        h += '<div id="qres">' + (QIDX ? "" : '<button type="button" class="btn btn-line wide" id="qs">' + svg(IC.pyq) + Tp("ಪ್ರಶ್ನೆಗಳಲ್ಲೂ ಹುಡುಕಿ (PYQ + ಟೆಸ್ಟ್)", "Also search questions (PYQs + tests)") + "</button>") + "</div>";
+        out.innerHTML = h || '<p class="muted">' + T("ಏನೂ ಸಿಗಲಿಲ್ಲ.", "No results.") + "</p>";
+        var b = document.getElementById("qs"); if (b) b.onclick = function () { b.disabled = true; b.textContent = "…"; loadQuestions().then(qrun).catch(function () { b.textContent = Tp("ಇಂಟರ್ನೆಟ್ ಬೇಕು", "Needs internet"); }); };
+        if (QIDX) qrun();
+        out.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { remember(inp.value.trim()); }); });
+      }).catch(function () { out.innerHTML = offlineNote(); });
+      function qrun() {
+        var words = s.split(/\s+/), hit = QIDX.filter(function (o) { return words.every(function (w) { return o.x.indexOf(w) >= 0; }); });
+        var el = document.getElementById("qres"); if (!el) return;
+        el.innerHTML = sec("ಪ್ರಶ್ನೆಗಳು · " + hit.length, "Questions · " + hit.length, hit.length ? '<a class="more" href="/pyq/#t=' + encodeURIComponent(s) + '">PYQ ' + Tp("ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ", "bank") + " →</a>" : "") +
+          '<div class="alist">' + hit.slice(0, 8).map(function (o) {
+            return '<a class="arow" href="/tests#ch-' + o.ch + '"><span class="ai">' + svg(KIND[o.k][2]) + '</span><span class="at"><b class="clamp">' + esc(o.t) + "</b><small>" + esc(o.s || chName(o.ch)) + "</small></span>" + svg(IC.chev) + "</a>";
+          }).join("") + "</div>";
+      }
+    }
+    inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 220); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { remember(inp.value.trim()); inp.blur(); } });
+    load("pdfs").then(chapterNames).catch(function () {});
+    if (q0) run(); else showRecent();
+    setTimeout(function () { inp.focus(); }, 60);
+    document.title = Tp("ಹುಡುಕಿ", "Search") + " · Daksha";
+  }
+
+  /* ---------- Downloads: PDFs kept on this phone by the offline service worker ---------- */
+  function downloads() {
+    V.innerHTML = head("ಡೌನ್‌ಲೋಡ್‌ಗಳು", "Downloads", "/app/#profile") + '<p class="lede">' + T("ನೀವು ತೆರೆದ PDFಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿದು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ತೆರೆಯುತ್ತವೆ. ಜಾಗ ಬೇಕಾದರೆ ಇಲ್ಲಿ ಅಳಿಸಿ.",
+      "PDFs you open are kept on this phone and open without internet. Delete them here to free space.") + '</p><div id="dl"><div class="skel" style="height:120px"></div></div>';
+    document.title = Tp("ಡೌನ್‌ಲೋಡ್‌ಗಳು", "Downloads") + " · Daksha";
+    if (!("caches" in window)) { document.getElementById("dl").innerHTML = '<p class="muted">' + T("ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಆಫ್‌ಲೈನ್ ಸಂಗ್ರಹ ಲಭ್ಯವಿಲ್ಲ.", "Offline storage isn't available in this browser.") + "</p>"; return; }
+    var names = {};
+    load("pdfs").then(function (d) { (d.items || []).forEach(function (b) { if (b.file) names[b.file] = b.title; (b.chapters || []).forEach(function (c) { names[c.file] = c.n + ". " + c.title + " · " + b.title; }); }); }).catch(function () {})
+      .then(function () { return caches.keys(); })
+      .then(function (ks) {
+        return Promise.all(ks.filter(function (k) { return /^daksha-/.test(k); }).map(function (k) {
+          return caches.open(k).then(function (c) { return c.keys().then(function (rs) {
+            return Promise.all(rs.filter(function (r) { return /\.pdf(\?|#|$)/i.test(r.url); }).map(function (r) {
+              return c.match(r).then(function (res) {
+                var len = +(res && res.headers.get("content-length")) || 0;
+                return (len ? Promise.resolve(len) : res.clone().blob().then(function (b) { return b.size; })).then(function (sz) { return { cache: k, req: r, size: sz }; });
+              });
+            }));
+          }); });
+        }));
+      })
+      .then(function (lists) {
+        var all = [].concat.apply([], lists), total = all.reduce(function (s, x) { return s + x.size; }, 0), el = document.getElementById("dl"); if (!el) return;
+        var mb = function (b) { return (b / 1048576).toFixed(1) + " MB"; };
+        var h = '<div class="acard stats"><div class="srow">' + stat(all.length, "ಆಫ್‌ಲೈನ್ PDF", "offline PDFs") + stat(mb(total), "ಬಳಸಿದ ಜಾಗ", "space used") + '<div class="kv" id="quota"></div></div></div>';
+        h += all.length ? '<div class="alist">' + all.map(function (x, i) {
+          var path = new URL(x.req.url).pathname;
+          return '<div class="arow"><span class="ai">' + svg(IC.book) + '</span><a class="at" href="' + safe(path) + '" target="_blank" rel="noopener"><b>' + esc(names[path] || decodeURIComponent(path.split("/").pop())) + "</b><small>" + mb(x.size) + " · " + Tp("ಆಫ್‌ಲೈನ್ ಲಭ್ಯ", "available offline") +
+            '</small></a><button type="button" class="icon-btn" data-del="' + i + '" aria-label="' + Tp("ಅಳಿಸಿ", "Delete") + '">' + svg(IC.trash) + "</button></div>";
+        }).join("") + "</div>" : '<div class="acard empty-st"><b>' + T("ಇನ್ನೂ ಯಾವುದೇ PDF ಉಳಿಸಿಲ್ಲ", "No PDFs saved yet") + "</b><p>" + T("ಗ್ರಂಥಾಲಯದಲ್ಲಿ ಅಧ್ಯಾಯ ತೆರೆಯಿರಿ; ಅದು ಇಲ್ಲಿ ಆಫ್‌ಲೈನ್‌ಗಾಗಿ ಉಳಿಯುತ್ತದೆ.", "Open a chapter in the library and it is kept here for offline reading.") + '</p><a class="btn btn-gold" href="#study">' + Tp("ಅಧ್ಯಯನ", "Study") + " →</a></div>";
+        el.innerHTML = h;
+        el.querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { var x = all[+b.dataset.del]; caches.open(x.cache).then(function (c) { return c.delete(x.req); }).then(downloads); }; });
+        if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function (e) { var q = document.getElementById("quota"); if (q && e.quota) q.innerHTML = "<b>" + mb(e.quota - e.usage) + "</b><span>" + T("ಲಭ್ಯ ಜಾಗ", "space free") + "</span>"; });
+      }).catch(function () { var el = document.getElementById("dl"); if (el) el.innerHTML = offlineNote(); });
+  }
+
+  D.track("app-home", "ಆ್ಯಪ್ ಮುಖಪುಟ");
+  route();
+})();

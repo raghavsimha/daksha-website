@@ -5,10 +5,11 @@
    - /admin, /api and other sites (GoatCounter, GitHub Releases) are never touched.
    Bump VERSION only when this file's caching rules change. */
 var VERSION = "v1";
-var PAGES = "daksha-pages-" + VERSION, STATIC = "daksha-static-" + VERSION, PDFS = "daksha-pdf-" + VERSION;
+// The PDF cache keeps this exact name forever (never tie it to VERSION): renaming it would delete students' offline PDFs.
+var PAGES = "daksha-pages-" + VERSION, STATIC = "daksha-static-" + VERSION, PDFS = "daksha-pdf-v1";
 var KEEP = [PAGES, STATIC, PDFS];
 var OFFLINE = "/offline";
-var PRECACHE = [OFFLINE, "/", "/assets/img/logo.jpg", "/assets/img/app/icon-192.png", "/manifest.webmanifest"];
+var PRECACHE = [OFFLINE, "/", "/app/", "/assets/img/logo.jpg", "/assets/img/app/icon-192.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(PAGES).then(function (c) {
@@ -67,16 +68,16 @@ self.addEventListener("fetch", function (e) {
   var p = u.pathname;
   if (/^\/(admin|api)(\/|$)/.test(p) || p === "/sw.js") return;
 
+  if (/\.pdf$/i.test(p)) {                   // before "navigate": in the app a PDF opens as a page navigation
+    if (req.headers.has("range")) return;     // PDF viewer byte-range requests go straight to the network
+    e.respondWith(networkFirst(req, PDFS, 12));
+    return;
+  }
   if (req.mode === "navigate") {
     e.respondWith(networkFirst(req, PAGES, 60, function () { return caches.match(OFFLINE, { cacheName: PAGES }); }));
     return;
   }
   if (/^\/data\//.test(p)) { e.respondWith(networkFirst(req, PAGES, 60)); return; }
-  if (/\.pdf$/i.test(p)) {
-    if (req.headers.has("range")) return;     // PDF viewer byte-range requests go straight to the network
-    e.respondWith(networkFirst(req, PDFS, 12));
-    return;
-  }
   if (/\.(js|css|webp|png|jpe?g|svg|ico|woff2?|webmanifest)$/i.test(p)) { e.respondWith(staleWhileRevalidate(req, STATIC, 300)); return; }
 });
 

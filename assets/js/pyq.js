@@ -21,6 +21,7 @@
   var st = { ex: "", yr: "", ch: "", t: "", page: 1 };
   var hp = new URLSearchParams(location.hash.slice(1));
   ["ex", "yr", "ch"].forEach(function (k) { if (hp.get(k)) st[k] = hp.get(k); });
+  if (hp.get("t")) st.t = hp.get("t").trim().toLowerCase();   // keyword from the app's global search
 
   app.innerHTML = '<div class="filters">' +
     '<label>ಪರೀಕ್ಷೆ<select class="sel" id="f-ex"><option value="">ಎಲ್ಲ ಪರೀಕ್ಷೆಗಳು</option>' + exams.map(function (e) { return '<option value="' + esc(e) + '">' + esc(e) + " (" + Q.filter(function (q) { return q.ex === e; }).length + ")</option>"; }).join("") + "</select></label>" +
@@ -30,7 +31,7 @@
     '<div class="toolbar" style="margin-bottom:14px"><p class="count" id="pc" style="margin:0"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line btn-sm" id="reset" type="button">ಫಿಲ್ಟರ್ ತೆರವು</button><a class="btn btn-navy btn-sm" id="practice" href="#">ಈ ಪ್ರಶ್ನೆಗಳ ಅಭ್ಯಾಸ ಟೆಸ್ಟ್ →</a></div></div>' +
     '<div class="pq" id="pl"></div><div class="p-nav" id="pg"></div>';
   var $ = function (id) { return document.getElementById(id); };
-  $("f-ex").value = st.ex; $("f-yr").value = st.yr; $("f-ch").value = st.ch;
+  $("f-ex").value = st.ex; $("f-yr").value = st.yr; $("f-ch").value = st.ch; $("f-t").value = hp.get("t") || "";
   ["f-ex", "f-yr", "f-ch"].forEach(function (id) { $(id).addEventListener("change", function () { st[id.slice(2)] = this.value; st.page = 1; render(); }); });
   $("f-t").addEventListener("input", function () { st.t = this.value.trim().toLowerCase(); st.page = 1; render(); });
   $("reset").onclick = function () { st = { ex: "", yr: "", ch: "", t: "", page: 1 }; $("f-ex").value = $("f-yr").value = $("f-ch").value = $("f-t").value = ""; render(); };

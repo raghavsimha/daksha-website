@@ -16,9 +16,17 @@
       headers: opt.body ? { "Content-Type": "application/json" } : {}, body: opt.body ? JSON.stringify(opt.body) : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._s = r.status; return d; }); });
   }
-  var stP = null;
+  /* /api/status changes only when the owner switches a feature on/off, so each phone asks at most once a day
+     (keeps the free 100k requests/day Workers limit for real sync traffic). */
+  var stP = null, STC = "daksha-st", STC_TTL = 864e5;
   function status() {
-    if (!stP) stP = api("status").then(function (s) { return s._s === 200 ? s : {}; }, function () { stP = null; return {}; });
+    if (stP) return stP;
+    var c = L.get(STC, null);
+    if (c && c.s && Date.now() - c.at < STC_TTL) return (stP = Promise.resolve(c.s));
+    stP = api("status").then(function (s) {
+      if (s._s !== 200) { stP = null; return {}; }
+      delete s._s; L.put(STC, { at: Date.now(), s: s }); return s;
+    }, function () { stP = null; return {}; });
     return stP;
   }
 
@@ -60,16 +68,25 @@
     if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
     return a;
   }
-  var busy = null, lastSync = 0;
+  /* Request budget (free plan: 100k Workers requests/day for everyone):
+       - nothing changed on this phone and synced < 30 min ago → no request at all
+       - this phone changed and the cloud revision is known      → one PUT (a 409 brings the newer copy to merge)
+       - otherwise (first sync, or 30 min passed: pick up other phones) → GET, plus a PUT only if needed
+     force (Sync now, sign-in) always does the full GET.                                                     */
+  var busy = null, PULL = 30 * 60e3;
   function sync(force) {
     if (!me()) return Promise.resolve(null);
     if (busy) return busy;
-    if (!force && Date.now() - lastSync < 60e3) return Promise.resolve(null);
-    lastSync = Date.now();
-    busy = api("account/data").then(function (r) {
-      if (r._s === 401) { signedOut(); return null; }
-      if (r._s !== 200) return null;
-      return step(r, 0);
+    var st = L.get(ST), changed = hash(collect()) !== st.h;
+    if (!force && !changed && st.at && Date.now() - st.at < PULL) return Promise.resolve(null);
+    var go = !force && changed && st.rev ? step({ rev: st.rev }, 0)          // push straight away, no GET
+      : api("account/data").then(function (r) {
+        if (r._s !== 200) return r;
+        return step(r, 0);
+      });
+    busy = go.then(function (r) {
+      if (r && r._s === 401) { signedOut(); return null; }
+      return r && r._s ? null : r;
     }).catch(function () { return null; }).then(function (x) { busy = null; return x; });
     return busy;
   }
@@ -88,7 +105,7 @@
     }
     return api("account/data", { method: "PUT", body: { base: cloud.rev || 0, data: body } }).then(function (r) {
       if (r._s === 409 && tries < 2) return step(r, tries + 1);
-      if (r._s !== 200) return null;
+      if (r._s !== 200) return r._s === 401 ? r : null;      // 401 → sync() signs this phone out
       return done(r.rev, body !== local);
     });
   }

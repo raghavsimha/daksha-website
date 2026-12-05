@@ -3,8 +3,8 @@
   var D = window.D, esc = D.esc, T = window.TESTS || [];
   var KEYS = (window.LEARN && window.LEARN.KEYS) || ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd"];
   var app = document.getElementById("pr-app");
-  function nm(t) { return (t.ch > 200 ? "ಭೂ ಸುಧಾರಣೆ · " : t.ch > 100 ? "ಭಾರತ " + (t.ch - 100) + ". " : t.ch + ". ") + esc(t.title); }
-  function bk(n) { return n > 200 ? "ಭೂ ಸುಧಾರಣೆ" : n > 100 ? "ಭಾರತದ ಭೂಗೋಳ" : "ಕರ್ನಾಟಕ ಭೂಗೋಳ"; }
+  function nm(t) { return (t.ch > 300 ? "" : t.ch > 200 ? "ಭೂ ಸುಧಾರಣೆ · " : t.ch > 100 ? "ಭಾರತ " + (t.ch - 100) + ". " : t.ch + ". ") + esc(t.title); }
+  function bk(n) { return n > 300 ? "UPSC ಪ್ರಿಲಿಮ್ಸ್" : n > 200 ? "ಭೂ ಸುಧಾರಣೆ" : n > 100 ? "ಭಾರತದ ಭೂಗೋಳ" : "ಕರ್ನಾಟಕ ಭೂಗೋಳ"; }
   function render() {
     var read = D.get("daksha-read"), last = D.get("daksha-last"), best = D.get("daksha-best"), rev = D.get("daksha-rev"), hist = D.get("daksha-hist");
     var nRead = T.filter(function (t) { return read[t.ch]; }).length;

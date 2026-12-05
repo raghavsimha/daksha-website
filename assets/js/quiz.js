@@ -55,24 +55,29 @@
   function top() { window.scrollTo({ top: 0, behavior: "smooth" }); }
   /* three books: Karnataka geography (ch 1–29), Indian geography (ch 101–118, shown as 1–18) and
      Land Reforms (ch 201–204 = Parts ಎ–ಡಿ; one test per part, read PDF = that part) */
-  function bookOf(n) { return n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  /* + UPSC CSE Prelims year papers (ch 300 + yy, from tests-upsc.js; "read" = that year in the PYQ bank) */
+  function bookOf(n) { return n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
   function isIn(n) { return bookOf(n) === "in"; }
   function dn(n) { return n % 100; }
   var PL = ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"];
-  function U(n) { return bookOf(n) === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ"; }          // unit word: chapter / part
-  function num(n) { return bookOf(n) === "lr" ? PL[dn(n)] : String(dn(n)); }
-  function lbl(n) { return { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · " }[bookOf(n)] + U(n) + " " + num(n); }
+  var UWD = { lr: "ಭಾಗ", up: "ಪತ್ರಿಕೆ" }, GEN = { "ಅಧ್ಯಾಯ": "ಅಧ್ಯಾಯದ", "ಭಾಗ": "ಭಾಗದ", "ಪತ್ರಿಕೆ": "ಪತ್ರಿಕೆಯ" };
+  function UB(bk) { return UWD[bk] || "ಅಧ್ಯಾಯ"; }                          // unit word of a book
+  function U(n) { return UB(bookOf(n)); }                                   // unit word: chapter / part / paper
+  function num(n) { var b = bookOf(n); return b === "lr" ? PL[dn(n)] : b === "up" ? String(2000 + dn(n)) : String(dn(n)); }
+  function lbl(n) { return bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · " }[bookOf(n)] + U(n) + " " + num(n); }
   function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
   function pdf(n) {
+    if (bookOf(n) === "up") return "/pyq/#ex=" + encodeURIComponent("UPSC CSE Prelims") + "&yr=" + num(n);
     if (bookOf(n) === "lr") return (BOOK[n] || {}).file || "/library/";
     var d = dn(n); return (isIn(n) ? "/assets/book-india/ch" : "/assets/book/ch") + (d < 10 ? "0" : "") + d + ".pdf";
   }
   var BK = {
     ka: { name: "ಕರ್ನಾಟಕ ಭೂಗೋಳ", mix: "mix", src: "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ KAS (2014–2026), UPSC ಪ್ರಿಲಿಮ್ಸ್, KPSC FDA ಮತ್ತು KEA PSI ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." },
     "in": { name: "ಭಾರತದ ಭೂಗೋಳ", mix: "mix-in", src: "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ UPSC ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." },
-    lr: { name: "ಭೂ ಸುಧಾರಣೆ", mix: "mix-lr", src: "ದಕ್ಷ “ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ” ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್‌ನಿಂದ (ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆ ಸಹಿತ). ಪ್ರತಿ ಭಾಗದ ಟೆಸ್ಟ್ ಆ ಭಾಗದ ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳನ್ನು ಒಳಗೊಳ್ಳುತ್ತದೆ." }
+    lr: { name: "ಭೂ ಸುಧಾರಣೆ", mix: "mix-lr", src: "ದಕ್ಷ “ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ” ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್‌ನಿಂದ (ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆ ಸಹಿತ). ಪ್ರತಿ ಭಾಗದ ಟೆಸ್ಟ್ ಆ ಭಾಗದ ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳನ್ನು ಒಳಗೊಳ್ಳುತ್ತದೆ." },
+    up: { name: "UPSC ಪ್ರಿಲಿಮ್ಸ್", mix: "mix-up", src: "UPSC ನಾಗರಿಕ ಸೇವಾ ಪ್ರಾಥಮಿಕ ಪರೀಕ್ಷೆಯ ಸಾಮಾನ್ಯ ಅಧ್ಯಯನ ಪತ್ರಿಕೆ I ರ ಮೂಲ ಪ್ರಶ್ನೆಗಳು (ಇಂಗ್ಲಿಷ್ ಮೂಲ ಸಹಿತ), ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ದಕ್ಷ ವಿವರಣೆಯೊಂದಿಗೆ. ಅಧಿಕೃತ ಕೀಲಿ ಬಾರದ ವರ್ಷಗಳಿಗೆ ತಜ್ಞರ ಕೀಲಿ ಬಳಸಲಾಗಿದೆ ಮತ್ತು ಪ್ರತಿ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಅದನ್ನು ಸೂಚಿಸಲಾಗಿದೆ." }
   };
-  var MIXB = { mix: "ka", "mix-in": "in", "mix-lr": "lr" };
+  var MIXB = { mix: "ka", "mix-in": "in", "mix-lr": "lr", "mix-up": "up" };
   function ofBook(bk) { return T.filter(function (t) { return bookOf(t.ch) === bk; }); }
   function chap(n) { return T.find(function (x) { return x.ch === n; }); }
   function pyq(q) { return q.pyq ? ' <span class="tag pyq">PYQ · ' + esc(q.pyq) + "</span>" : ""; }
@@ -103,7 +108,7 @@
     if (/^srs(-\d+)?$/.test(h)) return MQP.then(function () { startSrs(h); });
     if (h === "daily" && window.DAILY) return startDaily();
     if (MIXB[h]) return start(h);
-    if (h === "in" || h === "lr") return list(h);
+    if (h === "in" || h === "lr" || h === "up") return list(h);
     if (/^pyq(\?|$)/.test(h)) return startPyq(h.split("?")[1] || "");
     if ((m = h.match(/^t-([\w-]+)$/))) { var x = XT.find(function (t) { return t.id === m[1]; }); if (x) return start("t-" + x.id, x); }
     if ((m = h.match(/^ch-(\d+)$/)) && chap(+m[1])) return start("ch-" + m[1], chap(+m[1]));
@@ -118,21 +123,23 @@
     title.textContent = "ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ";
     sub.textContent = "ಓದಿ → ಟೆಸ್ಟ್ ಬರೆಯಿರಿ → ತಪ್ಪುಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ. ಲಾಗಿನ್ ಬೇಡ.";
     document.title = (bk === "ka" ? "ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ" : B.name + " ಟೆಸ್ಟ್ ಸರಣಿ") + " – Daksha Civils Prep";
-    var UW = bk === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ";
+    var UW = UB(bk), isUp = bk === "up";
     var done = TT.filter(function (t) { return revOf(t.ch); }).length;
     var total = TT.reduce(function (s, t) { return s + t.qs.length; }, 0);
     var npyq = TT.reduce(function (s, t) { return s + t.qs.filter(function (q) { return q.pyq; }).length; }, 0);
     var bm = bestOf(B.mix), p = pref();
 
     var html = resumeCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
-      ["ka", "in", "lr"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
+      ["ka", "in", "lr", "up"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
         var n = ofBook(k).length;
         return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "ka" ? "#" : "#" + k) + '" style="text-decoration:none">' +
-          BK[k].name + " · " + n + " " + (k === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ") + "</a>";
+          BK[k].name + " · " + n + " " + UB(k) + "</a>";
       }).join("") + "</div>" +
       '<div class="steps-intro">' +
-      '<div class="si"><b>①</b><span><b>ಓದಿ</b>' + UW + 'ದ PDF ತೆರೆದು ಓದಿ</span></div>' +
-      '<div class="si"><b>②</b><span><b>ಟೆಸ್ಟ್</b>ಅದೇ ' + UW + 'ದ MCQ ಬರೆಯಿರಿ</span></div>' +
+      (isUp ? '<div class="si"><b>①</b><span><b>ಓದಿ</b>ಆ ವರ್ಷದ ಪ್ರಶ್ನೆಗಳನ್ನು PYQ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಉತ್ತರ-ವಿವರಣೆ ಸಹಿತ ನೋಡಿ (ಅಥವಾ ನೇರವಾಗಿ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ)</span></div>' +
+        '<div class="si"><b>②</b><span><b>ಟೆಸ್ಟ್</b>ಪೂರ್ಣ 100 ಪ್ರಶ್ನೆಗಳ ಪತ್ರಿಕೆ – 📝 ಪರೀಕ್ಷಾ ಮೋಡ್ ಮತ್ತು −⅓ ಋಣಾತ್ಮಕ ಅಂಕದೊಂದಿಗೆ ಬರೆಯಿರಿ</span></div>'
+      : '<div class="si"><b>①</b><span><b>ಓದಿ</b>' + GEN[UW] + ' PDF ತೆರೆದು ಓದಿ</span></div>' +
+        '<div class="si"><b>②</b><span><b>ಟೆಸ್ಟ್</b>ಅದೇ ' + GEN[UW] + ' MCQ ಬರೆಯಿರಿ</span></div>') +
       '<div class="si"><b>③</b><span><b>ಪುನರಾವರ್ತನೆ</b>ತಪ್ಪಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಸರಿ ಉತ್ತರದೊಂದಿಗೆ ಮತ್ತೆ ನೋಡಿ</span></div></div>' +
       '<div class="opts-bar"><b>ಟೆಸ್ಟ್ ಆಯ್ಕೆಗಳು:</b>' +
       '<label class="switch"><input type="checkbox" id="o-timer"' + (p.timer ? " checked" : "") + '> ⏱ ಟೈಮರ್ (ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 1 ನಿಮಿಷ)</label>' +
@@ -154,7 +161,7 @@
         (b != null ? '<span class="best">ಉತ್ತಮ ' + b + "%</span>" : "") + "</div>" +
         '<div class="stp">' +
         '<a class="st' + (r ? " ok" : "") + (next === 1 ? " nx" : "") + '" href="' + pdf(n) + '" target="_blank" rel="noopener" data-read="' + n + '">' +
-        "<i>" + (r ? "✓" : "①") + "</i><span>ಓದಿ<small>" + (bk.pages ? bk.pages + " ಪುಟ · " + bk.mb + " MB" : "PDF") + "</small></span></a>" +
+        "<i>" + (r ? "✓" : "①") + "</i><span>ಓದಿ<small>" + (bk.pages ? bk.pages + " ಪುಟ · " + bk.mb + " MB" : isUp ? "PYQ ಬ್ಯಾಂಕ್" : "PDF") + "</small></span></a>" +
         '<a class="st' + (l ? " ok" : "") + (next === 2 ? " nx" : "") + '" href="#' + id + '" data-test="' + n + '">' +
         "<i>" + (l ? "✓" : "②") + "</i><span>ಟೆಸ್ಟ್<small>" + (l ? "ಕೊನೆಯ ಅಂಕ " + l.pct + "%" : t.qs.length + " ಪ್ರಶ್ನೆ" + (np ? " · " + np + " PYQ" : "")) + "</small></span></a>" +
         (l ? '<a class="st' + (v ? " ok" : "") + (next === 3 ? " nx" : "") + '" href="#rev-' + n + '">'
@@ -172,7 +179,7 @@
       }).join("") + "</div>";
     }
     html += '<button class="t-card mix" style="margin-top:28px;width:100%"><span class="n">FINAL MOCK · ' + B.name + "</span><h3>ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್ – " + MIX + " ಪ್ರಶ್ನೆಗಳು</h3>" +
-      '<span class="en">All chapters of this book · new random set each time · take it after finishing the book</span>' +
+      '<span class="en">' + (isUp ? "All UPSC papers here · new random set each time" : "All chapters of this book · new random set each time · take it after finishing the book") + "</span>" +
       '<div class="foot"><span>' + total + " ಪ್ರಶ್ನೆಗಳ ಬ್ಯಾಂಕ್ · " + npyq + " PYQ</span>" + (bm != null ? '<span class="best">ಉತ್ತಮ ' + bm + "%</span>" : "") + "</div></button>" +
       '<p class="note">ಪ್ರಶ್ನೆಗಳು ' + B.src + ' <a href="/pyq/">PYQ ಬ್ಯಾಂಕ್ ನೋಡಿ →</a> ನಿಮ್ಮ ಪ್ರಗತಿ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</p>';
     app.innerHTML = html;
@@ -193,7 +200,7 @@
     app.querySelectorAll("[data-test]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         var n = a.dataset.test;
-        if (!readOf(n) && !lastOf("ch-" + n) &&
+        if (!isUp && !readOf(n) && !lastOf("ch-" + n) &&
             !confirm("ಮೊದಲು " + U(+n) + " " + num(+n) + " ಓದುವುದು ಉತ್ತಮ.\nಓದದೇ ಟೆಸ್ಟ್ ಬರೆಯಬೇಕೇ?")) e.preventDefault();
       });
     });
@@ -276,10 +283,11 @@
       if (p.get("ch") && String(x.ch) !== p.get("ch")) return;
       if (p.get("yr") && q.pyq.indexOf(p.get("yr")) < 0) return;
       if (p.get("ex") && q.pyq.indexOf(p.get("ex")) !== 0) return;
+      if (p.get("sb") && q.sub !== p.get("sb")) return;
       pool.push(Object.assign({ ch: x.ch }, q));
     }); });
     if (!pool.length) { location.hash = ""; return; }
-    var lb = [p.get("ex"), p.get("yr"), p.get("ch") ? lbl(+p.get("ch")) : ""].filter(Boolean).join(" · ") || "ಎಲ್ಲ PYQ";
+    var lb = [p.get("ex"), p.get("yr"), p.get("ch") ? lbl(+p.get("ch")) : "", p.get("sb") ? pool[0].tag : ""].filter(Boolean).join(" · ") || "ಎಲ್ಲ PYQ";
     start("pyq", null, shuffle(pool).slice(0, 25), "PYQ ಅಭ್ಯಾಸ ಟೆಸ್ಟ್", lb + " · " + Math.min(25, pool.length) + " ಪ್ರಶ್ನೆಗಳು");
   }
 
@@ -291,7 +299,7 @@
       ofBook(MIXB[id]).forEach(function (x) { x.qs.forEach(function (q) { pool.push(Object.assign({ ch: x.ch }, q)); }); });
       qs = shuffle(pool).slice(0, MIX);
       title.textContent = "ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್ · " + BK[MIXB[id]].name;
-      sub.textContent = "ಎಲ್ಲಾ " + (MIXB[id] === "lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ") + "ಗಳಿಂದ " + qs.length + " ಯಾದೃಚ್ಛಿಕ ಪ್ರಶ್ನೆಗಳು";
+      sub.textContent = "ಎಲ್ಲಾ " + UB(MIXB[id]) + "ಗಳಿಂದ " + qs.length + " ಯಾದೃಚ್ಛಿಕ ಪ್ರಶ್ನೆಗಳು";
     } else if (id.indexOf("t-") === 0) {
       qs = t.qs.slice(); title.textContent = t.title; sub.textContent = (t.en || "") + " · " + qs.length + " ಪ್ರಶ್ನೆಗಳು";
     } else {
@@ -440,7 +448,7 @@
         DY.shareLinks(DY.shareText((DY.done() || {}).r != null ? DY.done().r : right, n, streakN)) + "</div></div>" : "") +
       '<div class="row">' +
       (isCh ? '<a class="btn btn-gold" href="#rev-' + ch + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>' : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
-      '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ' + (backOf(cur) === "#lr" ? "ಭಾಗ" : "ಅಧ್ಯಾಯ") + "ಗಳು</a>" +
+      '<a class="btn btn-ghost" href="' + backOf(cur) + '">ಎಲ್ಲಾ ' + UB(backOf(cur).slice(1) || "ka") + "ಗಳು</a>" +
       "</div>" +
       (isDaily || !(window.D && D.shareRow) ? "" : D.shareRow("ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:",
         "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ · " + testName() + "\nನನಗೆ " + right + "/" + n + " (" + pct + "%) ಬಂತು. ನೀವೂ ಉಚಿತವಾಗಿ ಬರೆಯಿರಿ 👇", inviteUrl())) + "</div>";
@@ -460,7 +468,7 @@
     sub.textContent = t.title + (t.en ? " · " + t.en : "");
     document.title = title.textContent + " – Daksha Civils Prep";
     if (!l) {
-      app.innerHTML = '<div class="player"><div class="empty">ಮೊದಲು ಈ ' + U(t.ch) + 'ದ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.<br><br><a class="btn btn-navy" href="#' + id + '">② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</a></div></div>';
+      app.innerHTML = '<div class="player"><div class="empty">ಮೊದಲು ಈ ' + GEN[U(t.ch)] + ' ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.<br><br><a class="btn btn-navy" href="#' + id + '">② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</a></div></div>';
       return top();
     }
     mark("daksha-rev", t.ch, Date.now());

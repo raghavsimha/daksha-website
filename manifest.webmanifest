@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ · Daksha Civils Prep",
+  "short_name": "Daksha",
+  "description": "Free Kannada-medium library for UPSC, KPSC, KAS and KEA: PDFs, chapter tests, PYQ bank, current affairs and map academy.",
+  "lang": "kn",
+  "dir": "ltr",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F6EE",
+  "theme_color": "#10263D",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/assets/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ದೈನಂದಿನ ಟೆಸ್ಟ್", "short_name": "Daily test", "url": "/tests#daily", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ಟೆಸ್ಟ್ ಸರಣಿ", "short_name": "Tests", "url": "/tests", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "PDF ಗ್ರಂಥಾಲಯ", "short_name": "Library", "url": "/library/", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "PYQ ಬ್ಯಾಂಕ್", "short_name": "PYQ", "url": "/pyq/", "icons": [{ "src": "/assets/img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -40,7 +40,8 @@
     '<a class="btn btn-navy btn-sm hdr-cta" href="/progress/"' + cur("progress") + ">" + icon("chart") + "ನನ್ನ ಪ್ರಗತಿ</a></div></header>";
 
   var more = [["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ca"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video"], ["maps", "/maps/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "map"],
-    ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart"], ["tg", SOC.telegram, "Telegram ಸೇರಿ", "ext"]];
+    ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart"], ["tg", SOC.telegram, "Telegram ಸೇರಿ", "ext"],
+    ["app", "#install-app", "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", "dl"]];
   var inMore = more.some(function (m) { return m[0] === page; });
   var bnav = '<nav class="bnav" aria-label="ಕೆಳಗಿನ ಮೆನು">' +
     '<a href="/"' + cur("home") + ">" + icon("home") + "ಮುಖಪುಟ</a>" +
@@ -49,7 +50,7 @@
     '<a href="/pyq/"' + cur("pyq") + ">" + icon("pyq") + "PYQ</a>" +
     '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (inMore ? ' style="color:var(--gold)"' : "") + ">" + icon("more") + "ಇನ್ನಷ್ಟು</button></nav>" +
     '<div class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-label="ಇನ್ನಷ್ಟು ವಿಭಾಗಗಳು"><div class="bg"></div><div class="pan"><div class="grab"></div><div class="grid2">' +
-    more.map(function (m) { return '<a href="' + m[1] + '"' + (m[0] === "tg" ? ' target="_blank" rel="noopener"' : "") + ">" + icon(m[3]) + m[2] + "</a>"; }).join("") + "</div></div></div>";
+    more.map(function (m) { return '<a href="' + m[1] + '"' + (m[0] === "tg" ? ' target="_blank" rel="noopener"' : m[0] === "app" ? ' class="app-inst" hidden' : "") + ">" + icon(m[3]) + m[2] + "</a>"; }).join("") + "</div></div></div>";
 
   var ftr = '<footer class="ftr"><div class="wrap"><div class="cols">' +
     '<div><a class="brand" href="/" style="color:#fff"><img src="/assets/img/logo.jpg" alt="" width="42" height="42" loading="lazy"><span><b style="color:#fff">ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್</b><small>Daksha Civils Prep</small></span></a>' +
@@ -151,6 +152,54 @@
     }
     D.track(a.classList.contains("btn-wa") ? "share-whatsapp" : "share-telegram", a.classList.contains("btn-wa") ? "WhatsApp ಹಂಚಿಕೆ" : "Telegram ಹಂಚಿಕೆ");
   });
+  /* ---------- app (PWA): offline service worker + "install app" ---------- */
+  var isApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (isApp) document.documentElement.classList.add("is-app");
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+        // files this page loaded before the worker took over: save them so this page also opens offline
+        var urls = [location.href.split("#")[0]].concat((performance.getEntriesByType ? performance.getEntriesByType("resource") : []).map(function (e) { return e.name; }));
+        if (reg.active) reg.active.postMessage({ type: "cache-urls", urls: urls });
+      }).catch(function () {});
+    });
+  }
+  var instEvt = null, IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !/CriOS|FxiOS|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+  var BAR_KEY = "daksha-appbar";
+  function canInstall() { return !isApp && (instEvt || IOS); }
+  function showInstall() {
+    var ok = !!canInstall();
+    document.querySelectorAll(".app-inst").forEach(function (a) { a.hidden = !ok; });
+    var bar = document.querySelector(".appbar"), dismissed = +(localStorage.getItem(BAR_KEY) || 0);
+    if (ok && !bar && Date.now() - dismissed > 14 * 864e5) {
+      document.body.insertAdjacentHTML("beforeend", '<div class="appbar" role="region" aria-label="ಆ್ಯಪ್"><img src="/assets/img/app/icon-192.png" alt="" width="40" height="40">' +
+        "<span><b>ದಕ್ಷ ಆ್ಯಪ್ ಪಡೆಯಿರಿ</b><small>ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಓದಿ</small></span>" +
+        '<button type="button" class="btn btn-gold btn-sm app-go">ಇನ್‌ಸ್ಟಾಲ್</button><button type="button" class="icon-btn app-x" aria-label="ಮುಚ್ಚಿ">' + icon("x") + "</button></div>");
+      bar = document.querySelector(".appbar");
+      bar.querySelector(".app-go").onclick = installApp;
+      bar.querySelector(".app-x").onclick = function () { try { localStorage.setItem(BAR_KEY, Date.now()); } catch (e) {} bar.remove(); };
+    } else if (!ok && bar) bar.remove();
+  }
+  function installApp(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    setSheet(false);
+    D.track("app-install-click", "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಕ್ಲಿಕ್");
+    if (instEvt) {
+      instEvt.prompt();
+      instEvt.userChoice.then(function (c) { if (c && c.outcome === "accepted") D.track("app-install-yes", "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು"); instEvt = null; showInstall(); }, function () {});
+      return;
+    }
+    if (IOS) D.modal("iPhone ನಲ್ಲಿ ದಕ್ಷ ಆ್ಯಪ್",
+      '<ol class="ios-steps"><li>Safari ಕೆಳಗಿನ <b>Share</b> ಬಟನ್ (⬆️ ಇರುವ ಚೌಕ) ಒತ್ತಿ.</li><li><b>Add to Home Screen</b> ಆಯ್ಕೆ ಮಾಡಿ.</li><li>ಮೇಲಿನ <b>Add</b> ಒತ್ತಿ. ದಕ್ಷ ಐಕಾನ್ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ.</li></ol>' +
+      '<p class="muted">Safari: Share → Add to Home Screen → Add.</p>');
+  }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#install-app"]'); if (a) installApp(e); });
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); instEvt = e; showInstall(); });
+  window.addEventListener("appinstalled", function () { instEvt = null; D.track("app-installed", "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು"); showInstall(); D.toast("ದಕ್ಷ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು ✓"); });
+  if (isApp) D.track("app-open", "ಆ್ಯಪ್‌ನಿಂದ ತೆರೆಯಲಾಗಿದೆ");
+  showInstall();
+  D.installApp = installApp;
+
   D.json("/data/site.json").then(function (s) {
     var c = s && s.analytics && s.analytics.goatcounter;
     if (c && /^[a-z0-9-]+$/.test(c) && location.hostname !== "localhost") {

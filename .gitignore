@@ -5,3 +5,7 @@ node_modules/
 
 # Local Netlify folder
 .netlify
+
+# local Cloudflare Functions testing
+.dev.vars
+.wrangler/

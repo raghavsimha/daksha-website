@@ -93,7 +93,19 @@
   var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd",
     "daksha-qlog", "daksha-srs", "daksha-recent", "daksha-prefs", "daksha-pref", "daksha-bm", "daksha-pdfpos", "daksha-pdfbm"];
 
-  window.LEARN = { qid: qid, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  /* optional account / sync / alerts code (assets/js/account.js): loaded on every page only for signed-in students, else on demand */
+  var VER = ((document.currentScript && document.currentScript.src) || "").split("?v=")[1] || "", acctP = null;
+  function acct() {
+    if (window.ACCT) return Promise.resolve(window.ACCT);
+    if (!acctP) acctP = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = "/assets/js/account.js" + (VER ? "?v=" + VER : ""); s.async = true;
+      s.onload = function () { ok(window.ACCT); }; s.onerror = function () { acctP = null; no(); }; document.head.appendChild(s);
+    });
+    return acctP;
+  }
+  try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
+
+  window.LEARN = { acct: acct, qid: qid, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

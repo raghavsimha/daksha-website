@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send an alert – Daksha admin</title>
+<style>
+  body { font: 16px/1.5 system-ui, "Noto Sans Kannada", sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1c2434; }
+  h1 { font-size: 1.4rem; } label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #c8ccd4; border-radius: 8px; font: inherit; }
+  textarea { min-height: 80px; } small { color: #667; }
+  button { margin-top: 16px; padding: 10px 18px; border: 0; border-radius: 99px; background: #1c2a4a; color: #fff; font: inherit; cursor: pointer; }
+  button.alt { background: #e8ebf1; color: #1c2434; } button:disabled { opacity: .5; }
+  #log { margin-top: 18px; padding: 12px; background: #f4f6f9; border-radius: 8px; white-space: pre-wrap; min-height: 1.5em; }
+  .prev { margin-top: 14px; padding: 12px; border: 1px solid #e1e4ea; border-radius: 12px; display: flex; gap: 10px; }
+  .prev img { width: 40px; height: 40px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Send an exam-update alert</h1>
+<p>Goes to every phone and browser that turned on alerts in the app (Profile → Exam-update alerts). Send only real, checked news, at most a few times a week.</p>
+
+<label for="tok">Admin key <small>(the PUSH_ADMIN_TOKEN saved in Cloudflare; kept only in this tab)</small></label>
+<input id="tok" type="password" autocomplete="off">
+
+<button type="button" class="alt" id="fill">Fill from the newest exam notice</button>
+
+<label for="t">Title <small>(max 80 characters)</small></label>
+<input id="t" maxlength="80">
+<label for="b">Message <small>(max 200 characters)</small></label>
+<textarea id="b" maxlength="200"></textarea>
+<label for="u">Opens page <small>(a page on this site, e.g. /app/#notices, /library/, /tests#daily)</small></label>
+<input id="u" value="/app/#notices">
+
+<div class="prev"><img src="/assets/img/app/icon-192.png" alt=""><div><b id="pt">Title</b><br><span id="pb">Message</span></div></div>
+
+<button type="button" id="send">Send alert</button>
+<div id="log" aria-live="polite"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $("tok").value = sessionStorage.getItem("dk-push-tok") || "";
+  function prev() { $("pt").textContent = $("t").value || "Title"; $("pb").textContent = $("b").value || "Message"; }
+  ["t", "b"].forEach(function (id) { $(id).addEventListener("input", prev); });
+  function log(s) { $("log").textContent += s + "\n"; }
+
+  $("fill").onclick = function () {
+    fetch("/data/notices.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      var n = (d.items || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })[0];
+      if (!n) { log("No exam notices yet. Add one in /admin → Exam notices first."); return; }
+      $("t").value = (n.exam ? n.exam + ": " : "") + n.title;
+      $("b").value = (n.last_date ? "ಕೊನೆಯ ದಿನಾಂಕ " + n.last_date + ". " : "") + (n.summary || "").slice(0, 150);
+      $("u").value = "/app/#notices"; prev();
+    }, function () { log("Could not read notices."); });
+  };
+
+  function call(body) {
+    return fetch("/api/push/send", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + $("tok").value.trim() }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || r.status); return d; }); });
+  }
+  $("send").onclick = function () {
+    var tok = $("tok").value.trim();
+    if (!tok || !$("t").value.trim()) { log("Enter the admin key and a title."); return; }
+    sessionStorage.setItem("dk-push-tok", tok);
+    if (!confirm("Send this alert to everyone who turned alerts on?\n\n" + $("t").value + "\n" + $("b").value)) return;
+    var btn = this; btn.disabled = true; $("log").textContent = "";
+    var sent = 0, gone = 0;
+    call({ title: $("t").value, body: $("b").value, url: $("u").value }).then(function (d) {
+      log("Saved message #" + d.msg + ". Subscribers: " + d.total + ". Sending…");
+      function batch(after) {
+        return call({ msg: d.msg, after: after }).then(function (r) {
+          sent += r.sent; gone += r.gone;
+          return r.next ? batch(r.next) : null;
+        });
+      }
+      return batch(0);
+    }).then(function () { log("Done. Delivered to " + sent + " device(s); removed " + gone + " expired subscription(s)."); },
+            function (e) { log("Failed: " + e.message); })
+      .then(function () { btn.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>

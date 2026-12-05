@@ -732,6 +732,11 @@ html.app .daily-card { margin-bottom: 14px; }
 
 /* ---------- exam mode, mark for review, bookmarks (test player) ---------- */
 .qtools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.acard.acct p { margin: 6px 0 10px; font-size: .88rem; line-height: 1.55; }
+.acard.acct .abtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acard.acct .danger { color: #b42318; border-color: rgba(180,35,24,.35); }
+.acard.acct .gbtn { min-height: 44px; margin-bottom: 8px; }
+.acard.acct small.ok { color: #137a3a; }
 .acard.ntc small { color: var(--muted, #6b7280); font-size: .78rem; }
 .acard.ntc b { display: block; margin: 4px 0; font-size: 1rem; }
 .acard.ntc p { margin: 4px 0 8px; font-size: .88rem; line-height: 1.55; }

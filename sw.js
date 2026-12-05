@@ -81,6 +81,25 @@ self.addEventListener("fetch", function (e) {
   if (/\.(js|css|webp|png|jpe?g|svg|ico|woff2?|webmanifest|wasm)$/i.test(p)) { e.respondWith(staleWhileRevalidate(req, STATIC, 300)); return; }
 });
 
+/* Exam-update alerts: pushes carry no data, so the text is read from /api/push/latest (sent from /admin/push/). */
+self.addEventListener("push", function (e) {
+  e.waitUntil(fetch("/api/push/latest", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (m) {
+    return self.registration.showNotification(m.title || "Daksha Civils Prep", {
+      body: m.body || "ಹೊಸ ಅಪ್‌ಡೇಟ್ ಬಂದಿದೆ · New update", icon: "/assets/img/app/icon-192.png", lang: "kn",
+      tag: "daksha-" + (m.id || "new"), data: { url: m.url || "/app/" }
+    });
+  }));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var u = new URL((e.notification.data && e.notification.data.url) || "/app/", location.origin);
+  if (u.origin !== location.origin) u = new URL("/app/", location.origin);
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) if (cs[i].url.indexOf(location.origin) === 0 && "navigate" in cs[i]) return cs[i].focus().then(function (c) { return c.navigate(u.href); });
+    return self.clients.openWindow(u.href);
+  }));
+});
+
 /* The page sends the files it already loaded before this worker took control, so the first visit works offline too. */
 self.addEventListener("message", function (e) {
   var d = e.data || {};

@@ -259,7 +259,8 @@
     var lg = LANGS.find(function (x) { return x[0] === (p.lang || "bi"); });
     V.innerHTML = head("ನನ್ನ ಪ್ರೊಫೈಲ್", "My profile") +
       '<section class="acard me"><span class="av">' + svg(IC.target) + "</span><div><b>" + (exs.length ? esc(exs.join(" · ")) : T("ಗುರಿ ಪರೀಕ್ಷೆ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ", "No target exam chosen")) + "</b><small>" +
-      T("ಲಾಗಿನ್ ಇಲ್ಲ · ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲೇ", "No login · your data stays on this phone") + "</small></div></section>" +
+      (L.get("daksha-acct", null) ? T("Google ಖಾತೆಯೊಂದಿಗೆ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ", "Synced with your Google account") : T("ಲಾಗಿನ್ ಇಲ್ಲ · ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲೇ", "No login · your data stays on this phone")) + "</small></div></section>" +
+      '<div id="acct"></div>' +
       sec("ಸಾಧನೆ", "Performance") + '<div class="acard stats"><div class="srow">' + stat(S.answered, "ಉತ್ತರ", "answered") + stat(S.right, "ಸರಿ", "correct") +
       stat(S.wrong, "ತಪ್ಪು", "wrong") + stat(S.acc == null ? null : S.acc + "%", "ನಿಖರತೆ", "accuracy") + "</div>" +
       (S.avgSecs ? '<p class="muted small" style="margin:10px 0 0">' + Tp("ಸರಾಸರಿ ಸಮಯ", "Average time") + ": " + S.avgSecs + Tp(" ಸೆ/ಪ್ರಶ್ನೆ", " s per question") + "</p>" : "") + "</div>" +
@@ -280,7 +281,10 @@
     V.querySelectorAll("[data-theme-set]").forEach(function (b) { b.onclick = function () { setTheme(b.dataset.themeSet); profile(); }; });
     V.querySelector('a[href="' + D.SOC.telegram + '"]').setAttribute("target", "_blank");
     document.title = Tp("ಪ್ರೊಫೈಲ್", "Profile") + " · Daksha";
+    if (L.acct && navigator.onLine !== false) L.acct().then(function (A) { var el = document.getElementById("acct"); if (el && A) A.render(el, T, Tp); }, function () {});
   }
+  // after a sync brought data from another phone, redraw the current view
+  window.addEventListener("daksha-synced", function () { if (location.hash !== "#welcome") route(); });
   function setTheme(v) {
     try { localStorage.setItem("daksha-theme", v); } catch (e) {}
     var t = v === "system" ? (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : v;

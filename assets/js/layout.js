@@ -58,7 +58,7 @@
     '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li></ul></div>' +
     '<div><h4>ನವೀಕರಣಗಳು</h4><ul><li><a href="/current-affairs/">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a></li><li><a href="/videos/">ವಿಡಿಯೋ ಅಕಾಡೆಮಿ</a></li><li><a href="/progress/">ನನ್ನ ಪ್ರಗತಿ</a></li><li><a href="/about/">ಸಂಸ್ಥಾಪಕರು</a></li></ul></div>' +
     '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
-    '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ</span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';
+    '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ · <a href="/privacy/" style="color:inherit">ಗೌಪ್ಯತಾ ನೀತಿ</a></span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';
 
   document.body.insertAdjacentHTML("afterbegin", hdr);
   document.body.insertAdjacentHTML("beforeend", ftr + bnav);

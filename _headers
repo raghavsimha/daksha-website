@@ -26,6 +26,11 @@
 /offline
   X-Robots-Tag: noindex
 
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
 /assets/maps/*
   Cache-Control: public, max-age=604800
 

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dakshacivilsprep.app",
+      "sha256_cert_fingerprints": [
+        "23:D7:C4:30:3A:74:E7:52:D1:19:5C:CB:5E:2A:24:50:5F:1C:6D:DE:37:3A:62:40:F3:D0:0D:7F:A0:70:24:72"
+      ]
+    }
+  }
+]

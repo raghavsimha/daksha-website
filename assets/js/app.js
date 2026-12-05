@@ -95,6 +95,8 @@
         '</p><div class="flow3"><span>① ' + Tp("ಓದಿ", "Study") + "</span><i>→</i><span>② " + Tp("ಟೆಸ್ಟ್", "Test") + "</span><i>→</i><span>③ " + Tp("ಪುನರಾವರ್ತನೆ", "Revise") + "</span></div></section>";
     }
 
+    html += '<div id="sgn"></div>';             // optional Google sign-in prompt (filled by account.js when sign-in is switched on)
+
     /* continue learning */
     var ip = L.inprog(), rec = L.recent().slice(0, 3), cont = "";
     if (ip && ip.qs) {
@@ -139,6 +141,8 @@
           (fresh ? '<i class="new">' + Tp("ಹೊಸದು", "New") + "</i>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + esc(b.category || "") + (b.date ? " · " + D.date(b.date) : "") + "</small></a>";
       }).join("") + "</div>" + (mon ? row("/current-affairs/", IC.ca, mon.title, mon.title, Tp("ಮಾಸಿಕ ಪ್ರಚಲಿತ PDF", "Monthly current affairs PDF") + (mon.size ? " · " + esc(mon.size) : "")) : "");
     }).catch(function () { var el = document.getElementById("upd"); if (el) el.innerHTML = offlineNote(); });
+    if (!L.get("daksha-acct", null) && !(+localStorage.getItem("daksha-sgn") > Date.now()) && L.acct && navigator.onLine !== false)
+      L.acct().then(function (A) { var el = document.getElementById("sgn"); if (el && A && A.nudge) A.nudge(el, T, Tp, S.answered || 0); }, function () {});
     notices().then(function (L2) {
       var el = document.getElementById("ntc"); if (!el || !L2.length) return;
       el.innerHTML = sec("ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆಗಳು", "Exam notices", '<a class="more" href="#notices">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + L2.slice(0, 3).map(notice).join("");

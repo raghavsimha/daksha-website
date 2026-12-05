@@ -117,6 +117,7 @@
             if (r._s !== 200) { el.textContent = "Sign-in failed. Please try again."; return; }
             L.put(ME, { name: r.name || "", at: Date.now() });
             try { localStorage.removeItem(ST); } catch (e) {}
+            if (D && D.track) D.track("signin-done", "Google ಸೈನ್ ಇನ್ ಆಯಿತು");
             return sync(true);
           }).then(after, after);
         } });
@@ -201,7 +202,33 @@
     });
   }
 
-  window.ACCT = { status: status, me: me, sync: sync, render: render, merge: merge };
+  /* ---------- home-screen sign-in prompt (app.js decides when; "Not now" hides it for 7 days) ---------- */
+  var NUDGE = "daksha-sgn";
+  function nudgeHidden() { var u = +localStorage.getItem(NUDGE) || 0; return u > Date.now(); }
+  function nudge(el, T, Tp, answered) {
+    if (me() || nudgeHidden()) { el.innerHTML = ""; return; }
+    status().then(function (s) {
+      if (!s.accounts || !s.google_client_id || me()) { el.innerHTML = ""; return; }
+      el.innerHTML = '<section class="acard acct sgn"><button type="button" class="sgx" aria-label="' + esc(Tp("ಮುಚ್ಚಿ", "Close")) + '">×</button><b>' +
+        (answered ? T("ನಿಮ್ಮ " + answered + " ಉತ್ತರಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ", "Keep your " + answered + " answers safe")
+                  : T("ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಉಳಿಸಿ", "Save your progress")) + "</b><p>" +
+        T("Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿದರೆ ಟೆಸ್ಟ್ ಅಂಕ, ಪುನರಾವರ್ತನೆ ಮತ್ತು ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು ಫೋನ್ ಬದಲಾಯಿಸಿದರೂ ಅಥವಾ ಆ್ಯಪ್ ಅಳಿಸಿದರೂ ಕಳೆಯುವುದಿಲ್ಲ. ಒಂದೇ ಕ್ಲಿಕ್, ಸಂಪೂರ್ಣ ಉಚಿತ.",
+          "Sign in with Google and your scores, revision plan and saved questions survive a new phone or a reinstall. One tap, completely free.") +
+        '</p><div class="gbtn"><span class="muted">…</span></div><div class="abtns"><button type="button" class="btn btn-line btn-sm" data-n="later">' + esc(Tp("ಈಗ ಬೇಡ", "Not now")) +
+        '</button><small class="muted">' + esc(Tp("ಹೆಸರು ಮತ್ತು ಪ್ರಗತಿ ಮಾತ್ರ ಉಳಿಸುತ್ತೇವೆ; ಇಮೇಲ್ ಅಲ್ಲ.", "We keep only your first name and progress, not your email.")) + "</small></div></section>";
+      var later = function () { try { localStorage.setItem(NUDGE, String(Date.now() + 7 * 864e5)); } catch (e) {} el.innerHTML = ""; if (D && D.track) D.track("signin-later", "ಸೈನ್ ಇನ್ · ಈಗ ಬೇಡ"); };
+      el.querySelector(".sgx").onclick = later;
+      el.querySelector('[data-n="later"]').onclick = later;
+      var g = el.querySelector(".gbtn");
+      signInButton(g, s.google_client_id, function () {
+        var m = me(); if (!m) return;            // failed: signInButton already shows the error in the card
+        el.innerHTML = '<section class="acard acct sgn ok"><b>✓ ' + T("ಸೈನ್ ಇನ್ ಆಗಿದೆ", "Signed in") + (m.name ? " · " + esc(m.name) : "") + "</b><p>" +
+          T("ನಿಮ್ಮ ಪ್ರಗತಿ ಈಗ ಸುರಕ್ಷಿತ. ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಸಿಂಕ್ ವಿವರಗಳಿವೆ.", "Your progress is now safe. Sync details are in Profile.") + "</p></section>";
+      }).catch(function () { el.innerHTML = ""; });
+    });
+  }
+
+  window.ACCT = { status: status, me: me, sync: sync, render: render, merge: merge, nudge: nudge, nudgeHidden: nudgeHidden };
   if (me()) {
     setTimeout(function () { sync(false); }, 2500);
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") sync(false); });

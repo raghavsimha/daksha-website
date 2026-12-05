@@ -558,7 +558,7 @@ html.app .phero { padding: 18px 0 16px; }
 html.app .phero h1 { font-size: 1.45rem; margin-bottom: 4px; }
 html.app .phero p { font-size: .9rem; margin: 0; }
 html.app .phero .kicker { display: none; }
-html.app section { padding: 22px 0; }
+html.app section:not(.acard) { padding: 22px 0; }
 html.app .wrap { padding: 0 14px; }
 html.app .daily-card { margin-bottom: 14px; }
 
@@ -584,8 +584,8 @@ html.app .daily-card { margin-bottom: 14px; }
 .empty-st { text-align: center; padding: 22px 18px; }
 .empty-st b { display: block; font-family: var(--serif); font-size: 1.1rem; color: var(--tx-navy); }
 .empty-st p { color: var(--muted); font-size: .9rem; margin: 6px 0 14px; }
-.flow3 { display: flex; justify-content: center; gap: 8px; align-items: center; font-weight: 700; font-size: .85rem; color: var(--tx-navy); }
-.flow3 span { background: var(--gold-soft); padding: 5px 11px; border-radius: 999px; color: #5B4319; }
+.flow3 { display: flex; justify-content: center; gap: 6px; align-items: center; font-weight: 700; font-size: .8rem; color: var(--tx-navy); }
+.flow3 span { background: var(--gold-soft); padding: 5px 9px; border-radius: 999px; color: #5B4319; white-space: nowrap; }
 .flow3 i { font-style: normal; color: var(--muted); }
 .asec { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 8px; }
 .asec h2 { font-size: 1.05rem; margin: 0; }
@@ -737,6 +737,11 @@ html.app .daily-card { margin-bottom: 14px; }
 .acard.acct .danger { color: #b42318; border-color: rgba(180,35,24,.35); }
 .acard.acct .gbtn { min-height: 44px; margin-bottom: 8px; }
 .acard.acct small.ok { color: #137a3a; }
+.acard.sgn { position: relative; border-color: rgba(197,160,89,.55); background: linear-gradient(135deg, rgba(197,160,89,.12), transparent 60%), var(--paper); }
+.acard.sgn > b { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--tx-navy); padding-right: 28px; }
+.acard.sgn .sgx { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--muted); cursor: pointer; }
+.acard.sgn .abtns small { flex: 1 1 160px; font-size: .74rem; }
+.acard.sgn.ok > b { color: #137a3a; }
 .acard.ntc small { color: var(--muted, #6b7280); font-size: .78rem; }
 .acard.ntc b { display: block; margin: 4px 0; font-size: 1rem; }
 .acard.ntc p { margin: 4px 0 8px; font-size: .88rem; line-height: 1.55; }

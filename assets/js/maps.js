@@ -51,7 +51,6 @@
     var L = items.filter(function (m) { return m.region === reg && (!t || (m.title + " " + (m.title_en || "") + " " + (m.caption || "")).toLowerCase().indexOf(t) >= 0); });
     if (!L.length && !t) {
       g.innerHTML = '<div class="soon" style="grid-column:1/-1"><h3>' + REG[reg] + ' ನಕ್ಷೆಗಳು ಸಿದ್ಧವಾಗುತ್ತಿವೆ</h3><p>ಅಧಿಕೃತ ಗಡಿಗಳೊಂದಿಗೆ, ನಿಖರವಾಗಿ ರಚಿಸಿದ ನಂತರವೇ ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುವುದು. ಹೊಸ ನಕ್ಷೆ ಬಂದಾಗ ತಿಳಿಯಲು Telegram ಸೇರಿ.</p>' +
-        (reg !== "karnataka" ? '<p><a class="btn btn-line btn-sm" href="/library/#medieval-battles-atlas">ಮಧ್ಯಕಾಲೀನ ಯುದ್ಧಗಳ ಅಟ್ಲಾಸ್ (ಭಾರತ ಇತಿಹಾಸ ನಕ್ಷೆಗಳು) →</a></p>' : "") +
         '<a class="btn btn-navy btn-sm" href="' + D.SOC.telegram + '" target="_blank" rel="noopener">Telegram ಸೇರಿ</a></div>';
       return;
     }

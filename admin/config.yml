@@ -69,6 +69,9 @@ collections:
               - { name: slug, label: "Share-link name (optional, English letters and dashes)", widget: string, required: false, pattern: ['^[a-z0-9-]*$', 'Use a-z, 0-9 and dashes only'] }
               - { name: size, label: "File size (e.g. 2.4 MB)", widget: string, required: false }
               - { name: date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
+              - { name: edition, label: "Edition (optional, e.g. 2nd edition 2026 / PRO / LITE)", widget: string, required: false }
+              - { name: updated, label: "Last updated (optional – fill when you upload a corrected version)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true, required: false }
+              - { name: changes, label: "What changed in this update (optional, one line each)", widget: list, field: { name: line, label: "Change", widget: string }, required: false }
               - { name: ch_offset, label: "Test number offset (books only – Karnataka 0, Indian Geography 100; don't change)", widget: number, value_type: int, required: false }
               - { name: tests, label: "Test series link (books only, e.g. #lr; don't change)", widget: string, required: false }
               - name: chapters

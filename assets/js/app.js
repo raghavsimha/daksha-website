@@ -65,7 +65,7 @@
   function chName(id) { var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
 
   /* ---------- router ---------- */
-  var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome };
+  var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome, stats: perf, saved: saved };
   function route() {
     var h = location.hash.replace(/^#/, "").split("?")[0] || "home";
     if (h === "home" && !P().onboarded) h = "welcome";
@@ -88,7 +88,7 @@
       html += '<section class="acard stats"><div class="srow">' +
         stat(streak, "ದಿನಗಳ ಸರಣಿ", "day streak", "🔥") + stat(S.answered, "ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆ", "answered") +
         stat(S.acc == null ? null : S.acc + "%", "ನಿಖರತೆ", "accuracy") + stat(S.tests, "ಟೆಸ್ಟ್ ಮುಗಿದಿದೆ", "tests done") +
-        "</div>" + (pend ? '<a class="pendbar" href="#revise">' + svg(IC.rev) + "<span>" + pend + " " + Tp("ಪ್ರಶ್ನೆಗಳು ಇಂದು ಪುನರಾವರ್ತನೆಗೆ ಬಾಕಿ", "questions due for revision today") + "</span>" + svg(IC.chev) + "</a>" : "") + "</section>";
+        '</div><a class="more stlink" href="#stats">' + Tp("ಪೂರ್ಣ ವಿಶ್ಲೇಷಣೆ", "Full analysis") + " →</a>" + (pend ? '<a class="pendbar" href="#revise">' + svg(IC.rev) + "<span>" + pend + " " + Tp("ಪ್ರಶ್ನೆಗಳು ಇಂದು ಪುನರಾವರ್ತನೆಗೆ ಬಾಕಿ", "questions due for revision today") + "</span>" + svg(IC.chev) + "</a>" : "") + "</section>";
     } else {
       html += '<section class="acard empty-st"><b>' + T("ನಿಮ್ಮ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಆರಂಭ", "Your journey starts here") + "</b><p>" +
         T("ಮೊದಲ ಟೆಸ್ಟ್ ಬರೆದ ನಂತರ ನಿಮ್ಮ ಅಂಕ, ನಿಖರತೆ ಮತ್ತು ಪುನರಾವರ್ತನೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.", "Your score, accuracy and revision plan appear here after your first test.") +
@@ -216,6 +216,8 @@
       if (weak.length) h += sec("ದುರ್ಬಲ ಅಧ್ಯಾಯಗಳು", "Weak chapters") + '<div class="acard tip">' + T("ಈ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ನಿಮ್ಮ ನಿಖರತೆ ಒಟ್ಟು ಸರಾಸರಿ (" + S.acc + "%)ಗಿಂತ ಕಡಿಮೆ. ಮುಂದಿನ ಟೆಸ್ಟ್‌ಗೂ ಮೊದಲು ಮತ್ತೆ ಓದಿ.",
         "Your accuracy here is below your overall average (" + S.acc + "%). Re-read these before your next test.") + "</div>" +
         '<div class="alist">' + weak.map(function (c) { var b = S.byCh[c]; return row("/tests#rev-" + c, IC.book, chName(c), chName(c), Math.round(100 * b.c / (b.c + b.w)) + "% · " + (b.c + b.w) + " " + Tp("ಉತ್ತರ", "answers")); }).join("") + "</div>";
+      h += sec("ಇನ್ನಷ್ಟು", "More") + '<div class="alist">' + row("#saved", IC.star, "ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು", "Saved questions", Object.keys(L.get("daksha-bm")).length + Tp(" ಪ್ರಶ್ನೆಗಳು", " questions")) +
+        row("#stats", IC.chart, "ಸಾಧನೆಯ ವಿಶ್ಲೇಷಣೆ", "Performance analysis", Tp("ದುರ್ಬಲ ಅಧ್ಯಾಯಗಳು ಮತ್ತು ಪ್ರಗತಿ", "Weak chapters and progress")) + "</div>";
       if (R.mastered.length) h += '<p class="muted small">✓ ' + R.mastered.length + " " + Tp("ಪ್ರಶ್ನೆಗಳನ್ನು R6ವರೆಗೆ ಸರಿಯಾಗಿ ಉತ್ತರಿಸಿ ಕರಗತ ಮಾಡಿಕೊಂಡಿದ್ದೀರಿ.", "questions mastered (correct through R6).") + "</p>";
       el.innerHTML = h;
     });
@@ -232,7 +234,8 @@
       sec("ಸಾಧನೆ", "Performance") + '<div class="acard stats"><div class="srow">' + stat(S.answered, "ಉತ್ತರ", "answered") + stat(S.right, "ಸರಿ", "correct") +
       stat(S.wrong, "ತಪ್ಪು", "wrong") + stat(S.acc == null ? null : S.acc + "%", "ನಿಖರತೆ", "accuracy") + "</div>" +
       (S.avgSecs ? '<p class="muted small" style="margin:10px 0 0">' + Tp("ಸರಾಸರಿ ಸಮಯ", "Average time") + ": " + S.avgSecs + Tp(" ಸೆ/ಪ್ರಶ್ನೆ", " s per question") + "</p>" : "") + "</div>" +
-      '<div class="alist">' + row("/progress/", IC.chart, "ಅಧ್ಯಾಯವಾರು ಪ್ರಗತಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ಕೋಡ್", "Chapter progress & backup code", Tp("ಬೇರೆ ಫೋನ್‌ಗೆ ಪ್ರಗತಿ ವರ್ಗಾಯಿಸಿ", "Move your progress to another phone")) + "</div>" +
+      '<div class="alist">' + row("#stats", IC.chart, "ವಿವರವಾದ ವಿಶ್ಲೇಷಣೆ", "Detailed analysis", Tp("ದಿನವಾರು, ಪುಸ್ತಕವಾರು, ಪರೀಕ್ಷಾವಾರು, ಅಧ್ಯಾಯವಾರು", "By day, book, exam and chapter")) +
+      row("#saved", IC.star, "ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು", "Saved questions", Object.keys(L.get("daksha-bm")).length + Tp(" ಪ್ರಶ್ನೆಗಳು", " questions")) + row("/progress/", IC.chart, "ಅಧ್ಯಾಯವಾರು ಪ್ರಗತಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ಕೋಡ್", "Chapter progress & backup code", Tp("ಬೇರೆ ಫೋನ್‌ಗೆ ಪ್ರಗತಿ ವರ್ಗಾಯಿಸಿ", "Move your progress to another phone")) + "</div>" +
       sec("ಆದ್ಯತೆಗಳು", "Preferences") + '<div class="alist">' +
       row("#welcome", IC.target, "ಗುರಿ ಪರೀಕ್ಷೆ ಮತ್ತು ಭಾಷೆ", "Target exams & language", lg ? esc(lg[1]) : "") + "</div>" +
       '<div class="acard"><b class="lbl">' + svg(IC.moon) + T("ಥೀಮ್", "Theme") + '</b><div class="seg" role="radiogroup">' +
@@ -294,12 +297,17 @@
       return (IDX = out);
     });
   }
+  var testsP = null;
+  function loadTests() {                       // the question bank (tests*.js), loaded once and only when needed
+    if (testsP) return testsP;
+    var v = (document.querySelector('script[src*="app.js"]').src.split("?v=")[1] || "");
+    return (testsP = ["tests.js", "tests-india.js", "tests-lr.js"].reduce(function (pr, f) {
+      return pr.then(function () { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = "/assets/js/" + f + "?v=" + v; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); });
+    }, Promise.resolve()).catch(function (e) { testsP = null; throw e; }));
+  }
   function loadQuestions() {
     if (QIDX) return Promise.resolve(QIDX);
-    var v = (document.querySelector('script[src*="app.js"]').src.split("?v=")[1] || "");
-    return ["tests.js", "tests-india.js", "tests-lr.js"].reduce(function (pr, f) {
-      return pr.then(function () { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = "/assets/js/" + f + "?v=" + v; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); });
-    }, Promise.resolve()).then(function () {
+    return loadTests().then(function () {
       QIDX = [];
       (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) {
         QIDX.push({ k: q.pyq ? "pyq" : "q", t: q.q, s: (q.pyq ? "PYQ · " + q.pyq : "") , ch: t.ch, x: (q.q + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase() });
@@ -355,6 +363,116 @@
     if (q0) run(); else showRecent();
     setTimeout(function () { inp.focus(); }, 60);
     document.title = Tp("ಹುಡುಕಿ", "Search") + " · Daksha";
+  }
+
+  /* ---------- Performance hub: everything from this phone's own answers (daksha-qlog, daksha-hist) ---------- */
+  function dayOf(ts) { try { return new Date(ts).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); } catch (e) { return new Date(ts + 5.5 * 3600e3).toISOString().slice(0, 10); } }
+  function hbar(label, sub, c, n, href) {
+    var pc = n ? Math.round(100 * c / n) : 0, cls = pc < 50 ? "low" : pc < 75 ? "mid" : "";
+    var lab = "<span>" + label + (sub ? "<small>" + sub + "</small>" : "") + "</span>";
+    return '<div class="hbar">' + (href ? '<a href="' + href + '">' + lab + "</a>" : lab) + '<div class="bar"><i class="' + cls + '" style="width:' + pc + '%"></i></div><b>' + pc + "%</b></div>";
+  }
+  function perf() {
+    var S = L.stats(), R = L.revision(), log = L.get("daksha-qlog"), hist = L.get("daksha-hist").list || [], DY = window.DAILY;
+    var html = head("ಸಾಧನೆಯ ವಿಶ್ಲೇಷಣೆ", "Performance", "/app/#profile");
+    document.title = Tp("ಸಾಧನೆ", "Performance") + " · Daksha";
+    if (!S.answered) {
+      V.innerHTML = html + '<div class="acard empty-st"><b>' + T("ಇನ್ನೂ ಡೇಟಾ ಇಲ್ಲ", "No data yet") + "</b><p>" + T("ಮೊದಲ ಟೆಸ್ಟ್ ಬರೆದ ನಂತರ ಇಲ್ಲಿ ನಿಮ್ಮ ಅಧ್ಯಾಯವಾರು, ಪರೀಕ್ಷಾವಾರು ಮತ್ತು ದಿನವಾರು ವಿಶ್ಲೇಷಣೆ ಕಾಣಿಸುತ್ತದೆ.",
+        "After your first test you'll see chapter-wise, exam-wise and day-wise analysis here.") + '</p><a class="btn btn-gold" href="/tests">' + Tp("ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Take a test") + " →</a></div>";
+      return;
+    }
+    html += '<section class="acard stats"><div class="srow">' + stat(S.answered, "ಉತ್ತರಿಸಿದ್ದು", "answered") + stat(S.acc + "%", "ನಿಖರತೆ", "accuracy") +
+      stat(S.avgSecs ? S.avgSecs + Tp(" ಸೆ", "s") : null, "ಸರಾಸರಿ ಸಮಯ", "per question") + stat(S.tests, "ಟೆಸ್ಟ್", "tests") + '</div><div class="srow" style="margin-top:14px">' +
+      stat(S.unique, "ಬೇರೆ ಬೇರೆ ಪ್ರಶ್ನೆ", "unique Qs") + stat(R.all - R.mastered.length, "ದೋಷ ಪುಸ್ತಕದಲ್ಲಿ", "in notebook") + stat(R.mastered.length, "ಕರಗತ", "mastered") +
+      stat(DY ? DY.streak() : 0, "ದಿನಗಳ ಸರಣಿ", "day streak") + "</div></section>";
+
+    /* last 14 days (questions answered per day, from the test history) */
+    var t = L.today(), days = [];
+    for (var i = 13; i >= 0; i--) days.push({ d: L.addDays(t, -i), q: 0, r: 0 });
+    hist.forEach(function (h) {
+      var d = days.find(function (x) { return x.d === dayOf(h.at); }); if (!d) return;
+      var q = h.r != null ? h.r + h.w : (h.n && h.pct != null ? h.n : 0); d.q += q; d.r += h.r != null ? h.r : Math.round((h.pct || 0) * (h.n || 0) / 100);
+    });
+    var mx = Math.max.apply(null, days.map(function (x) { return x.q; }).concat([1]));
+    var wk = days.slice(7).reduce(function (s, x) { return s + x.q; }, 0), pw = days.slice(0, 7).reduce(function (s, x) { return s + x.q; }, 0);
+    html += sec("ಕಳೆದ 14 ದಿನ", "Last 14 days") + '<div class="acard"><div class="bars14" role="img" aria-label="' + Tp("ದಿನವಾರು ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆಗಳು", "Questions answered per day") + '">' + days.map(function (x) {
+      return '<div title="' + x.d + ": " + x.q + '"><b>' + (x.q || "") + '</b><i class="' + (x.q ? "" : "z") + '" style="height:' + Math.round(100 * x.q / mx) + '%"></i><small>' + x.d.slice(8) + "</small></div>";
+    }).join("") + '</div><p class="legend2">' + Tp("ಈ ವಾರ ", "This week ") + wk + Tp(" ಪ್ರಶ್ನೆ · ಹಿಂದಿನ ವಾರ ", " questions · previous week ") + pw +
+      (wk && pw ? " · " + (wk >= pw ? "▲ " : "▼ ") + Math.abs(Math.round(100 * (wk - pw) / pw)) + "%" : "") + "</p></div>";
+
+    /* by book */
+    var BKS = [["ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ", "Karnataka geography"], ["in", "ಭಾರತದ ಭೂಗೋಳ", "Indian geography"], ["lr", "ಭೂ ಸುಧಾರಣೆ", "Land reforms"], ["x", "ಇತರ ಟೆಸ್ಟ್‌ಗಳು", "Other tests"]];
+    var bb = {}; Object.keys(S.byCh).forEach(function (c) { var n = +c, k = !n ? "x" : n > 200 ? "lr" : n > 100 ? "in" : "ka", b = S.byCh[c]; bb[k] = bb[k] || { c: 0, n: 0 }; bb[k].c += b.c; bb[k].n += b.c + b.w; });
+    html += sec("ಪುಸ್ತಕವಾರು", "By book") + '<div class="acard">' + BKS.filter(function (b) { return bb[b[0]] && bb[b[0]].n; }).map(function (b) {
+      return hbar(T(b[1], b[2]), bb[b[0]].n + " " + Tp("ಉತ್ತರ", "answers"), bb[b[0]].c, bb[b[0]].n);
+    }).join("") + "</div>";
+
+    /* by source: Daksha book questions vs each exam's PYQs (answers recorded from this version on) */
+    var src = {}, old = 0;
+    Object.keys(log).forEach(function (k) { var x = log[k]; if (x.p == null) { old += x.c + x.w; return; } var s = x.p || "book"; src[s] = src[s] || { c: 0, n: 0 }; src[s].c += x.c; src[s].n += x.c + x.w; });
+    var sk = Object.keys(src).filter(function (k) { return src[k].n; }).sort(function (a, b) { return src[b].n - src[a].n; });
+    if (sk.length) html += sec("ಮೂಲವಾರು", "By source") + '<div class="acard">' + sk.map(function (k) {
+      return hbar(k === "book" ? T("ದಕ್ಷ ಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು", "Daksha book questions") : esc(k) + " PYQ", src[k].n + " " + Tp("ಉತ್ತರ", "answers"), src[k].c, src[k].n);
+    }).join("") + (old ? '<p class="legend2">' + Tp(old + " ಹಳೆಯ ಉತ್ತರಗಳಿಗೆ ಮೂಲ ದಾಖಲಾಗಿಲ್ಲ.", "Source wasn't recorded for " + old + " older answers.") + "</p>" : "") + "</div>";
+
+    /* exam-mode attempts */
+    var ex = hist.filter(function (h) { return h.exam; }).slice(-5).reverse();
+    var exHtml = function () { return !ex.length ? "" : sec("ಪರೀಕ್ಷಾ ಮೋಡ್ ಫಲಿತಾಂಶ", "Exam-mode results") + '<div class="alist">' + ex.map(function (h) {
+      return '<div class="arow"><span class="ai">' + svg(IC.test) + '</span><span class="at"><b>' + (h.net != null ? h.net : h.r) + " / " + h.n + (h.neg ? " · " + Tp("ಋಣಾತ್ಮಕ ", "negative ") + "−" + (Math.round(h.neg * 100) / 100) : "") +
+        "</b><small>" + esc(testLabel(h.id)) + " · " + D.date(dayOf(h.at)) + " · " + h.r + Tp(" ಸರಿ, ", " right, ") + h.w + Tp(" ತಪ್ಪು", " wrong") + "</small></span></div>";
+    }).join("") + "</div>"; };
+
+    html += '<div id="chs"><div class="skel" style="height:160px"></div></div>';
+    V.innerHTML = html;
+    load("pdfs").then(chapterNames).catch(function () {}).then(function () {
+      var el = document.getElementById("chs"); if (!el) return;
+      var cs = Object.keys(S.byCh).filter(function (c) { return +c && S.byCh[c].c + S.byCh[c].w; });
+      var acc = function (c) { var b = S.byCh[c]; return b.c / (b.c + b.w); };
+      var focus = cs.filter(function (c) { var b = S.byCh[c]; return b.c + b.w >= 10 && acc(c) < 0.6; }).sort(function (a, b) { return acc(a) - acc(b); });
+      var h = exHtml();
+      if (focus.length) h += sec("ಮುಂದೆ ಗಮನ ಕೊಡಿ", "Focus next") + '<div class="acard tip">' + T("ಕನಿಷ್ಠ 10 ಉತ್ತರಗಳಲ್ಲಿ ನಿಖರತೆ 60%ಕ್ಕಿಂತ ಕಡಿಮೆ ಇರುವ ಅಧ್ಯಾಯಗಳು. ಮತ್ತೆ ಓದಿ, ನಂತರ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.",
+        "Chapters below 60% accuracy over at least 10 answers. Re-read, then retest.") + "</div>" + '<div class="alist">' + focus.slice(0, 5).map(function (c) {
+        var b = S.byCh[c]; return row("/tests#rev-" + c, IC.target, chName(c), chName(c), Math.round(100 * acc(c)) + "% · " + (b.c + b.w) + " " + Tp("ಉತ್ತರ", "answers"));
+      }).join("") + "</div>";
+      h += sec("ಅಧ್ಯಾಯವಾರು", "By chapter") + '<div class="acard">' + cs.sort(function (a, b) { return acc(a) - acc(b); }).map(function (c) {
+        var b = S.byCh[c]; return hbar(esc(chName(c)), (b.c + b.w) + " " + Tp("ಉತ್ತರ", "answers") + " · " + b.q + Tp(" ಪ್ರಶ್ನೆ", " questions"), b.c, b.c + b.w, "/tests#ch-" + c);
+      }).join("") + '<p class="legend2">' + Tp("ಕಡಿಮೆ ನಿಖರತೆಯ ಅಧ್ಯಾಯಗಳು ಮೊದಲು. ಅಧ್ಯಾಯ ಒತ್ತಿದರೆ ಟೆಸ್ಟ್ ತೆರೆಯುತ್ತದೆ.", "Weakest chapters first. Tap a chapter to take its test.") + "</p></div>";
+      el.innerHTML = h;
+    });
+  }
+  function testLabel(id) {
+    var m;
+    if ((m = /^ch-(\d+)$/.exec(id))) return chName(+m[1]);
+    return { "mix": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕರ್ನಾಟಕ", "Mock · Karnataka"), "mix-in": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭಾರತ", "Mock · India"), "mix-lr": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭೂ ಸುಧಾರಣೆ", "Mock · Land reforms"), pyq: Tp("PYQ ಅಭ್ಯಾಸ", "PYQ practice") }[id] || id;
+  }
+
+  /* ---------- Saved (bookmarked) questions ---------- */
+  function saved() {
+    var bm = L.get("daksha-bm"), ids = Object.keys(bm).sort(function (a, b) { return bm[b].at - bm[a].at; });
+    var html = head("ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು", "Saved questions", "/app/#revise");
+    document.title = Tp("ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು", "Saved questions") + " · Daksha";
+    if (!ids.length) {
+      V.innerHTML = html + '<div class="acard empty-st"><b>' + T("ಇನ್ನೂ ಏನೂ ಉಳಿಸಿಲ್ಲ", "Nothing saved yet") + "</b><p>" + T("ಟೆಸ್ಟ್ ಬರೆಯುವಾಗ ಅಥವಾ ಉತ್ತರ ನೋಡುವಾಗ ☆ ಉಳಿಸಿ ಒತ್ತಿ. ಮುಖ್ಯ ಪ್ರಶ್ನೆಗಳು ಇಲ್ಲಿ ಸೇರುತ್ತವೆ.",
+        "Tap ☆ Save while taking a test or reviewing answers. Important questions collect here.") + '</p><a class="btn btn-gold" href="/tests">' + Tp("ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Take a test") + " →</a></div>";
+      return;
+    }
+    V.innerHTML = html + '<p class="lede">' + T(ids.length + " ಪ್ರಶ್ನೆಗಳು. ಉತ್ತರ ನೋಡಲು ಒತ್ತಿ.", ids.length + " questions. Tap to see the answer.") + '</p><a class="btn btn-gold wide" href="/tests#bm">' +
+      Tp("ಇವುಗಳ ಅಭ್ಯಾಸ ಟೆಸ್ಟ್", "Practice these as a test") + ' →</a><div id="svl" style="margin-top:14px"><div class="skel" style="height:200px"></div></div>';
+    Promise.all([loadTests(), load("pdfs").then(chapterNames).catch(function () {})]).then(function () {
+      var M = {}, K = ["ಅ", "ಆ", "ಇ", "ಈ"];
+      (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) { var id = L.qid(q); if (!M[id]) M[id] = Object.assign({ ch: t.ch }, q); }); });
+      var el = document.getElementById("svl"); if (!el) return;
+      var miss = 0;
+      el.innerHTML = ids.map(function (id) {
+        var q = M[id]; if (!q) { miss++; return ""; }
+        return '<div class="svq"><div class="top"><small>' + esc(chName(q.ch)) + (q.pyq ? " · PYQ " + esc(q.pyq) : "") + '</small><button type="button" class="x" data-rm="' + id + '" aria-label="' + Tp("ತೆಗೆಯಿರಿ", "Remove") + '">' + svg(IC.trash) + "</button></div>" +
+          "<p>" + esc(q.q) + "</p><details><summary>" + Tp("ಉತ್ತರ ನೋಡಿ", "Show answer") + "</summary><ol>" + q.o.map(function (o, k) { return '<li class="' + (k === q.a ? "ok" : "") + '">' + K[k] + ") " + esc(o) + "</li>"; }).join("") + "</ol>" +
+          (q.x ? '<div class="expl" style="margin-top:8px"><b>' + Tp("ವಿವರಣೆ", "Explanation") + ":</b> " + esc(q.x) + "</div>" : "") + "</details></div>";
+      }).join("") + (miss ? '<p class="muted small">' + Tp(miss + " ಪ್ರಶ್ನೆಗಳು ಹೆಚ್ಚುವರಿ ಟೆಸ್ಟ್‌ಗಳಿಂದ; ಅಭ್ಯಾಸ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಸಿಗುತ್ತವೆ.", miss + " questions are from extra tests; they appear in the practice test.") + "</p>" : "");
+      el.querySelectorAll("[data-rm]").forEach(function (b) { b.onclick = function () {
+        var o = L.get("daksha-bm"); delete o[b.dataset.rm]; L.put("daksha-bm", o); D.toast(Tp("ತೆಗೆಯಲಾಗಿದೆ", "Removed")); saved();
+      }; });
+    }).catch(function () { var el = document.getElementById("svl"); if (el) el.innerHTML = offlineNote(); });
   }
 
   /* ---------- Downloads: PDFs kept on this phone by the offline service worker ---------- */

@@ -62,7 +62,7 @@
 
   /* ---------- app mode (Android app / installed PWA / /app/): app bar + 5 permanent tabs, no website footer ---------- */
   var APP = document.documentElement.classList.contains("app");
-  var TAB = { home: "home", "app-home": "home", library: "study", maps: "study", ca: "study", videos: "study", tests: "tests", pyq: "tests",
+  var TAB = { home: "home", "app-home": "home", library: "study", maps: "study", ca: "study", videos: "study", reader: "study", tests: "tests", pyq: "tests",
     revise: "revise", progress: "profile", about: "profile", privacy: "profile", profile: "profile" };
   if (APP) {
     var AI = {
@@ -72,7 +72,8 @@
     };
     var tabs = [["home", "/app/", "ಮುಖಪುಟ", I.home], ["study", "/app/#study", "ಅಧ್ಯಯನ", AI.study], ["tests", "/tests", "ಟೆಸ್ಟ್", I.test],
       ["revise", "/app/#revise", "ಪುನರಾವರ್ತನೆ", AI.revise], ["profile", "/app/#profile", "ನಾನು", AI.profile]];
-    var tabOf = function () { return page === "app-home" ? ((location.hash.match(/^#(study|revise|profile)/) || [])[1] || "home") : (TAB[page] || ""); };
+    var HT = { study: "study", revise: "revise", saved: "revise", profile: "profile", stats: "profile", downloads: "profile" };
+    var tabOf = function () { return page === "app-home" ? (HT[(location.hash.match(/^#(\w+)/) || [])[1]] || "home") : (TAB[page] || ""); };
     hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="abar"><a class="abrand" href="/app/" aria-label="Daksha Civils Prep ಮುಖಪುಟ">' +
       '<img src="/assets/img/app/icon-192.png" alt="" width="34" height="34"><span><b>ದಕ್ಷ</b><small>CIVILS PREP</small></span></a>' +
       '<a class="aico" href="/app/#search" aria-label="ಹುಡುಕಿ · Search">' + icon("search") + "</a>" +
@@ -142,7 +143,14 @@
       if (m._ret && m._ret.focus) m._ret.focus();
     },
     /* PDF preview: inline viewer on desktop; phones open the browser's own viewer */
+    /* app mode: a PDF stored on this site opens in the in-app reader (/app/read/); other PDFs (GitHub Releases) open as before */
+    readerUrl: function (url) {
+      if (!APP) return "";
+      try { var u = new URL(url, location.origin); } catch (e) { return ""; }
+      return u.origin === location.origin && /\.pdf$/i.test(u.pathname) ? "/app/read/?f=" + encodeURIComponent(decodeURIComponent(u.pathname)) : "";
+    },
     preview: function (title, url, dl) {
+      var rd = D.readerUrl(url); if (rd) { location.href = rd; return; }
       var mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
       if (mobile || /^https:\/\/(drive|docs)\.google/.test(url)) { window.open(url, "_blank", "noopener"); return; }
       D.modal(title, '<iframe src="' + D.safe(url) + '#view=FitH" title="' + D.esc(title) + '" loading="lazy"></iframe>',
@@ -157,6 +165,11 @@
     }
   };
   D.reveal();
+  if (APP) document.addEventListener("click", function (e) {      // runs after the page's own handlers (mark read, recent)
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || a.hasAttribute("download") || a.dataset.ext) return;
+    var rd = D.readerUrl(a.getAttribute("href")); if (rd) { e.preventDefault(); location.href = rd; }
+  });
 
   /* privacy-friendly analytics (GoatCounter: no cookies). Enabled when data/site.json has a code. */
   /* D.track("daily-finish", "title") records a GoatCounter event (shows under Pages with that name).

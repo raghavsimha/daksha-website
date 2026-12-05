@@ -78,7 +78,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (/^\/data\//.test(p)) { e.respondWith(networkFirst(req, PAGES, 60)); return; }
-  if (/\.(js|css|webp|png|jpe?g|svg|ico|woff2?|webmanifest)$/i.test(p)) { e.respondWith(staleWhileRevalidate(req, STATIC, 300)); return; }
+  if (/\.(js|css|webp|png|jpe?g|svg|ico|woff2?|webmanifest|wasm)$/i.test(p)) { e.respondWith(staleWhileRevalidate(req, STATIC, 300)); return; }
 });
 
 /* The page sends the files it already loaded before this worker took control, so the first visit works offline too. */

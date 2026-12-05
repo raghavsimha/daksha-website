@@ -13,12 +13,18 @@
       (isNew(x) ? '<span class="rib badge new">ಹೊಸದು</span>' : "");
   }
 
+  /* optional edition metadata from the CMS: edition, updated (date), changes (list) – shown only when filled in */
+  function edition(x) {
+    var ch = Array.isArray(x.changes) ? x.changes.filter(Boolean) : [];
+    return (x.edition || x.updated ? '<p class="chg">' + (x.edition ? '<span class="edn">' + esc(x.edition) + "</span> " : "") + (x.updated ? "<small class=\"muted\">ನವೀಕರಿಸಿದ್ದು " + D.date(x.updated) + "</small>" : "") + "</p>" : "") +
+      (ch.length ? '<details class="chg"><summary>ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಏನು ಬದಲಾಗಿದೆ</summary><ul>' + ch.map(function (c) { return "<li>" + esc(typeof c === "string" ? c : c.line || "") + "</li>"; }).join("") + "</ul></details>" : "");
+  }
   function card(x) {
     var u = urlOf(x), ext = !x.file, s = slugOf(x);
     return '<article class="bk rv" id="' + esc(s) + '">' +
       '<button class="cv" type="button" data-prev="' + esc(s) + '" aria-label="' + esc(x.title) + ' – ಮುನ್ನೋಟ">' + coverHTML(x) + "</button>" +
       "<h3>" + esc(x.title) + "</h3>" + (x.title_en ? '<span class="en">' + esc(x.title_en) + "</span>" : "") +
-      "<p>" + esc(x.description || "") + "</p>" +
+      "<p>" + esc(x.description || "") + "</p>" + edition(x) +
       '<div class="meta">' + (x.category ? '<span class="badge">' + esc(x.category) + "</span>" : "") +
       (x.size ? '<span class="badge g">' + esc(x.size) + "</span>" : "") + (x.date ? '<span class="badge g">' + D.date(x.date) + "</span>" : "") + "</div>" +
       '<div class="act"><button class="btn btn-line" type="button" data-prev="' + esc(s) + '">' + ic("eye") + "ಓದಿ</button>" +
@@ -38,14 +44,14 @@
       '<div class="cv"><img src="' + safe(x.cover || "/assets/covers/book.webp") + '" alt="' + esc(x.title) + ' ಪುಸ್ತಕದ ಮುಖಪುಟ" width="600" height="850" loading="lazy"></div><div>' +
       '<div class="kicker">Flagship Book · ' + x.chapters.length + ' Chapters</div><h2>' + esc(x.title) + "</h2>" +
       (x.title_en ? '<p class="en muted" style="margin-top:-6px">' + esc(x.title_en) + "</p>" : "") +
-      "<p>" + esc(x.description || "") + "</p>" +
+      "<p>" + esc(x.description || "") + "</p>" + edition(x) +
       '<div class="flow"><span>① ಅಧ್ಯಾಯ ಓದಿ</span><i>→</i><span>② ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</span><i>→</i><span>③ ತಪ್ಪುಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ</span></div>' +
       '<div class="acts"><a class="btn btn-gold" href="' + safe(u) + '" target="_blank" rel="noopener">' + ic("dl") + "ಸಂಪೂರ್ಣ ಪುಸ್ತಕ" + (x.size ? " · " + esc(x.size) : "") + "</a>" +
       '<a class="btn btn-navy" href="/tests' + (x.tests || (off ? "#in" : "")) + '">ಟೆಸ್ಟ್ ಸರಣಿ</a><button class="btn btn-line" type="button" data-share="' + esc(s) + '">' + ic("share") + "ಹಂಚಿಕೊಳ್ಳಿ</button></div>" +
       '<details class="more"><summary>📂 ಅಧ್ಯಾಯವಾರು PDF (' + x.chapters.length + ")</summary><div class=\"chap-grid\">" + rows + "</div></details></div></article>";
   }
 
-  var LIB = window.LIB = { items: [], card: card, folder: folder, slugOf: slugOf };
+  var LIB = window.LIB = { items: [], card: card, folder: folder, slugOf: slugOf, edition: edition };
   LIB.load = function () {
     return D.json("/data/pdfs.json").then(function (d) {
       LIB.items = (d.items || []).filter(function (x) { return x && x.title && (x.file || x.link); });

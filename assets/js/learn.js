@@ -6,7 +6,9 @@
        Correct at a due revision → next stage; correct at R6 → mastered (done). Wrong again → back to R1, miss++.
    - daksha-recent [ { k: "pdf"|"test", id, title, url, at } ]  continue learning (newest first, 20 max)
    - daksha-inprog { id, ... }  a test in progress (resume after an interruption)
-   - daksha-prefs { exams: [], lang: "kn"|"en"|"bi", onboarded: bool }   onboarding choices                     */
+   - daksha-prefs { exams: [], lang: "kn"|"en"|"bi", onboarded: bool }   onboarding choices
+   - daksha-bm { qid: { ch, at } } bookmarked questions · daksha-pdfpos { file: { p, n, at } } last page read
+   - daksha-pdfbm { file: [pages] } bookmarked PDF pages                                                          */
 (function () {
   var DAYS = [0, 1, 3, 7, 15, 30, 60];
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? (d === undefined ? {} : d) : v; } catch (e) { return d === undefined ? {} : d; } }
@@ -23,12 +25,24 @@
     return "q" + (h >>> 0).toString(36) + s.length.toString(36);
   }
 
+  /* "KAS Prelims 2023 (Paper I)" → "KAS Prelims" (same rule as the PYQ bank filters) */
+  function examOf(p) { return String(p).replace(/\s*\(.*\)$/, "").replace(/\s*\d{4}(\s*\(.*)?$/, "").replace(/\s+\d{4}.*/, "").trim(); }
+
+  /* bookmarked questions: daksha-bm { qid: { ch, at } } */
+  function bm(q, ch) {
+    var b = get("daksha-bm"), id = qid(q);
+    if (b[id]) delete b[id]; else b[id] = { ch: q.ch || ch || 0, at: Date.now() };
+    put("daksha-bm", b); return !!b[id];
+  }
+  function isBm(q) { return !!get("daksha-bm")[qid(q)]; }
+
   /* record one test's answers: qs[i] question, ans[i] chosen index or null, ch fallback chapter, spent[i] seconds */
   function recordTest(qs, ans, spent, ch) {
     var log = get("daksha-qlog"), srs = get("daksha-srs"), t = today(), now = Date.now();
     qs.forEach(function (q, i) {
       var id = qid(q), a = ans[i], c = q.ch || ch || 0, L = log[id] || (log[id] = { ch: c, c: 0, w: 0, s: 0, t: 0 });
       L.ch = c; L.at = now; L.t = Math.round((L.t || 0) + (spent && spent[i] || 0));
+      L.p = q.pyq ? examOf(q.pyq) : "";          // source: exam name for PYQs, "" = Daksha book question (absent on pre-2026-12 entries)
       if (a == null) { L.s++; return; }
       var S = srs[id];
       if (a === q.a) {
@@ -77,9 +91,9 @@
     return r;
   }
   var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd",
-    "daksha-qlog", "daksha-srs", "daksha-recent", "daksha-prefs", "daksha-pref", "daksha-bm"];
+    "daksha-qlog", "daksha-srs", "daksha-recent", "daksha-prefs", "daksha-pref", "daksha-bm", "daksha-pdfpos", "daksha-pdfbm"];
 
-  window.LEARN = { qid: qid, recordTest: recordTest, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { qid: qid, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

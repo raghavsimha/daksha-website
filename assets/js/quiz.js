@@ -20,7 +20,18 @@
   function lastOf(id) { return get("daksha-last")[id]; }
   function bestOf(id) { return get("daksha-best")[id]; }
   function revOf(n) { return get("daksha-rev")[n]; }
-  function pref() { var p = get("daksha-pref"); return { timer: !!p.timer, instant: !!p.instant }; }
+  function pref() { var p = get("daksha-pref"); return { timer: !!p.timer, instant: !!p.instant, exam: !!p.exam, neg: +p.neg || 0 }; }
+  /* exam mode: the student picks the penalty from their own exam's notification; we never claim an exam's rule */
+  var NEG = [[0, "ಇಲ್ಲ · none"], [0.25, "−¼ (0.25)"], [0.3333, "−⅓ (0.33)"]];
+  function negLbl(v) { var x = NEG.find(function (o) { return Math.abs(o[0] - v) < 0.01; }); return x ? x[1] : String(v); }
+  var STAR = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+  var FLAG = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>';
+  var BMQ = {};   // qid → question, for the bookmark buttons
+  function bmBtn(q, cls) {
+    if (!window.LEARN) return "";
+    var id = LEARN.qid(q), on = LEARN.isBm(q); BMQ[id] = q;
+    return '<button type="button" class="qtool' + (cls ? " " + cls : "") + '" data-bm="' + id + '" aria-pressed="' + on + '">' + STAR + "<span>" + (on ? "ಉಳಿಸಲಾಗಿದೆ" : "ಉಳಿಸಿ") + "</span></button>";
+  }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -69,6 +80,7 @@
     stopTick();
     var h = location.hash.replace("#", ""), m;
     if (h === "resume") return resume();
+    if (h === "bm") return startBm();
     if (/^srs(-\d+)?$/.test(h)) return startSrs(h);
     if (h === "daily" && window.DAILY) return startDaily();
     if (MIXB[h]) return start(h);
@@ -105,7 +117,11 @@
       '<div class="si"><b>③</b><span><b>ಪುನರಾವರ್ತನೆ</b>ತಪ್ಪಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಸರಿ ಉತ್ತರದೊಂದಿಗೆ ಮತ್ತೆ ನೋಡಿ</span></div></div>' +
       '<div class="opts-bar"><b>ಟೆಸ್ಟ್ ಆಯ್ಕೆಗಳು:</b>' +
       '<label class="switch"><input type="checkbox" id="o-timer"' + (p.timer ? " checked" : "") + '> ⏱ ಟೈಮರ್ (ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 1 ನಿಮಿಷ)</label>' +
-      '<label class="switch"><input type="checkbox" id="o-inst"' + (p.instant ? " checked" : "") + '> ✓ ಅಭ್ಯಾಸ ಮೋಡ್ (ತಕ್ಷಣ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ)</label></div>' +
+      '<label class="switch"><input type="checkbox" id="o-inst"' + (p.instant ? " checked" : "") + '> ✓ ಅಭ್ಯಾಸ ಮೋಡ್ (ತಕ್ಷಣ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ)</label>' +
+      '<label class="switch"><input type="checkbox" id="o-exam"' + (p.exam ? " checked" : "") + '> 📝 ಪರೀಕ್ಷಾ ಮೋಡ್ (ಟೈಮರ್, ಪರಿಶೀಲನೆಗೆ ಗುರುತು, ಉತ್ತರಗಳು ಕೊನೆಯಲ್ಲಿ)</label>' +
+      '<span class="exam-opt" id="o-negw"' + (p.exam ? "" : " hidden") + '>ತಪ್ಪು ಉತ್ತರಕ್ಕೆ ಋಣಾತ್ಮಕ ಅಂಕ:<select class="sel" id="o-neg">' +
+      NEG.map(function (o) { return '<option value="' + o[0] + '"' + (Math.abs(o[0] - p.neg) < 0.01 ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") +
+      '</select><small class="muted">ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಅಧಿಸೂಚನೆಯ ನಿಯಮದಂತೆ ಆಯ್ಕೆ ಮಾಡಿ</small></span></div>' +
       '<div class="prog"><div><b>ನಿಮ್ಮ ಪ್ರಗತಿ · ' + B.name + "</b> · " + done + " / " + TT.length + " " + UW + ' ಪೂರ್ಣ ·<a href="/progress/">ವಿವರ →</a></div><div class="bar"><i style="width:' + (100 * done / Math.max(1, TT.length)) + '%"></i></div></div>' +
       '<div class="chlist">';
 
@@ -146,6 +162,8 @@
     if (dp) dp.onclick = function () { if (confirm("ಅಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಳಿಸಬೇಕೇ? · Discard the unfinished test?")) { LN.inprog(null); list(bk); } };
     document.getElementById("o-timer").onchange = function () { var o = get("daksha-pref"); o.timer = this.checked; put("daksha-pref", o); };
     document.getElementById("o-inst").onchange = function () { var o = get("daksha-pref"); o.instant = this.checked; put("daksha-pref", o); };
+    document.getElementById("o-exam").onchange = function () { var o = get("daksha-pref"); o.exam = this.checked; put("daksha-pref", o); document.getElementById("o-negw").hidden = !this.checked; };
+    document.getElementById("o-neg").onchange = function () { var o = get("daksha-pref"); o.neg = +this.value; put("daksha-pref", o); };
     app.querySelectorAll("[data-read]").forEach(function (a) {
       a.addEventListener("click", function () {
         var t = chap(+a.dataset.read);
@@ -179,14 +197,14 @@
     document.title = p.title + " – Daksha Civils Prep";
     var t = p.ch ? chap(p.ch) : null;
     cur = { id: p.id, t: t, qs: p.qs, ans: p.ans, spent: p.spent, i: p.i || 0, t0: Date.now() - (p.elapsed || 0) * 1000, qt: Date.now(),
-      timer: p.timer, instant: p.instant, limit: p.limit };
+      timer: p.timer, instant: p.instant, limit: p.limit, exam: !!p.exam, neg: p.neg || 0, mk: p.mk || p.qs.map(function () { return false; }) };
     if (cur.timer) startTick();
     ask(); top();
   }
   function saveProgress() {
     if (!LN || !cur || !cur.qs || !cur.ans.some(function (a) { return a != null; })) return;
     LN.inprog({ id: cur.id, ch: cur.t && cur.t.ch, qs: cur.qs, ans: cur.ans, spent: cur.spent, i: cur.i, elapsed: (Date.now() - cur.t0) / 1000,
-      timer: cur.timer, instant: cur.instant, limit: cur.limit, title: title.textContent, sub: sub.textContent, at: Date.now() });
+      timer: cur.timer, instant: cur.instant, limit: cur.limit, exam: cur.exam, neg: cur.neg, mk: cur.mk, title: title.textContent, sub: sub.textContent, at: Date.now() });
   }
 
   /* ---------- Smart Revision test: questions due today / overdue (#srs) or one chapter's pending ones (#srs-N) ---------- */
@@ -262,9 +280,9 @@
       sub.textContent = t.title + (t.en ? " · " + t.en : "");
     }
     document.title = title.textContent + " – Daksha Civils Prep";
-    var p = pref();
+    var p = pref(), ex = p.exam && !/^(srs|daily|bm)$/.test(id);   // revision, daily and saved-question sets stay practice
     cur = { id: id, t: t, qs: qs, ans: qs.map(function () { return null; }), spent: qs.map(function () { return 0; }), i: 0, t0: Date.now(), qt: Date.now(),
-      timer: p.timer, instant: p.instant, limit: qs.length * 60 };
+      timer: p.timer || ex, instant: p.instant && !ex, limit: qs.length * 60, exam: ex, neg: ex ? p.neg : 0, mk: qs.map(function () { return false; }) };
     if (LN) { LN.inprog(null); if (/^ch-|^t-/.test(id)) LN.recent({ k: "test", id: id, title: title.textContent, url: "/tests#" + id }); }
     if (cur.timer) startTick();
     ask();
@@ -299,7 +317,7 @@
   function ask() {
     var q = cur.qs[cur.i], n = cur.qs.length, a = cur.ans[cur.i], locked = cur.instant && a != null;
     var answered = cur.ans.filter(function (x) { return x != null; }).length;
-    var html = '<div class="player"><div class="p-top"><span>ಪ್ರಶ್ನೆ <b>' + (cur.i + 1) + "</b> / " + n + "</span>" +
+    var html = '<div class="player"><div class="p-top"><span>ಪ್ರಶ್ನೆ <b>' + (cur.i + 1) + "</b> / " + n + (cur.exam ? '<span class="exam-badge">ಪರೀಕ್ಷೆ' + (cur.neg ? " · " + negLbl(cur.neg).split(" ")[0] : "") + "</span>" : "") + "</span>" +
       (cur.timer ? '<span class="timer" id="tmr" role="timer">⏱ ' + mmss(cur.limit - (Date.now() - cur.t0) / 1000) + "</span>" : "") +
       "<span>ಉತ್ತರಿಸಿದ್ದು " + answered + "/" + n + "</span></div>" +
       '<div class="bar"><i style="width:' + (100 * answered / n) + '%"></i></div>' +
@@ -311,12 +329,15 @@
       html += '<button class="opt' + c + '" data-k="' + k + '"' + (locked ? " disabled" : "") + ' aria-pressed="' + (a === k) + '"><span class="k">' + K[k] + "</span><span>" + esc(o) + "</span></button>";
     });
     if (locked) html += '<div class="' + (a === q.a ? "expl" : "kn-note") + '" style="margin-top:6px"><b>' + (a === q.a ? "ಸರಿ ✓" : "ತಪ್ಪು ✕ · ಸರಿ ಉತ್ತರ: " + K[q.a] + ") " + esc(q.o[q.a])) + "</b></div>" + explain(q);
+    html += '<div class="qtools"><button type="button" class="qtool mk" id="mk" aria-pressed="' + !!cur.mk[cur.i] + '">' + FLAG + "<span>" + (cur.mk[cur.i] ? "ಪರಿಶೀಲನೆಗೆ ಗುರುತಿಸಲಾಗಿದೆ" : "ಪರಿಶೀಲನೆಗೆ ಗುರುತು") + "</span></button>" +
+      (a != null && !locked ? '<button type="button" class="qtool" id="clr">✕ <span>ಉತ್ತರ ತೆರವು</span></button>' : "") + bmBtn(q) + "</div>";
     html += '<div class="p-nav"><button class="btn btn-line" id="prev"' + (cur.i ? "" : " disabled") + ">← ಹಿಂದೆ</button>" +
       (cur.i < n - 1 ? '<button class="btn btn-navy" id="next">ಮುಂದೆ →</button>' : '<button class="btn btn-gold" id="submit">ಸಲ್ಲಿಸಿ ✓</button>') +
       "</div></div>";
     html += '<div class="dots" aria-label="ಪ್ರಶ್ನೆಗಳಿಗೆ ಹೋಗಿ">' + cur.qs.map(function (_, j) {
-      return '<button class="' + (cur.ans[j] != null ? "a" : "") + (j === cur.i ? " cur" : "") + '" data-j="' + j + '" aria-label="ಪ್ರಶ್ನೆ ' + (j + 1) + '">' + (j + 1) + "</button>";
-    }).join("") + "</div>";
+      return '<button class="' + (cur.ans[j] != null ? "a" : "") + (j === cur.i ? " cur" : "") + (cur.mk[j] ? " m" : "") + '" data-j="' + j + '" aria-label="ಪ್ರಶ್ನೆ ' + (j + 1) + (cur.mk[j] ? " · ಪರಿಶೀಲನೆಗೆ ಗುರುತು" : "") + '">' + (j + 1) + "</button>";
+    }).join("") + "</div>" +
+      (cur.exam || cur.mk.some(Boolean) ? '<div class="legend"><span><i class="a"></i>ಉತ್ತರಿಸಿದ್ದು ' + answered + "</span><span><i class=\"m\"></i>ಪರಿಶೀಲನೆಗೆ " + cur.mk.filter(Boolean).length + "</span><span><i></i>ಉತ್ತರಿಸದ " + (n - answered) + "</span></div>" : "");
     html += '<div class="p-nav" style="margin-top:24px"><a class="btn btn-line" id="quit" href="' + backOf(cur) + '">✕ ಟೆಸ್ಟ್ ಬಿಡಿ</a>' +
       (cur.i < n - 1 ? '<button class="btn btn-line" id="submit2">ಈಗಲೇ ಸಲ್ಲಿಸಿ</button>' : "") + "</div>" +
       (window.D && D.shareRow ? D.shareRow("ಈ ಟೆಸ್ಟ್‌ಗೆ ಸ್ನೇಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿ:", inviteText(), inviteUrl()) : "") + "</div>";
@@ -327,18 +348,20 @@
         cur.ans[cur.i] = +b.dataset.k;
         saveProgress();
         ask();
-        if (!cur.instant && cur.i < n - 1) setTimeout(function () { if (cur && cur.ans[cur.i] != null) go(cur.i + 1); }, 220);
+        if (!cur.instant && !cur.exam && cur.i < n - 1) setTimeout(function () { if (cur && cur.ans[cur.i] != null) go(cur.i + 1); }, 220);
       };
     });
     app.querySelectorAll(".dots button").forEach(function (b) { b.onclick = function () { go(+b.dataset.j); }; });
+    document.getElementById("mk").onclick = function () { cur.mk[cur.i] = !cur.mk[cur.i]; saveProgress(); ask(); };
+    var cl = document.getElementById("clr"); if (cl) cl.onclick = function () { cur.ans[cur.i] = null; saveProgress(); ask(); };
     document.getElementById("quit").onclick = function () { if (LN) LN.inprog(null); cur = null; };
     var p = document.getElementById("prev"); if (p && cur.i) p.onclick = function () { go(cur.i - 1); };
     var nx = document.getElementById("next"); if (nx) nx.onclick = function () { go(cur.i + 1); };
     ["submit", "submit2"].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) s.onclick = function () {
-        var left = cur.ans.filter(function (a) { return a == null; }).length;
-        if (left && !confirm(left + " ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿಲ್ಲ. ಸಲ್ಲಿಸಬೇಕೇ?")) return;
+        var left = cur.ans.filter(function (a) { return a == null; }).length, mk = cur.mk.filter(Boolean).length;
+        if ((left || mk) && !confirm((left ? left + " ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿಲ್ಲ. " : "") + (mk ? mk + " ಪ್ರಶ್ನೆಗಳು ಪರಿಶೀಲನೆಗೆ ಗುರುತಾಗಿವೆ. " : "") + "ಸಲ್ಲಿಸಬೇಕೇ?")) return;
         result();
       };
     });
@@ -365,7 +388,10 @@
     var isDaily = cur.id === "daily", DY = window.DAILY, first = false, streakN = 0;
     if (isDaily && DY) { first = DY.record(right, n); streakN = DY.streak(); }
     if (isDaily && window.D && D.track) D.track("daily-finish", "ದೈನಂದಿನ ಟೆಸ್ಟ್ ಮುಗಿಸಿದರು");
-    var hist = get("daksha-hist"); hist.list = (hist.list || []).concat([{ id: cur.id, pct: pct, at: Date.now(), secs: secs, n: n, r: right, w: wrong }]).slice(-200); put("daksha-hist", hist);
+    var net = Math.round((right - cur.neg * wrong) * 100) / 100;
+    var hx = { id: cur.id, pct: pct, at: Date.now(), secs: secs, n: n, r: right, w: wrong };
+    if (cur.exam) { hx.exam = 1; hx.neg = cur.neg; hx.net = net; }
+    var hist = get("daksha-hist"); hist.list = (hist.list || []).concat([hx]).slice(-200); put("daksha-hist", hist);
     if (LN) { LN.recordTest(cur.qs, cur.ans, cur.spent, ch || (cur.t && cur.t.ch)); LN.inprog(null); }
 
     /* breakdown by source (book vs exam) or, for mixed tests, by chapter */
@@ -382,6 +408,8 @@
       "<h2>" + right + " / " + n + " ಸರಿ</h2><p>" + msg + "</p>" +
       '<div class="kpis"><div><b style="color:var(--forest)">' + right + "</b><span>ಸರಿ</span></div><div><b style=\"color:var(--red)\">" + wrong + "</b><span>ತಪ್ಪು</span></div>" +
       "<div><b>" + (n - right - wrong) + "</b><span>ಬಿಟ್ಟದ್ದು</span></div><div><b>" + mmss(secs) + "</b><span>ಸಮಯ · ಸರಾಸರಿ " + Math.round(secs / n) + " ಸೆ/ಪ್ರಶ್ನೆ</span></div></div>" +
+      (cur.exam && cur.neg ? '<div class="netscore">ಋಣಾತ್ಮಕ ಅಂಕದ ನಂತರ (ಪ್ರತಿ ತಪ್ಪಿಗೆ ' + negLbl(cur.neg).split(" ")[0] + '): <b>' + net + " / " + n + "</b><br><small>" + right + " ಸರಿ − " +
+        (Math.round(cur.neg * wrong * 100) / 100) + " ಕಡಿತ · ಬಿಟ್ಟ ಪ್ರಶ್ನೆಗಳಿಗೆ ಕಡಿತವಿಲ್ಲ · Net score after negative marking</small></div>" : "") +
       '<div class="breakdown" aria-label="ವಿಭಾಗವಾರು ಫಲಿತಾಂಶ"><b style="font-size:.9rem">' + (isDaily ? "ಪುಸ್ತಕವಾರು" : byCh ? "ಅಧ್ಯಾಯವಾರು" : "ಮೂಲವಾರು (ಪುಸ್ತಕ / PYQ)") + "</b>" +
       gk.map(function (k) { var g = groups[k], pc = Math.round(100 * g.r / g.n);
         return '<div class="r"><span>' + esc(k) + '</span><div class="bar"><i style="width:' + pc + '%"></i></div><b>' + g.r + "/" + g.n + "</b></div>"; }).join("") + "</div>" +
@@ -400,7 +428,7 @@
     html += "</div>";
     app.innerHTML = html;
     var keep = cur;
-    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily" || keep.id === "srs") route(); else start(keep.id, keep.t); };
+    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily" || keep.id === "srs" || keep.id === "bm") route(); else start(keep.id, keep.t); };
     cur = null;
     top();
   }
@@ -436,7 +464,7 @@
   function cards(qs, ans, onlyMiss) {
     return qs.map(function (q, j) {
       var a = ans[j];
-      var h = '<div class="qbox"><span class="tag">' + (onlyMiss ? "" : (j + 1) + " · ") +
+      var h = '<div class="qbox"><span class="bmk">' + bmBtn(q) + '</span><span class="tag">' + (onlyMiss ? "" : (j + 1) + " · ") +
         (a == null ? "ಬಿಟ್ಟದ್ದು" : a === q.a ? "ಸರಿ ✓" : "ತಪ್ಪು ✕") + "</span>" + pyq(q) + qhead(q);
       q.o.forEach(function (o, k) {
         var c = k === q.a ? " ok" : k === a ? " bad" : "";
@@ -445,6 +473,27 @@
       });
       return h + explain(q) + "</div>";
     }).join("");
+  }
+
+  /* bookmark buttons (player + answer review) */
+  app.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-bm]"); if (!b || !window.LEARN) return;
+    var q = BMQ[b.dataset.bm]; if (!q) return;
+    var on = LEARN.bm(q, cur && cur.t && cur.t.ch);
+    b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "ಉಳಿಸಲಾಗಿದೆ" : "ಉಳಿಸಿ";
+    if (window.D && D.toast) D.toast(on ? "ಪ್ರಶ್ನೆ ಉಳಿಸಲಾಗಿದೆ · Saved" : "ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಲಾಗಿದೆ · Removed");
+  });
+
+  /* ---------- saved (bookmarked) questions practice ---------- */
+  function startBm() {
+    if (!LN) { location.hash = ""; return; }
+    var M = byQid(), ids = Object.keys(LN.get("daksha-bm")), qs = ids.map(function (id) { return M[id]; }).filter(Boolean);
+    if (!qs.length) {
+      title.textContent = "ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು"; sub.textContent = "Saved questions";
+      app.innerHTML = '<div class="player"><div class="empty">ಇನ್ನೂ ಯಾವುದೇ ಪ್ರಶ್ನೆ ಉಳಿಸಿಲ್ಲ. ಟೆಸ್ಟ್‌ನಲ್ಲಿ ☆ ಉಳಿಸಿ ಒತ್ತಿ.<br><small>No saved questions yet. Tap ☆ Save during a test.</small><br><br><a class="btn btn-navy" href="#">ಟೆಸ್ಟ್ ಸರಣಿಗೆ ಹೋಗಿ</a></div></div>';
+      return top();
+    }
+    start("bm", null, shuffle(qs).slice(0, 50), "ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು · Saved questions", Math.min(50, qs.length) + " ಪ್ರಶ್ನೆಗಳು · ನೀವು ಉಳಿಸಿದವು");
   }
 
   window.addEventListener("hashchange", function () { if (cur && cur.qs) logTime(); route(); top(); });

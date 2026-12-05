@@ -106,18 +106,20 @@
     return v.k;
   }
 
-  var KN_DAYS = ["ಭಾ", "ಸೋ", "ಮಂ", "ಬು", "ಗು", "ಶು", "ಶ"];
-  function weekday(date) { var p = date.split("-"); return KN_DAYS[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }
-  function prettyDate(date) {
-    var M = ["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"], p = date.split("-");
+  /* en = true for the English-only app interface; the website stays Kannada */
+  var KN_DAYS = ["ಭಾ", "ಸೋ", "ಮಂ", "ಬು", "ಗು", "ಶು", "ಶ"], EN_DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  function weekday(date, en) { var p = date.split("-"); return (en ? EN_DAYS : KN_DAYS)[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; }
+  function prettyDate(date, en) {
+    var M = en ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+      : ["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"], p = date.split("-");
     return +p[2] + " " + M[+p[1] - 1] + " " + p[0];
   }
   /* a small 7-day strip: ✓ test done, • only QOTD, blank = missed */
-  function weekHtml() {
-    return '<div class="dweek" aria-label="ಕಳೆದ 7 ದಿನಗಳು">' + week().map(function (w) {
+  function weekHtml(en) {
+    return '<div class="dweek" aria-label="' + (en ? "Last 7 days" : "ಕಳೆದ 7 ದಿನಗಳು") + '">' + week().map(function (w) {
       var c = w.test ? "t" : w.q ? "q" : "";
       return '<span class="' + c + (w.date === today() ? " now" : "") + '" title="' + w.date + (w.test ? " · " + w.test.r + "/" + w.test.n : "") + '"><i>' +
-        (w.test ? "✓" : w.q ? "•" : "") + "</i><small>" + weekday(w.date) + "</small></span>";
+        (w.test ? "✓" : w.q ? "•" : "") + "</i><small>" + weekday(w.date, en) + "</small></span>";
     }).join("") + "</div>";
   }
   function shareText(r, n, s) {

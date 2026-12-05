@@ -70,15 +70,15 @@
       revise: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l2.5 2"/>',
       profile: I.user
     };
-    var tabs = [["home", "/app/", "ಮುಖಪುಟ", I.home], ["study", "/app/#study", "ಅಧ್ಯಯನ", AI.study], ["tests", "/tests", "ಟೆಸ್ಟ್", I.test],
-      ["revise", "/app/#revise", "ಪುನರಾವರ್ತನೆ", AI.revise], ["profile", "/app/#profile", "ನಾನು", AI.profile]];
+    var tabs = [["home", "/app/", "Home", I.home], ["study", "/app/#study", "Study", AI.study], ["tests", "/tests", "Tests", I.test],     // app interface is English-only
+      ["revise", "/app/#revise", "Revise", AI.revise], ["profile", "/app/#profile", "Profile", AI.profile]];
     var HT = { study: "study", revise: "revise", saved: "revise", profile: "profile", stats: "profile", downloads: "profile" };
     var tabOf = function () { return page === "app-home" ? (HT[(location.hash.match(/^#(\w+)/) || [])[1]] || "home") : (TAB[page] || ""); };
-    hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="abar"><a class="abrand" href="/app/" aria-label="Daksha Civils Prep ಮುಖಪುಟ">' +
+    hdr = '<a class="skip" href="#main">Skip to content</a><header class="abar"><a class="abrand" href="/app/" aria-label="Daksha Civils Prep home">' +
       '<img src="/assets/img/app/icon-192.png" alt="" width="34" height="34"><span><b>ದಕ್ಷ</b><small>CIVILS PREP</small></span></a>' +
-      '<a class="aico" href="/app/#search" aria-label="ಹುಡುಕಿ · Search">' + icon("search") + "</a>" +
-      '<a class="aico" href="/app/#profile" aria-label="ನನ್ನ ಪ್ರೊಫೈಲ್ · Profile">' + icon("user") + "</a></header>";
-    bnav = '<nav class="tabs" aria-label="ಆ್ಯಪ್ ಮೆನು">' + tabs.map(function (t) {
+      '<a class="aico" href="/app/#search" aria-label="Search">' + icon("search") + "</a>" +
+      '<a class="aico" href="/app/#profile" aria-label="Profile">' + icon("user") + "</a></header>";
+    bnav = '<nav class="tabs" aria-label="App menu">' + tabs.map(function (t) {
       return '<a href="' + t[1] + '" data-tab="' + t[0] + '"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         t[3] + "</svg><span>" + t[2] + '</span><i class="tdot" hidden></i></a>';
     }).join("") + "</nav>";

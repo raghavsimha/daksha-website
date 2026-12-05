@@ -8,9 +8,9 @@
   var f = new URLSearchParams(location.search).get("f") || "";
   var VER = (document.currentScript && document.currentScript.src.split("?v=")[1]) || "";
   var LIB = "/assets/vendor/pdfjs/";
-  var lang = (L.prefs().lang || "bi");
-  function T(kn, en) { return lang === "en" ? esc(en) : lang === "kn" ? esc(kn) : esc(kn) + ' <small class="en2">' + esc(en) + "</small>"; }
-  function Tp(kn, en) { return lang === "en" ? en : kn; }
+  /* App interface is English-only (see app.js) */
+  function T(kn, en) { return esc(en); }
+  function Tp(kn, en) { return en; }
   function svg(p) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; }
   var IC = { back: '<path d="M15 6l-6 6 6 6"/>', minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>',
     bm: '<path d="M6 3h12v18l-6-4-6 4z"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>' };

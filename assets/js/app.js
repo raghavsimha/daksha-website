@@ -8,20 +8,19 @@
     ["groupc", "KEA ಗ್ರೂಪ್ C", "KEA Group C"], ["fdasda", "FDA / SDA", "FDA / SDA", "KPSC FDA"], ["vao", "ಗ್ರಾಮ ಆಡಳಿತ ಅಧಿಕಾರಿ (VAO)", "VAO"],
     ["psi", "PSI / ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "PSI / Police Constable", "KEA PSI"], ["forest", "ಅರಣ್ಯ ಇಲಾಖೆ ಪರೀಕ್ಷೆಗಳು", "Forest Department exams"],
     ["ieo", "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ", "Industrial Extension Officer"], ["other", "ಇತರ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳು", "Other competitive exams"]];
-  var LANGS = [["kn", "ಕನ್ನಡ", "Kannada"], ["en", "English", "English"], ["bi", "ಕನ್ನಡ + English", "Bilingual"]];
   var data = {};                               // cached JSON: pdfs, maps, ca
 
   /* ---------- helpers ---------- */
   function P() { return L.prefs(); }
-  function T(kn, en) {                         // label in the student's language
-    var l = P().lang || "bi";
-    return l === "en" ? esc(en) : l === "kn" ? esc(kn) : esc(kn) + ' <small class="en2">' + esc(en) + "</small>";
-  }
-  function Tp(kn, en) { return (P().lang === "en") ? en : kn; }   // plain text (attributes, titles)
+  /* App interface is English-only (owner's decision 2026-12-05); study content stays Kannada.
+     Labels keep their Kannada text in the calls so a language option can come back later. */
+  function T(kn, en) { return esc(en); }       // HTML label
+  function Tp(kn, en) { return en; }           // plain text (attributes, titles)
   function load(name) {
     if (data[name]) return Promise.resolve(data[name]);
     return D.json("/data/" + name + ".json").then(function (d) { data[name] = d; return d; });
   }
+  function fdate(d) { var x = new Date(String(d).slice(0, 10) + "T00:00:00"); return isNaN(x) ? String(d) : x.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }   // English dates in the app
   function num(n) { return n == null ? "—" : Number(n).toLocaleString("en-IN"); }
   function svg(path) { return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + "</svg>"; }
   var IC = {
@@ -113,8 +112,8 @@
 
     /* today's challenge (same 10 questions for everyone, from daily.js) */
     if (DY) {
-      html += sec("ಇಂದಿನ ಸವಾಲು", "Today's challenge") + '<a class="acard chal" href="/tests#daily"><div><small>' + DY.prettyDate(DY.today()) + "</small><b>" +
-        T("ದೈನಂದಿನ PYQ ಟೆಸ್ಟ್", "Daily PYQ quiz") + "</b><span>" + DY.N + " " + Tp("ಪ್ರಶ್ನೆಗಳು · ಸುಮಾರು 10 ನಿಮಿಷ", "questions · about 10 min") + "</span>" + DY.weekHtml() + "</div>" +
+      html += sec("ಇಂದಿನ ಸವಾಲು", "Today's challenge") + '<a class="acard chal" href="/tests#daily"><div><small>' + DY.prettyDate(DY.today(), true) + "</small><b>" +
+        T("ದೈನಂದಿನ PYQ ಟೆಸ್ಟ್", "Daily PYQ quiz") + "</b><span>" + DY.N + " " + Tp("ಪ್ರಶ್ನೆಗಳು · ಸುಮಾರು 10 ನಿಮಿಷ", "questions · about 10 min") + "</span>" + DY.weekHtml(true) + "</div>" +
         '<div class="cr">' + (dd ? '<b class="ok">✓ ' + dd.r + "/" + dd.n + "</b><span>" + Tp("ಮುಗಿದಿದೆ", "Done") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆರಂಭಿಸಿ", "Start") + " →</span>") + "</div></a>";
     }
 
@@ -138,7 +137,7 @@
       el.innerHTML = '<div class="hscroll">' + books.map(function (b) {
         var fresh = b.date && Date.now() - new Date(b.date) < 21 * 864e5;
         return '<a class="ucard" href="/library/#' + esc(b.slug || "") + '"><span class="uc">' + (b.cover ? '<img src="' + safe(b.cover) + '" alt="" loading="lazy" width="120" height="160">' : svg(IC.book)) +
-          (fresh ? '<i class="new">' + Tp("ಹೊಸದು", "New") + "</i>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + esc(b.category || "") + (b.date ? " · " + D.date(b.date) : "") + "</small></a>";
+          (fresh ? '<i class="new">' + Tp("ಹೊಸದು", "New") + "</i>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + esc(b.category || "") + (b.date ? " · " + fdate(b.date) : "") + "</small></a>";
       }).join("") + "</div>" + (mon ? row("/current-affairs/", IC.ca, mon.title, mon.title, Tp("ಮಾಸಿಕ ಪ್ರಚಲಿತ PDF", "Monthly current affairs PDF") + (mon.size ? " · " + esc(mon.size) : "")) : "");
     }).catch(function () { var el = document.getElementById("upd"); if (el) el.innerHTML = offlineNote(); });
     if (!L.get("daksha-acct", null) && !(+localStorage.getItem("daksha-sgn") > Date.now()) && L.acct && navigator.onLine !== false)
@@ -158,9 +157,9 @@
   }
   function notice(n) {
     var open = n.last_date && String(n.last_date).slice(0, 10) >= L.today();
-    return '<a class="acard ntc" href="' + safe(n.link) + '" target="_blank" rel="noopener" data-ext><small>' + esc(n.exam || "") + (n.date ? " · " + D.date(n.date) : "") + "</small><b>" + esc(n.title) + "</b>" +
+    return '<a class="acard ntc" href="' + safe(n.link) + '" target="_blank" rel="noopener" data-ext><small>' + esc(n.exam || "") + (n.date ? " · " + fdate(n.date) : "") + "</small><b>" + esc(n.title) + "</b>" +
       (n.summary ? "<p>" + esc(n.summary) + "</p>" : "") + '<span class="nd">' +
-      (n.last_date ? '<i class="' + (open ? "open" : "shut") + '">' + Tp("ಕೊನೆಯ ದಿನಾಂಕ", "Last date") + ": " + D.date(n.last_date) + (open ? "" : " · " + Tp("ಮುಗಿದಿದೆ", "closed")) + "</i>" : "") +
+      (n.last_date ? '<i class="' + (open ? "open" : "shut") + '">' + Tp("ಕೊನೆಯ ದಿನಾಂಕ", "Last date") + ": " + fdate(n.last_date) + (open ? "" : " · " + Tp("ಮುಗಿದಿದೆ", "closed")) + "</i>" : "") +
       (n.exam_date ? "<i>" + Tp("ಪರೀಕ್ಷೆ", "Exam") + ": " + esc(n.exam_date) + "</i>" : "") + "<i>" + Tp("ಅಧಿಕೃತ ಮೂಲ", "Official source") + " ↗</i></span></a>";
   }
   function noticesView() {
@@ -260,7 +259,6 @@
   function profile() {
     var p = P(), S = L.stats(), theme = localStorage.getItem("daksha-theme") || "system";
     var exs = (p.exams || []).map(function (k) { var e = EXAMS.find(function (x) { return x[0] === k; }); return e ? Tp(e[1], e[2]) : ""; }).filter(Boolean);
-    var lg = LANGS.find(function (x) { return x[0] === (p.lang || "bi"); });
     V.innerHTML = head("ನನ್ನ ಪ್ರೊಫೈಲ್", "My profile") +
       '<section class="acard me"><span class="av">' + svg(IC.target) + "</span><div><b>" + (exs.length ? esc(exs.join(" · ")) : T("ಗುರಿ ಪರೀಕ್ಷೆ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ", "No target exam chosen")) + "</b><small>" +
       (L.get("daksha-acct", null) ? T("Google ಖಾತೆಯೊಂದಿಗೆ ಸಿಂಕ್ ಆಗುತ್ತಿದೆ", "Synced with your Google account") : T("ಲಾಗಿನ್ ಇಲ್ಲ · ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲೇ", "No login · your data stays on this phone")) + "</small></div></section>" +
@@ -271,7 +269,7 @@
       '<div class="alist">' + row("#stats", IC.chart, "ವಿವರವಾದ ವಿಶ್ಲೇಷಣೆ", "Detailed analysis", Tp("ದಿನವಾರು, ಪುಸ್ತಕವಾರು, ಪರೀಕ್ಷಾವಾರು, ಅಧ್ಯಾಯವಾರು", "By day, book, exam and chapter")) +
       row("#saved", IC.star, "ಉಳಿಸಿದ ಪ್ರಶ್ನೆಗಳು", "Saved questions", Object.keys(L.get("daksha-bm")).length + Tp(" ಪ್ರಶ್ನೆಗಳು", " questions")) + row("/progress/", IC.chart, "ಅಧ್ಯಾಯವಾರು ಪ್ರಗತಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ಕೋಡ್", "Chapter progress & backup code", Tp("ಬೇರೆ ಫೋನ್‌ಗೆ ಪ್ರಗತಿ ವರ್ಗಾಯಿಸಿ", "Move your progress to another phone")) + "</div>" +
       sec("ಆದ್ಯತೆಗಳು", "Preferences") + '<div class="alist">' +
-      row("#welcome", IC.target, "ಗುರಿ ಪರೀಕ್ಷೆ ಮತ್ತು ಭಾಷೆ", "Target exams & language", lg ? esc(lg[1]) : "") + "</div>" +
+      row("#welcome", IC.target, "ಗುರಿ ಪರೀಕ್ಷೆ", "Target exams") + "</div>" +
       '<div class="acard"><b class="lbl">' + svg(IC.moon) + T("ಥೀಮ್", "Theme") + '</b><div class="seg" role="radiogroup">' +
       [["system", "ಸಿಸ್ಟಮ್", "System"], ["light", "ಬೆಳಕು", "Light"], ["dark", "ಕತ್ತಲು", "Dark"]].map(function (o) {
         return '<button type="button" role="radio" aria-checked="' + (theme === o[0]) + '" data-theme-set="' + o[0] + '">' + T(o[1], o[2]) + "</button>";
@@ -298,21 +296,17 @@
 
   /* ---------- Welcome / onboarding (skippable, editable later) ---------- */
   function welcome() {
-    var p = P(), sel = (p.exams || []).slice(), lang = p.lang || "bi";
-    V.innerHTML = '<section class="welcome"><img src="/assets/img/app/icon-192.png" alt="" width="72" height="72"><h1>ದಕ್ಷಕ್ಕೆ ಸ್ವಾಗತ<small>Welcome to Daksha</small></h1>' +
-      "<p>ಉಚಿತ ಪುಸ್ತಕಗಳು, ಟೆಸ್ಟ್, PYQ ಮತ್ತು ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ. ಲಾಗಿನ್ ಬೇಡ.<small>Free books, tests, PYQs and Smart Revision. No login.</small></p>" +
-      "<h2>ನೀವು ಯಾವ ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧರಾಗುತ್ತಿದ್ದೀರಿ?<small>Which exams are you preparing for? (choose any)</small></h2><div class=\"chipset\" id=\"exs\">" +
-      EXAMS.map(function (e) { return '<button type="button" class="ochip" aria-pressed="' + (sel.indexOf(e[0]) >= 0) + '" data-ex="' + e[0] + '">' + esc(e[1]) + (e[1] !== e[2] ? "<small>" + esc(e[2]) + "</small>" : "") + "</button>"; }).join("") + "</div>" +
-      "<h2>ಭಾಷೆ<small>Language</small></h2><div class=\"chipset\" id=\"lgs\">" +
-      LANGS.map(function (l) { return '<button type="button" class="ochip" aria-pressed="' + (lang === l[0]) + '" data-lg="' + l[0] + '">' + esc(l[1]) + "</button>"; }).join("") + "</div>" +
-      '<div class="wact"><button type="button" class="btn btn-line" id="skip">ಈಗ ಬೇಡ · Skip</button><button type="button" class="btn btn-gold" id="go">ಮುಂದುವರಿಸಿ · Continue →</button></div></section>';
+    var p = P(), sel = (p.exams || []).slice();
+    V.innerHTML = '<section class="welcome"><img src="/assets/img/app/icon-192.png" alt="" width="72" height="72"><h1>Welcome to Daksha</h1>' +
+      "<p>Free books, tests, PYQs and Smart Revision.</p>" +
+      "<h2>Which exams are you preparing for?<small>Choose any</small></h2><div class=\"chipset\" id=\"exs\">" +
+      EXAMS.map(function (e) { return '<button type="button" class="ochip" aria-pressed="' + (sel.indexOf(e[0]) >= 0) + '" data-ex="' + e[0] + '">' + esc(e[2]) + "</button>"; }).join("") + "</div>" +
+      '<div class="wact"><button type="button" class="btn btn-line" id="skip">Skip</button><button type="button" class="btn btn-gold" id="go">Continue →</button></div></section>';
     V.querySelectorAll("[data-ex]").forEach(function (b) { b.onclick = function () {
       var k = b.dataset.ex, i = sel.indexOf(k); if (i >= 0) sel.splice(i, 1); else sel.push(k); b.setAttribute("aria-pressed", i < 0); }; });
-    V.querySelectorAll("[data-lg]").forEach(function (b) { b.onclick = function () {
-      lang = b.dataset.lg; V.querySelectorAll("[data-lg]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }; });
-    document.getElementById("go").onclick = function () { L.prefs({ exams: sel, lang: lang, onboarded: true }); D.track("app-onboarded", "ಆ್ಯಪ್ ಆನ್‌ಬೋರ್ಡಿಂಗ್"); location.replace("/app/#home"); };
+    document.getElementById("go").onclick = function () { L.prefs({ exams: sel, onboarded: true }); D.track("app-onboarded", "ಆ್ಯಪ್ ಆನ್‌ಬೋರ್ಡಿಂಗ್"); location.replace("/app/#home"); };
     document.getElementById("skip").onclick = function () { L.prefs({ onboarded: true }); location.replace("/app/#home"); };
-    document.title = "ಸ್ವಾಗತ · Welcome · Daksha";
+    document.title = "Welcome · Daksha";
   }
 
   /* ---------- Global search (Kannada + English). Books, chapters, maps and current affairs are searched at once;
@@ -456,7 +450,7 @@
     var ex = hist.filter(function (h) { return h.exam; }).slice(-5).reverse();
     var exHtml = function () { return !ex.length ? "" : sec("ಪರೀಕ್ಷಾ ಮೋಡ್ ಫಲಿತಾಂಶ", "Exam-mode results") + '<div class="alist">' + ex.map(function (h) {
       return '<div class="arow"><span class="ai">' + svg(IC.test) + '</span><span class="at"><b>' + (h.net != null ? h.net : h.r) + " / " + h.n + (h.neg ? " · " + Tp("ಋಣಾತ್ಮಕ ", "negative ") + "−" + (Math.round(h.neg * 100) / 100) : "") +
-        "</b><small>" + esc(testLabel(h.id)) + " · " + D.date(dayOf(h.at)) + " · " + h.r + Tp(" ಸರಿ, ", " right, ") + h.w + Tp(" ತಪ್ಪು", " wrong") + "</small></span></div>";
+        "</b><small>" + esc(testLabel(h.id)) + " · " + fdate(dayOf(h.at)) + " · " + h.r + Tp(" ಸರಿ, ", " right, ") + h.w + Tp(" ತಪ್ಪು", " wrong") + "</small></span></div>";
     }).join("") + "</div>"; };
 
     html += '<div id="chs"><div class="skel" style="height:160px"></div></div>';

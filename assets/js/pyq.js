@@ -4,7 +4,13 @@
   var app = document.getElementById("pyq-app");
   var T = window.TESTS || [];
   var Q = [];
-  T.forEach(function (t) { t.qs.forEach(function (q, i) { if (q.pyq) Q.push(Object.assign({ ch: t.ch, chT: t.title, id: t.ch + "-" + i }, q)); }); });
+  var seen = {};   // same PYQ in a chapter test and a full-year paper: list once, keep the chapter link, take subject/explanation from the paper
+T.forEach(function (t) { t.qs.forEach(function (q, i) {
+  if (!q.pyq) return;
+  var k = q.pyq + "|" + String(q.q_en || q.q).toLowerCase().replace(/[^a-z0-9ಀ-೿]+/g, "").slice(0, 160);
+  if (seen[k]) { var p = seen[k]; ["sub", "x", "note"].forEach(function (f) { if (!p[f] && q[f]) p[f] = q[f]; }); if (q.sub && p.tag === "PYQ") p.tag = q.tag; return; }
+  Q.push(seen[k] = Object.assign({ ch: t.ch, chT: t.title, id: t.ch + "-" + i }, q));
+}); });
   function bk(n) { return n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
   function lbl(n) { var b = bk(n); return b === "up" ? "UPSC " + (2000 + n % 100) + " · GS I" : b === "lr" ? "ಭೂ ಸುಧಾರಣೆ" : b === "in" ? "ಭಾರತ · ಅಧ್ಯಾಯ " + (n - 100) : "ಅಧ್ಯಾಯ " + n; }
   function opts(book, head) {

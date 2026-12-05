@@ -277,13 +277,16 @@
 
   /* ---------- test player ---------- */
   function startPyq(qs) {
-    var p = new URLSearchParams(qs), pool = [];
+    var p = new URLSearchParams(qs), pool = [], seen = {};
     T.forEach(function (x) { x.qs.forEach(function (q) {
       if (!q.pyq) return;
+      var k = q.pyq + "|" + String(q.q_en || q.q).toLowerCase().replace(/[^a-z0-9ಀ-೿]+/g, "").slice(0, 160);
       if (p.get("ch") && String(x.ch) !== p.get("ch")) return;
       if (p.get("yr") && q.pyq.indexOf(p.get("yr")) < 0) return;
       if (p.get("ex") && q.pyq.indexOf(p.get("ex")) !== 0) return;
       if (p.get("sb") && q.sub !== p.get("sb")) return;
+      if (seen[k]) return;   // same PYQ in a chapter test and a full-year paper
+      seen[k] = 1;
       pool.push(Object.assign({ ch: x.ch }, q));
     }); });
     if (!pool.length) { location.hash = ""; return; }

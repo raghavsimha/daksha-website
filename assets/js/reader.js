@@ -84,6 +84,9 @@
       note(Tp("ಪುಟ " + cur + "ರಿಂದ ಮುಂದುವರಿಸಲಾಗಿದೆ", "Resumed at page " + cur), Tp("ಮೊದಲಿನಿಂದ", "From start"), function () { show(1); });
     } else cur = 1;
     indicator(); remember(); savePos();
+    /* keep the reader's own files for offline use (the worker script isn't always seen by the service worker on the first visit) */
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "cache-urls",
+      urls: [LIB + "pdf.min.js?v=" + VER, LIB + "pdf.worker.min.js?v=" + VER, "/assets/js/reader.js?v=" + VER, location.pathname + location.search] });
     window.addEventListener("scroll", onScroll, { passive: true });
   }).catch(function (e) {
     if (window.console) console.warn("reader", e);

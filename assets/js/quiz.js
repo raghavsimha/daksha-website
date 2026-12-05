@@ -27,6 +27,23 @@
   var STAR = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
   var FLAG = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>';
   var BMQ = {};   // qid → question, for the bookmark buttons
+
+  /* ---------- map quiz: the books' numbered practice maps + their printed answer keys (data/map-keys.json) ---------- */
+  var MQ = [];
+  function mapQs(path, key) {
+    var bk = path.indexOf("/maps/in/") >= 0 ? "in" : "ka", m = path.match(/c(\d+)_practice/), n = m ? +m[1] : 0;
+    return key.map(function (ans, i) {
+      var others = shuffle(key.filter(function (x, j) { return j !== i && x.slice(0, 6) !== ans.slice(0, 6); })).slice(0, 3);
+      if (others.length < 3 || !n) return null;
+      var o = shuffle([ans].concat(others));
+      return { ch: bk === "in" ? 100 + n : n, mk: bk + "-" + n, tag: "ನಕ್ಷೆ", img: path, o: o, a: o.indexOf(ans),
+        q: (bk === "in" ? "ಭಾರತ" : "ಕರ್ನಾಟಕ") + " ಅಭ್ಯಾಸ ನಕ್ಷೆ " + n + ": ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ " + (i + 1) + " ಏನನ್ನು ಸೂಚಿಸುತ್ತದೆ?",
+        x: "ಸಂಖ್ಯೆ " + (i + 1) + " = " + ans + " (ದಕ್ಷ ಪುಸ್ತಕದ ಅಧ್ಯಾಯ " + n + " ಅಭ್ಯಾಸ ನಕ್ಷೆಯ ಉತ್ತರ ಕೀಲಿ)" };
+    }).filter(Boolean);
+  }
+  var MQP = fetch("/data/map-keys.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+    var k = (d && d.keys) || {}; Object.keys(k).forEach(function (p) { MQ = MQ.concat(mapQs(p, k[p])); });
+  }).catch(function () {});
   function bmBtn(q, cls) {
     if (!window.LEARN) return "";
     var id = LEARN.qid(q), on = LEARN.isBm(q); BMQ[id] = q;
@@ -63,7 +80,8 @@
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
   /* question text + (for PYQs) the original English question in a fold-out */
   function qhead(q) {
-    var h = "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + esc(q.q) + "</h2>";
+    var h = "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + esc(q.q) + "</h2>" +
+      (q.img && /^\/assets\/maps\//.test(q.img) ? '<button type="button" class="qimg" data-zoom="' + esc(q.img) + '" aria-label="ನಕ್ಷೆ ದೊಡ್ಡದಾಗಿ ನೋಡಿ"><img src="' + esc(q.img) + '" alt="ಅಭ್ಯಾಸ ನಕ್ಷೆ" loading="lazy"></button>' : "");
     if (q.q_en) {
       h += '<details class="en-q"><summary>English · ಮೂಲ ಪ್ರಶ್ನೆ</summary><p>' + esc(q.q_en) + "</p>" +
         (q.o_en ? '<ol type="a">' + q.o_en.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
@@ -80,8 +98,9 @@
     stopTick();
     var h = location.hash.replace("#", ""), m;
     if (h === "resume") return resume();
-    if (h === "bm") return startBm();
-    if (/^srs(-\d+)?$/.test(h)) return startSrs(h);
+    if (h === "bm") return MQP.then(startBm);
+    if ((m = h.match(/^mapq(?:-(ka|in)-(\d+))?$/))) { var mm = m; return MQP.then(function () { startMap(mm[1], +mm[2]); }); }
+    if (/^srs(-\d+)?$/.test(h)) return MQP.then(function () { startSrs(h); });
     if (h === "daily" && window.DAILY) return startDaily();
     if (MIXB[h]) return start(h);
     if (h === "in" || h === "lr") return list(h);
@@ -211,6 +230,7 @@
   function byQid() {
     var m = {};
     T.concat(XT).forEach(function (x) { x.qs.forEach(function (q) { var id = LN.qid(q); if (!m[id]) m[id] = Object.assign({ ch: x.ch }, q); }); });
+    MQ.forEach(function (q) { var id = LN.qid(q); if (!m[id]) m[id] = q; });
     return m;
   }
   function startSrs(h) {
@@ -280,7 +300,7 @@
       sub.textContent = t.title + (t.en ? " · " + t.en : "");
     }
     document.title = title.textContent + " – Daksha Civils Prep";
-    var p = pref(), ex = p.exam && !/^(srs|daily|bm)$/.test(id);   // revision, daily and saved-question sets stay practice
+    var p = pref(), ex = p.exam && !/^(srs|daily|bm|mapq)$/.test(id);   // revision, daily, saved-question and map sets stay practice
     cur = { id: id, t: t, qs: qs, ans: qs.map(function () { return null; }), spent: qs.map(function () { return 0; }), i: 0, t0: Date.now(), qt: Date.now(),
       timer: p.timer || ex, instant: p.instant && !ex, limit: qs.length * 60, exam: ex, neg: ex ? p.neg : 0, mk: qs.map(function () { return false; }) };
     if (LN) { LN.inprog(null); if (/^ch-|^t-/.test(id)) LN.recent({ k: "test", id: id, title: title.textContent, url: "/tests#" + id }); }
@@ -428,7 +448,7 @@
     html += "</div>";
     app.innerHTML = html;
     var keep = cur;
-    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily" || keep.id === "srs" || keep.id === "bm") route(); else start(keep.id, keep.t); };
+    var r = document.getElementById("retry"); if (r) r.onclick = function () { if (MIXB[keep.id]) start(keep.id); else if (keep.id === "pyq" || keep.id === "daily" || keep.id === "srs" || keep.id === "bm" || keep.id === "mapq") route(); else start(keep.id, keep.t); };
     cur = null;
     top();
   }
@@ -477,12 +497,27 @@
 
   /* bookmark buttons (player + answer review) */
   app.addEventListener("click", function (e) {
+    var z = e.target.closest && e.target.closest("[data-zoom]");
+    if (z && window.D && D.modal) { D.modal("ಅಭ್ಯಾಸ ನಕ್ಷೆ", '<img src="' + esc(z.dataset.zoom) + '" alt="" style="width:100%">'); return; }
     var b = e.target.closest && e.target.closest("[data-bm]"); if (!b || !window.LEARN) return;
     var q = BMQ[b.dataset.bm]; if (!q) return;
     var on = LEARN.bm(q, cur && cur.t && cur.t.ch);
     b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "ಉಳಿಸಲಾಗಿದೆ" : "ಉಳಿಸಿ";
     if (window.D && D.toast) D.toast(on ? "ಪ್ರಶ್ನೆ ಉಳಿಸಲಾಗಿದೆ · Saved" : "ಉಳಿಸಿದ ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಲಾಗಿದೆ · Removed");
   });
+
+  /* ---------- map quiz: one practice map (#mapq-ka-4, #mapq-in-6) or 15 random points from all maps (#mapq) ---------- */
+  function startMap(bk, n) {
+    var pool = bk ? MQ.filter(function (q) { return q.mk === bk + "-" + n; }) : MQ;
+    if (!pool.length) {
+      title.textContent = "ನಕ್ಷೆ ಕ್ವಿಜ್"; sub.textContent = "Map quiz";
+      app.innerHTML = '<div class="player"><div class="empty">ಈ ನಕ್ಷೆಗೆ ಕ್ವಿಜ್ ಇಲ್ಲ.<br><br><a class="btn btn-navy" href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></div></div>';
+      return top();
+    }
+    var qs = bk ? shuffle(pool) : shuffle(pool).slice(0, 15);
+    start("mapq", null, qs, "ನಕ್ಷೆ ಕ್ವಿಜ್ · " + (bk ? (bk === "in" ? "ಭಾರತ" : "ಕರ್ನಾಟಕ") + " ಅಭ್ಯಾಸ ನಕ್ಷೆ " + n : "ಮಿಶ್ರ"),
+      qs.length + " ಪ್ರಶ್ನೆಗಳು · ದಕ್ಷ ಪುಸ್ತಕಗಳ ನಕ್ಷೆಗಳು ಮತ್ತು ಅವುಗಳ ಉತ್ತರ ಕೀಲಿ · ನಕ್ಷೆ ಒತ್ತಿ ದೊಡ್ಡದಾಗಿ ನೋಡಿ");
+  }
 
   /* ---------- saved (bookmarked) questions practice ---------- */
   function startBm() {

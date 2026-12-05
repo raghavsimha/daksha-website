@@ -132,6 +132,31 @@ collections:
               - { name: cover, label: "Cover image", widget: image, required: false, media_folder: /assets/covers, public_folder: /assets/covers }
               - { name: size, label: "Size (e.g. 1.2 MB)", widget: string, required: false }
 
+  # ---------------------------------------------------------------- Exam notices (shown in the app only while the list has entries)
+  - name: notices
+    label: "📢 Exam notices"
+    editor: { preview: false }
+    files:
+      - name: notices
+        label: "Exam notifications (from the official commission website only)"
+        file: data/notices.json
+        format: json
+        fields:
+          - name: items
+            label: "Notices"
+            label_singular: "Notice"
+            widget: list
+            collapsed: true
+            summary: "{{fields.date}} · {{fields.exam}} · {{fields.title}}"
+            fields:
+              - { name: title, label: "Notice title (e.g. KAS Prelims 2027 notification)", widget: string }
+              - { name: exam, label: "Exam / commission (e.g. KPSC, UPSC, KEA)", widget: string }
+              - { name: date, label: "Published on", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true }
+              - { name: last_date, label: "Last date to apply (optional)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true, required: false }
+              - { name: exam_date, label: "Exam date (optional)", widget: string, required: false }
+              - { name: summary, label: "Key points (Kannada, 2–4 lines)", widget: text, required: false }
+              - { name: link, label: "Official link (commission website / PDF)", widget: string, pattern: ['^https://', 'Must be an https:// link to the official source'] }
+
   # ---------------------------------------------------------------- Extra tests
   - name: tests
     label: "✅ Extra Tests"

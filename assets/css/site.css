@@ -732,6 +732,15 @@ html.app .daily-card { margin-bottom: 14px; }
 
 /* ---------- exam mode, mark for review, bookmarks (test player) ---------- */
 .qtools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.acard.ntc small { color: var(--muted, #6b7280); font-size: .78rem; }
+.acard.ntc b { display: block; margin: 4px 0; font-size: 1rem; }
+.acard.ntc p { margin: 4px 0 8px; font-size: .88rem; line-height: 1.55; }
+.acard.ntc .nd { display: flex; flex-wrap: wrap; gap: 6px; }
+.acard.ntc .nd i { font-style: normal; font-size: .74rem; padding: 3px 9px; border-radius: 99px; background: rgba(127,127,127,.12); }
+.acard.ntc .nd i.open { background: #e6f6ec; color: #136c35; }
+.acard.ntc .nd i.shut { background: #fdecec; color: #9b1c1c; }
+.qimg { display: block; margin: 10px auto 6px; padding: 0; border: 1px solid var(--line, #ddd); border-radius: 10px; background: #fff; cursor: zoom-in; max-width: 100%; overflow: hidden; }
+.qimg img { display: block; max-width: 100%; max-height: 52vh; width: auto; height: auto; margin: 0 auto; }
 .qtool { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--paper); color: var(--tx-navy); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
 .qtool[aria-pressed="true"] { background: #FFF3D6; border-color: var(--gold); color: #6B5020; }
 .qtool.mk[aria-pressed="true"] { background: #EFE7FB; border-color: #8B6CC9; color: #4B2F86; }

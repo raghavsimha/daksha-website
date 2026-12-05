@@ -5,9 +5,15 @@
   var D = window.D, esc = D.esc;
   var g = document.getElementById("m-grid"), tabs = document.getElementById("m-tabs"), q = document.getElementById("m-q");
   var REG = { karnataka: "ಕರ್ನಾಟಕ", india: "ಭಾರತ", world: "ಜಗತ್ತು" };
-  var reg = "karnataka", items = [], CH = {};
+  var reg = "karnataka", items = [], CH = {}, KEYS = {};
   var h = location.hash.slice(1); if (REG[h]) reg = h;
-  D.json("/data/maps.json").then(function (d) {
+  // answer keys printed in the books for the numbered practice maps → "ನಕ್ಷೆ ಕ್ವಿಜ್" (quiz lives in /tests#mapq-…)
+  var keysP = D.json("/data/map-keys.json").then(function (d) { KEYS = (d && d.keys) || {}; }, function () {});
+  function quizUrl(m) {
+    var k = m.practice && KEYS[m.practice], n = k && m.practice.match(/c(\d+)_practice/);
+    return n && k.length >= 4 ? "/tests#mapq-" + (isIn(m) ? "in" : "ka") + "-" + n[1] : "";
+  }
+  Promise.all([D.json("/data/maps.json"), keysP]).then(function (r) { return r[0]; }).then(function (d) {
     items = (d.items || []).filter(function (m) { return m && m.image; });
     CH = d.in_chapters || {};
     var hit = items.find(function (m) { return m.id === h; }); if (hit) reg = hit.region;
@@ -37,6 +43,7 @@
       '<div class="l"><button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '">' + D.icon("eye") + "ನೋಡಿ</button>" +
       (np ? '<button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '" data-go="pyq">PYQ</button>' : "") +
       (m.practice ? '<button class="btn btn-line btn-sm" type="button" data-prac="' + esc(m.id) + '">ಅಭ್ಯಾಸ ನಕ್ಷೆ</button>' : "") +
+      (quizUrl(m) ? '<a class="btn btn-gold btn-sm" href="' + quizUrl(m) + '">ನಕ್ಷೆ ಕ್ವಿಜ್</a>' : "") +
       (m.chapter ? '<a class="btn btn-navy btn-sm" href="/tests#ch-' + testCh(m) + '">ಟೆಸ್ಟ್</a>' : "") + "</div></div></article>";
   }
   function render() {
@@ -104,6 +111,7 @@
       (m.source ? '<span class="muted" style="font-size:.8rem;margin-right:auto">ಮೂಲ: ' + esc(m.source) + "</span>" : "") +
       '<a class="btn btn-line" href="' + D.safe(img) + '" download>' + D.icon("dl") + "ಡೌನ್‌ಲೋಡ್</a>" +
       '<button class="btn btn-line" type="button" onclick="D.share(\'' + esc(m.title).replace(/'/g, "") + '\',\'/maps/#' + esc(m.id) + '\')">' + D.icon("share") + "ಹಂಚಿಕೊಳ್ಳಿ</button>" +
+      (p && quizUrl(m) ? '<a class="btn btn-gold" href="' + quizUrl(m) + '">ಈ ನಕ್ಷೆಯ ಕ್ವಿಜ್</a>' : "") +
       (m.chapter ? '<a class="btn btn-navy" href="' + read + '">ಅಧ್ಯಾಯ ' + m.chapter + " ಓದಿ</a>" : ""));
     if (hasP) loadTests().then(function () {
       var l = document.getElementById("mpyq-l"); if (!l) return;

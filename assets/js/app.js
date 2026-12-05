@@ -65,7 +65,7 @@
   function chName(id) { var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
 
   /* ---------- router ---------- */
-  var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome, stats: perf, saved: saved };
+  var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome, stats: perf, saved: saved, notices: noticesView };
   function route() {
     var h = location.hash.replace(/^#/, "").split("?")[0] || "home";
     if (h === "home" && !P().onboarded) h = "welcome";
@@ -124,7 +124,7 @@
       return '<a href="' + q[0] + '"><span>' + svg(q[1]) + "</span><b>" + T(q[2], q[3]) + "</b></a>";
     }).join("") + "</div>";
 
-    html += sec("ಹೊಸದಾಗಿ ಸೇರಿದ್ದು", "Recent updates") + '<div id="upd"><div class="skel" style="height:140px"></div></div>' +
+    html += '<div id="ntc"></div>' + sec("ಹೊಸದಾಗಿ ಸೇರಿದ್ದು", "Recent updates") + '<div id="upd"><div class="skel" style="height:140px"></div></div>' +
       '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely</p>';
     V.innerHTML = html;
     document.title = "ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ · Daksha app";
@@ -139,6 +139,34 @@
           (fresh ? '<i class="new">' + Tp("ಹೊಸದು", "New") + "</i>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + esc(b.category || "") + (b.date ? " · " + D.date(b.date) : "") + "</small></a>";
       }).join("") + "</div>" + (mon ? row("/current-affairs/", IC.ca, mon.title, mon.title, Tp("ಮಾಸಿಕ ಪ್ರಚಲಿತ PDF", "Monthly current affairs PDF") + (mon.size ? " · " + esc(mon.size) : "")) : "");
     }).catch(function () { var el = document.getElementById("upd"); if (el) el.innerHTML = offlineNote(); });
+    notices().then(function (L2) {
+      var el = document.getElementById("ntc"); if (!el || !L2.length) return;
+      el.innerHTML = sec("ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆಗಳು", "Exam notices", '<a class="more" href="#notices">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + L2.slice(0, 3).map(notice).join("");
+    });
+  }
+
+  /* ---------- exam notices (data/notices.json, edited in /admin; nothing shows while it is empty) ---------- */
+  function notices() {
+    return load("notices").then(function (d) {
+      return (d.items || []).filter(function (n) { return n && n.title && /^https:\/\//.test(n.link || ""); })
+        .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    }).catch(function () { return []; });
+  }
+  function notice(n) {
+    var open = n.last_date && String(n.last_date).slice(0, 10) >= L.today();
+    return '<a class="acard ntc" href="' + safe(n.link) + '" target="_blank" rel="noopener" data-ext><small>' + esc(n.exam || "") + (n.date ? " · " + D.date(n.date) : "") + "</small><b>" + esc(n.title) + "</b>" +
+      (n.summary ? "<p>" + esc(n.summary) + "</p>" : "") + '<span class="nd">' +
+      (n.last_date ? '<i class="' + (open ? "open" : "shut") + '">' + Tp("ಕೊನೆಯ ದಿನಾಂಕ", "Last date") + ": " + D.date(n.last_date) + (open ? "" : " · " + Tp("ಮುಗಿದಿದೆ", "closed")) + "</i>" : "") +
+      (n.exam_date ? "<i>" + Tp("ಪರೀಕ್ಷೆ", "Exam") + ": " + esc(n.exam_date) + "</i>" : "") + "<i>" + Tp("ಅಧಿಕೃತ ಮೂಲ", "Official source") + " ↗</i></span></a>";
+  }
+  function noticesView() {
+    V.innerHTML = head("ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆಗಳು", "Exam notices", "#home") + '<div id="nl"><div class="skel" style="height:140px"></div></div>';
+    document.title = Tp("ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆಗಳು", "Exam notices") + " · Daksha";
+    notices().then(function (L2) {
+      var el = document.getElementById("nl"); if (!el) return;
+      el.innerHTML = L2.length ? '<p class="lede">' + T("ವಿವರಗಳಿಗೆ ಯಾವಾಗಲೂ ಅಧಿಕೃತ ಅಧಿಸೂಚನೆಯನ್ನು ಓದಿ.", "Always read the official notification for details.") + "</p>" + L2.map(notice).join("")
+        : '<div class="acard muted">' + T("ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಅಧಿಸೂಚನೆ ಇಲ್ಲ.", "No notices right now.") + "</div>";
+    });
   }
   function stat(v, kn, en, pre) { return '<div class="kv"><b>' + (pre && v ? pre + " " : "") + (v == null || v === 0 ? (v === 0 ? "0" : "—") : esc(String(v))) + "</b><span>" + T(kn, en) + "</span></div>"; }
   function sec(kn, en, more) { return '<div class="asec"><h2>' + T(kn, en) + "</h2>" + (more || "") + "</div>"; }
@@ -151,6 +179,7 @@
       sec("ದಕ್ಷ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ", "Daksha Digital Library", '<a class="more" href="/library/">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + '<div id="books"><div class="skel" style="height:200px"></div></div>' +
       sec("ಇನ್ನಷ್ಟು ಕಲಿಕೆ", "More to learn") + '<div class="alist">' +
       row("/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
+      row("/tests#mapq", IC.map, "ನಕ್ಷೆ ಕ್ವಿಜ್", "Map quiz", Tp("ಅಭ್ಯಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಗುರುತಿಸಿ · 15 ಪ್ರಶ್ನೆ", "Name the numbered places · 15 questions")) +
       row("/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank", Tp("ಪರೀಕ್ಷೆ, ವರ್ಷ, ಅಧ್ಯಾಯವಾರು", "By exam, year and chapter")) +
       row("/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs", Tp("ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ", "Karnataka and national")) +
       row("/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons", "YouTube") +

@@ -1,6 +1,271 @@
 {
   "items": [
     {
+      "title": "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
+      "title_en": "Science & Technology – Bilingual (Full Book)",
+      "category": "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ",
+      "description": "796 ಪುಟಗಳ ಸಂಪೂರ್ಣ ದ್ವಿಭಾಷಾ ಪುಸ್ತಕ (ಕನ್ನಡ + English): 28 ಅಧ್ಯಾಯಗಳು – ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ, ಬಾಹ್ಯಾಕಾಶ, ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ, ಶಕ್ತಿ, ICT ಮತ್ತು AI, ರಕ್ಷಣೆ, IPR, ಕರ್ನಾಟಕ ವಿಶೇಷ. ನೂರಾರು ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, UPSC PYQ ವಿವರಣೆ ಸಹಿತ, ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಅಭ್ಯಾಸ MCQ ಮತ್ತು ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಉತ್ತರ ಚೌಕಟ್ಟುಗಳು. UPSC · KPSC · KEA · PSI.",
+      "size": "43 MB",
+      "date": "2026-12-06",
+      "cover": "/assets/covers/sci-book.webp",
+      "slug": "science-technology-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-science-technology.pdf",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಭೌತಶಾಸ್ತ್ರ",
+          "title_en": "Physics in Everyday Life",
+          "file": "/assets/book-sci/ch01.pdf",
+          "pages": 16,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/sci-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ರಸಾಯನಶಾಸ್ತ್ರ",
+          "title_en": "Chemistry in Everyday Life",
+          "file": "/assets/book-sci/ch02.pdf",
+          "pages": 14,
+          "size": "4.2 MB",
+          "cover": "/assets/covers/sci-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಜೀವಶಾಸ್ತ್ರ – ಜೀವಕೋಶದಿಂದ ಮಾನವ ದೇಹದವರೆಗೆ",
+          "title_en": "Biology – Cell to Human Body",
+          "file": "/assets/book-sci/ch03.pdf",
+          "pages": 22,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಆರೋಗ್ಯ, ರೋಗಗಳು ಮತ್ತು ಪೋಷಣೆ",
+          "title_en": "Health, Diseases & Nutrition",
+          "file": "/assets/book-sci/ch04.pdf",
+          "pages": 32,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಖಗೋಳಶಾಸ್ತ್ರ ಮತ್ತು ಸೌರವ್ಯೂಹ",
+          "title_en": "Astronomy & the Solar System",
+          "file": "/assets/book-sci/ch05.pdf",
+          "pages": 30,
+          "size": "6.3 MB",
+          "cover": "/assets/covers/sci-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಭಾರತದಲ್ಲಿ ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Science & Technology in India",
+          "file": "/assets/book-sci/ch06.pdf",
+          "pages": 23,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/sci-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಕಕ್ಷೆಗಳು, ಉಪಗ್ರಹಗಳು ಮತ್ತು ನೋದನ",
+          "title_en": "Orbits, Satellites & Propulsion",
+          "file": "/assets/book-sci/ch07.pdf",
+          "pages": 38,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/sci-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ISRO – ಉಪಗ್ರಹಗಳು, NavIC ಮತ್ತು ಉಡಾವಣಾ ವಾಹನಗಳು",
+          "title_en": "ISRO – Satellites, NavIC & Launch Vehicles",
+          "file": "/assets/book-sci/ch08.pdf",
+          "pages": 39,
+          "size": "7.6 MB",
+          "cover": "/assets/covers/sci-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ISRO ಅಭಿಯಾನಗಳು – ಚಂದ್ರಯಾನದಿಂದ ಗಗನಯಾನದವರೆಗೆ",
+          "title_en": "ISRO Missions – Chandrayaan to Gaganyaan",
+          "file": "/assets/book-sci/ch09.pdf",
+          "pages": 34,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/sci-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಜಾಗತಿಕ ಬಾಹ್ಯಾಕಾಶ ಅಭಿಯಾನಗಳು ಮತ್ತು ಸವಾಲುಗಳು",
+          "title_en": "Global Space Missions & Issues",
+          "file": "/assets/book-sci/ch10.pdf",
+          "pages": 51,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/sci-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನದ ಮೂಲಗಳು ಮತ್ತು ಜೀನ್ ಸಂಪಾದನೆ",
+          "title_en": "Biotechnology Basics & Gene Editing",
+          "file": "/assets/book-sci/ch11.pdf",
+          "pages": 49,
+          "size": "6.3 MB",
+          "cover": "/assets/covers/sci-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಕೃಷಿಯಲ್ಲಿ ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Biotechnology in Agriculture",
+          "file": "/assets/book-sci/ch12.pdf",
+          "pages": 27,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/sci-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಆರೋಗ್ಯದಲ್ಲಿ ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Biotechnology in Healthcare",
+          "file": "/assets/book-sci/ch13.pdf",
+          "pages": 26,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/sci-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಔಷಧ, ಹೊಸ ಆರೋಗ್ಯ ಸವಾಲುಗಳು ಮತ್ತು ಪರಿಸರ ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Medicines, Health Challenges & Environmental Biotech",
+          "file": "/assets/book-sci/ch14.pdf",
+          "pages": 26,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/sci-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಅಣುಶಕ್ತಿ – ವಿಜ್ಞಾನ, ಭಾರತ ಮತ್ತು ಜಗತ್ತು",
+          "title_en": "Nuclear Energy – Science, India & the World",
+          "file": "/assets/book-sci/ch15.pdf",
+          "pages": 27,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/sci-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ನವೀಕರಿಸಬಹುದಾದ ಶಕ್ತಿ ಮತ್ತು ಜೈವಿಕ ಇಂಧನ",
+          "title_en": "Renewable Energy & Biofuels",
+          "file": "/assets/book-sci/ch16.pdf",
+          "pages": 26,
+          "size": "5.8 MB",
+          "cover": "/assets/covers/sci-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಹೈಡ್ರೋಜನ್, ಶಕ್ತಿ ಸಂಗ್ರಹ ಮತ್ತು ಪಳೆಯುಳಿಕೆ ಇಂಧನ",
+          "title_en": "Hydrogen, Energy Storage & Fossil Fuels",
+          "file": "/assets/book-sci/ch17.pdf",
+          "pages": 26,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ICT ಮೂಲಗಳು – ಜಾಲ, 5G ಮತ್ತು ಇಂಟರ್ನೆಟ್",
+          "title_en": "ICT Basics – Networks, 5G & Internet",
+          "file": "/assets/book-sci/ch18.pdf",
+          "pages": 26,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/sci-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಡಿಜಿಟಲ್ ಇಂಡಿಯಾ ಮತ್ತು ಡಿಜಿಟಲ್ ಸಾರ್ವಜನಿಕ ಮೂಲಸೌಕರ್ಯ",
+          "title_en": "Digital India & DPI",
+          "file": "/assets/book-sci/ch19.pdf",
+          "pages": 27,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ",
+          "title_en": "Artificial Intelligence",
+          "file": "/assets/book-sci/ch20.pdf",
+          "pages": 26,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಸೈಬರ್ ಭದ್ರತೆ, ದತ್ತಾಂಶ ಮತ್ತು ಗೌಪ್ಯತೆ",
+          "title_en": "Cybersecurity, Data & Privacy",
+          "file": "/assets/book-sci/ch21.pdf",
+          "pages": 26,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "ಕ್ವಾಂಟಮ್, ಗೂಢಲಿಪಿ ಮತ್ತು ಸೆಮಿಕಂಡಕ್ಟರ್",
+          "title_en": "Quantum, Cryptography & Semiconductors",
+          "file": "/assets/book-sci/ch22.pdf",
+          "pages": 27,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/sci-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "ನ್ಯಾನೋ, ರೋಬೋಟಿಕ್ಸ್ ಮತ್ತು ಹೊಸ ತಂತ್ರಜ್ಞಾನಗಳು",
+          "title_en": "Nano, Robotics & Frontier Tech",
+          "file": "/assets/book-sci/ch23.pdf",
+          "pages": 26,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/sci-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "ಕ್ಷಿಪಣಿ ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ಅಣ್ವಸ್ತ್ರ ನೀತಿ",
+          "title_en": "Missiles & Nuclear Doctrine",
+          "file": "/assets/book-sci/ch24.pdf",
+          "pages": 26,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "ವಾಯು ಮತ್ತು ನೌಕಾ ರಕ್ಷಣೆ, ಸ್ಫೋಟಕಗಳು",
+          "title_en": "Air & Naval Defence, Explosives",
+          "file": "/assets/book-sci/ch25.pdf",
+          "pages": 27,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/sci-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "ಕಣ ಭೌತಶಾಸ್ತ್ರ ಮತ್ತು ಖಗೋಳ ಪ್ರಗತಿ",
+          "title_en": "Particle Physics & Astronomical Advances",
+          "file": "/assets/book-sci/ch26.pdf",
+          "pages": 27,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/sci-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಬೌದ್ಧಿಕ ಆಸ್ತಿ ಹಕ್ಕುಗಳು",
+          "title_en": "Intellectual Property Rights",
+          "file": "/assets/book-sci/ch27.pdf",
+          "pages": 25,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/sci-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "ಕರ್ನಾಟಕದಲ್ಲಿ ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನದ ಬೆಳವಣಿಗೆಗಳು",
+          "title_en": "S&T Developments in Karnataka",
+          "file": "/assets/book-sci/ch28.pdf",
+          "pages": 18,
+          "size": "4.5 MB",
+          "cover": "/assets/covers/sci-ch28.webp"
+        }
+      ]
+    },
+    {
       "title": "ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ",
       "title_en": "Land Reforms – India and Karnataka (Full Book)",
       "category": "ಭೂ ಸುಧಾರಣೆ",

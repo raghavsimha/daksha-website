@@ -6,8 +6,9 @@
   function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
   var T = window.TESTS || [];
   var all = [].concat.apply([], T.map(function (t) { return t.qs; }));
-  set("st-q", all.length);
-  set("st-pyq", all.filter(function (q) { return q.pyq; }).length);
+  var X = window.SCI_N || { q: 0, p: 0 };   // Science & Technology bank (tests-sci.js is not loaded on the home page)
+  set("st-q", all.length + X.q);
+  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p);
 
   /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */
   var qb = document.getElementById("qotd"), DY = window.DAILY;

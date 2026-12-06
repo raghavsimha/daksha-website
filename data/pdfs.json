@@ -263,7 +263,9 @@
           "size": "4.5 MB",
           "cover": "/assets/covers/sci-ch28.webp"
         }
-      ]
+      ],
+      "tests": "#sc",
+      "ch_offset": 400
     },
     {
       "title": "ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ",

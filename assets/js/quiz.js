@@ -56,7 +56,7 @@
   /* three books: Karnataka geography (ch 1–29), Indian geography (ch 101–118, shown as 1–18) and
      Land Reforms (ch 201–204 = Parts ಎ–ಡಿ; one test per part, read PDF = that part) */
   /* + UPSC CSE Prelims year papers (ch 300 + yy, from tests-upsc.js; "read" = that year in the PYQ bank) */
-  function bookOf(n) { return n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  function bookOf(n) { return n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
   function isIn(n) { return bookOf(n) === "in"; }
   function dn(n) { return n % 100; }
   var PL = ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"];
@@ -64,20 +64,21 @@
   function UB(bk) { return UWD[bk] || "ಅಧ್ಯಾಯ"; }                          // unit word of a book
   function U(n) { return UB(bookOf(n)); }                                   // unit word: chapter / part / paper
   function num(n) { var b = bookOf(n); return b === "lr" ? PL[dn(n)] : b === "up" ? String(2000 + dn(n)) : String(dn(n)); }
-  function lbl(n) { return bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · " }[bookOf(n)] + U(n) + " " + num(n); }
+  function lbl(n) { return bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · " }[bookOf(n)] + U(n) + " " + num(n); }
   function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
   function pdf(n) {
     if (bookOf(n) === "up") return "/pyq/#ex=" + encodeURIComponent("UPSC CSE Prelims") + "&yr=" + num(n);
-    if (bookOf(n) === "lr") return (BOOK[n] || {}).file || "/library/";
+    if (bookOf(n) === "lr" || bookOf(n) === "sc") return (BOOK[n] || {}).file || "/library/";
     var d = dn(n); return (isIn(n) ? "/assets/book-india/ch" : "/assets/book/ch") + (d < 10 ? "0" : "") + d + ".pdf";
   }
   var BK = {
     ka: { name: "ಕರ್ನಾಟಕ ಭೂಗೋಳ", mix: "mix", src: "ದಕ್ಷ “ಕರ್ನಾಟಕದ ಭೂಗೋಳಶಾಸ್ತ್ರ – ನಕ್ಷೆಗಳ ಮೂಲಕ” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ KAS (2014–2026), UPSC ಪ್ರಿಲಿಮ್ಸ್, KPSC FDA ಮತ್ತು KEA PSI ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." },
     "in": { name: "ಭಾರತದ ಭೂಗೋಳ", mix: "mix-in", src: "ದಕ್ಷ “ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ (ಭಾಗ 1)” ಪುಸ್ತಕದಿಂದ, ಜೊತೆಗೆ ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ UPSC ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ)." },
+    sc: { name: "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", mix: "mix-sc", src: "ದಕ್ಷ “ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ” ದ್ವಿಭಾಷಾ ಪುಸ್ತಕದಿಂದ – ಪ್ರತಿ ಅಧ್ಯಾಯದ ಅಭ್ಯಾಸ MCQಗಳು (ವಿವರಣೆ ಸಹಿತ) ಮತ್ತು ಪುಸ್ತಕದಲ್ಲಿರುವ ಆ ಅಧ್ಯಾಯದ UPSC ಪ್ರಿಲಿಮ್ಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ). ಪ್ರತಿ ಪ್ರಶ್ನೆಯ English ಮೂಲ ಫೋಲ್ಡ್-ಔಟ್‌ನಲ್ಲಿ." },
     lr: { name: "ಭೂ ಸುಧಾರಣೆ", mix: "mix-lr", src: "ದಕ್ಷ “ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ” ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್‌ನಿಂದ (ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆ ಸಹಿತ). ಪ್ರತಿ ಭಾಗದ ಟೆಸ್ಟ್ ಆ ಭಾಗದ ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳನ್ನು ಒಳಗೊಳ್ಳುತ್ತದೆ." },
     up: { name: "UPSC ಪ್ರಿಲಿಮ್ಸ್", mix: "mix-up", src: "UPSC ನಾಗರಿಕ ಸೇವಾ ಪ್ರಾಥಮಿಕ ಪರೀಕ್ಷೆಯ ಸಾಮಾನ್ಯ ಅಧ್ಯಯನ ಪತ್ರಿಕೆ I ರ ಮೂಲ ಪ್ರಶ್ನೆಗಳು (ಇಂಗ್ಲಿಷ್ ಮೂಲ ಸಹಿತ), ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ದಕ್ಷ ವಿವರಣೆಯೊಂದಿಗೆ." }
   };
-  var MIXB = { mix: "ka", "mix-in": "in", "mix-lr": "lr", "mix-up": "up" };
+  var MIXB = { mix: "ka", "mix-in": "in", "mix-sc": "sc", "mix-lr": "lr", "mix-up": "up" };
   function ofBook(bk) { return T.filter(function (t) { return bookOf(t.ch) === bk; }); }
   function chap(n) { return T.find(function (x) { return x.ch === n; }); }
   function pyq(q) { return q.pyq ? ' <span class="tag pyq">PYQ · ' + esc(q.pyq) + "</span>" : ""; }
@@ -108,7 +109,7 @@
     if (/^srs(-\d+)?$/.test(h)) return MQP.then(function () { startSrs(h); });
     if (h === "daily" && window.DAILY) return startDaily();
     if (MIXB[h]) return start(h);
-    if (h === "in" || h === "lr" || h === "up") return list(h);
+    if (h === "in" || h === "sc" || h === "lr" || h === "up") return list(h);
     if (/^pyq(\?|$)/.test(h)) return startPyq(h.split("?")[1] || "");
     if ((m = h.match(/^t-([\w-]+)$/))) { var x = XT.find(function (t) { return t.id === m[1]; }); if (x) return start("t-" + x.id, x); }
     if ((m = h.match(/^ch-(\d+)$/)) && chap(+m[1])) return start("ch-" + m[1], chap(+m[1]));
@@ -130,7 +131,7 @@
     var bm = bestOf(B.mix), p = pref();
 
     var html = resumeCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
-      ["ka", "in", "lr", "up"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
+      ["ka", "in", "sc", "lr", "up"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
         var n = ofBook(k).length;
         return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "ka" ? "#" : "#" + k) + '" style="text-decoration:none">' +
           BK[k].name + " · " + n + " " + UB(k) + "</a>";

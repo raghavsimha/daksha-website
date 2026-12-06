@@ -7,12 +7,12 @@
   var seen = {};   // same PYQ in a chapter test and a full-year paper: list once, keep the chapter link, take subject/explanation from the paper
 T.forEach(function (t) { t.qs.forEach(function (q, i) {
   if (!q.pyq) return;
-  var k = q.pyq + "|" + String(q.q_en || q.q).toLowerCase().replace(/[^a-z0-9ಀ-೿]+/g, "").slice(0, 160);
+  var k = q.pyq + "|" + String(q.same_en || q.q_en || q.q).toLowerCase().replace(/[^a-z0-9ಀ-೿]+/g, "").slice(0, 160);
   if (seen[k]) { var p = seen[k]; ["sub", "x", "note"].forEach(function (f) { if (!p[f] && q[f]) p[f] = q[f]; }); if (q.sub && p.tag === "PYQ") p.tag = q.tag; return; }
   Q.push(seen[k] = Object.assign({ ch: t.ch, chT: t.title, id: t.ch + "-" + i }, q));
 }); });
-  function bk(n) { return n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
-  function lbl(n) { var b = bk(n); return b === "up" ? "UPSC " + (2000 + n % 100) + " · GS I" : b === "lr" ? "ಭೂ ಸುಧಾರಣೆ" : b === "in" ? "ಭಾರತ · ಅಧ್ಯಾಯ " + (n - 100) : "ಅಧ್ಯಾಯ " + n; }
+  function bk(n) { return n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  function lbl(n) { var b = bk(n); return b === "up" ? "UPSC " + (2000 + n % 100) + " · GS I" : b === "sc" ? "ವಿಜ್ಞಾನ · ಅಧ್ಯಾಯ " + (n - 400) : b === "lr" ? "ಭೂ ಸುಧಾರಣೆ" : b === "in" ? "ಭಾರತ · ಅಧ್ಯಾಯ " + (n - 100) : "ಅಧ್ಯಾಯ " + n; }
   function opts(book, head) {
     var o = T.filter(function (t) { return bk(t.ch) === book; }).map(function (t) { var n = Q.filter(function (q) { return q.ch === t.ch; }).length; return n ? '<option value="' + t.ch + '">' + (book === "up" ? "" : t.ch % 100 + ". ") + esc(t.title) + " (" + n + ")</option>" : ""; }).join("");
     return o ? '<optgroup label="' + head + '">' + o + "</optgroup>" : "";
@@ -36,7 +36,7 @@ T.forEach(function (t) { t.qs.forEach(function (q, i) {
     '<label>ಪರೀಕ್ಷೆ<select class="sel" id="f-ex"><option value="">ಎಲ್ಲ ಪರೀಕ್ಷೆಗಳು</option>' + exams.map(function (e) { return '<option value="' + esc(e) + '">' + esc(e) + " (" + Q.filter(function (q) { return q.ex === e; }).length + ")</option>"; }).join("") + "</select></label>" +
     '<label>ವರ್ಷ<select class="sel" id="f-yr"><option value="">ಎಲ್ಲ ವರ್ಷಗಳು</option>' + years.map(function (y) { return "<option>" + y + "</option>"; }).join("") + "</select></label>" +
     (subs.length ? '<label>ವಿಷಯ<select class="sel" id="f-sb"><option value="">ಎಲ್ಲ ವಿಷಯಗಳು</option>' + subs.map(function (s) { return '<option value="' + esc(s) + '">' + esc(subKn(s)) + " (" + Q.filter(function (q) { return q.sub === s; }).length + ")</option>"; }).join("") + "</select></label>" : "") +
-    '<label>ಅಧ್ಯಾಯ / ಪತ್ರಿಕೆ<select class="sel" id="f-ch"><option value="">ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು</option>' + opts("ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ") + opts("in", "ಭಾರತದ ಭೂಗೋಳ") + opts("up", "UPSC ಪೂರ್ಣ ಪತ್ರಿಕೆಗಳು") + "</select></label>" +
+    '<label>ಅಧ್ಯಾಯ / ಪತ್ರಿಕೆ<select class="sel" id="f-ch"><option value="">ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು</option>' + opts("ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ") + opts("in", "ಭಾರತದ ಭೂಗೋಳ") + opts("sc", "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ") + opts("up", "UPSC ಪೂರ್ಣ ಪತ್ರಿಕೆಗಳು") + "</select></label>" +
     '<label>ಹುಡುಕಿ<input class="sel" id="f-t" type="search" placeholder="ಪದ / keyword" style="background-image:none"></label></div>' +
     '<div class="toolbar" style="margin-bottom:14px"><p class="count" id="pc" style="margin:0"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line btn-sm" id="reset" type="button">ಫಿಲ್ಟರ್ ತೆರವು</button><a class="btn btn-navy btn-sm" id="practice" href="#">ಈ ಪ್ರಶ್ನೆಗಳ ಅಭ್ಯಾಸ ಟೆಸ್ಟ್ →</a></div></div>' +
     '<div class="pq" id="pl"></div><div class="p-nav" id="pg"></div>';

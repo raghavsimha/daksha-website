@@ -34,7 +34,8 @@
     chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', chat: '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4.5A8 8 0 1 1 21 12z"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 3 3 0 0 0 3-3V7a3 3 0 0 0-3-3z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3 3 3 0 0 1-3-3"/>'
   };
   function greet() { var h = +new Date().toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" });
     return h < 12 ? ["ಶುಭೋದಯ", "Good morning"] : h < 17 ? ["ಶುಭ ಮಧ್ಯಾಹ್ನ", "Good afternoon"] : ["ಶುಭ ಸಂಜೆ", "Good evening"]; }
@@ -117,6 +118,12 @@
         '<div class="cr">' + (dd ? '<b class="ok">✓ ' + dd.r + "/" + dd.n + "</b><span>" + Tp("ಮುಗಿದಿದೆ", "Done") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆರಂಭಿಸಿ", "Start") + " →</span>") + "</div></a>";
     }
 
+    /* Mind Gym: a short memory game on exam facts (/mind/, assets/js/mind.js) */
+    var MG = L.get("daksha-mind", {}) || {};
+    html += sec("ಮೈಂಡ್ ಜಿಮ್", "Mind Gym") + '<a class="acard chal mind" href="/mind/"><div><small>' + Tp("ಮೆಮೊರಿ ಮ್ಯಾಚ್", "Memory Match") + "</small><b>" +
+      T("ಕಾರ್ಡ್ ತಿರುಗಿಸಿ, ಜೋಡಿ ಹುಡುಕಿ", "Flip the cards, match the facts") + "</b><span>" + Tp("ನದಿ–ಅಣೆಕಟ್ಟು, ಅರಸ–ರಾಜವಂಶ, ಕವಿ–ಕೃತಿ… · 2 ನಿಮಿಷ", "Rivers & dams, rulers, writers, articles… · 2 min") + "</span></div>" +
+      '<div class="cr">' + (MG.w ? '<b class="ok">🧠 ' + MG.w + "</b><span>" + Tp("ಗೆಲುವು", MG.w === 1 ? "win" : "wins") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆಡಿ", "Play") + " →</span>") + "</div></a>";
+
     /* quick access: only sections that have real content */
     var Q = [["/library/", IC.book, "ಉಚಿತ ಪುಸ್ತಕಗಳು", "Free books"], ["/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank"], ["/tests", IC.test, "ಟೆಸ್ಟ್ ಸರಣಿ", "Test series"],
       ["/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy"], ["/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs"], ["#revise", IC.rev, "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ", "Smart Revision"],
@@ -183,6 +190,7 @@
       sec("ಇನ್ನಷ್ಟು ಕಲಿಕೆ", "More to learn") + '<div class="alist">' +
       row("/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
       row("/tests#mapq", IC.map, "ನಕ್ಷೆ ಕ್ವಿಜ್", "Map quiz", Tp("ಅಭ್ಯಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಗುರುತಿಸಿ · 15 ಪ್ರಶ್ನೆ", "Name the numbered places · 15 questions")) +
+      row("/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್ · ಮೆಮೊರಿ ಮ್ಯಾಚ್", "Mind Gym · Memory Match", Tp("ಕಾರ್ಡ್ ತಿರುಗಿಸಿ, ಜೋಡಿ ಹುಡುಕಿ · 9 ವಿಷಯ", "Flip cards, match exam facts · 9 topics")) +
       row("/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank", Tp("ಪರೀಕ್ಷೆ, ವರ್ಷ, ಅಧ್ಯಾಯವಾರು", "By exam, year and chapter")) +
       row("/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs", Tp("ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ", "Karnataka and national")) +
       row("/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons", "YouTube") +

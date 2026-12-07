@@ -55,14 +55,14 @@
   var ftr = '<footer class="ftr"><div class="wrap"><div class="cols">' +
     '<div><a class="brand" href="/" style="color:#fff"><img src="/assets/img/logo.jpg" alt="" width="42" height="42" loading="lazy"><span><b style="color:#fff">ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್</b><small>Daksha Civils Prep</small></span></a>' +
     '<p class="mission-line">Quality Education for Everyone, Completely Free</p><p>ಕನ್ನಡ ಮಾಧ್ಯಮದ UPSC, KPSC, KAS ಮತ್ತು KEA ಆಕಾಂಕ್ಷಿಗಳಿಗಾಗಿ ಉಚಿತ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ. ಜಾಹೀರಾತು ಇಲ್ಲ, ಶುಲ್ಕ ಇಲ್ಲ, ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ.</p></div>' +
-    '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li></ul></div>' +
+    '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li><li><a href="/mind/">ಮೈಂಡ್ ಜಿಮ್</a></li></ul></div>' +
     '<div><h4>ನವೀಕರಣಗಳು</h4><ul><li><a href="/current-affairs/">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a></li><li><a href="/videos/">ವಿಡಿಯೋ ಅಕಾಡೆಮಿ</a></li><li><a href="/progress/">ನನ್ನ ಪ್ರಗತಿ</a></li><li><a href="/about/">ಸಂಸ್ಥಾಪಕರು</a></li></ul></div>' +
     '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
     '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ · <a href="/privacy/" style="color:inherit">ಗೌಪ್ಯತಾ ನೀತಿ</a></span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';
 
   /* ---------- app mode (Android app / installed PWA / /app/): app bar + 5 permanent tabs, no website footer ---------- */
   var APP = document.documentElement.classList.contains("app");
-  var TAB = { home: "home", "app-home": "home", library: "study", maps: "study", ca: "study", videos: "study", reader: "study", tests: "tests", pyq: "tests",
+  var TAB = { home: "home", "app-home": "home", library: "study", maps: "study", ca: "study", videos: "study", reader: "study", mind: "study", tests: "tests", pyq: "tests",
     revise: "revise", progress: "profile", about: "profile", privacy: "profile", profile: "profile" };
   if (APP) {
     var AI = {

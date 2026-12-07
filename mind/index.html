@@ -25,21 +25,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261207mg">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261207mg2">
 </head>
 <body data-page="mind">
 <main id="main">
 <div class="phero"><div class="wrap">
 <nav class="crumbs" aria-label="breadcrumb"><a href="/">ಮುಖಪುಟ</a> › ಮೈಂಡ್ ಜಿಮ್</nav>
-<div class="kicker">Mind Gym · Memory Match</div>
-<h1 id="mm-h">ಮೈಂಡ್ ಜಿಮ್ · ಮೆಮೊರಿ ಮ್ಯಾಚ್</h1>
-<p id="mm-p">ಕಾರ್ಡ್ ತಿರುಗಿಸಿ, ಹೊಂದುವ ಜೋಡಿ ಹುಡುಕಿ. ಆಟವಾಡುತ್ತಲೇ ಪರೀಕ್ಷೆಗೆ ಬೇಕಾದ ಸಂಗತಿಗಳನ್ನು ನೆನಪಿನಲ್ಲಿಡಿ.</p>
+<div class="kicker">Mind Gym</div>
+<h1 id="mm-h">ಮೈಂಡ್ ಜಿಮ್</h1>
+<p id="mm-p">ಆಟವಾಡುತ್ತಲೇ ಪರೀಕ್ಷೆಗೆ ಬೇಕಾದ ಸಂಗತಿಗಳನ್ನು ನೆನಪಿನಲ್ಲಿಡಿ. ದಿನಕ್ಕೆ 2 ನಿಮಿಷ ಸಾಕು.</p>
 </div></div>
-<section class="mm-sec"><div class="wrap"><div id="mm"><div class="skel" style="height:360px"></div></div></div></section>
+<section class="mm-sec"><div class="wrap">
+<div class="mg-tabs" role="tablist" aria-label="Mind Gym games">
+<a href="#match" role="tab" id="tab-match" data-g="match"><b id="t-mm">ಮೆಮೊರಿ ಮ್ಯಾಚ್</b><small id="s-mm">ಕಾರ್ಡ್ ತಿರುಗಿಸಿ, ಜೋಡಿ ಹುಡುಕಿ</small></a>
+<a href="#order" role="tab" id="tab-order" data-g="order"><b id="t-mo">ಕಾಲಾನುಕ್ರಮ</b><small id="s-mo">ಘಟನೆಗಳನ್ನು ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿ</small></a>
+</div>
+<div id="mm" role="tabpanel" aria-labelledby="tab-match"><div class="skel" style="height:360px"></div></div>
+<div id="mo" role="tabpanel" aria-labelledby="tab-order" hidden></div>
+</div></section>
 </main>
-<script>if(document.documentElement.classList.contains('app')){document.getElementById('mm-h').textContent='Mind Gym · Memory Match';document.getElementById('mm-p').textContent='Flip the cards and find the matching pairs. Learn exam facts while you play.';}</script>
-<script src="/assets/js/learn.js?v=20261207mg"></script>
-<script src="/assets/js/layout.js?v=20261207mg"></script>
-<script src="/assets/js/mind.js?v=20261207mg"></script>
+<script>if(document.documentElement.classList.contains('app')){var T={'mm-h':'Mind Gym','mm-p':'Learn exam facts while you play. Two minutes a day is enough.','t-mm':'Memory Match','s-mm':'Flip cards, match the facts','t-mo':'Chronology Sort','s-mo':'Put events in time order'};for(var k in T)document.getElementById(k).textContent=T[k];}</script>
+<script src="/assets/js/learn.js?v=20261207mg2"></script>
+<script src="/assets/js/layout.js?v=20261207mg2"></script>
+<script src="/assets/js/mind.js?v=20261207mg2"></script>
+<script src="/assets/js/mind-order.js?v=20261207mg2"></script>
 </body>
 </html>

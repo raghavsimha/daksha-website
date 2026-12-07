@@ -894,3 +894,41 @@ html[data-theme="dark"] .ucard .uc, html[data-theme="dark"] .bcard .bc { box-sha
 html[data-theme="dark"] .mm-c.ok .mm-f { background: #16352A; }
 html[data-theme="dark"] .mm-c.no .mm-f { background: #3A1E1E; }
 @media (prefers-reduced-motion: reduce) { .mm-in { transition: none; } .mm-c.ok, .mm-c.no .mm-f { animation: none; } }
+.mg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 720px; margin: 0 auto 16px; }
+.mg-tabs a { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-radius: var(--r); border: 2px solid var(--line-2); background: var(--paper); text-decoration: none; color: var(--ink); }
+.mg-tabs a b { font-size: .98rem; color: var(--tx-navy); }
+.mg-tabs a small { font-size: .76rem; color: var(--muted); }
+.mg-tabs a.on { border-color: var(--gold); background: var(--gold-soft); box-shadow: var(--sh); }
+#mo { max-width: 720px; margin: 0 auto; }
+.mo-q { font-weight: 600; color: var(--tx-navy); margin: 0 0 10px; }
+.mo-pool { display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+.mo-ev { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--paper); font: 600 .95rem/1.35 "Noto Sans Kannada", var(--sans); color: var(--ink); cursor: pointer; box-shadow: var(--sh); }
+.mo-ev:hover { border-color: var(--gold); }
+.mo-ev small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); margin-top: 2px; }
+.mo-done { text-align: center; color: var(--forest); font-weight: 600; margin: 8px 0; }
+.mo-h { font-size: .95rem; margin: 18px 0 8px; color: var(--tx-navy); }
+.mo-h small { color: var(--muted); font-weight: 500; font-size: .75rem; margin-left: 6px; }
+.mo-line { list-style: none; padding: 0 0 0 14px; margin: 0; border-left: 3px solid var(--gold); display: flex; flex-direction: column; gap: 8px; }
+.mo-line li { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 10px; border-radius: 12px; position: relative; }
+.mo-line li > span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; background: var(--navy); color: #fff; }
+.mo-line li::before { content: ""; position: absolute; left: -21px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--gold); border: 2px solid var(--ivory); }
+.mo-slot { border: 1.5px dashed var(--line-2); }
+.mo-slot > span { background: var(--line-2) !important; color: var(--muted) !important; }
+.mo-it { background: var(--paper); border: 1.5px solid var(--line-2); }
+.mo-it b { flex: 1; font: 600 .92rem/1.35 "Noto Sans Kannada", var(--sans); color: var(--ink); }
+.mo-x { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--ivory); color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+.mo-yr { font-style: normal; font-weight: 800; font-size: .85rem; white-space: nowrap; padding: 3px 9px; border-radius: 99px; }
+.mo-it.ok { border-color: var(--forest); background: var(--forest-soft); }
+.mo-it.ok .mo-yr { background: var(--forest); color: #fff; }
+.mo-it.no { border-color: var(--red); background: var(--red-soft); }
+.mo-it.no .mo-yr { background: var(--red); color: #fff; }
+.mo-res { text-align: center; margin-top: 16px; padding: 18px; }
+.mo-sc { font-size: 2.2rem; color: var(--gold); }
+.mo-res p { margin: 4px 0; }
+.mo-fix { font-size: .88rem; color: var(--muted); margin-top: 10px !important; }
+.mo-key { text-align: left; max-width: 460px; margin: 4px auto 0; padding-left: 22px; font-size: .9rem; }
+.mo-key li { padding: 4px 0; }
+.mo-key i { font-style: normal; font-weight: 700; color: var(--gold-2); margin-right: 8px; }
+.mo-res .invite { justify-content: center; }
+html[data-theme="dark"] .mo-it.ok { background: #16352A; }
+html[data-theme="dark"] .mo-it.no { background: #3A1E1E; }

@@ -138,7 +138,7 @@ a.daily-pill .dot { background: #FF8A4C; box-shadow: 0 0 0 4px rgba(255,138,76,.
 .hero-art .book { z-index: 1; }
 @media (max-width: 900px) { .hero-art .book3 { left: 5%; } }
 /* five-book fan (2026-12-07): Panchayat Raj in front, Science & Karnataka beside, India & Land Reforms behind */
-.hero-art.fan { padding-bottom: 0; aspect-ratio: 1 / 0.92; min-height: 0; }
+.hero-art.fan { padding-bottom: 0; aspect-ratio: 1 / 0.92; min-height: 0; width: 100%; }
 .hero-art.fan .cv { position: absolute; height: auto; border-radius: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(197,160,89,.4); }
 .hero-art.fan .cv-in { width: 33%; left: 8%; top: 2%; transform: rotate(-15deg); z-index: 1; filter: brightness(.82); }
 .hero-art.fan .cv-lr { width: 33%; right: 6%; top: 1%; transform: rotate(14deg); z-index: 1; filter: brightness(.82); }
@@ -146,7 +146,7 @@ a.daily-pill .dot { background: #FF8A4C; box-shadow: 0 0 0 4px rgba(255,138,76,.
 .hero-art.fan .cv-ka { width: 38%; right: 0; top: 17%; transform: rotate(8deg); z-index: 2; }
 .hero-art.fan .cv-pr { width: 44%; left: 28%; top: 9%; transform: none; z-index: 3; box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 2px rgba(197,160,89,.75); }
 .hero-art.fan .note { z-index: 4; bottom: 0; right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
-@media (max-width: 900px) { .hero-art.fan { margin-top: 10px; } }
+@media (max-width: 900px) { .hero-art.fan { margin: 18px auto 34px; } }
 .hero-art .note { position: absolute; bottom: 6%; right: 0; z-index: 3; background: var(--paper); color: var(--tx-navy); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: .85rem; box-shadow: var(--sh-lg); display: flex; gap: 8px; align-items: center; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 40px; } .hero-art { max-width: 420px; margin: 0 auto; } .stats { grid-template-columns: repeat(2, 1fr); } }
 

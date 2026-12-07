@@ -21,6 +21,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     gift: '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
     leaf: '<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-9 17z"/><path d="M4 21c4-6 8-9 12-11"/>',
+    brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 3 3 0 0 0 3-3V7a3 3 0 0 0-3-3z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3 3 3 0 0 1-3-3"/>',
     lang: '<path d="M4 5h9M8 3v2c0 5-2 9-5 11M6 9c1 3 4 6 7 7M13 21l4-10 4 10M14.5 18h5"/>'
   };
   function icon(n, cls) { return '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[n] || "") + "</svg>"; }
@@ -39,7 +40,7 @@
     '<nav aria-label="ಮುಖ್ಯ ಮೆನು"><ul class="dnav">' + NAV.map(function (n) { return '<li><a href="' + n[1] + '"' + cur(n[0]) + ">" + n[2] + "</a></li>"; }).join("") + "</ul></nav>" +
     '<a class="btn btn-navy btn-sm hdr-cta" href="/progress/"' + cur("progress") + ">" + icon("chart") + "ನನ್ನ ಪ್ರಗತಿ</a></div></header>";
 
-  var more = [["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ca"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video"], ["maps", "/maps/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "map"],
+  var more = [["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ca"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video"], ["maps", "/maps/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "map"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "brain"],
     ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart"], ["tg", SOC.telegram, "Telegram ಸೇರಿ", "ext"],
     ["app", "#install-app", "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", "dl"]];
   var inMore = more.some(function (m) { return m[0] === page; });

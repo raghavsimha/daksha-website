@@ -127,7 +127,7 @@
     /* quick access: only sections that have real content */
     var Q = [["/library/", IC.book, "ಉಚಿತ ಪುಸ್ತಕಗಳು", "Free books"], ["/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank"], ["/tests", IC.test, "ಟೆಸ್ಟ್ ಸರಣಿ", "Test series"],
       ["/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy"], ["/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs"], ["#revise", IC.rev, "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ", "Smart Revision"],
-      ["/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons"], ["#downloads", IC.dl, "ಡೌನ್‌ಲೋಡ್‌ಗಳು", "Downloads"]];
+      ["/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons"], ["/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym"]];   // Downloads stays in Study + Profile
     html += sec("ತ್ವರಿತ ಪ್ರವೇಶ", "Quick access") + '<div class="qgrid">' + Q.map(function (q) {
       return '<a href="' + q[0] + '"><span>' + svg(q[1]) + "</span><b>" + T(q[2], q[3]) + "</b></a>";
     }).join("") + "</div>";

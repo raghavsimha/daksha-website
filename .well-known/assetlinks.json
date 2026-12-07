@@ -5,7 +5,10 @@
       "namespace": "android_app",
       "package_name": "com.dakshacivilsprep.app",
       "sha256_cert_fingerprints": [
-        "23:D7:C4:30:3A:74:E7:52:D1:19:5C:CB:5E:2A:24:50:5F:1C:6D:DE:37:3A:62:40:F3:D0:0D:7F:A0:70:24:72"
+        "23:D7:C4:30:3A:74:E7:52:D1:19:5C:CB:5E:2A:24:50:5F:1C:6D:DE:37:3A:62:40:F3:D0:0D:7F:A0:70:24:72",
+        "9D:9E:3F:A6:86:BD:D9:A8:14:F8:61:90:0E:AD:CF:B1:2C:46:77:26:B2:78:FD:AE:10:B7:9B:D4:E1:D4:53:75",
+        "19:90:A1:43:59:AF:42:B6:17:9C:51:3A:F7:89:EA:64:11:D1:0F:36:04:E0:95:C4:AC:0C:B8:81:CB:E6:E5:5A",
+        "F2:A0:41:2B:4C:1F:38:1E:2A:EF:7F:5C:5E:BB:C7:B1:B6:8F:B2:CE:E2:47:28:4B:51:69:3C:B7:22:4A:64:BA"
       ]
     }
   }

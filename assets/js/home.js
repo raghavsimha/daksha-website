@@ -7,8 +7,9 @@
   var T = window.TESTS || [];
   var all = [].concat.apply([], T.map(function (t) { return t.qs; }));
   var X = window.SCI_N || { q: 0, p: 0 };   // Science & Technology bank (tests-sci.js is not loaded on the home page)
-  set("st-q", all.length + X.q);
-  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p);
+  var Y = window.PR_N || { q: 0, p: 0 };    // Panchayat Raj bank (tests-pr.js not loaded here either)
+  set("st-q", all.length + X.q + Y.q);
+  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p);
 
   /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */
   var qb = document.getElementById("qotd"), DY = window.DAILY;

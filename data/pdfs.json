@@ -1,6 +1,300 @@
 {
   "items": [
     {
+      "title": "ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ರಾಜ್, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸಹಕಾರ ಚಳವಳಿ",
+      "title_en": "Karnataka Panchayat Raj, Rural Development & Cooperative Movement (Full Book)",
+      "category": "ಪಂಚಾಯತ್ ರಾಜ್",
+      "description": "250 ಪುಟಗಳ ಸಮಗ್ರ ಕನ್ನಡ ಪುಸ್ತಕ: 30 ಅಧ್ಯಾಯ, 5 ಭಾಗ – ಇತಿಹಾಸ, 73ನೇ ತಿದ್ದುಪಡಿ, ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ರಾಜ್, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು ಮತ್ತು ಸಹಕಾರ ಚಳವಳಿ. ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ರಾಷ್ಟ್ರೀಯ ಒಳನೋಟ, 160+ ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 82 ನೈಜ KPSC/KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, 100 MCQ ಬ್ಯಾಂಕ್ ಮತ್ತು ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಉತ್ತರ ಚೌಕಟ್ಟುಗಳು. KAS · PDO · UPSC · KEA.",
+      "size": "16 MB",
+      "date": "2026-12-07",
+      "cover": "/assets/covers/pr-book.webp",
+      "slug": "panchayat-raj-book",
+      "file": "/assets/pdf/daksha-panchayat-raj.pdf",
+      "tests": "#pr",
+      "ch_offset": 500,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಸ್ಥಳೀಯ ಸ್ವಯಂ ಆಡಳಿತ: ಪರಿಕಲ್ಪನೆ",
+          "title_en": "Local Self-Government: Concept",
+          "file": "/assets/book-pr/ch01.pdf",
+          "pages": 7,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/pr-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಪ್ರಾಚೀನ ಮತ್ತು ಮಧ್ಯಕಾಲೀನ ಗ್ರಾಮ ಆಡಳಿತ",
+          "title_en": "Ancient & Medieval Village Administration",
+          "file": "/assets/book-pr/ch02.pdf",
+          "pages": 8,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/pr-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ವಸಾಹತುಶಾಹಿ ಮತ್ತು ಮೈಸೂರು ಸಂಸ್ಥಾನ",
+          "title_en": "Colonial Era & Mysore State",
+          "file": "/assets/book-pr/ch03.pdf",
+          "pages": 7,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/pr-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಸ್ವಾತಂತ್ರ್ಯಾನಂತರದ ಸಮಿತಿಗಳು",
+          "title_en": "Post-Independence Committees",
+          "file": "/assets/book-pr/ch04.pdf",
+          "pages": 8,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಆರಂಭಿಕ ಪಂಚಾಯತ್ ರಾಜ್ ಪ್ರಯೋಗಗಳು",
+          "title_en": "Early Panchayat Raj Experiments",
+          "file": "/assets/book-pr/ch05.pdf",
+          "pages": 8,
+          "size": "4.1 MB",
+          "cover": "/assets/covers/pr-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "73ನೇ ತಿದ್ದುಪಡಿ 1992: ಭಾಗ IX",
+          "title_en": "73rd Amendment 1992: Part IX",
+          "file": "/assets/book-pr/ch06.pdf",
+          "pages": 8,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/pr-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಗ್ರಾಮ ಸಭೆ",
+          "title_en": "Gram Sabha",
+          "file": "/assets/book-pr/ch07.pdf",
+          "pages": 8,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಮೀಸಲಾತಿ ಮತ್ತು ಚುನಾವಣೆ",
+          "title_en": "Reservation & Elections",
+          "file": "/assets/book-pr/ch08.pdf",
+          "pages": 7,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಹಣಕಾಸು ಮತ್ತು ರಾಜ್ಯ ಹಣಕಾಸು ಆಯೋಗ",
+          "title_en": "Finance & State Finance Commission",
+          "file": "/assets/book-pr/ch09.pdf",
+          "pages": 7,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/pr-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "11ನೇ ಅನುಸೂಚಿ ಮತ್ತು ಹಸ್ತಾಂತರ",
+          "title_en": "11th Schedule & Devolution",
+          "file": "/assets/book-pr/ch10.pdf",
+          "pages": 7,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/pr-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "PESA, 5ನೇ ಅನುಸೂಚಿ ಮತ್ತು 74ನೇ ತಿದ್ದುಪಡಿ",
+          "title_en": "PESA, 5th Schedule & 74th Amendment",
+          "file": "/assets/book-pr/ch11.pdf",
+          "pages": 7,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/pr-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಕರ್ನಾಟಕದ ಪಂಚಾಯತ್ ರಾಜ್ ವಿಕಾಸ",
+          "title_en": "Evolution of Panchayat Raj in Karnataka",
+          "file": "/assets/book-pr/ch12.pdf",
+          "pages": 7,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/pr-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಮೂರು ಹಂತದ ಪಂಚಾಯತ್ ರಚನೆ",
+          "title_en": "Three-tier Structure",
+          "file": "/assets/book-pr/ch13.pdf",
+          "pages": 9,
+          "size": "4.3 MB",
+          "cover": "/assets/covers/pr-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಗ್ರಾಮ ಪಂಚಾಯತ್: ಕಾರ್ಯ ಮತ್ತು ಆಡಳಿತ",
+          "title_en": "Gram Panchayat: Functions & Administration",
+          "file": "/assets/book-pr/ch14.pdf",
+          "pages": 8,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ತಾಲೂಕು ಮತ್ತು ಜಿಲ್ಲಾ ಪಂಚಾಯತ್",
+          "title_en": "Taluk & Zilla Panchayat",
+          "file": "/assets/book-pr/ch15.pdf",
+          "pages": 8,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/pr-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಕರ್ನಾಟಕದಲ್ಲಿ ಪಂಚಾಯತ್ ಹಣಕಾಸು",
+          "title_en": "Panchayat Finance in Karnataka",
+          "file": "/assets/book-pr/ch16.pdf",
+          "pages": 7,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಚುನಾವಣೆ, ಮೀಸಲಾತಿ ಮತ್ತು ಮಹಿಳಾ ನಾಯಕತ್ವ",
+          "title_en": "Elections, Reservation & Women Leadership",
+          "file": "/assets/book-pr/ch17.pdf",
+          "pages": 7,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/pr-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಆಡಳಿತ ಇಲಾಖೆ ಮತ್ತು ಸಂಸ್ಥೆಗಳು",
+          "title_en": "RDPR Department & Institutions",
+          "file": "/assets/book-pr/ch18.pdf",
+          "pages": 9,
+          "size": "3.7 MB",
+          "cover": "/assets/covers/pr-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಇ-ಆಡಳಿತ, ಪಾರದರ್ಶಕತೆ ಮತ್ತು ಪ್ರಶಸ್ತಿಗಳು",
+          "title_en": "e-Governance, Transparency & Awards",
+          "file": "/assets/book-pr/ch19.pdf",
+          "pages": 8,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ: ಪರಿಕಲ್ಪನೆ ಮತ್ತು ಇತಿಹಾಸ",
+          "title_en": "Rural Development: Concept & History",
+          "file": "/assets/book-pr/ch20.pdf",
+          "pages": 7,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/pr-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಉದ್ಯೋಗ ಮತ್ತು ಜೀವನೋಪಾಯ",
+          "title_en": "Employment & Livelihoods",
+          "file": "/assets/book-pr/ch21.pdf",
+          "pages": 10,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/pr-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "ಗ್ರಾಮೀಣ ಮೂಲಸೌಕರ್ಯ ಯೋಜನೆಗಳು",
+          "title_en": "Rural Infrastructure Schemes",
+          "file": "/assets/book-pr/ch22.pdf",
+          "pages": 7,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/pr-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "ಯೋಜನೆ ಮತ್ತು ಸುಸ್ಥಿರ ಅಭಿವೃದ್ಧಿ",
+          "title_en": "Planning & Sustainable Development",
+          "file": "/assets/book-pr/ch23.pdf",
+          "pages": 8,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "ಸವಾಲುಗಳು ಮತ್ತು ಮುಂದಿನ ದಾರಿ",
+          "title_en": "Challenges & Way Forward",
+          "file": "/assets/book-pr/ch24.pdf",
+          "pages": 7,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/pr-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "ಸಹಕಾರ: ಪರಿಕಲ್ಪನೆ ಮತ್ತು ತತ್ವಗಳು",
+          "title_en": "Cooperation: Concept & Principles",
+          "file": "/assets/book-pr/ch25.pdf",
+          "pages": 7,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/pr-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "ಭಾರತದ ಸಹಕಾರ ಚಳವಳಿ: ಇತಿಹಾಸ",
+          "title_en": "Cooperative Movement in India: History",
+          "file": "/assets/book-pr/ch26.pdf",
+          "pages": 7,
+          "size": "3.7 MB",
+          "cover": "/assets/covers/pr-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಸಂವಿಧಾನ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಕಾನೂನು ಚೌಕಟ್ಟು",
+          "title_en": "Constitution & National Legal Framework",
+          "file": "/assets/book-pr/ch27.pdf",
+          "pages": 6,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/pr-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "ಕರ್ನಾಟಕ ಸಹಕಾರ ಚಳವಳಿಯ ಇತಿಹಾಸ",
+          "title_en": "History of Karnataka's Cooperative Movement",
+          "file": "/assets/book-pr/ch28.pdf",
+          "pages": 5,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/pr-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "ಕರ್ನಾಟಕದ ಸಹಕಾರ ಕ್ಷೇತ್ರಗಳು",
+          "title_en": "Cooperative Sectors of Karnataka",
+          "file": "/assets/book-pr/ch29.pdf",
+          "pages": 7,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/pr-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "ಸಮಸ್ಯೆಗಳು, ಸುಧಾರಣೆಗಳು ಮತ್ತು ಮುಂದಿನ ದಾರಿ",
+          "title_en": "Problems, Reforms & Way Forward",
+          "file": "/assets/book-pr/ch30.pdf",
+          "pages": 6,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/pr-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "ಅನುಬಂಧಗಳು – ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್, ಉತ್ತರ ಚೌಕಟ್ಟು, ಪದಕೋಶ",
+          "title_en": "Appendices: Question Bank, Frameworks, Glossary",
+          "file": "/assets/book-pr/ch31.pdf",
+          "pages": 17,
+          "size": "4.1 MB",
+          "cover": "/assets/covers/pr-ch31.webp"
+        }
+      ]
+    },
+    {
       "title": "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
       "title_en": "Science & Technology – Bilingual (Full Book)",
       "category": "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ",

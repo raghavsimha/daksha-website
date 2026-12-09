@@ -928,7 +928,15 @@ html[data-theme="dark"] .mm-c.no .mm-f { background: #3A1E1E; }
 .pd-row > b { color: var(--tx-navy); }
 .pd-row span { font-size: .9rem; color: var(--muted); }
 .pd-pts { color: var(--forest); font-size: 1.1rem; }
-.pd-res p { margin: 6px 0 0; font-size: .92rem; }
+.pd-gh small { font-size: .74rem; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.pd-dh { font-size: .8rem; font-weight: 700; color: var(--muted); margin: 8px 0 6px; }
+.pd-nm { font-weight: 700; color: var(--tx-navy) !important; }
+.pd-ex { margin: 8px 0 0; }
+.pd-ex dt { font-size: .74rem; font-weight: 700; color: var(--gold-2); margin-top: 6px; }
+.pd-ex dd { margin: 1px 0 0; font-size: .92rem; line-height: 1.5; }
+.pd-ex.sm { clear: both; margin-top: 2px; }
+.pd-ex.sm dt { font-size: .68rem; margin-top: 3px; }
+.pd-ex.sm dd { font-size: .8rem; color: var(--muted); }
 .pd-need { font-size: .78rem; color: var(--muted); margin: 2px 0 0; }
 .pd-learn .pd-d { float: right; color: var(--gold-2) !important; font-size: .78rem; font-weight: 700; margin: 0 !important; }
 html[data-theme="dark"] .pd-map, html[data-theme="dark"] .pd-sea { background: #10283C; fill: #10283C; }

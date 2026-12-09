@@ -9,6 +9,15 @@
   var SC = { ka: { t: 8, R: 120 }, in: { t: 40, R: 700 }, w: { t: 250, R: 3500 } };      /* full marks within t km, 0 at R km */
   var ZMAX = { ka: 6, in: 8, w: 14 };
   var GROUPS = [["ka", "ಕರ್ನಾಟಕ", "Karnataka"], ["in", "ಭಾರತ", "India"], ["w", "ವಿಶ್ವ", "World"]];
+  /* Places in News levels carry level[4] = difficulty */
+  var DIFF = { e: ["ಸುಲಭ", "Easy", "🟢"], m: ["ಮಧ್ಯಮ", "Medium", "🟡"], h: ["ಕಠಿಣ", "Hard", "🔴"] };
+  /* fact text "ಸುದ್ದಿ: … ಪರೀಕ್ಷೆ: …" / "News: … Exam: …" → labelled lines; plain facts → one explanation line */
+  function explain(kn, en, cls) {
+    var t = L(kn, en), m = t.match(/^(?:ಸುದ್ದಿ|News):\s*([\s\S]*?)\s*(?:ಪರೀಕ್ಷೆ|Exam):\s*([\s\S]*)$/);
+    var rows = m ? [["📰 " + L("ಸುದ್ದಿಯಲ್ಲಿ ಏಕೆ?", "Why in the news?"), m[1]], ["📘 " + L("ಪರೀಕ್ಷೆಗೆ ವಿವರಣೆ", "Exam explanation"), m[2]]]
+      : [["📘 " + L("ವಿವರಣೆ", "Explanation"), t]];
+    return '<dl class="' + (cls || "pd-ex") + '">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>";
+  }
   var mapsWait = null;
 
   function A() { return window.MIND_API; }
@@ -42,14 +51,22 @@
       "<div><b>★ " + stars + "</b>/" + LV.length * 3 + "<small>" + esc(L("ನಕ್ಷತ್ರಗಳು", "stars")) + '</small></div></div><div class="mini lv-bar"><i style="width:' + Math.round(100 * done / LV.length) + '%"></i></div>' +
       '<div class="mm-act">' + (nx ? '<a class="btn btn-gold" href="#P' + nx + '">▶ ' + esc(L("ಮುಂದುವರಿಸಿ: ಹಂತ ", "Continue: Level ")) + nx + "</a>" : '<span class="mm-rec">' + esc(L("ಎಲ್ಲ ಹಂತಗಳು ಪೂರ್ಣ! 🎉", "All levels cleared! 🎉")) + "</span>") + "</div>" +
       '<p class="lv-legend">' + esc(L("ಸ್ಥಳದ ಹೆಸರು ಬರುತ್ತದೆ; ಖಾಲಿ ನಕ್ಷೆಯಲ್ಲಿ ಅದು ಎಲ್ಲಿದೆ ಎಂದು ತಟ್ಟಿ ಪಿನ್ ಇಡಿ. ಹತ್ತಿರವಾದಷ್ಟೂ ಹೆಚ್ಚು ಅಂಕ.", "A place name appears: tap where it is on the blank map. The closer your pin, the more points.")) + "</p></div>";
+    function tile(lv, i) {
+      var n = i + 1, s = o.P[n] || 0, d = DIFF[lv[4]];
+      return '<a class="lv' + (s > 0 ? " done" : "") + (n === nx ? " next" : "") + '" href="#P' + n + '" aria-label="' + esc(L("ಹಂತ ", "Level ") + n + ": " + L(lv[1], lv[2]) + (d ? ", " + L(d[0], d[1]) : "") + (s ? ", " + s + " ★" : "")) + '">' +
+        "<i>" + (d ? d[2] : "📍") + "</i><b>" + n + "</b><small>" + (s > 0 ? A().starsTxt(s) : "&nbsp;") + "</small></a>";
+    }
+    var news = LV.map(function (lv, i) { return lv[4] ? i : -1; }).filter(function (i) { return i >= 0; });
+    if (news.length) {
+      h += '<h3 class="pd-gh">📰 ' + esc(L("ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the News")) + ' <small>' + esc(L("2025–26 · ಸುಲಭದಿಂದ ಕಠಿಣದವರೆಗೆ", "2025–26 · easy to hard")) + "</small></h3>";
+      ["e", "m", "h"].forEach(function (k) {
+        var ids = news.filter(function (i) { return LV[i][4] === k; }); if (!ids.length) return;
+        h += '<p class="pd-dh">' + DIFF[k][2] + " " + esc(L(DIFF[k][0], DIFF[k][1])) + '</p><div class="lv-grid">' + ids.map(function (i) { return tile(LV[i], i); }).join("") + "</div>";
+      });
+    }
     GROUPS.forEach(function (g) {
       h += '<h3 class="pd-gh">' + esc(L(g[1], g[2])) + '</h3><div class="lv-grid">';
-      LV.forEach(function (lv, i) {
-        if (lv[0] !== g[0]) return;
-        var n = i + 1, s = o.P[n] || 0;
-        h += '<a class="lv' + (s > 0 ? " done" : "") + (n === nx ? " next" : "") + '" href="#P' + n + '" aria-label="' + esc(L("ಹಂತ ", "Level ") + n + ": " + L(lv[1], lv[2]) + (s ? ", " + s + " ★" : "")) + '">' +
-          "<i>📍</i><b>" + n + "</b><small>" + (s > 0 ? A().starsTxt(s) : "&nbsp;") + "</small></a>";
-      });
+      LV.forEach(function (lv, i) { if (lv[0] === g[0] && !lv[4]) h += tile(lv, i); });
       h += "</div>";
     });
     root.innerHTML = h;
@@ -146,7 +163,9 @@
   function play(root, n) {
     var lv = LV[n - 1], key = lv[0], places = lv[3].slice(), N = places.length;
     var best = store().P[n] || 0;
+    var dif = DIFF[lv[4]];
     var head = A().tabs("pin") + '<div class="lv-head"><a href="#pin" class="lv-back">← ' + esc(L("ಎಲ್ಲ ಹಂತಗಳು", "All levels")) + "</a><span>" + esc(L("ಪಿನ್ ಡ್ರಾಪ್ · ಹಂತ ", "Pin Drop · Level ")) + n + " / " + LV.length +
+      (dif ? " · " + dif[2] + " " + esc(L(dif[0], dif[1])) : "") +
       (best ? " · " + A().starsTxt(best) : "") + "</span><b>" + esc(L(lv[1], lv[2])) + "</b></div>";
     root.innerHTML = head + '<div class="skel" style="height:360px"></div>';
     loadMaps(function () {
@@ -191,8 +210,8 @@
         view.set([{ t: "line", a: pin, b: tp }, { t: "pin", p: pin }, { t: "true", p: tp, label: L(p[0], p[1]) }]);
         view.fit(pin, tp);
         var mood = pts >= 90 ? L("ಅದ್ಭುತ! 🎯", "Bullseye! 🎯") : pts >= 60 ? L("ಚೆನ್ನಾಗಿದೆ!", "Close!") : pts > 0 ? L("ಹತ್ತಿರ ಬಂದಿರಿ", "Getting there") : L("ಸ್ವಲ್ಪ ದೂರ ಹೋಯಿತು", "Quite far off");
-        document.getElementById("pd-foot").innerHTML = '<div class="pd-res acard' + (pts >= 60 ? " ok" : pts === 0 ? " no" : "") + '"><div class="pd-row"><b>' + esc(mood) + '</b><span><b>' + fmtKm(d) + "</b> km " + esc(L("ದೂರ", "away")) + ' · <b class="pd-pts">+' + pts + "</b></span></div>" +
-          "<p>" + esc(L(p[4], p[5])) + "</p></div>" +
+        document.getElementById("pd-foot").innerHTML = '<div class="pd-res acard' + (pts >= 60 ? " ok" : pts === 0 ? " no" : "") + '"><div class="pd-row"><b>' + esc(mood) + '</b><span class="pd-nm">📍 ' + esc(L(p[0], p[1])) + '</span><span><b>' + fmtKm(d) + "</b> km " + esc(L("ದೂರ", "away")) + ' · <b class="pd-pts">+' + pts + "</b></span></div>" +
+          explain(p[4], p[5]) + "</div>" +
           '<div class="mm-act"><button type="button" class="btn btn-gold" data-pd="next">' + esc(k + 1 < N ? L("ಮುಂದಿನ ಸ್ಥಳ", "Next place") + " →" : L("ಫಲಿತಾಂಶ ನೋಡಿ", "See result")) + "</button></div>";
         if (navigator.vibrate && pts >= 90) try { navigator.vibrate(30); } catch (x) {}
       }
@@ -206,7 +225,7 @@
           (rec && prev ? ' · <span class="mm-rec">' + esc(L("ಹೊಸ ದಾಖಲೆ!", "New best!")) + "</span>" : "") + "</p>" +
           '<p class="pd-need">' + esc(L("★ 200 · ★★ 360 · ★★★ 480 ಅಂಕ", "★ 200 · ★★ 360 · ★★★ 480 points")) + "</p>" +
           "<h3>" + esc(L("ಈ ಹಂತದಲ್ಲಿ ಕಲಿತ ಸಂಗತಿಗಳು", "What you learned in this level")) + '</h3><ul class="mm-learn pd-learn">' + log.map(function (r) {
-            return "<li><b>" + esc(L(r.p[0], r.p[1])) + '</b><span class="pd-d">' + fmtKm(r.d) + " km · +" + r.pts + "</span><small>" + esc(L(r.p[4], r.p[5])) + "</small></li>";
+            return "<li><b>" + esc(L(r.p[0], r.p[1])) + '</b><span class="pd-d">' + fmtKm(r.d) + " km · +" + r.pts + "</span>" + explain(r.p[4], r.p[5], "pd-ex sm") + "</li>";
           }).join("") + "</ul>" +
           '<div class="mm-act">' + (nx ? '<a class="btn btn-gold" href="#P' + nx + '">' + esc(L("ಮುಂದಿನ ಹಂತ", "Next level")) + " " + nx + " →</a>" : "") +
           '<button type="button" class="btn btn-line" data-act="again">' + esc(L("ಮತ್ತೆ ಆಡಿ", "Replay")) + '</button><a class="btn btn-line" href="#pin">' + esc(L("ಎಲ್ಲ ಹಂತಗಳು", "All levels")) + "</a></div>" +

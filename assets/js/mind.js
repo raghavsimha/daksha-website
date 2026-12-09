@@ -194,6 +194,7 @@
     var h = location.hash.replace("#", ""), m = h.match(/^L(\d+)$/), pn = h.match(/^P(\d+)$/), PIN = window.MIND_PIN;
     if (m && +m[1] >= 1 && +m[1] <= TOTAL) play(+m[1]);
     else if (PIN && h === "pin") PIN.hub(root);
+    else if (PIN && (h === "pinmix" || h === "pinnews")) PIN.play(root, h);
     else if (PIN && pn && +pn[1] >= 1 && +pn[1] <= PIN.count) PIN.play(root, +pn[1]);
     else if (h === "match" || h === "order") quick(h);
     else hub();

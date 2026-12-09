@@ -113,7 +113,8 @@
 
   /* ---------- views ---------- */
   function tabs(cur) {
-    var T = [["levels", "100 ಹಂತಗಳು", "100 Levels", "ಹಂತ ಹಂತವಾಗಿ ಆಡಿ", "Play level by level"], ["match", "ಮೆಮೊರಿ ಮ್ಯಾಚ್", "Memory Match", "ತ್ವರಿತ ಆಟ · ಮಿಶ್ರ", "Quick play · mixed"], ["order", "ಕಾಲಾನುಕ್ರಮ", "Chronology", "ತ್ವರಿತ ಆಟ · ಮಿಶ್ರ", "Quick play · mixed"]];
+    var T = [["levels", "100 ಹಂತಗಳು", "100 Levels", "ಹಂತ ಹಂತವಾಗಿ ಆಡಿ", "Play level by level"], ["pin", "📍 ಪಿನ್ ಡ್ರಾಪ್", "📍 Pin Drop", "ನಕ್ಷೆಯಲ್ಲಿ ಹುಡುಕಿ · ಹೊಸದು", "Find it on the map · new"], ["match", "ಮೆಮೊರಿ ಮ್ಯಾಚ್", "Memory Match", "ತ್ವರಿತ ಆಟ · ಮಿಶ್ರ", "Quick play · mixed"], ["order", "ಕಾಲಾನುಕ್ರಮ", "Chronology", "ತ್ವರಿತ ಆಟ · ಮಿಶ್ರ", "Quick play · mixed"]];
+    if (!window.MIND_PIN) T.splice(1, 1);
     return '<div class="mg-tabs" role="tablist">' + T.map(function (t) {
       return '<a href="#' + t[0] + '" role="tab" aria-selected="' + (t[0] === cur) + '"' + (t[0] === cur ? ' class="on"' : "") + "><b>" + esc(L(t[1], t[2])) + "</b><small>" + esc(L(t[3], t[4])) + "</small></a>";
     }).join("") + "</div>";
@@ -190,8 +191,10 @@
 
   /* router + shared buttons */
   function route() {
-    var h = location.hash.replace("#", ""), m = h.match(/^L(\d+)$/);
+    var h = location.hash.replace("#", ""), m = h.match(/^L(\d+)$/), pn = h.match(/^P(\d+)$/), PIN = window.MIND_PIN;
     if (m && +m[1] >= 1 && +m[1] <= TOTAL) play(+m[1]);
+    else if (PIN && h === "pin") PIN.hub(root);
+    else if (PIN && pn && +pn[1] >= 1 && +pn[1] <= PIN.count) PIN.play(root, +pn[1]);
     else if (h === "match" || h === "order") quick(h);
     else hub();
     window.scrollTo(0, 0);
@@ -201,6 +204,7 @@
     if (t.dataset.act === "again") route();
     else if (t.dataset.act === "random") { var n = randomLevel(store()); if (location.hash === "#L" + n) route(); else location.hash = "L" + n; }
   });
+  window.MIND_API = { L: L, tabs: tabs, store: store, save: save, share: share, starsTxt: starsTxt };
   window.addEventListener("hashchange", route);
   route();
 })();

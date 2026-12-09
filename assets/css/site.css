@@ -895,7 +895,47 @@ html[data-theme="dark"] .mm-c.ok .mm-f { background: #16352A; }
 html[data-theme="dark"] .mm-c.no .mm-f { background: #3A1E1E; }
 @media (prefers-reduced-motion: reduce) { .mm-in { transition: none; } .mm-c.ok, .mm-c.no .mm-f { animation: none; } }
 .mg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 720px; margin: 0 auto 16px; }
+.mg-tabs:has(> a:nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 560px) { .mg-tabs:has(> a:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } }
 #mg { max-width: 720px; margin: 0 auto; }
+/* Mind Gym · Pin Drop */
+.pd-gh { font-size: .95rem; color: var(--tx-navy); margin: 18px 0 8px; }
+.pd-bar { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+.pd-bar b { color: var(--tx-navy); font-size: 1.05rem; }
+.pd-ask { padding: 10px 14px; margin-bottom: 10px; text-align: center; }
+.pd-ask small { display: block; font-size: .78rem; color: var(--muted); }
+.pd-ask b { font: 700 1.25rem/1.35 "Noto Sans Kannada", var(--sans); color: var(--tx-navy); }
+.pd-map { position: relative; border-radius: var(--r); overflow: hidden; border: 1.5px solid var(--line-2); background: #D7E8F1; box-shadow: var(--sh); }
+.pd-svg { display: block; width: 100%; height: auto; min-height: 240px; max-height: min(64vh, 560px); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.pd-sea { fill: #D7E8F1; }
+.pd-back path { fill: #ECE6D6; stroke: #CFC5AE; stroke-width: .6; vector-effect: non-scaling-stroke; }
+.pd-main path { fill: #FFFDF7; stroke: #A9997A; stroke-width: .9; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pd-w .pd-main path { fill: #F6F0E0; }
+.pd-pin path { fill: var(--red, #C0392B); stroke: #fff; stroke-width: 1.6; }
+.pd-pin circle { fill: #fff; }
+.pd-true circle { fill: var(--forest); stroke: #fff; stroke-width: .4; vector-effect: non-scaling-stroke; }
+.pd-true .pd-halo { fill: rgba(30,91,58,.22); stroke: var(--forest); stroke-width: 1.5; }
+.pd-true text { fill: var(--forest); stroke: #fff; paint-order: stroke; font-family: "Noto Sans Kannada", var(--sans); font-weight: 700; text-anchor: middle; }
+.pd-line { stroke: var(--navy); fill: none; }
+.pd-zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.pd-zoom button { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--paper); color: var(--tx-navy); font-size: 1.25rem; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: var(--sh); }
+.pd-hint { font-size: .85rem; color: var(--muted); margin: 10px 0 0; text-align: center; }
+.pd-foot .mm-act { margin: 12px 0; }
+.pd-res { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--gold); }
+.pd-res.ok { border-left-color: var(--forest); }
+.pd-res.no { border-left-color: var(--red, #C0392B); }
+.pd-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pd-row > b { color: var(--tx-navy); }
+.pd-row span { font-size: .9rem; color: var(--muted); }
+.pd-pts { color: var(--forest); font-size: 1.1rem; }
+.pd-res p { margin: 6px 0 0; font-size: .92rem; }
+.pd-need { font-size: .78rem; color: var(--muted); margin: 2px 0 0; }
+.pd-learn .pd-d { float: right; color: var(--gold-2) !important; font-size: .78rem; font-weight: 700; margin: 0 !important; }
+html[data-theme="dark"] .pd-map, html[data-theme="dark"] .pd-sea { background: #10283C; fill: #10283C; }
+html[data-theme="dark"] .pd-back path { fill: #1A3046; stroke: #2E4A66; }
+html[data-theme="dark"] .pd-main path, html[data-theme="dark"] .pd-w .pd-main path { fill: #24405E; stroke: #6F8CAB; }
+html[data-theme="dark"] .pd-true text { stroke: #10283C; fill: #7FD3A4; }
+html[data-theme="dark"] .pd-line { stroke: #F1E6CC; }
 .mg-tabs a { padding: 9px 10px !important; }
 .mg-tabs a b { font-size: .9rem !important; }
 .mg-tabs a small { font-size: .7rem !important; }

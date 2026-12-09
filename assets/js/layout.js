@@ -59,12 +59,13 @@
     '<div><h4>ಕಲಿಯಿರಿ</h4><ul><li><a href="/library/">PDF ಗ್ರಂಥಾಲಯ</a></li><li><a href="/tests">ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್</a></li><li><a href="/pyq/">PYQ ಬ್ಯಾಂಕ್</a></li><li><a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></li><li><a href="/mind/">ಮೈಂಡ್ ಜಿಮ್</a></li></ul></div>' +
     '<div><h4>ನವೀಕರಣಗಳು</h4><ul><li><a href="/current-affairs/">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a></li><li><a href="/videos/">ವಿಡಿಯೋ ಅಕಾಡೆಮಿ</a></li><li><a href="/progress/">ನನ್ನ ಪ್ರಗತಿ</a></li><li><a href="/about/">ಸಂಸ್ಥಾಪಕರು</a></li></ul></div>' +
     '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
-    '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ · <a href="/privacy/" style="color:inherit">ಗೌಪ್ಯತಾ ನೀತಿ</a></span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div></div></footer><div class="toast" role="status" aria-live="polite"></div>';
+    '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ · <a href="/privacy/" style="color:inherit">ಗೌಪ್ಯತಾ ನೀತಿ</a> · <a href="/disclaimer/" style="color:inherit">ಹಕ್ಕು ನಿರಾಕರಣೆ</a></span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div>' +
+    '<p class="small" style="margin:12px 0 0;opacity:.75;font-size:.78rem;line-height:1.6">ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಶೈಕ್ಷಣಿಕ ಉಪಕ್ರಮ; ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ. UPSC, KPSC, KEA ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯೊಂದಿಗೆ ಸಂಬಂಧವಿಲ್ಲ. Independent private initiative, not a government website; not affiliated with UPSC, KPSC, KEA or any government body. Official sites: <a href="https://upsc.gov.in" target="_blank" rel="noopener" style="color:inherit">upsc.gov.in</a> · <a href="https://kpsc.kar.nic.in" target="_blank" rel="noopener" style="color:inherit">kpsc.kar.nic.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener" style="color:inherit">KEA</a></p></div></footer><div class="toast" role="status" aria-live="polite"></div>';
 
   /* ---------- app mode (Android app / installed PWA / /app/): app bar + 5 permanent tabs, no website footer ---------- */
   var APP = document.documentElement.classList.contains("app");
   var TAB = { home: "home", "app-home": "home", library: "study", maps: "study", ca: "study", videos: "study", reader: "study", mind: "study", tests: "tests", pyq: "tests",
-    revise: "revise", progress: "profile", about: "profile", privacy: "profile", profile: "profile" };
+    revise: "revise", progress: "profile", about: "profile", privacy: "profile", disclaimer: "profile", profile: "profile" };
   if (APP) {
     var AI = {
       study: '<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>',

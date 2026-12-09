@@ -133,7 +133,10 @@
     }).join("") + "</div>";
 
     html += '<div id="ntc"></div>' + sec("ಹೊಸದಾಗಿ ಸೇರಿದ್ದು", "Recent updates") + '<div id="upd"><div class="skel" style="height:140px"></div></div>' +
-      '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely</p>';
+      '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely</p>' +
+      '<p class="muted small" style="text-align:center;margin:4px 0 0;font-size:.72rem;line-height:1.5">' +
+      T("ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಆ್ಯಪ್ · ಸರ್ಕಾರಿ ಆ್ಯಪ್ ಅಲ್ಲ · UPSC, KPSC, KEA ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ", "Independent private app · Not a government app · Not affiliated with UPSC, KPSC or KEA") +
+      ' · <a href="/disclaimer/">' + T("ಹಕ್ಕು ನಿರಾಕರಣೆ", "Disclaimer") + "</a></p>";
     V.innerHTML = html;
     document.title = "ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ · Daksha app";
 
@@ -286,7 +289,12 @@
       row("#downloads", IC.dl, "ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಸಂಗ್ರಹ", "Downloads & storage") +
       row(D.SOC.telegram, IC.chat, "ಪ್ರತಿಕ್ರಿಯೆ / ಸಮಸ್ಯೆ ತಿಳಿಸಿ", "Feedback / report a problem", "Telegram") +
       row("/about/", IC.info, "ಸಂಸ್ಥಾಪಕರ ಬಗ್ಗೆ", "About the founder") +
-      row("/privacy/", IC.shield, "ಗೌಪ್ಯತಾ ನೀತಿ", "Privacy policy") + "</div>" +
+      row("/privacy/", IC.shield, "ಗೌಪ್ಯತಾ ನೀತಿ", "Privacy policy") +
+      row("/disclaimer/", IC.info, "ಹಕ್ಕು ನಿರಾಕರಣೆ", "Disclaimer", Tp("ಸರ್ಕಾರಿ ಆ್ಯಪ್ ಅಲ್ಲ · ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗಳು", "Not a government app · official websites")) + "</div>" +
+      '<div class="acard disc"><b>' + T("ಹಕ್ಕು ನಿರಾಕರಣೆ", "Disclaimer") + "</b><p class=\"muted small\" style=\"margin:6px 0 0;line-height:1.6\">" +
+      T("ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಶೈಕ್ಷಣಿಕ ಆ್ಯಪ್. ಇದು ಸರ್ಕಾರಿ ಆ್ಯಪ್ ಅಲ್ಲ; UPSC, KPSC, KEA ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುವುದಿಲ್ಲ. PYQಗಳು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟವಾದ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳಿಂದ; ಉತ್ತರಗಳು ನಮ್ಮವು. ಅಧಿಕೃತ ಮಾಹಿತಿಗೆ:",
+        "Daksha Civils Prep is an independent, private education app. It is not a government app and does not represent UPSC, KPSC, KEA or any government body. PYQs come from publicly released question papers; answers are our own. For official information:") +
+      ' <a href="https://upsc.gov.in" target="_blank" rel="noopener">upsc.gov.in</a> · <a href="https://kpsc.kar.nic.in" target="_blank" rel="noopener">kpsc.kar.nic.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener">KEA</a></p></div>' +
       '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely<br><small>Daksha Civils Prep · ' + Tp("ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ", "a completely free initiative") + "</small></p>";
     V.querySelectorAll("[data-theme-set]").forEach(function (b) { b.onclick = function () { setTheme(b.dataset.themeSet); profile(); }; });
     V.querySelector('a[href="' + D.SOC.telegram + '"]').setAttribute("target", "_blank");
@@ -309,7 +317,8 @@
       "<p>Free books, tests, PYQs and Smart Revision.</p>" +
       "<h2>Which exams are you preparing for?<small>Choose any</small></h2><div class=\"chipset\" id=\"exs\">" +
       EXAMS.map(function (e) { return '<button type="button" class="ochip" aria-pressed="' + (sel.indexOf(e[0]) >= 0) + '" data-ex="' + e[0] + '">' + esc(e[2]) + "</button>"; }).join("") + "</div>" +
-      '<div class="wact"><button type="button" class="btn btn-line" id="skip">Skip</button><button type="button" class="btn btn-gold" id="go">Continue →</button></div></section>';
+      '<div class="wact"><button type="button" class="btn btn-line" id="skip">Skip</button><button type="button" class="btn btn-gold" id="go">Continue →</button></div>' +
+      '<p class="muted small" style="margin:18px 0 0;font-size:.74rem;line-height:1.55">Daksha Civils Prep is an independent, private education app. It is not a government app and is not affiliated with UPSC, KPSC, KEA or any government body. <a href="/disclaimer/">Disclaimer &amp; official websites</a></p></section>';
     V.querySelectorAll("[data-ex]").forEach(function (b) { b.onclick = function () {
       var k = b.dataset.ex, i = sel.indexOf(k); if (i >= 0) sel.splice(i, 1); else sel.push(k); b.setAttribute("aria-pressed", i < 0); }; });
     document.getElementById("go").onclick = function () { L.prefs({ exams: sel, onboarded: true }); D.track("app-onboarded", "ಆ್ಯಪ್ ಆನ್‌ಬೋರ್ಡಿಂಗ್"); location.replace("/app/#home"); };

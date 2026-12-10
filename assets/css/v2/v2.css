@@ -291,4 +291,5 @@ html.v2 .v-ftr { background: var(--v-card); color: var(--v-ink-2); border-top: 1
   .vr-wk { height: 146px; } .vr-lad { grid-template-columns: repeat(4, 1fr); gap: 14px 0; } .vr-lad::before { display: none; }
   .vg-cards { gap: 10px; } .vg-card { padding: 14px; } .vg-card > i { width: 40px; height: 40px; margin-bottom: 8px; } .vg-card b { font-size: var(--t-md); } .vg-card > span:not(.v-bar) { font-size: .8rem; }
 }
+@media (max-width: 960px) { .vh-glass, .vh-place { background: #fff; } }                 /* no blur here, so no see-through */
 @media (prefers-reduced-motion: reduce) { html.v2 *, html.v2 *::before, html.v2 *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

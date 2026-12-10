@@ -1,0 +1,100 @@
+/* Daksha 2.0 home dashboard. Rearranges the V1 home page: the question of the day (home.js + daily.js), library and
+   current-affairs data are the same; this file only builds the new layout around them. */
+(function () {
+  var UI = window.DUI, D = window.D, LN = window.LEARN, DY = window.DAILY, ic = UI.icon, esc = D.esc, main = document.getElementById("main");
+  if (D.APP) { UI.ready(); return; }
+  var qotd = document.getElementById("qotd"), S = LN.stats(), R = LN.revision(), due = R.due.length + R.overdue.length, MG = D.get("daksha-mind");
+  function tx(id) { var e = document.getElementById(id); return e ? e.textContent : "—"; }
+  var counts = { q: tx("st-q"), p: tx("st-pyq"), b: tx("st-pdf"), m: tx("st-map") };      /* home.js may already have filled these */
+  var hr = +new Date().toLocaleString("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" });
+  var hi = hr < 12 ? "ಶುಭೋದಯ" : hr < 17 ? "ಶುಭ ಮಧ್ಯಾಹ್ನ" : "ಶುಭ ಸಂಜೆ";
+
+  function plan() {
+    var a = DY.qotdAnswer(), d = DY.done(), rows = [
+      ["#qotd-sec", "ಇಂದಿನ ಪ್ರಶ್ನೆ", a != null ? "ಉತ್ತರಿಸಿದ್ದೀರಿ" : "ಒಂದು PYQ · 1 ನಿಮಿಷ", a != null],
+      ["/tests#daily", "ದೈನಂದಿನ ಟೆಸ್ಟ್", d ? "ಅಂಕ " + d.r + "/" + d.n : DY.N + " ಪ್ರಶ್ನೆ · 10 ನಿಮಿಷ", !!d],
+      due ? ["/revise/", "ಪುನರಾವರ್ತನೆ", due + " ಪ್ರಶ್ನೆ ಇಂದು ಬಾಕಿ", false] : R.all ? ["/revise/", "ಪುನರಾವರ್ತನೆ", "ಇಂದು ಬಾಕಿ ಇಲ್ಲ", true] : ["/library/", "ಒಂದು ಅಧ್ಯಾಯ ಓದಿ", "ಪುಸ್ತಕ ಆರಿಸಿ", false]];
+    var nx = rows.filter(function (r) { return !r[3]; })[0];
+    return '<ol class="vh-plan">' + rows.map(function (r, i) {
+      return '<li><a href="' + r[0] + '" class="' + (r[3] ? "done" : r === nx ? "now" : "") + '"><i>' + (r[3] ? ic("check") : i + 1) + "</i><span><b>" + r[1] + "</b><small>" + r[2] + "</small></span>" + ic("next") + "</a></li>";
+    }).join("") + "</ol>" + (nx ? "" : '<p class="vh-all">ಇಂದಿನ ಗುರಿ ಪೂರ್ಣ. ನಾಳೆ ಹೊಸ ಪ್ರಶ್ನೆಗಳು ಸಿದ್ಧವಾಗಿರುತ್ತವೆ.</p>');
+  }
+  var QK = [["/library/", "book", "lav", "ಉಚಿತ ಪುಸ್ತಕಗಳು"], ["/tests", "test", "sky", "ಅಧ್ಯಾಯ ಟೆಸ್ಟ್"], ["/pyq/", "pyq", "peach", "PYQ ಬ್ಯಾಂಕ್"], ["/mind/#pin", "pin", "rose", "ಪಿನ್ ಡ್ರಾಪ್"], ["/current-affairs/", "news", "teal", "ಪ್ರಚಲಿತ"], ["/videos/", "video", "mint", "ವಿಡಿಯೋ"]];
+
+  function progress() {
+    var st = DY.streak();
+    if (!S.answered && !st) return '<section class="v-card vh-prog new"><h2>ನಿಮ್ಮ ಪ್ರಗತಿ</h2><p>ಮೊದಲ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದ ನಂತರ ನಿಖರತೆ, ಸರಣಿ ಮತ್ತು ಪುನರಾವರ್ತನೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>' +
+      '<dl class="v-nums"><div><dt>PDF</dt><dd id="st-pdf">' + counts.b + '</dd></div><div><dt>ಪ್ರಶ್ನೆ</dt><dd>' + counts.q + "</dd></div><div><dt>PYQ</dt><dd>" + counts.p + '</dd></div><div><dt>ನಕ್ಷೆ</dt><dd id="st-map">' + counts.m + '</dd></div></dl><p class="v-free">' + ic("check") + "ಸಂಪೂರ್ಣ ಉಚಿತ · ಜಾಹೀರಾತು ಇಲ್ಲ · ಲಾಗಿನ್ ಬೇಡ</p></section>";
+    return '<section class="v-card vh-prog"><div class="v-ch"><h2>ನಿಮ್ಮ ಪ್ರಗತಿ</h2><a href="/progress/">ವಿವರ</a></div><div class="vh-pr">' + UI.ring(S.acc, "ನಿಖರತೆ " + (S.acc || 0) + "%") +
+      "<dl><div><dt>ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆ</dt><dd>" + S.answered.toLocaleString("en-IN") + "</dd></div><div><dt>ಮುಗಿಸಿದ ಟೆಸ್ಟ್</dt><dd>" + S.tests + "</dd></div><div><dt>ಕರಗತವಾದವು</dt><dd>" + R.mastered.length + "</dd></div></dl></div>" +
+      '<div class="vh-wk"><span class="v-streak">' + ic("flame") + "<b>" + st + "</b> ದಿನಗಳ ಸರಣಿ</span>" + DY.weekHtml() + "</div></section>";
+  }
+  function cont() {
+    var ip = LN.inprog(), h = "";
+    if (ip && ip.qs) { var a = ip.ans.filter(function (x) { return x != null; }).length; h += item("/tests#resume", "test", "peach", ip.title, "ಅಪೂರ್ಣ · " + a + "/" + ip.qs.length, UI.bar(100 * a / ip.qs.length)); }
+    LN.recent().slice(0, 3).forEach(function (r) { h += item(D.safe(r.url), r.k === "pdf" ? "book" : "test", r.k === "pdf" ? "lav" : "sky", r.title, r.k === "pdf" ? r.sub || "ಕೊನೆಯ ಬಾರಿ ಓದಿದ್ದು" : "ಕೊನೆಯ ಟೆಸ್ಟ್", "", r.k === "pdf"); });
+    return h ? '<section class="v-card vh-cont"><div class="v-ch"><h2>ಮುಂದುವರಿಸಿ</h2></div><div class="v-list">' + h + "</div></section>" : '<section class="v-card"><div class="v-ch"><h2>ಹೊಸಬರೇ? ಇಲ್ಲಿಂದ ಆರಂಭಿಸಿ</h2></div><div class="v-list">' + item("/library/", "book", "lav", "ಒಂದು ಪುಸ್ತಕ ಆರಿಸಿ", "ಅಧ್ಯಾಯವಾರು PDF") +
+      item("/tests#ch-1", "test", "sky", "ಮೊದಲ ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "ಕರ್ನಾಟಕ ಭೂಗೋಳ · ಅಧ್ಯಾಯ 1") + item("/maps/pro/#ka/nm,riv", "map", "teal", "ಕರ್ನಾಟಕ ನಕ್ಷೆ ತೆರೆಯಿರಿ", "ಜಿಲ್ಲೆಗಳು ಮತ್ತು ನದಿಗಳು") + "</div></section>";
+  }
+  function item(u, icn, c, t, s, x, ext) { return '<a class="v-row" href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '><i class="v-tile ' + c + '">' + ic(icn) + "</i><span><b>" + esc(t) + "</b><small>" + esc(s) + "</small>" + (x || "") + "</span>" + ic("next") + "</a>"; }
+
+  var done = Object.keys(MG.L || {}).filter(function (k) { return MG.L[k] > 0; }).length, pins = Object.keys(MG.P || {}).filter(function (k) { return MG.P[k] > 0; }).length;
+  function game(u, icn, c, t, s, p) { return '<a class="vh-game ' + c + '" href="' + u + '">' + ic(icn) + "<b>" + t + "</b><small>" + s + "</small>" + (p == null ? "" : UI.bar(p)) + "</a>"; }
+
+  main.innerHTML = '<div class="v-wrap vh">' +
+    '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><div class="vh-map" id="vh-map" aria-hidden="true"></div>' +
+    '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div></div>" +
+    '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
+    '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
+    '<div class="vh-two"><section id="qotd-sec" class="vh-q" aria-labelledby="qotd-h"></section><div class="vh-side">' + progress() + cont() + "</div></div>" +
+    '<section class="vh-sec"><div class="v-ch"><h2>ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +
+    '<div class="vh-two b"><section class="v-card"><div class="v-ch"><h2>ನಕ್ಷೆ ಅಕಾಡೆಮಿ</h2><a href="/maps/pro/">ನಕ್ಷೆ ತೆರೆಯಿರಿ</a></div><div class="v-list">' +
+    item("/maps/pro/#in/nm,riv", "map", "sky", "ಭಾರತದ ನದಿಗಳು", "ರಾಜ್ಯಗಳ ಹೆಸರು + ನದಿಗಳು") + item("/maps/pro/#in/nm,t-ashoka", "star", "peach", "ಅಶೋಕನ ಸಾಮ್ರಾಜ್ಯ", "ಇತಿಹಾಸ ನಕ್ಷೆ · ಶಾಸನ ತಾಣಗಳು") +
+    item("/maps/pro/#ka/dams,riv,nm", "layers", "teal", "ಕರ್ನಾಟಕದ ಅಣೆಕಟ್ಟುಗಳು", "ನದಿ ಮತ್ತು ಜಿಲ್ಲೆಗಳೊಂದಿಗೆ") + item("/maps/pro/#w/news,nm", "news", "rose", "ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "ವಿಶ್ವ ನಕ್ಷೆ · ಏಕೆ ಸುದ್ದಿಯಲ್ಲಿದೆ?") + "</div></section>" +
+    '<section class="v-card"><div class="v-ch"><h2>ಮೈಂಡ್ ಜಿಮ್</h2><a href="/mind/">ಎಲ್ಲ ಆಟಗಳು</a></div><div class="vh-games">' + game("/mind/#levels", "steps", "lav", "100 ಹಂತಗಳು", done + "/100 ಪೂರ್ಣ", done) + game("/mind/#pin", "pin", "rose", "ಪಿನ್ ಡ್ರಾಪ್", pins + "/46 ಪೂರ್ಣ", 100 * pins / 46) +
+    game("/mind/#match", "cards", "mint", "ಮೆಮೊರಿ ಮ್ಯಾಚ್", "6 ಜೋಡಿ · 2 ನಿಮಿಷ") + game("/mind/#order", "time", "peach", "ಕಾಲಾನುಕ್ರಮ", "5 ಘಟನೆ · 1 ನಿಮಿಷ") + "</div></section></div>" +
+    '<section class="vh-sec"><div class="v-ch"><h2>ಇತ್ತೀಚಿನ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h2><a href="/current-affairs/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="vh-ca" id="vh-ca"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section></div>';
+  document.getElementById("qotd-sec").appendChild(qotd);
+  qotd.addEventListener("click", function () { setTimeout(function () { document.getElementById("vh-plan").innerHTML = plan(); }, 0); });
+  UI.ready();
+
+  LIB.load().then(function (items) {
+    document.getElementById("vh-books").innerHTML = items.slice(0, 8).map(function (b) {
+      var fresh = b.date && Date.now() - new Date(b.date) < 21 * 864e5;
+      return '<a class="v-book" href="/library/#' + esc(LIB.slugOf(b)) + '"><span class="cv"><img src="' + D.safe(b.cover) + '" alt="" loading="lazy" width="300" height="425">' + (fresh ? "<em>ಹೊಸದು</em>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + (b.chapters ? b.chapters.length + " ಅಧ್ಯಾಯ" : esc(b.category)) + " · ಉಚಿತ</small></a>";
+    }).join("");
+  }).catch(function () { document.getElementById("vh-books").innerHTML = '<p class="v-empty">ಪುಸ್ತಕಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.</p>'; });
+
+  D.json("/data/current-affairs.json").then(function (d) {
+    var C = ["sky", "peach", "mint"];
+    document.getElementById("vh-ca").innerHTML = (d.items || []).filter(function (x) { return x.date; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 3).map(function (x, i) {
+      return '<a class="v-card vh-news" href="/current-affairs/#' + encodeURIComponent(x.date) + '"><span class="v-tag ' + C[i] + '">' + esc(x.category || "") + "</span><b>" + esc(x.title) + "</b><p>" + esc(x.summary) + "</p><small>" + D.date(x.date) + "</small></a>";
+    }).join("");
+  }).catch(function () { document.getElementById("vh-ca").innerHTML = '<p class="v-empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>'; });
+
+  /* place of the day: the real Karnataka map behind the welcome panel. Loaded after everything else. */
+  function js(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/assets/js/" + f + ".js" + UI.tag; s.onload = ok; s.onerror = no; document.body.appendChild(s); }); }
+  function mapWindow() {
+    var box = document.getElementById("vh-map"), M, p, was = 0;
+    Promise.all([D.json("/data/mappro-ka.json"), js("mind-pin-levels").then(function () { return js("map-pro-data"); })]).then(function (r) {
+      M = r[0];
+      var ps = MAP_PRO.places("ka").filter(function (x) { return x.lat > 12.4 && x.lat < 17.4 && x.layers[0] !== "news" && x.layers[0] !== "hq" && x.facts.some(function (f) { return !f.lv; }); });
+      p = ps[Math.floor(Date.parse(DY.today()) / 864e5) * 7 % ps.length];
+      var ly = MAP_PRO.layer("ka", p.layers[0]), f = p.facts.filter(function (x) { return !x.lv; })[0].kn, a = document.getElementById("vh-place");
+      a.href = "/maps/pro/#ka/" + ly[0] + ",nm,riv/" + encodeURIComponent(p.en);
+      a.innerHTML = "<small>ಇಂದಿನ ಸ್ಥಳ · " + esc(ly[1]) + "</small><b>" + esc(p.kn) + "</b><p>" + esc(f) + "</p><span>ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ " + ic("next") + "</span>";
+      a.hidden = false; draw(); if (window.ResizeObserver) new ResizeObserver(draw).observe(box); box.classList.add("on");
+    }).catch(function () {});                                   /* decoration: the dashboard works without it */
+    function draw() {
+      var w = box.clientWidth, h = box.clientHeight; if (!w || w === was) return; was = w;
+      var wide = w > 760, vw = wide ? 900 : 520, u = vw / w, x = (p.lon - M.lon0) * M.k * M.c, y = (M.lat0 - p.lat) * M.k, vh = h * u;
+      var vx = x - vw * (wide ? .6 : .5), vy = y - (wide ? vh * .36 : 96 * u);
+      box.innerHTML = '<svg viewBox="' + [vx, vy, vw, vh].join(" ") + '"><g class="b">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="r">' + M.regions.map(function (r) { return '<path d="' + r.d + '"/>'; }).join("") + '</g><g class="v">' +
+        M.rivers.map(function (r) { return '<path class="w' + r.w + '" d="' + r.d + '"/>'; }).join("") + "</g>" + M.regions.filter(function (r) { return Math.hypot(r.c[0] - x, r.c[1] - y) > 46 * u; }).map(function (r) { return '<text x="' + r.c[0] + '" y="' + r.c[1] + '" font-size="' + 12 * u + '" stroke-width="' + 3 * u + '">' + esc(r.kn) + "</text>"; }).join("") +
+        '<circle class="h" cx="' + x + '" cy="' + y + '" r="' + 20 * u + '"/><circle class="p" cx="' + x + '" cy="' + y + '" r="' + 7 * u + '" stroke-width="' + 3 * u + '"/><text class="pn" x="' + x + '" y="' + (y - 16 * u) + '" font-size="' + 15 * u + '" stroke-width="' + 4 * u + '">' + esc(p.kn) + "</text></svg>";
+    }
+  }
+  var net = navigator.connection || {}; if (net.saveData || /2g/.test(net.effectiveType || "")) return;      /* about 370 KB (before gzip): not on data saver or 2G */
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(mapWindow); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();

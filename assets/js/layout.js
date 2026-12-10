@@ -86,6 +86,9 @@
     }).join("") + "</nav>";
     ftr = '<div class="toast" role="status" aria-live="polite"></div>';
   }
+  /* Daksha 2.0: same chrome slots, new HTML (assets/js/v2/shell.js). Not loaded in V1. */
+  var DUI = window.DUI || {};
+  if (DUI.on && DUI.chrome) { var v2 = DUI.chrome({ hdr: hdr, bnav: bnav, ftr: ftr }); hdr = v2.hdr; bnav = v2.bnav; ftr = v2.ftr; }
   document.body.insertAdjacentHTML("afterbegin", hdr);
   document.body.insertAdjacentHTML("beforeend", ftr + bnav);
   function markTab() {
@@ -203,7 +206,7 @@
   /* ---------- app (PWA): offline service worker + "install app" ---------- */
   var isApp = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   if (isApp) document.documentElement.classList.add("is-app");
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  if (!DUI.preview && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
         // files this page loaded before the worker took over: save them so this page also opens offline
@@ -250,7 +253,7 @@
 
   D.json("/data/site.json").then(function (s) {
     var c = s && s.analytics && s.analytics.goatcounter;
-    if (c && /^[a-z0-9-]+$/.test(c) && location.hostname !== "localhost") {
+    if (c && /^[a-z0-9-]+$/.test(c) && location.hostname !== "localhost" && !DUI.preview) {
       var sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
       sc.onload = function () { gq.splice(0).forEach(gsend); };
       sc.setAttribute("data-goatcounter", "https://" + c + ".goatcounter.com/count"); document.body.appendChild(sc);

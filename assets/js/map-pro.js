@@ -2,7 +2,7 @@
    Data: /data/mappro-<ka|in|w>.json (tools/website/map_pro_geo.py) + map-pro-data.js (layers, places) + mind-pin-levels.js.
    Link to a view: #<map>/<layer,layer>/<place name in English>.  "riv" = rivers, "nm" = district/state/country names, "t-<id>" = topic map (map-pro-topics.js). */
 (function () {
-  var D = window.D, esc = D.esc, MP = window.MAP_PRO, root = document.getElementById("mp");
+  var D = window.D, esc = D.esc, MP = window.MAP_PRO, root = document.getElementById("mp"), UX = window.MAP_PRO_UI || {};      /* UX = optional V2 interface hooks (assets/js/v2/map.js) */
   function L(kn, en) { return D.APP ? en : kn; }
   var MAPS = { ka: ["ಕರ್ನಾಟಕ", "Karnataka"], in: ["ಭಾರತ", "India"], w: ["ವಿಶ್ವ", "World"] };
   var REGN = { ka: ["ಜಿಲ್ಲೆ", "District"], in: ["ರಾಜ್ಯ", "State"], w: ["ದೇಶ / ಪ್ರದೇಶ", "Country / territory"] };
@@ -158,6 +158,7 @@
       (topic.hist ? '<a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + topic.play + '">▶ ' + esc(L("ಆಟ: " + MP.layer(cur, topic.play)[1], "Play: " + MP.layer(cur, topic.play)[2])) + '</a><div class="mp-step">' + step(hs[hi - 1], "◀ ", "") + step(hs[hi + 1], "", " ▶") + "</div>" : "") + "<small>" + esc(L(topic.src[0], topic.src[1])) + "</small></details>" : "";
     tsel.innerHTML = '<option value="">🎨 ' + esc(L("ವಿಷಯ ನಕ್ಷೆ ಆರಿಸಿ", "Choose a topic map")) + "</option>" + '<optgroup label="' + esc(L("ಭೂಗೋಳ", "Geography")) + '">' + (TP[cur] || []).filter(function (t) { return !t.hist; }).map(opt).join("") + '</optgroup><optgroup label="' + esc(L("ಇತಿಹಾಸ", "History")) + '">' + hs.map(opt).join("") + "</optgroup>";
     tsel.parentNode.hidden = !(TP[cur] || []).length;
+    if (UX.paint) UX.paint(topic, leg);
   }
   function setTopic(id) {
     var t = (TP[cur] || []).filter(function (x) { return x.id === id; })[0] || null, k = cur;
@@ -246,7 +247,7 @@
     render(); size();
     if (o && o.layers) {                                                    /* phones: the card covers the lower part of the map, so lift the place above it */
       var mr = mapEl.getBoundingClientRect(), y = mr.top + (XY(o.lat, o.lon)[1] - vb.y) / vb.w * box.w, top = card.getBoundingClientRect().top;
-      if (top < mr.bottom && card.getBoundingClientRect().left < mr.left && y > top - 24) { vb.y += (y - Math.max(mr.top + 50, top - 50)) * vb.w / box.w; apply(); }
+      if (top < mr.bottom && (UX.sheet ? UX.sheet() : card.getBoundingClientRect().left < mr.left) && y > top - 24) { vb.y += (y - Math.max(mr.top + 50, top - 50)) * vb.w / box.w; apply(); }
     }
     draw(); hash();
   }
@@ -261,7 +262,7 @@
   }
   function render() {
     var h = "", o = sel;
-    card.classList.toggle("on", !!o);
+    card.classList.toggle("on", !!o); if (UX.card) UX.card(o);
     if (!o) {
       h = (!topic && !Object.keys(on).some(function (l) { return on[l]; }) ? '<p class="mp-hint">⬜ ' + esc(L("ಇದು ಖಾಲಿ ನಕ್ಷೆ. ಹೆಸರು, ನದಿ, ಜಲಮೂಲ ಹೀಗೆ ಒಂದೊಂದೇ ಪದರ ಸೇರಿಸಿ ಕಲಿಯಿರಿ.", "This is a blank map. Add one layer at a time: names, rivers, water bodies and so on.")) + "</p>" : "") + '<p class="mp-hint">👆 ' + esc(L("ನಕ್ಷೆಯಲ್ಲಿ ಯಾವುದೇ ಸ್ಥಳ, ನದಿ ಅಥವಾ " + (cur === "ka" ? "ಜಿಲ್ಲೆ" : cur === "in" ? "ರಾಜ್ಯ" : "ದೇಶ") + " ತಟ್ಟಿ: ವಿವರಣೆ ಇಲ್ಲಿ ಬರುತ್ತದೆ.", "Tap any place, river or " + (cur === "ka" ? "district" : cur === "in" ? "state" : "country") + " on the map to read about it here.")) + "</p>";
     } else {
@@ -306,6 +307,7 @@
       '<div class="mp-l all"><button type="button" data-all="0" aria-pressed="' + (!n && !topic) + '">⬜ ' + esc(L("ಖಾಲಿ ನಕ್ಷೆ", "Blank map")) + '</button><button type="button" data-all="1" aria-pressed="' + (n === ids.length) + '">' + esc(L("ಎಲ್ಲ ತೋರಿಸಿ", "Show all")) + "</button></div>" +
       row("nm", "🔤", { ka: "ಜಿಲ್ಲೆಗಳ ಹೆಸರು", in: "ರಾಜ್ಯಗಳ ಹೆಸರು", w: "ದೇಶಗಳ ಹೆಸರು" }[cur], { ka: "District names", in: "State names", w: "Country names" }[cur], "#5A6675", 0) + row("riv", "🏞", "ನದಿಗಳು", "Rivers", "#2F7FB8", M.rivers.length) +
       MP.LAYERS[cur].map(function (l) { return row(l[0], l[3], l[1], l[2], l[4], MP.deck(cur, l[0]).length, true); }).join("");
+    if (UX.panel) UX.panel(side, { map: cur, on: on, topic: topic, topics: TP[cur] || [], choose: choose });
     side.scrollLeft = keep; svg.classList.toggle("noriv", !on.riv);
   }
   side.addEventListener("click", function (e) {

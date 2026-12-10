@@ -1,0 +1,31 @@
+/* Daksha 2.0 design tokens. Change the look here, nowhere else. */
+html.v2 {
+  /* brand */
+  --v-indigo: #4338CA; --v-indigo-d: #3730A3; --v-indigo-dd: #272361; --v-blue: #2563EB;
+  /* surfaces and ink */
+  --v-bg: #F5F7FB; --v-card: #FFFFFF; --v-ink: #172033; --v-ink-2: #55627A; --v-line: #E2E8F0; --v-line-2: #CBD5E1;
+  --v-glass: rgba(255, 255, 255, .84); --v-glass-line: rgba(255, 255, 255, .9);
+  /* state */
+  --v-ok: #047857; --v-warn: #B45309; --v-bad: #BE123C;
+  /* category pairs: soft fill + readable ink */
+  --lav: #EDE9FE; --lav-i: #5B21B6; --sky: #DBEAFE; --sky-i: #1D4ED8; --mint: #D1FAE5; --mint-i: #047857;
+  --peach: #FFEDD5; --peach-i: #B45309; --teal: #CCFBF1; --teal-i: #0F766E; --rose: #FFE4E6; --rose-i: #BE123C;
+  /* map */
+  --m-sea: #CFE2F6; --m-land: #FDFCF8; --m-near: #E6EAF1; --m-line: #8F88C6; --m-river: #2F7FD0; --m-hit: #DDD6FE;
+  /* type */
+  --v-font: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+  --t-xs: .75rem; --t-sm: .84rem; --t-md: .95rem; --t-lg: 1.1rem; --t-xl: 1.35rem; --t-2xl: 1.7rem;
+  /* shape, depth, motion */
+  --r-s: 10px; --r-m: 14px; --r-l: 20px; --r-xl: 26px;
+  --d-1: 0 1px 2px rgba(23, 32, 51, .05), 0 4px 14px rgba(23, 32, 51, .04);
+  --d-2: 0 2px 4px rgba(23, 32, 51, .05), 0 12px 32px rgba(23, 32, 51, .10);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --hdr: 64px;
+
+  /* the V1 token names, remapped: every page that is not redesigned yet still picks up the V2 palette */
+  --navy: #4338CA; --navy-2: #272361; --navy-3: #4F46E5; --gold: #4338CA; --gold-2: #4338CA; --gold-soft: #EDE9FE;
+  --ivory: #F5F7FB; --paper: #FFFFFF; --tx-navy: #172033; --forest: #047857; --forest-soft: #D1FAE5; --cream: #F1F5F9;
+  --ink: #172033; --muted: #55627A; --line: #E2E8F0; --line-2: #CBD5E1; --red: #BE123C; --red-soft: #FFE4E6;
+  --r: 14px; --sh: var(--d-1); --sh-lg: var(--d-2);
+  --sans: var(--v-font); --serif: var(--v-font); --kserif: "Noto Sans Kannada", sans-serif; --wrap: 1200px;
+}

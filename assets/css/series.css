@@ -83,9 +83,15 @@ html.app { --sr-stick: var(--abar); }
 @media (min-width: 1100px) {
   html body[data-page="series"] main .phero .wrap, html body[data-page="series"] main section > .wrap { max-width: none; padding-left: 32px; padding-right: 32px; }
   .sr-res, .sr-narrow { max-width: none; }
-  .sr-exams { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .sr-exam .ft { align-items: center; } .sr-exam .ft b { padding: 8px 18px; border-radius: 10px; background: var(--navy); color: #fff; }
   .sr-intro, .sr-res { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-intro > *, .sr-res > * { grid-column: 1 / -1; } .sr-intro > .sr-card:not(:has(.sr-old)), .sr-res > .hf { grid-column: auto; }
   .sr-fin > .sr-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 36px; } .sr-fin h2, .sr-fin .sr-sub { grid-column: 1 / -1; } .sr-fin .sr-tb { grid-column: 1; grid-row: 3 / span 2; align-self: start; } .sr-fin .sr-warn, .sr-fin .sr-acts { grid-column: 2; align-content: start; } .sr-fin .sr-warn { margin-top: 0; }
-  .sr-play { grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 440px); }
+  /* buttons keep their normal size: four cards with a small Start button, answers two in a row */
+  .sr-intro > .sr-card:not(:has(.sr-old)) { grid-column: 1 / -1; } html main .sr-intro > .sr-card:has(.sr-modes) { padding: 0; border: 0; background: none; }
+  .sr-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .sr-modes button { flex-direction: column; align-items: flex-start; gap: 0; padding: 20px; border: 1px solid var(--line); border-radius: 20px; font: inherit; } .sr-modes .full { border: 1px solid var(--line); } .sr-modes .dot { margin-bottom: 8px; }
+  .sr-modes b { font-size: 1.1rem; } .sr-modes small { margin: 2px 0 16px; } .sr-modes em { padding: 8px 18px; border: 1px solid var(--line-2); border-radius: 10px; line-height: 1.5; } .sr-modes .full em, .sr-modes button:hover em { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .sr-rules { display: flex; flex-wrap: wrap; gap: 8px 40px; } .sr-rules li { gap: 8px; padding: 0; border: 0; } .sr-rules b { width: auto; }
+  .sr-play { grid-template-columns: minmax(0, 1fr) clamp(300px, 22vw, 400px); } .sr-tabs button { flex: none; padding: 8px 18px; } .sr-side .fin { justify-self: start; } .sr-later { text-align: left; }
+  .sr-main .qbox { display: grid; grid-template-columns: repeat(2, minmax(0, 560px)); gap: 0 14px; } .sr-main .qbox > * { grid-column: 1 / -1; } .sr-main .qbox > .opt { grid-column: auto; }
   #rl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; } #rl .qbox { margin: 0; } #rl > .skel, #rl > .empty, #rl > .btn { grid-column: 1 / -1; justify-self: stretch; }
 }

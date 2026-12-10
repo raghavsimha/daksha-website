@@ -74,6 +74,7 @@ collections:
               - { name: changes, label: "What changed in this update (optional, one line each)", widget: list, field: { name: line, label: "Change", widget: string }, required: false }
               - { name: ch_offset, label: "Test number offset (books only – Karnataka 0, Indian Geography 100; don't change)", widget: number, value_type: int, required: false }
               - { name: tests, label: "Test series link (books only, e.g. #lr; don't change)", widget: string, required: false }
+              - { name: no_tests, label: "Book has no online tests (hides the test links)", widget: boolean, required: false }
               - name: chapters
                 label: "Chapters (only for books – shows the book as a folder)"
                 label_singular: "Chapter"

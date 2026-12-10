@@ -1,6 +1,438 @@
 {
   "items": [
     {
+      "title": "ಸಾಮಾನ್ಯ ಕನ್ನಡ – PYQ ಬ್ಯಾಂಕ್",
+      "title_en": "General Kannada – PYQ Bank, Paper-2 (Full Book)",
+      "category": "PYQ",
+      "description": "KPSC ಮತ್ತು KEA ಸಂವಹನ ಪತ್ರಿಕೆ (Paper-2) ಸರಣಿ. 362 ಪುಟ, 17 ಅಧ್ಯಾಯ, 1,969 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು: ವ್ಯಾಕರಣ, ಪದಸಂಪತ್ತು, ಗಾದೆ ಮತ್ತು ನುಡಿಗಟ್ಟು, ಸಾಹಿತ್ಯ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ, ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಮೂಲ ಪಾಠ, ಅಧ್ಯಾಯವಾರು ತೂಕ ಮತ್ತು ದಿನವಾರು ಯೋಜನೆ. Group-C · FDA · SDA · VAO · CTI.",
+      "size": "20 MB",
+      "date": "2026-12-10",
+      "cover": "/assets/covers/comm-a-book.webp",
+      "slug": "general-kannada-pyq-book",
+      "file": "/assets/pdf/daksha-general-kannada-pyq.pdf",
+      "no_tests": true,
+      "ch_offset": 600,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ವರ್ಣಮಾಲೆ, ಅಕ್ಷರ ವಿಧಗಳು, ಉಚ್ಚಾರಣೆ",
+          "title_en": "Alphabet, Letters & Sounds",
+          "file": "/assets/book-comm/a01.pdf",
+          "pages": 12,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/comm-a01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಸಂಧಿಗಳು (ಕನ್ನಡ ಮತ್ತು ಸಂಸ್ಕೃತ)",
+          "title_en": "Sandhi",
+          "file": "/assets/book-comm/a02.pdf",
+          "pages": 17,
+          "size": "2.5 MB",
+          "cover": "/assets/covers/comm-a02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಸಮಾಸಗಳು",
+          "title_en": "Samasa (Compound Words)",
+          "file": "/assets/book-comm/a03.pdf",
+          "pages": 12,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-a03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ನಾಮಪದ: ಲಿಂಗ, ವಚನ, ವಿಭಕ್ತಿ",
+          "title_en": "Nouns: Gender, Number & Case",
+          "file": "/assets/book-comm/a04.pdf",
+          "pages": 20,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/comm-a04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಸರ್ವನಾಮ, ಕ್ರಿಯಾಪದ, ಕೃದಂತ, ತದ್ಧಿತಾಂತ, ಅವ್ಯಯ",
+          "title_en": "Pronouns, Verbs, Derivatives & Indeclinables",
+          "file": "/assets/book-comm/a05.pdf",
+          "pages": 25,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/comm-a05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ತತ್ಸಮ–ತದ್ಭವ, ದೇಶ್ಯ–ಅನ್ಯದೇಶ್ಯ ಪದಗಳು",
+          "title_en": "Word Origins",
+          "file": "/assets/book-comm/a06.pdf",
+          "pages": 23,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/comm-a06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಸಮಾನಾರ್ಥ, ವಿರುದ್ಧಾರ್ಥ, ನಾನಾರ್ಥ, ಪದದ ಅರ್ಥ",
+          "title_en": "Vocabulary",
+          "file": "/assets/book-comm/a07.pdf",
+          "pages": 45,
+          "size": "4.2 MB",
+          "cover": "/assets/covers/comm-a07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ವಾಕ್ಯ ಪ್ರಕಾರ, ಕರ್ತರಿ–ಕರ್ಮಣಿ, ವಾಕ್ಯ ಜೋಡಣೆ, ದೋಷ",
+          "title_en": "Sentences",
+          "file": "/assets/book-comm/a08.pdf",
+          "pages": 31,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/comm-a08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಲೇಖನ ಚಿಹ್ನೆಗಳು",
+          "title_en": "Punctuation",
+          "file": "/assets/book-comm/a09.pdf",
+          "pages": 4,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/comm-a09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಶುದ್ಧ ರೂಪ ಮತ್ತು ಕಾಗುಣಿತ",
+          "title_en": "Correct Forms & Spelling",
+          "file": "/assets/book-comm/a10.pdf",
+          "pages": 28,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/comm-a10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ನುಡಿಗಟ್ಟು, ಗಾದೆ, ಒಗಟು, ಜೋಡುನುಡಿ",
+          "title_en": "Idioms, Proverbs & Riddles",
+          "file": "/assets/book-comm/a11.pdf",
+          "pages": 27,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/comm-a11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಛಂದಸ್ಸು",
+          "title_en": "Prosody",
+          "file": "/assets/book-comm/a12.pdf",
+          "pages": 11,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/comm-a12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಅಲಂಕಾರಗಳು",
+          "title_en": "Figures of Speech",
+          "file": "/assets/book-comm/a13.pdf",
+          "pages": 8,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/comm-a13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಪ್ರಾಚೀನ ಮತ್ತು ಮಧ್ಯಕಾಲೀನ ಸಾಹಿತ್ಯ",
+          "title_en": "Old & Medieval Literature",
+          "file": "/assets/book-comm/a14.pdf",
+          "pages": 22,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/comm-a14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಆಧುನಿಕ ಸಾಹಿತ್ಯ",
+          "title_en": "Modern Literature",
+          "file": "/assets/book-comm/a15.pdf",
+          "pages": 26,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/comm-a15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಪ್ರಶಸ್ತಿ, ಸಮ್ಮೇಳನ, ಸಂಸ್ಥೆ, ಶಾಸನ",
+          "title_en": "Awards, Institutions & Inscriptions",
+          "file": "/assets/book-comm/a16.pdf",
+          "pages": 20,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/comm-a16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಗದ್ಯ ಗ್ರಹಿಕೆ ಮತ್ತು ಆಡಳಿತ ಕನ್ನಡ",
+          "title_en": "Comprehension & Official Kannada",
+          "file": "/assets/book-comm/a17.pdf",
+          "pages": 19,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/comm-a17.webp"
+        }
+      ]
+    },
+    {
+      "title": "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್ – PYQ ಬ್ಯಾಂಕ್",
+      "title_en": "General English – PYQ Bank, Paper-2 (Full Book)",
+      "category": "PYQ",
+      "description": "KPSC ಮತ್ತು KEA ಸಂವಹನ ಪತ್ರಿಕೆ (Paper-2) ಸರಣಿ. 255 ಪುಟ, 14 ಅಧ್ಯಾಯ, 1,170 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು: Grammar, Vocabulary, Idioms, Error Spotting, Comprehension. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ, ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಮೂಲ ಪಾಠ, ಅಧ್ಯಾಯವಾರು ತೂಕ ಮತ್ತು ದಿನವಾರು ಯೋಜನೆ. Group-C · FDA · SDA · VAO · CTI.",
+      "size": "12 MB",
+      "date": "2026-12-10",
+      "cover": "/assets/covers/comm-b-book.webp",
+      "slug": "general-english-pyq-book",
+      "file": "/assets/pdf/daksha-general-english-pyq.pdf",
+      "no_tests": true,
+      "ch_offset": 700,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಪದಗಳ ವರ್ಗ, ನಾಮಪದ ಮತ್ತು ಹೋಲಿಕೆ",
+          "title_en": "Parts of Speech, Nouns & Degrees",
+          "file": "/assets/book-comm/b01.pdf",
+          "pages": 16,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/comm-b01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಆರ್ಟಿಕಲ್‌ಗಳು: A, An, The",
+          "title_en": "Articles & Determiners",
+          "file": "/assets/book-comm/b02.pdf",
+          "pages": 10,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/comm-b02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಉಪಸರ್ಗಗಳು (Prepositions)",
+          "title_en": "Prepositions",
+          "file": "/assets/book-comm/b03.pdf",
+          "pages": 12,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/comm-b03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಕಾಲಗಳು ಮತ್ತು ಕರ್ತೃ–ಕ್ರಿಯಾ ಹೊಂದಾಣಿಕೆ",
+          "title_en": "Tenses & Subject–Verb Agreement",
+          "file": "/assets/book-comm/b04.pdf",
+          "pages": 11,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/comm-b04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಕರ್ತರಿ ಮತ್ತು ಕರ್ಮಣಿ ಪ್ರಯೋಗ",
+          "title_en": "Active & Passive Voice",
+          "file": "/assets/book-comm/b05.pdf",
+          "pages": 8,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/comm-b05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಪ್ರತ್ಯಕ್ಷ ಮತ್ತು ಪರೋಕ್ಷ ಕಥನ, ಲೇಖನ ಚಿಹ್ನೆ",
+          "title_en": "Direct & Indirect Speech, Punctuation",
+          "file": "/assets/book-comm/b06.pdf",
+          "pages": 9,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/comm-b06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ವಾಕ್ಯದೋಷ ಪತ್ತೆ ಮತ್ತು ತಿದ್ದುಪಡಿ",
+          "title_en": "Spotting Errors & Sentence Correction",
+          "file": "/assets/book-comm/b07.pdf",
+          "pages": 18,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-b07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಬಿಟ್ಟ ಸ್ಥಳ ತುಂಬಿರಿ ಮತ್ತು ವಾಕ್ಯ ಪೂರ್ಣಗೊಳಿಸಿ",
+          "title_en": "Fill in the Blanks & Sentence Completion",
+          "file": "/assets/book-comm/b08.pdf",
+          "pages": 8,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/comm-b08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಸಮಾನಾರ್ಥಕ ಮತ್ತು ವಿರುದ್ಧಾರ್ಥಕ ಪದಗಳು",
+          "title_en": "Synonyms, Antonyms & Word Pairs",
+          "file": "/assets/book-comm/b09.pdf",
+          "pages": 38,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/comm-b09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಪದಸಮುಚ್ಚಯಕ್ಕೆ ಒಂದು ಪದ",
+          "title_en": "One-word Substitution",
+          "file": "/assets/book-comm/b10.pdf",
+          "pages": 13,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-b10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ನುಡಿಗಟ್ಟು, ಗಾದೆ ಮತ್ತು ಫ್ರೇಸಲ್ ವರ್ಬ್",
+          "title_en": "Idioms, Proverbs & Phrasal Verbs",
+          "file": "/assets/book-comm/b11.pdf",
+          "pages": 27,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-b11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಕಾಗುಣಿತ, ಪೂರ್ವ ಪ್ರತ್ಯಯ ಮತ್ತು ಗೊಂದಲದ ಪದಗಳು",
+          "title_en": "Spelling, Prefixes & Confusable Words",
+          "file": "/assets/book-comm/b12.pdf",
+          "pages": 22,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-b12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ವಾಕ್ಯ ಪರಿವರ್ತನೆ, ಪ್ರಶ್ನಾ ಬಾಲ, ಕ್ರಮಜೋಡಣೆ",
+          "title_en": "Question Tags, Transformation, Figures of Speech & PQRS",
+          "file": "/assets/book-comm/b13.pdf",
+          "pages": 21,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/comm-b13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಗದ್ಯ ಗ್ರಹಿಕೆ ಮತ್ತು Cloze",
+          "title_en": "Reading Comprehension & Cloze",
+          "file": "/assets/book-comm/b14.pdf",
+          "pages": 30,
+          "size": "2.5 MB",
+          "cover": "/assets/covers/comm-b14.webp"
+        }
+      ]
+    },
+    {
+      "title": "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ – PYQ ಬ್ಯಾಂಕ್",
+      "title_en": "Computer Knowledge – PYQ Bank, Paper-2 (Full Book)",
+      "category": "PYQ",
+      "description": "KPSC ಮತ್ತು KEA ಸಂವಹನ ಪತ್ರಿಕೆ (Paper-2) ಸರಣಿ. 204 ಪುಟ, 12 ಅಧ್ಯಾಯ, 740 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು: Hardware, Windows, MS Office, Internet, Cyber Security. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ, ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಮೂಲ ಪಾಠ, ಅಧ್ಯಾಯವಾರು ತೂಕ ಮತ್ತು ದಿನವಾರು ಯೋಜನೆ. Group-C · FDA · SDA · VAO · CTI.",
+      "size": "12 MB",
+      "date": "2026-12-10",
+      "cover": "/assets/covers/comm-c-book.webp",
+      "slug": "computer-knowledge-pyq-book",
+      "file": "/assets/pdf/daksha-computer-knowledge-pyq.pdf",
+      "no_tests": true,
+      "ch_offset": 800,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಕಂಪ್ಯೂಟರ್ ಮೂಲಭೂತ, ಇತಿಹಾಸ ಮತ್ತು ತಲೆಮಾರುಗಳು",
+          "title_en": "Computer Fundamentals, History & Generations",
+          "file": "/assets/book-comm/c01.pdf",
+          "pages": 13,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/comm-c01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಹಾರ್ಡ್‌ವೇರ್: CPU, ಇನ್‌ಪುಟ್ ಮತ್ತು ಔಟ್‌ಪುಟ್ ಸಾಧನಗಳು",
+          "title_en": "Hardware: CPU, Input & Output Devices",
+          "file": "/assets/book-comm/c02.pdf",
+          "pages": 13,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-c02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಸ್ಮೃತಿ ಮತ್ತು ಸಂಗ್ರಹ ಸಾಧನಗಳು",
+          "title_en": "Memory & Storage Devices",
+          "file": "/assets/book-comm/c03.pdf",
+          "pages": 11,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/comm-c03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಸಂಖ್ಯಾ ಪದ್ಧತಿಗಳು, ಸಂಕೇತಗಳು ಮತ್ತು ತರ್ಕ ದ್ವಾರಗಳು",
+          "title_en": "Number Systems, Codes & Logic Gates",
+          "file": "/assets/book-comm/c04.pdf",
+          "pages": 12,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/comm-c04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಸಾಫ್ಟ್‌ವೇರ್, ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಂ, Windows ಮತ್ತು ನುಡಿ",
+          "title_en": "Software, Operating System, Windows & Nudi",
+          "file": "/assets/book-comm/c05.pdf",
+          "pages": 23,
+          "size": "2.5 MB",
+          "cover": "/assets/covers/comm-c05.webp"
+        },
+        {
+          "n": 6,
+          "title": "MS Word: ಪದ ಸಂಸ್ಕರಣೆ",
+          "title_en": "MS Word: Word Processing",
+          "file": "/assets/book-comm/c06.pdf",
+          "pages": 18,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/comm-c06.webp"
+        },
+        {
+          "n": 7,
+          "title": "MS Excel: ಸ್ಪ್ರೆಡ್‌ಶೀಟ್",
+          "title_en": "MS Excel: Spreadsheets",
+          "file": "/assets/book-comm/c07.pdf",
+          "pages": 20,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/comm-c07.webp"
+        },
+        {
+          "n": 8,
+          "title": "MS PowerPoint: ಪ್ರಸ್ತುತಿ",
+          "title_en": "MS PowerPoint: Presentations",
+          "file": "/assets/book-comm/c08.pdf",
+          "pages": 15,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/comm-c08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ನೆಟ್‌ವರ್ಕ್, ಇಂಟರ್ನೆಟ್ ಮತ್ತು ಇ-ಮೇಲ್",
+          "title_en": "Networks, Internet & E-mail",
+          "file": "/assets/book-comm/c09.pdf",
+          "pages": 29,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/comm-c09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಸೈಬರ್ ಭದ್ರತೆ ಮತ್ತು ಸೈಬರ್ ಕಾನೂನು",
+          "title_en": "Cyber Security & Cyber Law",
+          "file": "/assets/book-comm/c10.pdf",
+          "pages": 11,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/comm-c10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಸಂಕ್ಷೇಪಗಳು ಮತ್ತು ಸಾಮಾನ್ಯ Shortcut ಕೀಗಳು",
+          "title_en": "Abbreviations & Common Shortcut Keys",
+          "file": "/assets/book-comm/c11.pdf",
+          "pages": 11,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/comm-c11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಪ್ರೋಗ್ರಾಮಿಂಗ್, ಅಲ್ಗಾರಿದಂ ಮತ್ತು ಡೇಟಾಬೇಸ್",
+          "title_en": "Programming, Algorithms & Databases",
+          "file": "/assets/book-comm/c12.pdf",
+          "pages": 16,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/comm-c12.webp"
+        }
+      ]
+    },
+    {
       "title": "ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ರಾಜ್, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸಹಕಾರ ಚಳವಳಿ",
       "title_en": "Karnataka Panchayat Raj, Rural Development & Cooperative Movement (Full Book)",
       "category": "ಪಂಚಾಯತ್ ರಾಜ್",

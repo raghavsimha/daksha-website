@@ -2,7 +2,7 @@
    Runs just before map-pro.js: swaps the emoji for outline icons and gives the engine three hooks (MAP_PRO_UI.panel / paint / card).
    Layers, places, topic maps, search, measuring, links and Pin Drop decks all come from the engine and its data files. */
 (function () {
-  var UI = window.DUI, MP = window.MAP_PRO, TP = window.MAP_PRO_TOPICS || {}, L = UI.L, ic = UI.icon, esc = UI.esc, root = document.getElementById("mp"), phone = window.matchMedia("(max-width: 820px)");
+  var UI = window.DUI, MP = window.MAP_PRO, TP = window.MAP_PRO_TOPICS || {}, L = window.MAP_PRO_L, ic = UI.icon, esc = UI.esc, root = document.getElementById("mp"), phone = window.matchMedia("(max-width: 820px)");
   document.body.classList.add("v-mappage");
 
   var G = {                                                     /* outline icon per layer */
@@ -16,17 +16,17 @@
     dynasty: '<path d="m4 8 4 4 4-6 4 6 4-4-1.500 10h-13z"/>', indus: '<path d="M9 4h6M10 4v3c-3 1.500-4 4-4 6.500C6 17 8 20 12 20s6-3 6-6.500c0-2.500-1-5-4-6.500V4M6.500 12h11"/>', history: '<path d="m5 4 10 11M19 4 9 15M7 13l4 4M17 13l-4 4M5.500 20 9 16.500M18.500 20 15 16.500"/>',
     industry: '<path d="M4 20V9l5 3.500V9l5 3.500V5h5v15z"/><path d="M8 16h.01M12 16h.01M16 16h.01"/>', minerals: '<path d="m7 5-3.500 5L12 20l8.500-10L17 5zM3.500 10h17M9.500 10 12 20l2.500-10L12 5z"/>', energy: '<path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500z"/>', fuel: '<path d="M12 3.500c4 5 6 7.500 6 10.500a6 6 0 0 1-12 0c0-3 2-5.500 6-10.500z"/><path d="M12 17a3 3 0 0 1-3-3"/>',
     crops: '<path d="M12 21V9M12 13c-4 0-6-2-6-5 4 0 6 2 6 5zM12 10c0-4 2-6 5.500-6 0 4-1.500 6-5.500 6z"/>', science: '<circle cx="12" cy="12" r="1.500"/><ellipse cx="12" cy="12" rx="9" ry="3.800" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.800" transform="rotate(-30 12 12)"/>',
-    riv: '<path d="M8 3c5 4-5 6 1 10s0 5 4 8M14 3c5 4-5 6 1 10s0 5 4 8"/>', nm: '<path d="M5 18 10 6h1l5 12M7 14h7M18 18V10"/>'
+    riv: '<path d="M8 3c5 4-5 6 1 10s0 5 4 8M14 3c5 4-5 6 1 10s0 5 4 8"/>', grid: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>', nm: '<path d="M5 18 10 6h1l5 12M7 14h7M18 18V10"/>'
   };
   Object.keys(MP.LAYERS).forEach(function (k) { MP.LAYERS[k].forEach(function (l) { l[3] = UI.svg(G[l[0]] || UI.paths.pin); }); });
   Object.keys(TP).forEach(function (k) { if (Array.isArray(TP[k])) TP[k].forEach(function (t) { t.ic = ""; }); });
 
-  var GROUPS = [["base", "ಮೂಲ", "Base", ["nm", "riv"]], ["news", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news", ["news"]], ["water", "ನೀರು ಮತ್ತು ಕರಾವಳಿ", "Water & coast", ["dams", "falls", "lakes", "coast", "ports", "islands", "straits"]],
+  var GROUPS = [["base", "ಮೂಲ", "Base", ["nm", "riv", "grid"]], ["news", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news", ["news"]], ["water", "ನೀರು ಮತ್ತು ಕರಾವಳಿ", "Water & coast", ["dams", "falls", "lakes", "coast", "ports", "islands", "straits"]],
     ["land", "ಭೂರೂಪ ಮತ್ತು ಪ್ರಕೃತಿ", "Landforms & nature", ["hills", "peaks", "passes", "wild", "parks", "nature", "volcano"]], ["town", "ಆಡಳಿತ ಕೇಂದ್ರಗಳು", "Capitals & centres", ["hq", "caps"]],
     ["past", "ಇತಿಹಾಸ ಮತ್ತು ಪರಂಪರೆ", "History & heritage", ["heritage", "edicts", "dynasty", "indus", "history"]], ["eco", "ಆರ್ಥಿಕತೆ", "Economy", ["industry", "minerals", "energy", "fuel", "crops", "science"]]];
-  var START = { ka: [["nm,riv", "ಜಿಲ್ಲೆ + ನದಿ", "Districts + rivers"], ["dams,riv", "ಅಣೆಕಟ್ಟು", "Dams"], ["wild,nm", "ವನ್ಯಜೀವಿ", "Wildlife"], ["nm,t-soils", "ಮಣ್ಣು", "Soils"]],
-    in: [["nm,riv", "ರಾಜ್ಯ + ನದಿ", "States + rivers"], ["news,nm", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news"], ["passes", "ಕಣಿವೆ ದಾರಿ", "Passes"], ["nm,t-ashoka", "ಅಶೋಕ", "Ashoka"]],
-    w: [["news,nm", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news"], ["straits", "ಜಲಸಂಧಿ", "Straits"], ["volcano", "ಜ್ವಾಲಾಮುಖಿ", "Volcanoes"], ["nm", "ದೇಶಗಳು", "Countries"]] };
+  var START = { ka: [["nm,riv", "ಜಿಲ್ಲೆ + ನದಿ", "Districts + rivers"], ["dams,riv", "ಅಣೆಕಟ್ಟು", "Dams"], ["wild,nm", "ವನ್ಯಜೀವಿ", "Wildlife"], ["nm,t-relief", "ಎತ್ತರ", "Relief"], ["nm,t-soils", "ಮಣ್ಣು", "Soils"]],
+    in: [["nm,riv", "ರಾಜ್ಯ + ನದಿ", "States + rivers"], ["news,nm", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news"], ["nm,t-koppen", "ವಾಯುಗುಣ", "Climate"], ["nm,t-relief", "ಎತ್ತರ", "Relief"], ["nm,t-ashoka", "ಅಶೋಕ", "Ashoka"]],
+    w: [["news,nm", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news"], ["straits", "ಜಲಸಂಧಿ", "Straits"], ["volcano", "ಜ್ವಾಲಾಮುಖಿ", "Volcanoes"], ["nm,t-pol", "ದೇಶಗಳು", "Countries"], ["nm,t-gdp", "GDP", "GDP"], ["nm,t-koppen", "ವಾಯುಗುಣ", "Climate"]] };
   var shut = { town: 1, past: 1, eco: 1 }, tab = "lay", S = null, pan, themes;
 
   function setup(side) {
@@ -37,7 +37,8 @@
     side.parentNode.insertBefore(pan, side); themes = pan.querySelector(".vm-themes"); pan.insertBefore(side, themes);
     var src = document.querySelector(".mp-src"); if (src) { var d = document.createElement("details"); d.className = "vm-src"; d.innerHTML = "<summary>" + L("ನಕ್ಷೆಯ ಮೂಲ ಮತ್ತು ಪರವಾನಗಿ", "Map sources and licences") + "</summary>"; d.appendChild(src); pan.appendChild(d); }
     root.insertAdjacentHTML("beforeend", '<button type="button" class="vm-open" aria-controls="vm-panel">' + ic("layers") + "<span>" + L("ಪದರಗಳು", "Layers") + "</span><b hidden></b></button>");
-    var I = { in: '<path d="M12 6v12M6 12h12"/>', out: '<path d="M6 12h12"/>', reset: '<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/>', ruler: '<path d="m4 15.500 11.500-11.500 4.500 4.500L8.500 20z"/><path d="m8 11.500 2 2M11 8.500l2 2M14 5.500l2 2"/>', full: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>' };
+    var I = { in: '<path d="M12 6v12M6 12h12"/>', out: '<path d="M6 12h12"/>', reset: '<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/>', ruler: '<path d="m4 15.500 11.500-11.500 4.500 4.500L8.500 20z"/><path d="m8 11.500 2 2M11 8.500l2 2M14 5.500l2 2"/>', full: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
+      pen: '<path d="m4 20 1-5L16 4l4 4L9 19z"/><path d="m13.500 6.500 4 4"/>', cam: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/>', opt: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>' };
     root.querySelectorAll(".mp-ctl button").forEach(function (b) { b.innerHTML = UI.svg(I[b.dataset.c]); });
     pan.addEventListener("click", function (e) {
       var t = e.target.closest("[data-tab]"), th = e.target.closest("[data-th]"), s = e.target.closest("[data-start]");
@@ -61,7 +62,7 @@
     var rows = {}, all = side.querySelector(".mp-l.all"), head = side.querySelector(".mp-sh");
     side.querySelectorAll(".mp-l:not(.all)").forEach(function (r) {
       var b = r.querySelector("[data-l]"), a = r.querySelector("a"); rows[b.dataset.l] = r; b.setAttribute("role", "switch"); b.setAttribute("aria-checked", b.getAttribute("aria-pressed"));
-      if (b.dataset.l === "nm" || b.dataset.l === "riv") b.querySelector("i").innerHTML = UI.svg(G[b.dataset.l]);
+      if (b.dataset.l === "nm" || b.dataset.l === "riv" || b.dataset.l === "grid") b.querySelector("i").innerHTML = UI.svg(G[b.dataset.l]);
       if (a) a.innerHTML = UI.svg('<path d="M8.500 6v12l9.500-6z"/>');
     });
     if (head) head.remove();
@@ -81,13 +82,20 @@
     pan.querySelector(".mp-side").hidden = tab !== "lay"; themes.hidden = tab === "lay";
     if (tab === "lay") return;
     var hist = tab === "hist", list = S.topics.filter(function (t) { return !!t.hist === hist; });
-    themes.innerHTML = list.length ? '<div class="' + (hist ? "vm-line" : "vm-cards") + '">' + list.map(function (t) {
-      return '<button type="button" data-th="' + t.id + '" aria-pressed="' + (S.topic === t) + '"><span class="sw">' + t.cls.slice(0, 8).map(function (c) { return '<i style="background:' + c.c + '"></i>'; }).join("") + "</span><span><b>" + esc(L(t.kn, t.en)) + "</b><small>" + (t.when ? esc(L(t.when[0], t.when[1])) : t.cls.length + " " + L("ವರ್ಗಗಳು", "classes")) + "</small></span></button>";
-    }).join("") + "</div>" : '<p class="v-empty">' + L("ವಿಶ್ವ ನಕ್ಷೆಗೆ ಇವು ಇನ್ನೂ ಇಲ್ಲ. ಕರ್ನಾಟಕ ಅಥವಾ ಭಾರತ ಆರಿಸಿ.", "None for the world map yet. Choose Karnataka or India.") + "</p>";
+    function one(t) {
+      return '<button type="button" data-th="' + t.id + '" aria-pressed="' + (S.topic === t) + '"><span class="sw">' + (t.pol ? window.MAP_PRO_POL.map(function (c) { return { c: c }; }) : t.cls.slice(0, 8)).map(function (c) { return '<i style="background:' + c.c + '"></i>'; }).join("") + "</span><span><b>" + esc(L(t.kn, t.en)) + "</b><small>" + (t.when ? esc(L(t.when[0], t.when[1])) : t.pol ? L("ಗಡಿಗಳು ಮತ್ತು ಹೆಸರು", "Borders and names") : t.cls.length + " " + L("ವರ್ಗಗಳು", "classes")) + "</small></span></button>";
+    }
+    themes.innerHTML = list.length ? hist ? '<div class="vm-line">' + list.map(one).join("") + "</div>" : window.MAP_PRO_GROUPS.map(function (g) {
+      var a = list.filter(function (t) { return t.g === g[0]; }); return a.length ? '<h3 class="vm-gh">' + L(g[1], g[2]) + '</h3><div class="vm-cards">' + a.map(one).join("") + "</div>" : "";
+    }).join("") : '<p class="v-empty">' + L("ವಿಶ್ವ ನಕ್ಷೆಗೆ ಇವು ಇನ್ನೂ ಇಲ್ಲ. ಕರ್ನಾಟಕ ಅಥವಾ ಭಾರತ ಆರಿಸಿ.", "None for the world map yet. Choose Karnataka or India.") + "</p>";
   }
 
   window.MAP_PRO_UI = {
     sheet: function () { return phone.matches; },
+    pads: function () {                                                     /* px of the map covered by the search bar and the explanation panel */
+      if (phone.matches) return [112, 0, root.classList.contains("vm-topic") ? 128 : 70, 0];
+      var i = root.classList.contains("vm-topic") && root.querySelector(".mp-info"); return [66, i ? i.offsetWidth + 18 : 0, 8, root.classList.contains("vm-closed") ? 0 : 14];
+    },
     panel: function (side, s) {
       S = s; if (!pan) setup(side);
       groups(side); show();

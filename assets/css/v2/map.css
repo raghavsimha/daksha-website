@@ -82,3 +82,16 @@ html.v2 .mp-leg li i { border-color: rgba(23, 32, 51, .15); }
   .vm-topic .mp-scale { display: none; }
   .vm-sel .mp-ctl, .vm-sel .vm-open, .vm-sel .mp-scale { visibility: hidden; }
 }
+
+/* attractive maps (2026-12): theme groups, wider explanation panel, two-column controls */
+.vm-gh { margin: 14px 4px 4px; font-size: .78rem; font-weight: 700; color: var(--v-ink-2); } .vm-gh:first-child { margin-top: 4px; }
+html.v2 .mp-back path { stroke: #B7AD9A; } html.v2 #mp[data-mt="dark"] .mp-back path { stroke: #34416A; }
+html.v2 .mp-ctl { grid-template-columns: 1fr 1fr; } html.v2 .mp-ctl button:nth-child(2) { border-top: 0; } html.v2 .mp-ctl button:nth-child(even) { border-left: 1px solid var(--v-line); }
+html.v2 .mp-info { width: 348px; max-height: calc(100% - 218px); } html.v2 .mp-leg summary { font-size: 1rem; line-height: 1.5; } html.v2 .vm-panel .mp-lines { margin: 2px 0 10px; }
+html.v2 .mp-res button { color: var(--v-ink); }
+@media (max-width: 1240px) and (min-width: 821px) { html.v2 .mp-info { width: 312px; max-height: calc(100% - 276px); } }
+@media (max-width: 820px) {
+  html.v2 .mp-info { width: auto; max-height: none; } html.v2 .mp-lines p { display: block; } html.v2 .mp-lines > div { flex-wrap: wrap; } html.v2 .mp-ctl button { width: 44px; height: 40px; }
+  html.v2 #mp .mp-leg { left: 10px; right: 10px; bottom: 188px; max-height: 46%; background: var(--v-card); } html.v2 #mp .mp-leg:not(:has(details[open])) { right: 112px; bottom: 74px; }
+  html.v2 #mp.noting .mp-top, html.v2 #mp.noting .vm-panel { visibility: hidden; }
+}

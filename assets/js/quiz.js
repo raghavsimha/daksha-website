@@ -524,7 +524,7 @@
     var pool = bk ? MQ.filter(function (q) { return q.mk === bk + "-" + n; }) : MQ;
     if (!pool.length) {
       title.textContent = "ನಕ್ಷೆ ಕ್ವಿಜ್"; sub.textContent = "Map quiz";
-      app.innerHTML = '<div class="player"><div class="empty">ಈ ನಕ್ಷೆಗೆ ಕ್ವಿಜ್ ಇಲ್ಲ.<br><br><a class="btn btn-navy" href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a></div></div>';
+      app.innerHTML = '<div class="player"><div class="empty">ಈ ನಕ್ಷೆಗೆ ಕ್ವಿಜ್ ಇಲ್ಲ.<br><br><a class="btn btn-navy" href="/maps/">' + (window.DUI && DUI.on ? "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು" : "ನಕ್ಷೆ ಅಕಾಡೆಮಿ") + '</a></div></div>';
       return top();
     }
     var qs = bk ? shuffle(pool) : shuffle(pool).slice(0, 15);

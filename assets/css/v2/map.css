@@ -1,4 +1,4 @@
-/* Daksha 2.0 Map Academy: the map fills the page; search, layers, card and controls float around it. Loaded only on /maps/pro/ in V2. */
+/* Daksha 2.0 Map Pro: the map fills the page; search, layers, card and controls float around it. Loaded only on /maps/pro/ in V2. */
 html.v2 .v-mappage { overflow: hidden; }
 html.v2 .v-mappage .v-ftr { display: none; }
 html.v2 .v-mappage .mp-head { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); }

@@ -48,7 +48,7 @@
     };
   };
 
-  var NAV = [["home", "/", "ಮುಖಪುಟ", "Home", "home"], ["maps", "/maps/pro/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy", "map"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ", "Library", "book"],
+  var NAV = [["home", "/", "ಮುಖಪುಟ", "Home", "home"], ["maps", "/maps/pro/", "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", "map"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ", "Library", "book"],
     ["tests", "/tests", "ಟೆಸ್ಟ್", "Tests", "test"], ["revise", "/revise/", "ಪುನರಾವರ್ತನೆ", "Revise", "revise"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", "mind"]];
   var MORE = [["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "mind", "lav"], ["pyq", "/pyq/", "PYQ ಬ್ಯಾಂಕ್", "pyq", "sky"], ["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "news", "peach"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video", "rose"],
     ["plates", "/maps/", "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು", "layers", "teal"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart", "mint"], ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user", "lav"], ["tg", "https://t.me/dakshacivilsprep", "Telegram ಸೇರಿ", "send", "sky"]];
@@ -59,6 +59,12 @@
   UI.chrome = function (v1) {
     if (page === "pyq") document.body.classList.add("v-pyq");
     var bi = document.querySelector(".mp-ban .mp-bi"); if (bi) bi.innerHTML = ic("map");
+    /* names in 2.0: the interactive map = Daksha Map Pro, the gallery at /maps/ = Book maps */
+    var cr = document.querySelector('.crumbs a[href="/maps/"]'); if (cr) cr.textContent = "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು";
+    if (/^\/maps\/(index\.html)?$/.test(location.pathname)) {
+      var h = document.getElementById("q-title"), was = "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", now = L("ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು", "Book maps");
+      if (h) h.textContent = h.textContent.replace(was, now); document.title = document.title.replace(was, now);
+    }
     if (APP) return { hdr: v1.hdr.replace(/<img [^>]*>/, '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="55" height="34">'), bnav: v1.bnav, ftr: v1.ftr };   /* the app keeps its own bars, restyled */
     var hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="v-hdr"><a class="v-brand" href="/" aria-label="Daksha Civils Prep ಮುಖಪುಟ"><img src="/assets/img/v2/daksha-logo.svg" alt="" width="68" height="42"><span><b>ದಕ್ಷ</b><small>Civils Prep</small></span></a>' +
       '<nav class="v-nav" aria-label="ಮುಖ್ಯ ಮೆನು">' + NAV.map(function (n) { return '<a href="' + n[1] + '"' + cur(n[0]) + ">" + ic(n[4]) + "<span>" + n[2] + "</span></a>"; }).join("") + "</nav>" +
@@ -69,7 +75,7 @@
       MORE.map(function (m) { return '<a href="' + m[1] + '"' + cur(m[0]) + (m[0] === "tg" ? ' target="_blank" rel="noopener"' : "") + '><i class="v-tile ' + m[4] + '">' + ic(m[3]) + "</i>" + m[2] + "</a>"; }).join("") +
       '<a href="#install-app" class="app-inst" hidden>' + ic("dl") + "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</a></div>" +
       (UI.preview ? '<div class="v-lab"><b>Daksha 2.0 preview</b><span>Only on this test site.</span><div><button type="button" data-v2="demo">' + (demoOn() ? "Remove sample progress" : "Show sample progress") + '</button><button type="button" data-v2="v1">Open Daksha 1.0</button></div></div>' : "") + "</div></div>";
-    return { hdr: hdr, bnav: bnav, ftr: v1.ftr.replace('footer class="ftr"', 'footer class="ftr v-ftr"').replace('<img src="/assets/img/logo.jpg" alt="" width="42" height="42"', '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="84" height="52"') };
+    return { hdr: hdr, bnav: bnav, ftr: v1.ftr.replace('<a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a>', '<a href="/maps/pro/">ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</a>').replace('footer class="ftr"', 'footer class="ftr v-ftr"').replace('<img src="/assets/img/logo.jpg" alt="" width="42" height="42"', '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="84" height="52"') };
   };
 
   document.addEventListener("click", function (e) {

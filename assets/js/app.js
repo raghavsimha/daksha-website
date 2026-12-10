@@ -126,7 +126,7 @@
 
     /* quick access: only sections that have real content */
     var Q = [["/library/", IC.book, "ಉಚಿತ ಪುಸ್ತಕಗಳು", "Free books"], ["/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank"], ["/tests", IC.test, "ಟೆಸ್ಟ್ ಸರಣಿ", "Test series"],
-      ["/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy"], ["/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs"], ["#revise", IC.rev, "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ", "Smart Revision"],
+      window.DUI && DUI.on ? ["/maps/pro/", IC.map, "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro"] : ["/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy"], ["/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs"], ["#revise", IC.rev, "ಸ್ಮಾರ್ಟ್ ಪುನರಾವರ್ತನೆ", "Smart Revision"],
       ["/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons"], ["/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym"]];   // Downloads stays in Study + Profile
     html += sec("ತ್ವರಿತ ಪ್ರವೇಶ", "Quick access") + '<div class="qgrid">' + Q.map(function (q) {
       return '<a href="' + q[0] + '"><span>' + svg(q[1]) + "</span><b>" + T(q[2], q[3]) + "</b></a>";
@@ -192,7 +192,7 @@
       sec("ದಕ್ಷ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ", "Daksha Digital Library", '<a class="more" href="/library/">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + '<div id="books"><div class="skel" style="height:200px"></div></div>' +
       sec("ಇನ್ನಷ್ಟು ಕಲಿಕೆ", "More to learn") + '<div class="alist">' +
       row("/maps/pro/", IC.map, "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", Tp("ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ · ಪದರಗಳು + ಆಟ", "Interactive maps · layers + quiz")) +
-      row("/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
+      row("/maps/", IC.map, window.DUI && DUI.on ? "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು" : "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", window.DUI && DUI.on ? "Book maps" : "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
       row("/tests#mapq", IC.map, "ನಕ್ಷೆ ಕ್ವಿಜ್", "Map quiz", Tp("ಅಭ್ಯಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಗುರುತಿಸಿ · 15 ಪ್ರಶ್ನೆ", "Name the numbered places · 15 questions")) +
       row("/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", Tp("100 ಹಂತಗಳು · ಮೆಮೊರಿ ಮ್ಯಾಚ್ + ಕಾಲಾನುಕ್ರಮ", "100 levels · Memory Match + Chronology Sort")) +
       row("/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank", Tp("ಪರೀಕ್ಷೆ, ವರ್ಷ, ಅಧ್ಯಾಯವಾರು", "By exam, year and chapter")) +

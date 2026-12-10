@@ -1,4 +1,4 @@
-/* Daksha 2.0 Map Academy: a new interface around the same map engine (map-pro.js, unchanged logic).
+/* Daksha 2.0 Map Pro: a new interface around the same map engine (map-pro.js, unchanged logic).
    Runs just before map-pro.js: swaps the emoji for outline icons and gives the engine three hooks (MAP_PRO_UI.panel / paint / card).
    Layers, places, topic maps, search, measuring, links and Pin Drop decks all come from the engine and its data files. */
 (function () {

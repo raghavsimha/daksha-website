@@ -24,7 +24,12 @@
   a, button { font: inherit; font-weight: 700; border-radius: 12px; padding: 11px 18px; text-decoration: none; cursor: pointer; border: 0; }
   button { background: #10263D; color: #fff; }
   a { background: #F1E6CC; color: #10263D; }
+  /* Daksha 2.0 look: everything inline, this page must work with no network */
+  .v2 body { background: #F5F7FB; color: #172033; } .v2 .box { border-color: #E2E8F0; box-shadow: 0 12px 32px rgba(23,32,51,.08); } .v2 p, .v2 small { color: #55627A; }
+  .v2 button { background: #4338CA; } .v2 a { background: #EDE9FE; color: #4C1D95; }
+  .v2.dk body { background: #0F1524; color: #EDF0F7; } .v2.dk .box { background: #192135; border-color: #2A344C; } .v2.dk p, .v2.dk small { color: #A9B4C8; } .v2.dk a { background: #2B2758; color: #CFC8FF; } .v2.dk button { background: #5B52E0; } .v2.dk img { border-radius: 20px; }
 </style>
+<script>try { if (localStorage.getItem("daksha-ui-now") === "2") { var t = localStorage.getItem("daksha-theme"), app = sessionStorage.getItem("daksha-app") || matchMedia("(display-mode: standalone)").matches; document.documentElement.className = "v2" + (app && (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) ? " dk" : ""); } } catch (e) {}</script>
 </head>
 <body>
 <div class="box">

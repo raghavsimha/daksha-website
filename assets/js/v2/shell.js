@@ -57,7 +57,9 @@
   UI.demoOn = demoOn;
 
   UI.chrome = function (v1) {
-    if (APP) return v1;                                         /* app mode keeps its own bars for now (Phase 4) */
+    if (page === "pyq") document.body.classList.add("v-pyq");
+    var bi = document.querySelector(".mp-ban .mp-bi"); if (bi) bi.innerHTML = ic("map");
+    if (APP) return { hdr: v1.hdr.replace(/<img [^>]*>/, '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="55" height="34">'), bnav: v1.bnav, ftr: v1.ftr };   /* the app keeps its own bars, restyled */
     var hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="v-hdr"><a class="v-brand" href="/" aria-label="Daksha Civils Prep ಮುಖಪುಟ"><img src="/assets/img/v2/daksha-logo.svg" alt="" width="68" height="42"><span><b>ದಕ್ಷ</b><small>Civils Prep</small></span></a>' +
       '<nav class="v-nav" aria-label="ಮುಖ್ಯ ಮೆನು">' + NAV.map(function (n) { return '<a href="' + n[1] + '"' + cur(n[0]) + ">" + ic(n[4]) + "<span>" + n[2] + "</span></a>"; }).join("") + "</nav>" +
       '<div class="v-hact"><a class="v-ib" href="/progress/" aria-label="ನನ್ನ ಪ್ರಗತಿ" title="ನನ್ನ ಪ್ರಗತಿ"' + cur("progress") + ">" + ic("chart") + '</a><button class="v-ib" type="button" id="v-menu" aria-label="ಇನ್ನಷ್ಟು ವಿಭಾಗಗಳು" aria-expanded="false" aria-controls="more-sheet">' + ic("menu") + "</button></div></header>";

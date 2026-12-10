@@ -16,6 +16,7 @@
   if (once) v = once[1];
 
   var UI = window.DUI = { on: v === "2", live: live, preview: !live, framed: !!once, tag: tag };
+  try { if (UI.on) { if (!once) localStorage.setItem("daksha-ui-now", "2"); } else if (!once) localStorage.removeItem("daksha-ui-now"); } catch (e) {}     /* the offline page cannot load this file, so it reads this */
   UI.set = function (n) {
     try { localStorage.setItem("daksha-ui", n); } catch (e) {}
     location.href = location.pathname + location.hash; if (location.hash) location.reload();
@@ -29,8 +30,11 @@
 
   if (UI.on) {
     d.classList.add("v2");
-    if (d.hasAttribute("data-theme")) d.setAttribute("data-theme", "light");    /* the V2 prototype is light only */
     UI.css("tokens"); UI.css("v2");
+    if (d.classList.contains("app") || !/^\/(index\.html|library\/|mind\/|revise\/|maps\/pro\/)?$/.test(location.pathname)) UI.css("pages");
+    /* the phone's status bar follows the theme (app: light or dark) */
+    var bar = function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", d.getAttribute("data-theme") === "dark" ? "#192135" : "#FFFFFF"); };
+    bar(); if (window.MutationObserver) new MutationObserver(bar).observe(d, { attributes: true, attributeFilter: ["data-theme"] });
     setTimeout(UI.ready, 3000);                                                 /* never leave a page hidden if a script fails */
   }
   UI.wait = function () { if (UI.on) d.classList.add("v2-wait"); };             /* page is rebuilt by its V2 script: avoid a flash of V1 */

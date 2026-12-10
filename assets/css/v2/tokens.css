@@ -1,9 +1,9 @@
 /* Daksha 2.0 design tokens. Change the look here, nowhere else. */
 html.v2 {
   /* brand */
-  --v-indigo: #4338CA; --v-indigo-d: #3730A3; --v-indigo-dd: #272361; --v-blue: #2563EB;
+  --v-indigo: #4338CA; --v-indigo-d: #3730A3; --v-indigo-dd: #272361; --v-blue: #2563EB; --v-ind-t: #4338CA; /* indigo used as text */
   /* surfaces and ink */
-  --v-bg: #F5F7FB; --v-card: #FFFFFF; --v-ink: #172033; --v-ink-2: #55627A; --v-line: #E2E8F0; --v-line-2: #CBD5E1;
+  --v-bg: #F5F7FB; --v-card: #FFFFFF; --v-ink: #172033; --v-ink-2: #55627A; --v-line: #E2E8F0; --v-line-2: #CBD5E1; --v-soft: #EEF1F8; --v-track: #E6E9F3; --v-sheet: rgba(255, 255, 255, .95);
   --v-glass: rgba(255, 255, 255, .84); --v-glass-line: rgba(255, 255, 255, .9);
   /* state */
   --v-ok: #047857; --v-warn: #B45309; --v-bad: #BE123C;
@@ -29,3 +29,19 @@ html.v2 {
   --r: 14px; --sh: var(--d-1); --sh-lg: var(--d-2);
   --sans: var(--v-font); --serif: var(--v-font); --kserif: "Noto Sans Kannada", sans-serif; --wrap: 1200px;
 }
+
+/* dark theme: app only, chosen in the app's Profile (data-theme is set by the head script). Maps stay light, like paper. */
+html.v2[data-theme="dark"] {
+  color-scheme: dark;
+  --v-indigo: #5B52E0; --v-indigo-d: #4A41CC; --v-blue: #60A5FA; --v-ind-t: #B4B8FF;
+  --v-bg: #0F1524; --v-card: #192135; --v-ink: #EDF0F7; --v-ink-2: #A9B4C8; --v-line: #2A344C; --v-line-2: #3C4864; --v-soft: #232D45; --v-track: #2C3650; --v-sheet: rgba(25, 33, 53, .97);
+  --v-glass: rgba(25, 33, 53, .9); --v-glass-line: #2A344C; --v-ok: #6EE7B7; --v-warn: #FCD34D; --v-bad: #FDA4AF;
+  --lav: #2B2758; --lav-i: #CFC8FF; --sky: #1B3256; --sky-i: #A9CCFF; --mint: #12392F; --mint-i: #86EFC5; --peach: #42301B; --peach-i: #FDCB8B; --teal: #123B3C; --teal-i: #7FE5DB; --rose: #472233; --rose-i: #FFB3C0;
+  --d-1: 0 1px 2px rgba(0, 0, 0, .3); --d-2: 0 12px 32px rgba(0, 0, 0, .4);
+  --navy: #5B52E0; --navy-2: #272361; --navy-3: #5B52E0; --gold: #B4B8FF; --gold-2: #B4B8FF; --gold-soft: #2B2758; --ivory: #0F1524; --paper: #192135; --tx-navy: #EDF0F7; --forest: #6EE7B7; --forest-soft: #12392F; --cream: #232D45;
+  --ink: #EDF0F7; --muted: #A9B4C8; --line: #2A344C; --line-2: #3C4864; --red: #FDA4AF; --red-soft: #472233;
+}
+html.v2[data-theme="dark"] .mp-map svg, html.v2[data-theme="dark"] .pd-map svg { --v-ink: #172033; --v-ink-2: #55627A; --ink: #172033; --tx-navy: #172033; --muted: #55627A; --v-indigo: #4338CA; --v-blue: #2563EB; }
+html.v2[data-theme="dark"] #mp { --tx: #172033; }
+html.v2[data-theme="dark"] .mp-t.riv { fill: #1D5F96; } html.v2[data-theme="dark"] .mp-t.reg, html.v2[data-theme="dark"] .mp-t.near { fill: #55627A; } html.v2[data-theme="dark"] .mp-riv .sel { stroke: #1D4ED8; }
+html.v2[data-theme="dark"] .abrand img, html.v2[data-theme="dark"] .v-ftr img, html.v2[data-theme="dark"] .mm-b img { content: url(/assets/img/v2/daksha-logo-light.svg); }

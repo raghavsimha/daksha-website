@@ -50,9 +50,9 @@
 
   var NAV = [["home", "/", "ಮುಖಪುಟ", "Home", "home"], ["maps", "/maps/pro/", "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", "map"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ", "Library", "book"],
     ["tests", "/tests", "ಟೆಸ್ಟ್", "Tests", "test"], ["revise", "/revise/", "ಪುನರಾವರ್ತನೆ", "Revise", "revise"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", "mind"]];
-  var MORE = [["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "mind", "lav"], ["pyq", "/pyq/", "PYQ ಬ್ಯಾಂಕ್", "pyq", "sky"], ["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "news", "peach"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video", "rose"],
+  var MORE = [["series", "/series/", "ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್", "target", "sky"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "mind", "lav"], ["pyq", "/pyq/", "PYQ ಬ್ಯಾಂಕ್", "pyq", "sky"], ["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "news", "peach"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video", "rose"],
     ["plates", "/maps/", "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು", "layers", "teal"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart", "mint"], ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user", "lav"], ["tg", "https://t.me/dakshacivilsprep", "Telegram ಸೇರಿ", "send", "sky"]];
-  function cur(k) { return k === page ? ' aria-current="page"' : ""; }
+  function cur(k) { return k === page || (k === "tests" && page === "series") ? ' aria-current="page"' : ""; }
   function demoOn() { try { return localStorage.getItem("daksha-demo") === "1"; } catch (e) { return false; } }
   UI.demoOn = demoOn;
 

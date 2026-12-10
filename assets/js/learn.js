@@ -102,7 +102,7 @@
     return r;
   }
   var KEYS = ["daksha-read", "daksha-last", "daksha-best", "daksha-rev", "daksha-hist", "daksha-daily", "daksha-qotd",
-    "daksha-qlog", "daksha-srs", "daksha-recent", "daksha-prefs", "daksha-pref", "daksha-bm", "daksha-pdfpos", "daksha-pdfbm", "daksha-mind"];
+    "daksha-qlog", "daksha-srs", "daksha-recent", "daksha-prefs", "daksha-pref", "daksha-bm", "daksha-pdfpos", "daksha-pdfbm", "daksha-mind", "daksha-series"];
 
   /* optional account / sync / alerts code (assets/js/account.js): loaded on every page only for signed-in students, else on demand */
   var VER = ((document.currentScript && document.currentScript.src) || "").split("?v=")[1] || "", acctP = null;

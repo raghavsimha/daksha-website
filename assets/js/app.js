@@ -118,6 +118,10 @@
         '<div class="cr">' + (dd ? '<b class="ok">✓ ' + dd.r + "/" + dd.n + "</b><span>" + Tp("ಮುಗಿದಿದೆ", "Done") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆರಂಭಿಸಿ", "Start") + " →</span>") + "</div></a>";
     }
 
+    /* exam-wise test series (/series/) */
+    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>KEA Group-C</small><b>' + T("ಸಂವಹನ ಪತ್ರಿಕೆ · 20 ಟೆಸ್ಟ್", "Communication paper · 20 tests") +
+      "</b><span>" + Tp("ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್ ಸಹಿತ", "With strength and weakness graphs") + '</span></div><div class="cr"><span class="btn btn-gold btn-sm">' + Tp("ತೆರೆಯಿರಿ", "Open") + " →</span></div></a>";
+
     /* Mind Gym: a short memory game on exam facts (/mind/, assets/js/mind.js) */
     var MG = L.get("daksha-mind", {}) || {}, MGn = Object.keys(MG.L || {}).filter(function (k) { return MG.L[k] > 0; }).length;   // levels cleared
     html += sec("ಮೈಂಡ್ ಜಿಮ್", "Mind Gym") + '<a class="acard chal mind" href="/mind/"><div><small>' + Tp("100 ಹಂತಗಳು", "100 levels") + "</small><b>" +
@@ -498,6 +502,7 @@
   function testLabel(id) {
     var m;
     if ((m = /^ch-(\d+)(?:-(\d+))?$/.exec(id))) return chName(+m[1]) + (m[2] ? Tp(" · ಸೆಟ್ ", " · Set ") + m[2] : "");
+    if ((m = /^s-kea-gc-comm-(\d+)-(\w+)$/.exec(id))) return Tp("KEA ಸಂವಹನ · ಟೆಸ್ಟ್ ", "KEA Communication · Test ") + m[1] + ({ kn: Tp(" · ಕನ್ನಡ", " · Kannada"), en: Tp(" · ಇಂಗ್ಲಿಷ್", " · English"), cs: Tp(" · ಕಂಪ್ಯೂಟರ್", " · Computer") }[m[2]] || "");
     return { "mix": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕರ್ನಾಟಕ", "Mock · Karnataka"), "mix-in": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭಾರತ", "Mock · India"), "mix-lr": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭೂ ಸುಧಾರಣೆ", "Mock · Land reforms"), "mix-sc": Tp("ಮಿಶ್ರ ಮಾಕ್ · ವಿಜ್ಞಾನ", "Mock · Science"), "mix-kn": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕನ್ನಡ", "Mock · General Kannada"), "mix-en": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಇಂಗ್ಲಿಷ್", "Mock · General English"), "mix-cs": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕಂಪ್ಯೂಟರ್", "Mock · Computer"), pyq: Tp("PYQ ಅಭ್ಯಾಸ", "PYQ practice") }[id] || id;
   }
 

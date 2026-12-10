@@ -1055,3 +1055,6 @@ html[data-theme="dark"] .mo-it.no { background: #3A1E1E; }
 .mp-ban b { display: block; font-size: 1.08rem; }
 .mp-ban small { display: block; opacity: .88; line-height: 1.45; }
 .mp-bi { font-size: 2rem; } .mp-bg { margin-left: auto; font-size: 1.4rem; color: var(--gold); }
+/* link from the chapter tests to the exam-wise series */
+.series-link { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; margin-bottom: 16px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--gold); color: var(--ink); text-decoration: none; }
+.series-link b { display: block; color: var(--tx-navy); } .series-link small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; } .series-link em { font-style: normal; font-weight: 700; white-space: nowrap; color: var(--tx-navy); }

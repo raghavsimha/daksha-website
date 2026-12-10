@@ -195,7 +195,7 @@
     var npyq = TT.reduce(function (s, t) { return s + (t.sec ? t.n : 0) + t.qs.filter(function (q) { return q.pyq; }).length; }, 0);
     var bm = bestOf(B.mix), p = pref();
 
-    var html = resumeCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
+    var html = resumeCard() + seriesCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
       ["ka", "in", "sc", "pr", "kn", "en", "cs", "lr", "up"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
         var n = ofBook(k).length;
         return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "ka" ? "#" : "#" + k) + '" style="text-decoration:none">' +
@@ -282,6 +282,11 @@
     return '<div class="daily-card resume-card"><div class="dc-l"><span class="n">ಅಪೂರ್ಣ ಟೆಸ್ಟ್ · Unfinished test</span><h3>' + esc(p.title) + "</h3>" +
       '<span class="en">' + done + " / " + p.qs.length + " ಉತ್ತರಿಸಲಾಗಿದೆ · ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಮುಂದುವರಿಸಿ</span></div>" +
       '<div class="dc-r"><a class="btn btn-gold btn-sm" href="#resume">ಮುಂದುವರಿಸಿ →</a><button type="button" class="btn btn-line btn-sm" id="drop-inprog">ಬಿಡಿ</button></div></div>';
+  }
+  function seriesCard() {       // the exam-wise series lives on its own page (/series/, series.js)
+    var A = document.documentElement.classList.contains("app");
+    return '<a class="series-link" href="/series/"><span><b>' + (A ? "Exam-wise test series" : "ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ") + "</b><small>" +
+      (A ? "KEA Group-C Communication paper · 20 full tests · strength and weakness graphs" : "KEA ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ ಪತ್ರಿಕೆ · 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್") + "</small></span><em>" + (A ? "Open" : "ತೆರೆಯಿರಿ") + " →</em></a>";
   }
   function resume() {
     var p = LN && LN.inprog();

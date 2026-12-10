@@ -10,7 +10,7 @@
       "cover": "/assets/covers/comm-a-book.webp",
       "slug": "general-kannada-pyq-book",
       "file": "/assets/pdf/daksha-general-kannada-pyq.pdf",
-      "no_tests": true,
+      "tests": "#kn",
       "ch_offset": 600,
       "chapters": [
         {
@@ -178,7 +178,7 @@
       "cover": "/assets/covers/comm-b-book.webp",
       "slug": "general-english-pyq-book",
       "file": "/assets/pdf/daksha-general-english-pyq.pdf",
-      "no_tests": true,
+      "tests": "#en",
       "ch_offset": 700,
       "chapters": [
         {
@@ -319,7 +319,7 @@
       "cover": "/assets/covers/comm-c-book.webp",
       "slug": "computer-knowledge-pyq-book",
       "file": "/assets/pdf/daksha-computer-knowledge-pyq.pdf",
-      "no_tests": true,
+      "tests": "#cs",
       "ch_offset": 800,
       "chapters": [
         {

@@ -17,6 +17,7 @@ html.v2 .btn-line { background: var(--v-card); color: var(--v-ink); border: 1px 
 html.v2 .bar { background: var(--v-track); } html.v2 .bar i { background: var(--v-indigo); }
 html.v2 .tag { background: var(--lav); color: var(--lav-i); } html.v2 .badge.f { background: var(--teal); color: var(--teal-i); }
 html.v2 .expl { background: var(--sky); border: 0; color: var(--v-ink); line-height: 1.7; } html.v2 .kn-note { background: var(--peach); border: 0; color: var(--v-ink); }
+html.v2 .pas { background: var(--v-bg); border-color: var(--v-line); color: var(--v-ink); } html.v2 .set { background: var(--v-card); border-color: var(--v-line); border-radius: var(--r-l); } html.v2 .set small { color: var(--v-ink-2); }
 html.v2 details.en-q summary { color: var(--v-ind-t); } html.v2 .note { color: var(--v-ink-2); line-height: 1.7; } html.v2 .empty { background: var(--v-card); border: 1px solid var(--v-line); border-radius: var(--r-l); color: var(--v-ink-2); }
 html.v2 .invite { border-top: 1px solid var(--v-line); }
 

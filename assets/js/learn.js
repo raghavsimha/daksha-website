@@ -20,9 +20,20 @@
   function addDays(date, k) { var p = date.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + k * 864e5).toISOString().slice(0, 10); }
   function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   function qid(q) {
+    if (q && q.qid) return q.qid;                      // Paper-2 PYQs carry their own id (many share one stem: "Choose the synonym")
     var s = norm(q && (q.q || q.q_en)), h = 5381;
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return "q" + (h >>> 0).toString(36) + s.length.toString(36);
+  }
+
+  function ok(q, a) { return a != null && (a === q.a || !!(q.also && q.also.indexOf(a) >= 0)); }   // also = other options that are right too
+  /* escaped text; only questions marked m keep their underline / line breaks */
+  function rich(q, s) {
+    s = String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+    return q && q.m ? s.replace(/&lt;(\/?)u&gt;/g, "<$1u>").replace(/&lt;br&gt;/g, "<br>") : s;
+  }
+  function passage(q, shut) {
+    return q.pas ? '<details class="pas"' + (shut ? "" : " open") + "><summary>" + (/[ಀ-೿]/.test(q.pas) ? "ಗದ್ಯಭಾಗ · Passage" : "Passage") + "</summary><p>" + rich(null, q.pas) + "</p></details>" : "";
   }
 
   /* "KAS Prelims 2023 (Paper I)" → "KAS Prelims" (same rule as the PYQ bank filters) */
@@ -45,7 +56,7 @@
       L.p = q.pyq ? examOf(q.pyq) : "";          // source: exam name for PYQs, "" = Daksha book question (absent on pre-2026-12 entries)
       if (a == null) { L.s++; return; }
       var S = srs[id];
-      if (a === q.a) {
+      if (ok(q, a)) {
         L.c++;
         if (S && !S.done && S.due <= t) {           // a revision that was due (or overdue) and is now right → next stage
           S.ok = (S.ok || 0) + 1;
@@ -105,7 +116,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { acct: acct, qid: qid, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { acct: acct, qid: qid, ok: ok, rich: rich, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

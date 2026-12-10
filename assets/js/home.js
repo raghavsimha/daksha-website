@@ -8,8 +8,9 @@
   var all = [].concat.apply([], T.map(function (t) { return t.qs; }));
   var X = window.SCI_N || { q: 0, p: 0 };   // Science & Technology bank (tests-sci.js is not loaded on the home page)
   var Y = window.PR_N || { q: 0, p: 0 };    // Panchayat Raj bank (tests-pr.js not loaded here either)
-  set("st-q", all.length + X.q + Y.q);
-  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p);
+  var Z = window.COMM_N || { q: 0, p: 0 };  // Paper-2 PYQ books (tests-comm-*.js)
+  set("st-q", all.length + X.q + Y.q + Z.q);
+  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p + Z.p);
 
   /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */
   var qb = document.getElementById("qotd"), DY = window.DAILY;

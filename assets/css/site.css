@@ -313,6 +313,14 @@ details.more[open] > summary { margin-bottom: 16px; }
 .dots button { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--paper); font-size: .8rem; font-weight: 700; cursor: pointer; }
 .dots button.a { background: var(--gold-soft); border-color: var(--gold); }
 .dots button.cur { background: var(--navy); color: #fff; border-color: var(--tx-navy); }
+.pas { margin: 10px 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--ivory); font-size: .95rem; }
+.pas summary { cursor: pointer; font-weight: 700; font-size: .84rem; }
+.pas p { margin: 8px 0 0; line-height: 1.75; white-space: pre-line; }
+.qbox u, .svq u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sets { display: grid; gap: 10px; margin: 16px 0; }
+.set { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 13px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.set small { display: block; color: var(--muted); font-size: .82rem; }
+.set .row { display: flex; flex-wrap: wrap; gap: 8px; }
 details.en-q { margin: -4px 0 14px; font-size: .9rem; }
 details.en-q summary { cursor: pointer; color: var(--gold-2); font-weight: 700; font-size: .82rem; }
 details.en-q p { white-space: pre-line; margin: 8px 0; font-family: "Plus Jakarta Sans", sans-serif; }

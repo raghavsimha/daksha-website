@@ -30,7 +30,8 @@ html[data-theme="dark"] .mp-maps button[aria-pressed="true"] { background: var(-
 .mp-l button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--paper)); box-shadow: inset 4px 0 0 var(--c); }
 .mp-l a { flex: none; width: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--gold-soft); color: var(--gold-2); text-decoration: none; font-size: .75rem; }
 html[data-theme="dark"] .mp-l a { color: var(--gold); }
-.mp-l.all button { justify-content: center; color: var(--muted); font-size: .78rem; }
+.mp-l.all { --c: var(--gold); margin-bottom: 8px; } .mp-l.all button { justify-content: center; text-align: center; font-size: .8rem; border-color: var(--line-2); }
+.mp-l.all button[aria-pressed="true"] { box-shadow: none; }
 .mp-map { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: var(--sea); }
 .mp-svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .mp-svg:active { cursor: grabbing; }
@@ -113,7 +114,7 @@ html[data-theme="dark"] .mp-step button { color: var(--gold-2); }
   .mp-body { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 8px; }
   .mp-side { display: flex; gap: 6px; padding: 0 0 2px; border: 0; background: none; border-radius: 0; overflow-x: auto; scrollbar-width: none; flex: none; }
   .mp-side::-webkit-scrollbar, .mp-sh { display: none; }
-  .mp-l { flex: none; margin: 0; gap: 0; } .mp-l button { background: var(--paper); white-space: nowrap; border-radius: 99px; padding: 6px 12px; } .mp-l a { display: none; }
+  .mp-l { flex: none; margin: 0; gap: 0; } .mp-l button { background: var(--paper); white-space: nowrap; border-radius: 99px; padding: 6px 12px; } .mp-l a { display: none; } .mp-l.all { gap: 6px; margin: 0; }
   .mp-l button[aria-pressed="true"] { box-shadow: none; }
   .mp-map { height: calc(100vh - 400px); min-height: 340px; flex: none; }
   .mp-info { display: contents; } .mp-info .mp-card { flex: none; }

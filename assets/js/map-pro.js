@@ -176,7 +176,7 @@
   }
   function choose(id) {
     if (!svg) return;
-    if (id && !topic) { on.news = false; on.riv = false; }                  /* start with a clean map; layers can be added back */
+    if (id && !topic && !Object.keys(on).some(function (l) { return on[l]; })) on.nm = true;      /* from a blank map: names help to read the colours */
     var was = topic; at = null;
     setTopic(id).then(function () { panel(); pick(sel && !sel.layers && !(topic && topic.hist) ? sel : null); if (topic && topic.hist) fit(); else if (was && was.hist) { vb.w = maxW(); apply(); } });
     if (id) D.track("map-pro-" + cur + "-" + id, "Daksha Map Pro");
@@ -263,7 +263,7 @@
     var h = "", o = sel;
     card.classList.toggle("on", !!o);
     if (!o) {
-      h = '<p class="mp-hint">👆 ' + esc(L("ನಕ್ಷೆಯಲ್ಲಿ ಯಾವುದೇ ಸ್ಥಳ, ನದಿ ಅಥವಾ " + (cur === "ka" ? "ಜಿಲ್ಲೆ" : cur === "in" ? "ರಾಜ್ಯ" : "ದೇಶ") + " ತಟ್ಟಿ: ವಿವರಣೆ ಇಲ್ಲಿ ಬರುತ್ತದೆ.", "Tap any place, river or " + (cur === "ka" ? "district" : cur === "in" ? "state" : "country") + " on the map to read about it here.")) + "</p>";
+      h = (!topic && !Object.keys(on).some(function (l) { return on[l]; }) ? '<p class="mp-hint">⬜ ' + esc(L("ಇದು ಖಾಲಿ ನಕ್ಷೆ. ಹೆಸರು, ನದಿ, ಜಲಮೂಲ ಹೀಗೆ ಒಂದೊಂದೇ ಪದರ ಸೇರಿಸಿ ಕಲಿಯಿರಿ.", "This is a blank map. Add one layer at a time: names, rivers, water bodies and so on.")) + "</p>" : "") + '<p class="mp-hint">👆 ' + esc(L("ನಕ್ಷೆಯಲ್ಲಿ ಯಾವುದೇ ಸ್ಥಳ, ನದಿ ಅಥವಾ " + (cur === "ka" ? "ಜಿಲ್ಲೆ" : cur === "in" ? "ರಾಜ್ಯ" : "ದೇಶ") + " ತಟ್ಟಿ: ವಿವರಣೆ ಇಲ್ಲಿ ಬರುತ್ತದೆ.", "Tap any place, river or " + (cur === "ka" ? "district" : cur === "in" ? "state" : "country") + " on the map to read about it here.")) + "</p>";
     } else {
       var kind = o.layers ? "" : o.f ? "🌊 " + L("ನದಿ", "River") : o.ut ? L("ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ", "Union Territory") : L(REGN[cur][0], REGN[cur][1]);
       h = '<div class="mp-ch"><div><h2>' + esc(nm(o)) + "</h2>" + (o.kn !== o.en ? "<small>" + esc(L(o.en, o.kn)) + "</small>" : "") + '</div><button type="button" class="icon-btn" data-x aria-label="' + esc(L("ಮುಚ್ಚಿ", "Close")) + '">' + D.icon("x") + "</button></div>";
@@ -301,17 +301,17 @@
       return '<div class="mp-l"><button type="button" data-l="' + id + '" aria-pressed="' + !!on[id] + '" style="--c:' + col + '"><i>' + ic + "</i><span>" + esc(L(kn, en)) + "</span>" + (n ? "<small>" + n + "</small>" : "") + "</button>" +
         (play ? '<a href="/mind/#lyr-' + cur + "-" + id + '" title="' + esc(L("ಈ ಪದರದ ಆಟ", "Play this layer")) + '" aria-label="' + esc(L(kn + " – ಆಟ ಆಡಿ", "Play " + en)) + '">▶</a>' : "") + "</div>";
     }
-    var keep = side.scrollLeft;
+    var keep = side.scrollLeft, ids = MP.LAYERS[cur].map(function (l) { return l[0]; }).concat(M.rivers.length ? ["riv"] : [], "nm"), n = ids.filter(function (l) { return on[l]; }).length;
     side.innerHTML = '<p class="mp-sh"><b>' + esc(L("ಪದರಗಳು", "Layers")) + "</b><small>▶ = " + esc(L("ಪಿನ್ ಡ್ರಾಪ್ ಆಟ", "Pin Drop quiz")) + "</small></p>" +
-      MP.LAYERS[cur].map(function (l) { return row(l[0], l[3], l[1], l[2], l[4], MP.deck(cur, l[0]).length, true); }).join("") +
-      row("riv", "🏞", "ನದಿಗಳು", "Rivers", "#2F7FB8", M.rivers.length) + row("nm", "🔤", { ka: "ಜಿಲ್ಲೆಗಳ ಹೆಸರು", in: "ರಾಜ್ಯಗಳ ಹೆಸರು", w: "ದೇಶಗಳ ಹೆಸರು" }[cur], { ka: "District names", in: "State names", w: "Country names" }[cur], "#5A6675", 0) +
-      '<div class="mp-l all"><button type="button" data-all="1">' + esc(L("ಎಲ್ಲ ತೋರಿಸಿ", "Show all")) + '</button><button type="button" data-all="0">' + esc(L("ಖಾಲಿ ನಕ್ಷೆ", "Blank map")) + "</button></div>";
+      '<div class="mp-l all"><button type="button" data-all="0" aria-pressed="' + (!n && !topic) + '">⬜ ' + esc(L("ಖಾಲಿ ನಕ್ಷೆ", "Blank map")) + '</button><button type="button" data-all="1" aria-pressed="' + (n === ids.length) + '">' + esc(L("ಎಲ್ಲ ತೋರಿಸಿ", "Show all")) + "</button></div>" +
+      row("nm", "🔤", { ka: "ಜಿಲ್ಲೆಗಳ ಹೆಸರು", in: "ರಾಜ್ಯಗಳ ಹೆಸರು", w: "ದೇಶಗಳ ಹೆಸರು" }[cur], { ka: "District names", in: "State names", w: "Country names" }[cur], "#5A6675", 0) + row("riv", "🏞", "ನದಿಗಳು", "Rivers", "#2F7FB8", M.rivers.length) +
+      MP.LAYERS[cur].map(function (l) { return row(l[0], l[3], l[1], l[2], l[4], MP.deck(cur, l[0]).length, true); }).join("");
     side.scrollLeft = keep; svg.classList.toggle("noriv", !on.riv);
   }
   side.addEventListener("click", function (e) {
     var b = e.target.closest("[data-l]"), a = e.target.closest("[data-all]"), id;
     if (b) { id = b.dataset.l; on[id] = !on[id]; }
-    else if (a) { on = {}; sel = null; if (a.dataset.all === "1") MP.LAYERS[cur].forEach(function (l) { on[l[0]] = true; }), on.riv = on.nm = true; }
+    else if (a) { on = {}; sel = null; if (a.dataset.all === "0") { at = null; setTopic(""); } else MP.LAYERS[cur].forEach(function (l) { on[l[0]] = true; }), on.riv = on.nm = true; }
     else return;
     panel(); pick(sel);
     if (id) { var f = side.querySelector('[data-l="' + id + '"]'); if (f) f.focus({ preventScroll: true }); }
@@ -364,7 +364,7 @@
       if (id !== want) return;
       ld.hidden = true; cur = k; M = d; sel = null; if (measure) measure = [];
       var riv = !!(target && target.f); on = {};
-      if (layers) layers.forEach(function (l) { if (l === "riv" || l === "nm" || MP.layer(k, l)) on[l] = true; }); else on = { news: true, riv: k !== "w", nm: true };
+      if (layers) layers.forEach(function (l) { if (l === "riv" || l === "nm" || MP.layer(k, l)) on[l] = true; }); /* no layers in the link: open blank */
       if (riv) on.riv = true;
       if (typeof target === "string") target = MP.places(k).concat(d.rivers, d.regions).filter(function (o) { return o.en === target; })[0];
       root.querySelectorAll("[data-map]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.map === k); });

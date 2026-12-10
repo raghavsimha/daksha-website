@@ -47,6 +47,7 @@ T.forEach(function (t) { t.qs.concat(t.gr || []).forEach(function (q, i) {
   var st = { ex: "", yr: "", ch: "", sb: "", t: "", page: 1 };
   var hp = new URLSearchParams(hash);
   ["ex", "yr", "ch", "sb"].forEach(function (k) { if (hp.get(k)) st[k] = hp.get(k); });
+  st.id = hp.get("id") || "";                                  // one question, opened from the app's search; any filter change shows the rest again
   if (hp.get("t")) st.t = hp.get("t").trim().toLowerCase();   // keyword from the app's global search
 
   app.innerHTML = chips + '<div class="filters">' +
@@ -61,20 +62,21 @@ T.forEach(function (t) { t.qs.concat(t.gr || []).forEach(function (q, i) {
   var F = ["f-ex", "f-yr", "f-ch"].concat($("f-sb") ? ["f-sb"] : []);
   F.forEach(function (id) { $(id).value = st[id.slice(2)]; });
   $("f-t").value = hp.get("t") || "";
-  F.forEach(function (id) { $(id).addEventListener("change", function () { st[id.slice(2)] = this.value; st.page = 1; render(); }); });
-  $("f-t").addEventListener("input", function () { st.t = this.value.trim().toLowerCase(); st.page = 1; render(); });
+  F.forEach(function (id) { $(id).addEventListener("change", function () { st[id.slice(2)] = this.value; st.id = ""; st.page = 1; render(); }); });
+  $("f-t").addEventListener("input", function () { st.t = this.value.trim().toLowerCase(); st.id = ""; st.page = 1; render(); });
   $("reset").onclick = function () { st = { ex: "", yr: "", ch: "", sb: "", t: "", page: 1 }; F.concat(["f-t"]).forEach(function (id) { $(id).value = ""; }); render(); };
 
+  function has(x) { return st.t.split(/\s+/).every(function (w) { return x.indexOf(w) >= 0; }); }      // every word, in any order (same as the app's search)
   function list() {
     return Q.filter(function (q) {
       return asked(q, st.ex, st.yr) && (!st.ch || String(q.ch) === String(st.ch)) && (!st.sb || q.sub === st.sb) &&
-        (!st.t || (q.q + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase().indexOf(st.t) >= 0);
+        (!st.id || q.qid === st.id) && (!st.t || has((q.q + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase()));
     });
   }
   function render() {
     var L = list(), pages = Math.max(1, Math.ceil(L.length / PER));
     st.page = Math.min(st.page, pages);
-    var h = new URLSearchParams(); if (sec) h.set("bk", sec); ["ex", "yr", "ch", "sb"].forEach(function (k) { if (st[k]) h.set(k, st[k]); });
+    var h = new URLSearchParams(); if (sec) h.set("bk", sec); ["ex", "yr", "ch", "sb", "id"].forEach(function (k) { if (st[k]) h.set(k, st[k]); });
     history.replaceState(null, "", location.pathname + (h.toString() ? "#" + h.toString() : ""));
     $("pc").textContent = L.length + " ಪ್ರಶ್ನೆಗಳು" + (pages > 1 ? " · ಪುಟ " + st.page + " / " + pages : "");
     $("practice").href = "/tests#pyq" + (h.toString() ? "?" + h.toString() : "");

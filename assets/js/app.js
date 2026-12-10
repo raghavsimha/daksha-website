@@ -356,10 +356,11 @@
   }
   function loadQuestions() {
     if (QIDX) return Promise.resolve(QIDX);
-    return loadTests().then(function () {
+    return loadTests().then(function () { return Promise.all(["kn", "en", "cs"].map(COMM.load)); }).then(function () {      // + the Paper-2 books
       QIDX = [];
-      (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) {
-        QIDX.push({ k: q.pyq ? "pyq" : "q", t: q.q, s: (q.pyq ? "PYQ · " + q.pyq : "") , ch: t.ch, x: (q.q + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase() });
+      (window.TESTS || []).forEach(function (t) { t.qs.concat(t.gr || []).forEach(function (q) {
+        var tx = q.m ? q.q.replace(/<[^>]+>/g, "") : q.q;
+        QIDX.push({ k: q.pyq ? "pyq" : "q", t: tx, s: (q.pyq ? "PYQ · " + q.pyq : "") , ch: t.ch, b: t.sec || "", id: q.qid, x: (tx + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase() });
       }); });
       return QIDX;
     });
@@ -393,17 +394,22 @@
         });
         h += '<div id="qres">' + (QIDX ? "" : '<button type="button" class="btn btn-line wide" id="qs">' + svg(IC.pyq) + Tp("ಪ್ರಶ್ನೆಗಳಲ್ಲೂ ಹುಡುಕಿ (PYQ + ಟೆಸ್ಟ್)", "Also search questions (PYQs + tests)") + "</button>") + "</div>";
         out.innerHTML = h || '<p class="muted">' + T("ಏನೂ ಸಿಗಲಿಲ್ಲ.", "No results.") + "</p>";
-        var b = document.getElementById("qs"); if (b) b.onclick = function () { b.disabled = true; b.textContent = "…"; loadQuestions().then(qrun).catch(function () { b.textContent = Tp("ಇಂಟರ್ನೆಟ್ ಬೇಕು", "Needs internet"); }); };
+        var b = document.getElementById("qs"); if (b) b.onclick = function () { b.disabled = true; b.textContent = "…"; loadQuestions().then(qrun).catch(function () { b.disabled = false; b.textContent = Tp("ಇಂಟರ್ನೆಟ್ ಬೇಕು", "Needs internet"); }); };
         if (QIDX) qrun();
         out.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { remember(inp.value.trim()); }); });
       }).catch(function () { out.innerHTML = offlineNote(); });
       function qrun() {
         var words = s.split(/\s+/), hit = QIDX.filter(function (o) { return words.every(function (w) { return o.x.indexOf(w) >= 0; }); });
         var el = document.getElementById("qres"); if (!el) return;
-        el.innerHTML = sec("ಪ್ರಶ್ನೆಗಳು · " + hit.length, "Questions · " + hit.length, hit.length ? '<a class="more" href="/pyq/#t=' + encodeURIComponent(s) + '">PYQ ' + Tp("ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ", "bank") + " →</a>" : "") +
-          '<div class="alist">' + hit.slice(0, 8).map(function (o) {
-            return '<a class="arow" href="/tests#ch-' + o.ch + '"><span class="ai">' + svg(KIND[o.k][2]) + '</span><span class="at"><b class="clamp">' + esc(o.t) + "</b><small>" + esc(o.s || chName(o.ch)) + "</small></span>" + svg(IC.chev) + "</a>";
+        /* one block per bank; a Paper-2 result opens that very question, with its answer, in the PYQ bank */
+        el.innerHTML = [["", "ಪ್ರಶ್ನೆಗಳು", "Questions"], ["kn", "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "General Kannada"], ["en", "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "General English"], ["cs", "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "Computer knowledge"]].map(function (g) {
+          var H = hit.filter(function (o) { return o.b === g[0]; }); if (!H.length && (g[0] || hit.length)) return "";
+          return sec(g[1] + " · " + H.length, g[2] + " · " + H.length, H.some(function (o) { return o.k === "pyq"; }) ? '<a class="more" href="/pyq/#' + (g[0] ? "bk=" + g[0] + "&" : "") + "t=" + encodeURIComponent(s) + '">PYQ ' + Tp("ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ", "bank") + " →</a>" : "") +
+          '<div class="alist">' + H.slice(0, g[0] ? 5 : 8).map(function (o) {
+            return '<a class="arow" href="' + (o.b ? "/pyq/#bk=" + o.b + "&id=" + encodeURIComponent(o.id) : "/tests#ch-" + o.ch) + '"><span class="ai">' + svg(KIND[o.k][2]) + '</span><span class="at"><b class="clamp">' + esc(o.t) + "</b><small>" + esc(o.s || chName(o.ch)) + "</small></span>" + svg(IC.chev) + "</a>";
           }).join("") + "</div>";
+        }).join("");
+        el.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { remember(inp.value.trim()); }); });
       }
     }
     inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 220); });

@@ -80,6 +80,7 @@ html[data-theme="dark"] .mp-t.reg, html[data-theme="dark"] .mp-t.near { fill: #B
 .mp-src { font-size: .74rem; color: var(--muted); margin: 10px 0 30px; }
 #mp.full { position: fixed; inset: 0; z-index: 90; background: var(--ivory); padding: 10px; display: flex; flex-direction: column; }
 #mp.full .mp-body { flex: 1; height: auto; min-height: 0; }
+html[data-theme="dark"] .mp-act .btn-line { background: transparent; }
 /* topic maps */
 .mp-tsel select { max-width: 260px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--gold); background: var(--paper); color: var(--ink); font: inherit; font-size: .92rem; font-weight: 600; }
 .mp-tsel[hidden], .mp-leg[hidden] { display: none; }
@@ -97,6 +98,9 @@ html[data-theme="dark"] .mp-svg.zoned .mp-zone, html[data-theme="dark"] .mp-svg.
 .mp-leg li { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
 .mp-leg li i, .mp-sw { flex: none; display: inline-block; width: 16px; height: 12px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .25); }
 .mp-sw { margin-right: 6px; }
+.mp-leg .btn { margin: 4px 0 8px; } .mp-step { display: flex; justify-content: space-between; gap: 8px; margin: 2px 0 8px; }
+.mp-step button { border: 1px solid var(--line-2); background: var(--gold-soft); color: var(--ink); border-radius: 10px; padding: 8px 10px; font: inherit; font-weight: 700; font-size: .8rem; cursor: pointer; }
+html[data-theme="dark"] .mp-step button { color: var(--gold-2); }
 .mp-leg p { margin: 6px 0; } .mp-leg small { display: block; color: var(--muted); font-size: .7rem; line-height: 1.4; }
 @media (max-width: 1080px) {
   .mp-body { grid-template-columns: 216px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }

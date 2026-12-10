@@ -14,6 +14,46 @@
     return { id: id, ic: ic, kn: kn, en: en, src: IBM, v: v, note: note, cls: b.map(function (x, i) { return { k: "m" + i, c: cols[i], min: x[0], kn: x[1], en: x[2] }; }).filter(function (c) { return top >= c.min; }) };
   }
 
+  /* ---- history maps: extents in /data/mappro-history.json (tools/website/map_pro_history.py), pl = sites shown (place key), info = [label kn, en, text kn, en] */
+  var HSRC = ["ಅಂದಾಜು ಅಧ್ಯಯನ ಗಡಿ: ಪರಾಮರ್ಶನ ಕೃತಿಗಳ ವಿವರಣೆ ಆಧರಿಸಿ ದಕ್ಷ ರಚಿಸಿದ್ದು, 2026. ಪ್ರಾಚೀನ ರಾಜ್ಯಗಳಿಗೆ ಸ್ಥಿರ ಗಡಿ ಇರಲಿಲ್ಲ. ರಾಜ್ಯಗಳ ಹೆಸರು ಇಂದಿನವು.", "Approximate study outline drawn by Daksha from descriptions in reference works, 2026. Ancient kingdoms had no fixed borders. State names are today's."];
+  function hist(id, ic, kn, en, col, when, info, zone, reach, pl, play) {
+    var c = [{ k: "z", c: col[0], kn: zone[0], en: zone[1] }];
+    if (reach) c.push({ k: reach[2] || "reach", c: col[1], kn: reach[0], en: reach[1] });
+    return { id: id, ic: ic, kn: kn, en: en, hist: 1, when: when, src: HSRC, cls: c, pl: pl.split("|"), play: play || "dynasty",
+      info: info.map(function (r, i) { return [["ರಾಜಧಾನಿ", "Capital"], ["ಸ್ಥಾಪಕ", "Founder"], ["ಉತ್ತುಂಗ", "Peak"], ["ನೆನಪಿಡಿ", "Remember"]][i].concat(r); }).filter(function (r) { return r[2]; }) };
+  }
+  var H = {
+    indus: hist("indus", "🏺", "ಸಿಂಧೂ ನಾಗರಿಕತೆ", "Indus civilisation", ["#E3A36B"], ["ಪ್ರೌಢ ಹಂತ ಕ್ರಿ.ಪೂ. 2600–1900", "Mature phase 2600–1900 BCE"],
+      [["", ""], ["", ""], ["", ""], ["ಐದು ದೊಡ್ಡ ನಗರಗಳು: ಹರಪ್ಪಾ, ಮೊಹೆಂಜೊದಾರೊ, ಗನೇರಿವಾಲಾ, ರಾಖಿಗಢಿ, ಧೋಲಾವೀರಾ. ಪಶ್ಚಿಮ ತುದಿ ಸುಟ್ಕಾಗನ್ ಡೋರ್ ಮತ್ತು ಉತ್ತರದ ಶೋರ್ತುಗೈ ಈ ನಕ್ಷೆಯ ಹೊರಗಿವೆ. ದಕ್ಷಿಣದ ದೈಮಾಬಾದ್ ಮುಖ್ಯ ಪ್ರದೇಶದಿಂದ ದೂರ.", "Five great cities: Harappa, Mohenjo-daro, Ganweriwala, Rakhigarhi, Dholavira. The western limit Sutkagan Dor and northern Shortugai lie off this map. Daimabad in the south is far from the main area."]],
+      ["ಮುಖ್ಯ ವ್ಯಾಪ್ತಿ", "Main area"], null, "Harappa|Mohenjo-daro|Chanhudaro|Kot Diji|Ganweriwala|Mehrgarh|Manda|Bhirrana|Lothal|Dholavira|Rakhigarhi|Kalibangan|Banawali|Ropar|Surkotada|Alamgirpur|Daimabad", "indus"),
+    ashoka: hist("ashoka", "📜", "ಅಶೋಕನ ಸಾಮ್ರಾಜ್ಯ", "Ashoka's empire", ["#C9A0D6", "#F0D9A8"], ["ಕ್ರಿ.ಪೂ. 268–232", "268–232 BCE"],
+      [["ಪಾಟಲಿಪುತ್ರ (ಪಾಟ್ನಾ). ಪ್ರಾಂತ್ಯಗಳು: ತಕ್ಷಶಿಲಾ, ಉಜ್ಜಯಿನಿ, ತೋಸಲಿ, ಸುವರ್ಣಗಿರಿ.", "Pataliputra (Patna). Provincial seats: Taxila, Ujjain, Tosali, Suvarnagiri."], ["ಮೌರ್ಯ ವಂಶ: ಚಂದ್ರಗುಪ್ತ ಮೌರ್ಯ", "Maurya dynasty: Chandragupta Maurya"], ["", ""],
+       ["ಬೃಹತ್ ಶಿಲಾ ಶಾಸನಗಳು ಸಾಮ್ರಾಜ್ಯದ ಅಂಚಿನಲ್ಲಿ, ಸ್ತಂಭಗಳು ಹೆಚ್ಚಾಗಿ ಗಂಗಾ ಬಯಲಿನಲ್ಲಿ. ಒಳಭಾಗದ ಎಲ್ಲೆಡೆ ನೇರ ಆಡಳಿತ ಇತ್ತೇ ಎಂಬುದು ವಿದ್ವಾಂಸರಲ್ಲಿ ಚರ್ಚೆಯಲ್ಲಿದೆ.", "Major rock edicts stand near the edges of the empire, pillars mostly in the Ganga plain. Scholars debate how far direct rule reached inside this outline."]],
+      ["ಶಾಸನಗಳ ಆಧಾರದ ವ್ಯಾಪ್ತಿ", "Extent suggested by the edicts"], ["ಹೊರಗಿನ ನೆರೆ ರಾಜ್ಯಗಳು: ಚೋಳ, ಪಾಂಡ್ಯ, ಸತಿಯಪುತ್ರ, ಕೇರಳಪುತ್ರ", "Neighbours outside it: Cholas, Pandyas, Satiyaputras, Keralaputras", "friend"],
+      "Patna|Shahbazgarhi|Mansehra|Lumbini|Nigali Sagar|Bairat|Gujarra|Rupnath|Sasaram|Topra Kalan|Prayagraj Pillar|Rampurva|Barabar Caves|Rajula Mandagiri|Maski|Brahmagiri|Sannati|Sanchi|Sarnath|Girnar|Dhauli|Jaugada|Kalsi|Sopara|Erragudi|Lauriya Nandangarh", "edicts"),
+    kadamba: hist("kadamba", "👑", "ಕದಂಬರು", "Kadambas", ["#8DBF8B"], ["ಸು. ಕ್ರಿ.ಶ. 345–540", "c. AD 345–540"],
+      [["ಬನವಾಸಿ", "Banavasi"], ["ಮಯೂರಶರ್ಮ", "Mayurasharma"], ["ಕಾಕುಸ್ಥವರ್ಮ", "Kakusthavarma"], ["ಕನ್ನಡ ನಾಡಿನ ಮೊದಲ ಸ್ಥಳೀಯ ರಾಜವಂಶ. ತಾಳಗುಂದ ಮತ್ತು ಹಲ್ಮಿಡಿ ಶಾಸನ.", "First native dynasty of the Kannada land. Talagunda and Halmidi inscriptions."]],
+      ["ಉತ್ತರ ಕರ್ನಾಟಕ ಮತ್ತು ಕೊಂಕಣ", "Northern Karnataka and the Konkan"], null, "Banavasi|Talagunda|Halmidi|Halasi|Chandravalli"),
+    ganga: hist("ganga", "👑", "ಪಶ್ಚಿಮ ಗಂಗರು", "Western Gangas", ["#7FB3D0", "#CDE3EE"], ["ಸು. ಕ್ರಿ.ಶ. 350–1004", "c. AD 350–1004"],
+      [["ಕೋಲಾರ, ನಂತರ ತಲಕಾಡು", "Kolar, then Talakadu"], ["ಕೊಂಗುಣಿವರ್ಮ ಮಾಧವ", "Konganivarma Madhava"], ["ದುರ್ವಿನೀತ", "Durvinita"], ["ಗಂಗವಾಡಿ: ದಕ್ಷಿಣ ಕರ್ನಾಟಕ. ಚಾವುಂಡರಾಯನ ಗೊಮ್ಮಟೇಶ್ವರ. ನಂತರದ ಶತಮಾನಗಳಲ್ಲಿ ಚಾಲುಕ್ಯ, ರಾಷ್ಟ್ರಕೂಟರ ಸಾಮಂತರು.", "Gangavadi: southern Karnataka. Chavundaraya's Gommateshwara. In later centuries they served the Chalukyas and Rashtrakutas."]],
+      ["ಗಂಗವಾಡಿ", "Gangavadi"], ["ಕೊಂಗುನಾಡು ಮತ್ತು ಅನಂತಪುರ ಭಾಗ", "Kongu and the Anantapur area"], "Kolar|Talakadu|Shravanabelagola|Kambadahalli"),
+    badami: hist("badami", "👑", "ಬಾದಾಮಿ ಚಾಲುಕ್ಯರು", "Badami Chalukyas", ["#E2A27E"], ["ಕ್ರಿ.ಶ. 543–753", "AD 543–753"],
+      [["ವಾತಾಪಿ (ಬಾದಾಮಿ)", "Vatapi (Badami)"], ["ಮೊದಲನೇ ಪುಲಕೇಶಿ", "Pulakeshin I"], ["ಎರಡನೇ ಪುಲಕೇಶಿ: ನರ್ಮದೆಯಲ್ಲಿ ಹರ್ಷನನ್ನು ತಡೆದ", "Pulakeshin II, who stopped Harsha at the Narmada"], ["ಐಹೊಳೆ ಶಾಸನ (634), ರವಿಕೀರ್ತಿ. ಪ್ರತಿಸ್ಪರ್ಧಿ: ಕಂಚಿಯ ಪಲ್ಲವರು.", "Aihole inscription (634) by Ravikirti. Rivals: the Pallavas of Kanchi."]],
+      ["ನರ್ಮದೆಯಿಂದ ಕಾವೇರಿವರೆಗೆ", "From the Narmada to the Kaveri"], null, "Badami|Aihole|Pattadakal|Kanchipuram"),
+    rashtra: hist("rashtra", "👑", "ರಾಷ್ಟ್ರಕೂಟರು", "Rashtrakutas", ["#D98C8C", "#F3D3D0"], ["ಕ್ರಿ.ಶ. 753–982", "AD 753–982"],
+      [["ಮಾನ್ಯಖೇಟ (ಮಳಖೇಡ)", "Manyakheta (Malkhed)"], ["ದಂತಿದುರ್ಗ", "Dantidurga"], ["ಮೂರನೇ ಗೋವಿಂದ; ನಂತರ ಮೂರನೇ ಕೃಷ್ಣ", "Govinda III; later Krishna III"], ["ಎಲ್ಲೋರಾದ ಕೈಲಾಸನಾಥ (ಮೊದಲನೇ ಕೃಷ್ಣ). ಅಮೋಘವರ್ಷನ ಕಾಲದ 'ಕವಿರಾಜಮಾರ್ಗ'. ಕನೌಜ್‌ಗಾಗಿ ತ್ರಿಕೋನ ಹೋರಾಟ.", "Kailasanatha at Ellora (Krishna I). Kavirajamarga of Amoghavarsha's time. Tripartite struggle for Kannauj."]],
+      ["ಮುಖ್ಯ ಪ್ರದೇಶ", "Core territory"], ["ದಂಡಯಾತ್ರೆ ತಲುಪಿದ ವ್ಯಾಪ್ತಿ: ಕನೌಜ್‌ನಿಂದ ಕನ್ಯಾಕುಮಾರಿ", "Reach of campaigns: Kannauj to Cape Comorin"], "Malkhed|Ellora|Kannauj|Takkolam|Pattadakal"),
+    kalyana: hist("kalyana", "👑", "ಕಲ್ಯಾಣ ಚಾಲುಕ್ಯರು", "Kalyana Chalukyas", ["#D9B45B", "#F1E3B6"], ["ಕ್ರಿ.ಶ. 973–1189", "AD 973–1189"],
+      [["ಮಾನ್ಯಖೇಟ, ನಂತರ ಕಲ್ಯಾಣ (ಬಸವಕಲ್ಯಾಣ)", "Manyakheta, then Kalyana (Basavakalyan)"], ["ಎರಡನೇ ತೈಲಪ", "Tailapa II"], ["ಆರನೇ ವಿಕ್ರಮಾದಿತ್ಯ", "Vikramaditya VI"], ["ಚಾಲುಕ್ಯ ವಿಕ್ರಮ ಶಕೆ (1076). ಬಿಲ್ಹಣನ 'ವಿಕ್ರಮಾಂಕದೇವಚರಿತ'. ಲಕ್ಕುಂಡಿ ಮತ್ತು ಇಟಗಿ ದೇವಾಲಯಗಳು.", "Chalukya Vikrama era (1076). Bilhana's Vikramankadevacharita. Temples at Lakkundi and Itagi."]],
+      ["ನರ್ಮದೆಯಿಂದ ಕಾವೇರಿವರೆಗಿನ ಡೆಕ್ಕನ್", "Deccan between the Narmada and the Kaveri"], ["ವೆಂಗಿ: ಚೋಳರೊಂದಿಗೆ ವಿವಾದ", "Vengi: contested with the Cholas"], "Malkhed|Basavakalyan|Lakkundi|Itagi|Annigeri"),
+    hoysala: hist("hoysala", "👑", "ಹೊಯ್ಸಳರು", "Hoysalas", ["#6FAE9E", "#CBE5DD"], ["ಸು. 11ನೇ ಶತಮಾನ – 1346", "c. 11th century – 1346"],
+      [["ಸೊಸೆವೂರು, ಬೇಲೂರು, ದ್ವಾರಸಮುದ್ರ (ಹಳೇಬೀಡು)", "Sosevuru, Belur, Dwarasamudra (Halebidu)"], ["ದಂತಕಥೆಯ ಸಳ", "Sala, in legend"], ["ವಿಷ್ಣುವರ್ಧನ; ಎರಡನೇ ವೀರಬಲ್ಲಾಳ", "Vishnuvardhana; Veera Ballala II"], ["ವಿಷ್ಣುವರ್ಧನ 1117ರ ಸುಮಾರಿಗೆ ಚೋಳರಿಂದ ಗಂಗವಾಡಿ ಗೆದ್ದ. UNESCO 2023: ಬೇಲೂರು, ಹಳೇಬೀಡು, ಸೋಮನಾಥಪುರ.", "Vishnuvardhana won Gangavadi from the Cholas about 1117. UNESCO 2023: Belur, Halebidu, Somanathapura."]],
+      ["ಮೂಲ ಪ್ರದೇಶ", "Heartland"], ["ಹೆಚ್ಚಿನ ವ್ಯಾಪ್ತಿ: ಕೃಷ್ಣಾದಿಂದ ಕಾವೇರಿ ಕಣಿವೆ", "Wider extent: Krishna to the Kaveri valley"], "Angadi|Belur|Halebidu|Somanathapura|Tiruvannamalai|Shravanabelagola"),
+    vijaya: hist("vijaya", "👑", "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ", "Vijayanagara Empire", ["#E0A93F"], ["ಕ್ರಿ.ಶ. 1336–1646", "AD 1336–1646"],
+      [["ವಿಜಯನಗರ (ಹಂಪಿ); 1565ರ ನಂತರ ಪೆನುಕೊಂಡ, ಚಂದ್ರಗಿರಿ, ವೆಲ್ಲೂರು", "Vijayanagara (Hampi); after 1565 Penukonda, Chandragiri, Vellore"], ["ಮೊದಲನೇ ಹರಿಹರ ಮತ್ತು ಬುಕ್ಕ", "Harihara I and Bukka I"], ["ಕೃಷ್ಣದೇವರಾಯ (1509–1529)", "Krishnadevaraya (1509–1529)"], ["ನಾಲ್ಕು ವಂಶ: ಸಂಗಮ, ಸಾಳುವ, ತುಳುವ, ಅರವೀಡು. ರಾಯಚೂರು ಯುದ್ಧ 1520; ತಾಳಿಕೋಟೆ 1565.", "Four dynasties: Sangama, Saluva, Tuluva, Aravidu. Battle of Raichur 1520; Talikota 1565."]],
+      ["ಕೃಷ್ಣದೇವರಾಯನ ಕಾಲ: ಕೃಷ್ಣಾ ನದಿಯ ದಕ್ಷಿಣ", "Under Krishnadevaraya: south of the Krishna"], null, "Hampi|Talikota|Penukonda|Chandragiri|Vellore")
+  };
+
   window.MAP_PRO_TOPICS = {
     ka: [
       { id: "soils", ic: "🟤", kn: "ಮಣ್ಣಿನ ವಿಧಗಳು", en: "Soils", src: BOOK_KA, cls: [
@@ -72,4 +112,6 @@
     ],
     w: []
   };
+  ["kadamba", "ganga", "hoysala"].forEach(function (k) { window.MAP_PRO_TOPICS.ka.push(H[k]); });
+  Object.keys(H).forEach(function (k) { window.MAP_PRO_TOPICS.in.push(H[k]); });       /* in time order */
 })();

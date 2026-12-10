@@ -8,7 +8,7 @@
   var REGN = { ka: ["ಜಿಲ್ಲೆ", "District"], in: ["ರಾಜ್ಯ", "State"], w: ["ದೇಶ / ಪ್ರದೇಶ", "Country / territory"] };
   var ZMAX = { ka: 14, in: 18, w: 40 };
   var geo = {}, cur = "", M = null, on = {}, sel = null, vb = { x: 0, y: 0, w: 1000 }, box = { w: 1, h: 1 }, measure = null, want = 0,
-    TP = window.MAP_PRO_TOPICS || {}, zones = null, topic = null, at = null;                  /* topic = the one shown, at = map point last tapped */
+    TP = window.MAP_PRO_TOPICS || {}, zones = {}, hist = null, topic = null, at = null;                  /* topic = the one shown, at = map point last tapped */
 
   root.innerHTML =
     '<div class="mp-top"><div class="mp-maps" role="group" aria-label="' + esc(L("ನಕ್ಷೆ ಆರಿಸಿ", "Choose a map")) + '">' + Object.keys(MAPS).map(function (k) {
@@ -62,8 +62,9 @@
   }
 
   /* ---------- drawing: markers and labels keep one size on screen; a label is skipped when it would cover another ---------- */
-  function shown() { return MP.places(cur).filter(function (p) { return p === sel || p.layers.some(function (l) { return on[l]; }); }); }
-  function colour(p) { var l = MP.LAYERS[cur].filter(function (x) { return on[x[0]] && p.layers.indexOf(x[0]) >= 0; })[0] || MP.layer(cur, p.layers[0]); return l[4]; }
+  function site(p) { return topic && topic.pl && topic.pl.indexOf(p.key) >= 0; }
+  function shown() { return MP.places(cur).filter(function (p) { return p === sel || site(p) || p.layers.some(function (l) { return on[l]; }); }); }
+  function colour(p) { if (site(p)) return "#7B1E1E"; var l = MP.LAYERS[cur].filter(function (x) { return on[x[0]] && p.layers.indexOf(x[0]) >= 0; })[0] || MP.layer(cur, p.layers[0]); return l[4]; }
   function draw() {
     var u = vb.w / box.w, used = [], dots = "", labs = "", zoom = M.W / vb.w;
     function free(x, y, w, h) {                                             /* screen px */
@@ -134,39 +135,54 @@
     if (t.v) return t.v[r.en] == null ? null : t.cls.filter(function (c) { return t.v[r.en] >= c.min; })[0];
     return t.cls.filter(function (c) { return c.r && c.r.indexOf(r.en) >= 0; })[0] || null;
   }
+  function shapes(t) { var s = t && (t.hist ? hist : zones); var z = s && s[cur] && s[cur][t.id]; return z && t.hist ? [["_", s[cur]._]].concat(z) : z; }
   function clsAt(r) {                                                       /* class at the tapped point (zones) or of the region */
-    var c = clsOf(topic, r), hit = null, pt, z = zones && zones[cur] && zones[cur][topic.id];
+    var c = clsOf(topic, r), hit = null, pt, z = shapes(topic);
     if (c || !z) return c;
     pt = svg.createSVGPoint(); pt.x = (at || r.c)[0]; pt.y = (at || r.c)[1];
     svg.querySelectorAll(".mp-zone path").forEach(function (e) { try { if (e.isPointInFill(pt)) hit = e.dataset.k; } catch (x) {} });
     return topic.cls.filter(function (k) { return k.k === hit; })[0] || null;
   }
   function paint() {
-    var z = topic && zones && zones[cur] && zones[cur][topic.id], col = {};
+    var z = shapes(topic), col = { _: "var(--land)" }, hs = (TP[cur] || []).filter(function (t) { return t.hist; }), hi = hs.indexOf(topic);
+    function opt(t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + esc(nm(t)) + (t.when ? " · " + esc(L(t.when[0], t.when[1])) : "") + "</option>"; }
+    function step(t, a, b) { return t ? '<button type="button" data-t="' + t.id + '">' + a + esc(nm(t)) + b + "</button>" : "<span></span>"; }
     svg.classList.toggle("topic", !!topic);
     if (topic) topic.cls.forEach(function (c) { col[c.k] = c.c; });
     svg.querySelector(".mp-zone").innerHTML = z ? z.map(function (x) { return '<path data-k="' + x[0] + '" fill="' + col[x[0]] + '" d="' + x[1] + '"/>'; }).join("") : "";
     svg.querySelectorAll(".mp-reg path").forEach(function (e, i) { var c = topic && !z && clsOf(topic, M.regions[i]); e.style.fill = c ? c.c : ""; });
     svg.classList.toggle("zoned", !!z);
     leg.hidden = !topic;
-    leg.innerHTML = topic ? "<details open><summary>" + topic.ic + " " + esc(nm(topic)) + "</summary><ul>" + topic.cls.map(function (c) { return '<li><i style="background:' + c.c + '"></i>' + esc(nm(c)) + "</li>"; }).join("") + "</ul>" +
-      (topic.note ? "<p>" + esc(L(topic.note[0], topic.note[1])) + "</p>" : "") + "<small>" + esc(L(topic.src[0], topic.src[1])) + "</small></details>" : "";
-    tsel.innerHTML = '<option value="">🎨 ' + esc(L("ವಿಷಯ ನಕ್ಷೆ ಆರಿಸಿ", "Choose a topic map")) + "</option>" + (TP[cur] || []).map(function (t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + esc(nm(t)) + "</option>"; }).join("");
+    leg.innerHTML = topic ? "<details open><summary>" + topic.ic + " " + esc(nm(topic)) + "</summary>" + (topic.when ? "<b>" + esc(L(topic.when[0], topic.when[1])) + "</b>" : "") + "<ul>" + topic.cls.map(function (c) { return '<li><i style="background:' + c.c + '"></i>' + esc(nm(c)) + "</li>"; }).join("") + "</ul>" +
+      (topic.note ? "<p>" + esc(L(topic.note[0], topic.note[1])) + "</p>" : "") + (topic.info || []).map(function (r) { return "<p><b>" + esc(L(r[0], r[1])) + ":</b> " + esc(L(r[2], r[3])) + "</p>"; }).join("") +
+      (topic.hist ? '<a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + topic.play + '">▶ ' + esc(L("ಆಟ: " + MP.layer(cur, topic.play)[1], "Play: " + MP.layer(cur, topic.play)[2])) + '</a><div class="mp-step">' + step(hs[hi - 1], "◀ ", "") + step(hs[hi + 1], "", " ▶") + "</div>" : "") + "<small>" + esc(L(topic.src[0], topic.src[1])) + "</small></details>" : "";
+    tsel.innerHTML = '<option value="">🎨 ' + esc(L("ವಿಷಯ ನಕ್ಷೆ ಆರಿಸಿ", "Choose a topic map")) + "</option>" + '<optgroup label="' + esc(L("ಭೂಗೋಳ", "Geography")) + '">' + (TP[cur] || []).filter(function (t) { return !t.hist; }).map(opt).join("") + '</optgroup><optgroup label="' + esc(L("ಇತಿಹಾಸ", "History")) + '">' + hs.map(opt).join("") + "</optgroup>";
     tsel.parentNode.hidden = !(TP[cur] || []).length;
   }
   function setTopic(id) {
     var t = (TP[cur] || []).filter(function (x) { return x.id === id; })[0] || null, k = cur;
     topic = t;
-    if (!t || t.v || t.cls[0].r || zones) { paint(); return Promise.resolve(); }
-    return fetch("/data/mappro-topics.json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { zones = d; if (topic === t && cur === k) paint(); })
+    if (!t || t.v || t.cls[0].r || shapes(t)) { paint(); return Promise.resolve(); }
+    return fetch("/data/mappro-" + (t.hist ? "history" : "topics") + ".json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { if (t.hist) hist = d; else zones = d; if (topic === t && cur === k) paint(); })
       .catch(function () { if (topic === t) { topic = null; paint(); hash(); } D.toast(L("ವಿಷಯ ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.", "The topic map did not load. Check your internet.")); });
   }
-  tsel.addEventListener("change", function () {
+  function fit() {                                                          /* history maps: zoom to the kingdom and its sites */
+    var x = [], y = [];
+    svg.querySelectorAll('.mp-zone path:not([data-k="_"])').forEach(function (e) { var b = e.getBBox(); x.push(b.x, b.x + b.width); y.push(b.y, b.y + b.height); });
+    MP.places(cur).filter(site).forEach(function (p) { var m = XY(p.lat, p.lon); x.push(m[0]); y.push(m[1]); });
+    if (!x.length) return;
+    var x0 = Math.min.apply(0, x), x1 = Math.max.apply(0, x), y0 = Math.min.apply(0, y), y1 = Math.max.apply(0, y);
+    vb.w = maxW(); focus([(x0 + x1) / 2, (y0 + y1) / 2], Math.max(x1 - x0, (y1 - y0) * box.w / box.h) * 1.15); draw();
+  }
+  function choose(id) {
     if (!svg) return;
-    if (tsel.value && !topic) { on.news = false; on.riv = false; }          /* start with a clean map; layers can be added back */
-    at = null; setTopic(tsel.value).then(function () { panel(); pick(sel && !sel.layers ? sel : null); });
-    if (tsel.value) D.track("map-pro-" + cur + "-" + tsel.value, "Daksha Map Pro");
-  });
+    if (id && !topic) { on.news = false; on.riv = false; }                  /* start with a clean map; layers can be added back */
+    var was = topic; at = null;
+    setTopic(id).then(function () { panel(); pick(sel && !sel.layers && !(topic && topic.hist) ? sel : null); if (topic && topic.hist) fit(); else if (was && was.hist) { vb.w = maxW(); apply(); } });
+    if (id) D.track("map-pro-" + cur + "-" + id, "Daksha Map Pro");
+  }
+  tsel.addEventListener("change", function () { choose(tsel.value); });
+  leg.addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (b) { choose(b.dataset.t); leg.scrollTop = 0; } });
 
   /* ---------- pan, pinch, wheel, tap ---------- */
   function pointers() {
@@ -262,7 +278,7 @@
           if (topic) {
             var tc = clsAt(o), val = topic.v && topic.v[o.en];
             h += "<dl><dt>" + topic.ic + " " + esc(nm(topic)) + "</dt><dd>" + (tc ? '<i class="mp-sw" style="background:' + tc.c + '"></i><b>' + (topic.v ? (val < 0.1 ? "&lt;0.1" : val) + "% " + esc(L("ದೇಶದ ಉತ್ಪಾದನೆಯಲ್ಲಿ ಪಾಲು", "of India's output")) : esc(nm(tc))) + "</b>" + (tc.f ? "<br>" + esc(L(tc.f[0], tc.f[1])) : "")
-              : esc(topic.v ? L("ಈ ಮೂಲದಲ್ಲಿ ಉತ್ಪಾದನೆ ದಾಖಲಾಗಿಲ್ಲ.", "No output recorded in this source.") : L("ಮಾಹಿತಿ ಇಲ್ಲ.", "No data."))) + "</dd></dl>";
+              : esc(topic.v ? L("ಈ ಮೂಲದಲ್ಲಿ ಉತ್ಪಾದನೆ ದಾಖಲಾಗಿಲ್ಲ.", "No output recorded in this source.") : topic.hist ? L("ಈ ಸ್ಥಳ ಅಂದಾಜು ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿದೆ.", "This spot is outside the approximate extent.") : L("ಮಾಹಿತಿ ಇಲ್ಲ.", "No data."))) + "</dd></dl>";
           }
           if (cap) h += "<dl><dt>🏛 " + esc(L("ರಾಜಧಾನಿ", "Capital")) + "</dt><dd>" + esc(cap) + "</dd></dl>";
           h += ins.length ? '<p class="mp-in">' + esc(L("ಇಲ್ಲಿನ ಸ್ಥಳಗಳು", "Places here")) + " (" + ins.length + ')</p><div class="mp-pl">' + ins.map(function (p) { return '<button type="button" data-p="' + MP.places(cur).indexOf(p) + '">' + esc(nm(p)) + "</button>"; }).join("") + "</div>"
@@ -353,7 +369,7 @@
       if (typeof target === "string") target = MP.places(k).concat(d.rivers, d.regions).filter(function (o) { return o.en === target; })[0];
       root.querySelectorAll("[data-map]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.map === k); });
       at = null; topic = null; var tid = (layers || []).filter(function (l) { return /^t-/.test(l); })[0];
-      build(); setTopic(tid ? tid.slice(2) : "").then(function () { if (id === want && topic && sel) render(); });
+      build(); setTopic(tid ? tid.slice(2) : "").then(function () { if (id !== want || !topic) return; if (sel) render(); else if (topic.hist) fit(); });
       size(); vb.w = maxW(); clamp(); if (k === "w" && box.w < box.h * 1.8) focus(XY(18, 60), Math.max(M.W * 0.42, M.H * 0.95 * box.w / box.h)); else apply(); panel(); pick(target || null, !!target);
       D.track("map-pro-" + k, "Daksha Map Pro");
     }).catch(function (e) {

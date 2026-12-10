@@ -267,7 +267,7 @@ html.v2 .abar { background: var(--v-card); color: var(--v-ink); box-shadow: 0 1p
 html.v2.app .tabs { background: var(--v-card); box-shadow: 0 -1px 0 var(--v-line); } html.v2.app .tabs a { color: var(--v-ink-2); } html.v2.app .tabs a[aria-current="page"] { color: var(--v-ind-t); } html.v2.app .tabs .tdot { box-shadow: 0 0 0 2px #fff; }
 html.v2 .cont .ci, html.v2 .ucard .uc, html.v2 .bcard .bc, html.v2 .me .av, html.v2 .exam-badge { background: var(--lav); color: var(--v-ind-t); }
 html.v2 .toast { background: #172033; } html.v2 .modal .mb { background: var(--v-bg); }
-html.v2 .v-ftr { background: var(--v-card); color: var(--v-ink-2); border-top: 1px solid var(--v-line); } html.v2 .v-ftr a { color: var(--v-ink-2); } html.v2 .v-ftr a:hover { color: var(--v-ind-t); } html.v2 .v-ftr h4, html.v2 .v-ftr b, html.v2 .v-ftr strong { color: var(--v-ink) !important; } html.v2 .v-ftr .mission-line { color: var(--v-ind-t); } html.v2 .v-ftr .base { border-color: var(--v-line); } html.v2 .v-ftr img { background: none; border: 0; padding: 0; border-radius: 0; width: 84px; height: 52px; }
+html.v2 .v-ftr { background: var(--v-card); color: var(--v-ink-2); border-top: 1px solid var(--v-line); } html.v2 .v-ftr a { color: var(--v-ink-2); } html.v2 .v-ftr a:hover { color: var(--v-ind-t); } html.v2 .v-ftr h4, html.v2 .v-ftr b, html.v2 .v-ftr strong { color: var(--v-ink) !important; } html.v2 .v-ftr .mission-line { color: var(--v-ind-t); } html.v2 .v-ftr .base { border-color: var(--v-line); } html.v2 .v-ftr img { background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0; width: 84px; height: 52px; }
 
 /* ---------- tablets and phones ---------- */
 @media (max-width: 960px) {

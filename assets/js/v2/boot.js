@@ -2,13 +2,14 @@
    - "1" = the current site, untouched. No V2 file is downloaded.
    - "2" = adds <html class="v2"> and loads the V2 styles; DUI.page("<name>") then loads that page's V2 script.
    SAFETY: on dakshacivilsprep.com the default is "1", so merging this branch changes nothing for students.
-   Going live later = change LIVE_DEFAULT to "2". Going back = change it to "1".
+   Going live later = change LIVE_DEFAULT to "2" (website) and, separately, LIVE_APP_DEFAULT (app). Going back = change it to "1".
    ?ui=1 / ?ui=2 switches and remembers the choice on this device; ?uix=1 / ?uix=2 is for one page view only (review frames). */
 (function () {
-  var LIVE_DEFAULT = "1";
-  var d = document.documentElement, host = location.hostname, live = /(^|\.)dakshacivilsprep\.com$/.test(host);
+  var LIVE_DEFAULT = "1";      /* website visitors on dakshacivilsprep.com */
+  var LIVE_APP_DEFAULT = "1";  /* the Android / installed app, which opens the same site: switched on its own */
+  var d = document.documentElement, host = location.hostname, live = /(^|\.)dakshacivilsprep\.com$|^daksha-website\.pages\.dev$|^dakshacivilsprep\.netlify\.app$/.test(host);   /* with the two older production addresses */
   var me = (document.currentScript && document.currentScript.src) || "", tag = me.indexOf("?") > 0 ? me.slice(me.indexOf("?")) : "";
-  var once = location.search.match(/[?&]uix=([12])/), keep = location.search.match(/[?&]ui=([12])/), v = live ? LIVE_DEFAULT : "2";
+  var once = location.search.match(/[?&]uix=([12])/), keep = location.search.match(/[?&]ui=([12])/), v = !live ? "2" : d.classList.contains("app") ? LIVE_APP_DEFAULT : LIVE_DEFAULT;
   try {
     if (keep) localStorage.setItem("daksha-ui", keep[1]);
     v = localStorage.getItem("daksha-ui") || v;

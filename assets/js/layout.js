@@ -40,7 +40,7 @@
     '<nav aria-label="ಮುಖ್ಯ ಮೆನು"><ul class="dnav">' + NAV.map(function (n) { return '<li><a href="' + n[1] + '"' + cur(n[0]) + ">" + n[2] + "</a></li>"; }).join("") + "</ul></nav>" +
     '<a class="btn btn-navy btn-sm hdr-cta" href="/progress/"' + cur("progress") + ">" + icon("chart") + "ನನ್ನ ಪ್ರಗತಿ</a></div></header>";
 
-  var more = [["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ca"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video"], ["maps", "/maps/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "map"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "brain"],
+  var more = [["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "ca"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video"], ["maps", "/maps/", "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "map"], ["mappro", "/maps/pro/", "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "map"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "brain"],
     ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart"], ["tg", SOC.telegram, "Telegram ಸೇರಿ", "ext"],
     ["app", "#install-app", "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", "dl"]];
   var inMore = more.some(function (m) { return m[0] === page; });

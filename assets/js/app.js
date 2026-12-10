@@ -191,6 +191,7 @@
     V.innerHTML = head("ಅಧ್ಯಯನ", "Study") + '<p class="lede">' + T("ಓದಿ → ಟೆಸ್ಟ್ → ಪುನರಾವರ್ತನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ PDF ಮತ್ತು ಟೆಸ್ಟ್.", "Read → test → revise. Every chapter has a PDF and a test.") + "</p>" +
       sec("ದಕ್ಷ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ", "Daksha Digital Library", '<a class="more" href="/library/">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + '<div id="books"><div class="skel" style="height:200px"></div></div>' +
       sec("ಇನ್ನಷ್ಟು ಕಲಿಕೆ", "More to learn") + '<div class="alist">' +
+      row("/maps/pro/", IC.map, "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", Tp("ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ · ಪದರಗಳು + ಆಟ", "Interactive maps · layers + quiz")) +
       row("/maps/", IC.map, "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
       row("/tests#mapq", IC.map, "ನಕ್ಷೆ ಕ್ವಿಜ್", "Map quiz", Tp("ಅಭ್ಯಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಗುರುತಿಸಿ · 15 ಪ್ರಶ್ನೆ", "Name the numbered places · 15 questions")) +
       row("/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", Tp("100 ಹಂತಗಳು · ಮೆಮೊರಿ ಮ್ಯಾಚ್ + ಕಾಲಾನುಕ್ರಮ", "100 levels · Memory Match + Chronology Sort")) +

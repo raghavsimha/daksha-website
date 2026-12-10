@@ -1042,3 +1042,8 @@ html[data-theme="dark"] .lv.done { background: #16352A; }
 .mo-res .invite { justify-content: center; }
 html[data-theme="dark"] .mo-it.ok { background: #16352A; }
 html[data-theme="dark"] .mo-it.no { background: #3A1E1E; }
+/* Map Pro banner on /maps/ */
+.mp-ban { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-bottom: 22px; border-radius: 18px; text-decoration: none; color: #fff; background: linear-gradient(120deg, #10263D, #1F5F8B); box-shadow: var(--sh); }
+.mp-ban b { display: block; font-size: 1.08rem; }
+.mp-ban small { display: block; opacity: .88; line-height: 1.45; }
+.mp-bi { font-size: 2rem; } .mp-bg { margin-left: auto; font-size: 1.4rem; color: var(--gold); }

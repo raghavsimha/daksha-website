@@ -1,27 +1,29 @@
 /* Daksha Map Pro (/maps/pro/): zoomable Karnataka / India / World maps with layers, search, place cards and distance measuring.
    Data: /data/mappro-<ka|in|w>.json (tools/website/map_pro_geo.py) + map-pro-data.js (layers, places) + mind-pin-levels.js.
-   Link to a view: #<map>/<layer,layer>/<place name in English>.  "riv" = rivers, "nm" = district/state/country names. */
+   Link to a view: #<map>/<layer,layer>/<place name in English>.  "riv" = rivers, "nm" = district/state/country names, "t-<id>" = topic map (map-pro-topics.js). */
 (function () {
   var D = window.D, esc = D.esc, MP = window.MAP_PRO, root = document.getElementById("mp");
   function L(kn, en) { return D.APP ? en : kn; }
   var MAPS = { ka: ["ಕರ್ನಾಟಕ", "Karnataka"], in: ["ಭಾರತ", "India"], w: ["ವಿಶ್ವ", "World"] };
   var REGN = { ka: ["ಜಿಲ್ಲೆ", "District"], in: ["ರಾಜ್ಯ", "State"], w: ["ದೇಶ / ಪ್ರದೇಶ", "Country / territory"] };
   var ZMAX = { ka: 14, in: 18, w: 40 };
-  var geo = {}, cur = "", M = null, on = {}, sel = null, vb = { x: 0, y: 0, w: 1000 }, box = { w: 1, h: 1 }, measure = null, want = 0;
+  var geo = {}, cur = "", M = null, on = {}, sel = null, vb = { x: 0, y: 0, w: 1000 }, box = { w: 1, h: 1 }, measure = null, want = 0,
+    TP = window.MAP_PRO_TOPICS || {}, zones = null, topic = null, at = null;                  /* topic = the one shown, at = map point last tapped */
 
   root.innerHTML =
     '<div class="mp-top"><div class="mp-maps" role="group" aria-label="' + esc(L("ನಕ್ಷೆ ಆರಿಸಿ", "Choose a map")) + '">' + Object.keys(MAPS).map(function (k) {
       return '<button type="button" data-map="' + k + '">' + esc(L(MAPS[k][0], MAPS[k][1])) + "</button>";
     }).join("") + '</div><div class="mp-search"><label class="sr" for="mp-q">' + esc(L("ಸ್ಥಳ ಹುಡುಕಿ", "Search a place")) + "</label>" + D.icon("search") +
-    '<input id="mp-q" type="search" autocomplete="off" placeholder="' + esc(L("ಸ್ಥಳ, ನದಿ, ಜಿಲ್ಲೆ ಹುಡುಕಿ…", "Search a place, river, district…")) + '"><div class="mp-res" id="mp-res" hidden></div></div></div>' +
+    '<input id="mp-q" type="search" autocomplete="off" placeholder="' + esc(L("ಸ್ಥಳ, ನದಿ, ಜಿಲ್ಲೆ ಹುಡುಕಿ…", "Search a place, river, district…")) + '"><div class="mp-res" id="mp-res" hidden></div></div><label class="mp-tsel"><span class="sr">' + esc(L("ವಿಷಯ ನಕ್ಷೆ", "Topic map")) + '</span><select id="mp-topic"></select></label></div>' +
     '<div class="mp-body"><aside class="mp-side" id="mp-side" aria-label="' + esc(L("ಪದರಗಳು", "Layers")) + '"></aside>' +
     '<div class="mp-map" id="mp-map"><div class="mp-load">' + esc(L("ನಕ್ಷೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ…", "Loading the map…")) + '</div>' +
     '<div class="mp-ctl">' + [["in", "+", "ಜೂಮ್ ಇನ್", "Zoom in"], ["out", "−", "ಜೂಮ್ ಔಟ್", "Zoom out"], ["reset", "⟲", "ಪೂರ್ಣ ನಕ್ಷೆ", "Whole map"], ["ruler", "📏", "ದೂರ ಅಳೆಯಿರಿ", "Measure distance"], ["full", "⛶", "ಪೂರ್ಣ ಪರದೆ", "Full screen"]].map(function (b) {
       return '<button type="button" data-c="' + b[0] + '" title="' + esc(L(b[2], b[3])) + '" aria-label="' + esc(L(b[2], b[3])) + '">' + b[1] + "</button>";
     }).join("") + '</div><div class="mp-scale" id="mp-scale" aria-hidden="true"><i></i><span></span></div><div class="mp-tip" id="mp-tip" role="status" hidden></div></div>' +
-    '<div class="mp-card" id="mp-card" aria-live="polite"></div></div>';
+    '<div class="mp-info"><div class="mp-leg" id="mp-leg" hidden></div><div class="mp-card" id="mp-card" aria-live="polite"></div></div></div>';
   var mapEl = document.getElementById("mp-map"), side = document.getElementById("mp-side"), card = document.getElementById("mp-card"),
     tip = document.getElementById("mp-tip"), q = document.getElementById("mp-q"), res = document.getElementById("mp-res"), scaleEl = document.getElementById("mp-scale");
+  var leg = document.getElementById("mp-leg"), tsel = document.getElementById("mp-topic");
   var svg = null, gMarks = null, ctx = document.createElement("canvas").getContext("2d"), widths = {};
 
   function nm(o) { return L(o.kn, o.en); }
@@ -119,13 +121,52 @@
     svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("class", "mp-svg map-" + cur); svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", L(MAPS[cur][0] + " ನಕ್ಷೆ", "Map of " + MAPS[cur][1]));
-    svg.innerHTML = '<g class="mp-back">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="mp-reg">' +
+    svg.innerHTML = '<g class="mp-back">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="mp-zone"></g><g class="mp-reg">' +
       M.regions.map(function (r, i) { return '<path data-i="' + i + '" d="' + r.d + '"/>'; }).join("") + '</g><g class="mp-riv">' +
       M.rivers.map(function (r, i) { return '<path class="w' + r.w + '" data-v="' + i + '" d="' + r.d + '"/><path class="hit" data-r="' + i + '" d="' + r.d + '"/>'; }).join("") + '</g><g class="mp-marks"></g>';
     mapEl.insertBefore(svg, mapEl.firstChild); gMarks = svg.querySelector(".mp-marks");
     M.rivers.forEach(function (r) { if (!r.pts) r.pts = r.d.split(/[ML]/).filter(Boolean).map(function (s) { return s.split(" ").map(Number); }); });
     pointers();
   }
+
+  /* ---------- topic maps ---------- */
+  function clsOf(t, r) {                                                    /* class of a whole region */
+    if (t.v) return t.v[r.en] == null ? null : t.cls.filter(function (c) { return t.v[r.en] >= c.min; })[0];
+    return t.cls.filter(function (c) { return c.r && c.r.indexOf(r.en) >= 0; })[0] || null;
+  }
+  function clsAt(r) {                                                       /* class at the tapped point (zones) or of the region */
+    var c = clsOf(topic, r), hit = null, pt, z = zones && zones[cur] && zones[cur][topic.id];
+    if (c || !z) return c;
+    pt = svg.createSVGPoint(); pt.x = (at || r.c)[0]; pt.y = (at || r.c)[1];
+    svg.querySelectorAll(".mp-zone path").forEach(function (e) { try { if (e.isPointInFill(pt)) hit = e.dataset.k; } catch (x) {} });
+    return topic.cls.filter(function (k) { return k.k === hit; })[0] || null;
+  }
+  function paint() {
+    var z = topic && zones && zones[cur] && zones[cur][topic.id], col = {};
+    svg.classList.toggle("topic", !!topic);
+    if (topic) topic.cls.forEach(function (c) { col[c.k] = c.c; });
+    svg.querySelector(".mp-zone").innerHTML = z ? z.map(function (x) { return '<path data-k="' + x[0] + '" fill="' + col[x[0]] + '" d="' + x[1] + '"/>'; }).join("") : "";
+    svg.querySelectorAll(".mp-reg path").forEach(function (e, i) { var c = topic && !z && clsOf(topic, M.regions[i]); e.style.fill = c ? c.c : ""; });
+    svg.classList.toggle("zoned", !!z);
+    leg.hidden = !topic;
+    leg.innerHTML = topic ? "<details open><summary>" + topic.ic + " " + esc(nm(topic)) + "</summary><ul>" + topic.cls.map(function (c) { return '<li><i style="background:' + c.c + '"></i>' + esc(nm(c)) + "</li>"; }).join("") + "</ul>" +
+      (topic.note ? "<p>" + esc(L(topic.note[0], topic.note[1])) + "</p>" : "") + "<small>" + esc(L(topic.src[0], topic.src[1])) + "</small></details>" : "";
+    tsel.innerHTML = '<option value="">🎨 ' + esc(L("ವಿಷಯ ನಕ್ಷೆ ಆರಿಸಿ", "Choose a topic map")) + "</option>" + (TP[cur] || []).map(function (t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + esc(nm(t)) + "</option>"; }).join("");
+    tsel.parentNode.hidden = !(TP[cur] || []).length;
+  }
+  function setTopic(id) {
+    var t = (TP[cur] || []).filter(function (x) { return x.id === id; })[0] || null, k = cur;
+    topic = t;
+    if (!t || t.v || t.cls[0].r || zones) { paint(); return Promise.resolve(); }
+    return fetch("/data/mappro-topics.json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { zones = d; if (topic === t && cur === k) paint(); })
+      .catch(function () { if (topic === t) { topic = null; paint(); hash(); } D.toast(L("ವಿಷಯ ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.", "The topic map did not load. Check your internet.")); });
+  }
+  tsel.addEventListener("change", function () {
+    if (!svg) return;
+    if (tsel.value && !topic) { on.news = false; on.riv = false; }          /* start with a clean map; layers can be added back */
+    at = null; setTopic(tsel.value).then(function () { panel(); pick(sel && !sel.layers ? sel : null); });
+    if (tsel.value) D.track("map-pro-" + cur + "-" + tsel.value, "Daksha Map Pro");
+  });
 
   /* ---------- pan, pinch, wheel, tap ---------- */
   function pointers() {
@@ -172,7 +213,7 @@
     if (d.i == null && d.r != null) {                                       /* a hidden river lies on top: look below it */
       el = document.elementsFromPoint(cx, cy).filter(function (x) { return x.dataset && x.dataset.i != null; })[0]; d = el ? el.dataset : {};
     }
-    if (d.i != null) pick(M.regions[+d.i]); else pick(null);
+    at = p; if (d.i != null) pick(M.regions[+d.i]); else pick(null);
   }
   function say(t) { tip.textContent = t || ""; tip.hidden = !t; }
 
@@ -218,6 +259,11 @@
         if (o.f) h += "<dl>" + fact({ kn: o.f[0], en: o.f[1] }) + "</dl>";
         else {
           var cap = o.cap && L(o.cap[0], o.cap[1]), ins = inside(o);
+          if (topic) {
+            var tc = clsAt(o), val = topic.v && topic.v[o.en];
+            h += "<dl><dt>" + topic.ic + " " + esc(nm(topic)) + "</dt><dd>" + (tc ? '<i class="mp-sw" style="background:' + tc.c + '"></i><b>' + (topic.v ? (val < 0.1 ? "&lt;0.1" : val) + "% " + esc(L("ದೇಶದ ಉತ್ಪಾದನೆಯಲ್ಲಿ ಪಾಲು", "of India's output")) : esc(nm(tc))) + "</b>" + (tc.f ? "<br>" + esc(L(tc.f[0], tc.f[1])) : "")
+              : esc(topic.v ? L("ಈ ಮೂಲದಲ್ಲಿ ಉತ್ಪಾದನೆ ದಾಖಲಾಗಿಲ್ಲ.", "No output recorded in this source.") : L("ಮಾಹಿತಿ ಇಲ್ಲ.", "No data."))) + "</dd></dl>";
+          }
           if (cap) h += "<dl><dt>🏛 " + esc(L("ರಾಜಧಾನಿ", "Capital")) + "</dt><dd>" + esc(cap) + "</dd></dl>";
           h += ins.length ? '<p class="mp-in">' + esc(L("ಇಲ್ಲಿನ ಸ್ಥಳಗಳು", "Places here")) + " (" + ins.length + ')</p><div class="mp-pl">' + ins.map(function (p) { return '<button type="button" data-p="' + MP.places(cur).indexOf(p) + '">' + esc(nm(p)) + "</button>"; }).join("") + "</div>"
             : '<p class="mp-hint">' + esc(L("ಈ ಪ್ರದೇಶದ ಸ್ಥಳಗಳನ್ನು ಮುಂದೆ ಸೇರಿಸಲಾಗುವುದು.", "Places here will be added later.")) + "</p>";
@@ -228,7 +274,7 @@
   }
   card.addEventListener("click", function (e) {
     var p = e.target.closest("[data-p]");
-    if (p) pick(MP.places(cur)[+p.dataset.p], true);
+    if (p) { at = null; pick(MP.places(cur)[+p.dataset.p], true); }
     else if (e.target.closest("[data-x]")) pick(null);
     else if (e.target.closest("[data-share]")) D.share(nm(sel) + " – " + L("ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro"), location.pathname + location.hash);
   });
@@ -271,7 +317,7 @@
     }).join("") : "<p>" + esc(L("ಯಾವುದೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಹೆಸರು ಪ್ರಯತ್ನಿಸಿ.", "Nothing found. Try another name.")) + "</p>";
     res.hidden = false;
   }
-  function go(x) { res.hidden = true; q.value = ""; q.blur(); if (x.o.f) on.riv = true; if (x.m === cur) { panel(); pick(x.o, true); } else open(x.m, null, x.o); }
+  function go(x) { res.hidden = true; q.value = ""; q.blur(); at = null; if (x.o.f) on.riv = true; if (x.m === cur) { panel(); pick(x.o, true); } else open(x.m, null, x.o); }
   q.addEventListener("input", search); q.addEventListener("focus", search);
   q.addEventListener("keydown", function (e) { if (e.key === "Enter" && hits[0]) { e.preventDefault(); go(hits[0]); } else if (e.key === "Escape") res.hidden = true; });
   res.addEventListener("click", function (e) { var b = e.target.closest("[data-h]"); if (b) go(hits[+b.dataset.h]); });
@@ -292,7 +338,7 @@
   /* ---------- open a map / links ---------- */
   var last = "";
   function hash() {
-    var l = Object.keys(on).filter(function (k) { return on[k]; }).join(",");
+    var l = Object.keys(on).filter(function (k) { return on[k]; }).concat(topic ? ["t-" + topic.id] : []).join(",");
     last = "#" + cur + "/" + l + (sel ? "/" + encodeURIComponent(sel.en) : ""); history.replaceState(null, "", last);
   }
   function load(k) { return geo[k] ? Promise.resolve(geo[k]) : fetch("/data/mappro-" + k + ".json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { return (geo[k] = d); }); }
@@ -306,7 +352,9 @@
       if (riv) on.riv = true;
       if (typeof target === "string") target = MP.places(k).concat(d.rivers, d.regions).filter(function (o) { return o.en === target; })[0];
       root.querySelectorAll("[data-map]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.map === k); });
-      build(); size(); vb.w = maxW(); clamp(); if (k === "w" && box.w < box.h * 1.8) focus(XY(18, 60), Math.max(M.W * 0.42, M.H * 0.95 * box.w / box.h)); else apply(); panel(); pick(target || null, !!target);
+      at = null; topic = null; var tid = (layers || []).filter(function (l) { return /^t-/.test(l); })[0];
+      build(); setTopic(tid ? tid.slice(2) : "").then(function () { if (id === want && topic && sel) render(); });
+      size(); vb.w = maxW(); clamp(); if (k === "w" && box.w < box.h * 1.8) focus(XY(18, 60), Math.max(M.W * 0.42, M.H * 0.95 * box.w / box.h)); else apply(); panel(); pick(target || null, !!target);
       D.track("map-pro-" + k, "Daksha Map Pro");
     }).catch(function (e) {
       if (id !== want) return;

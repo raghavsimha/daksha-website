@@ -15,7 +15,10 @@
       ["wild", "ವನ್ಯಜೀವಿ ತಾಣಗಳು", "Wildlife areas", "🐅", "#2E7D32", [9]],
       ["hills", "ಬೆಟ್ಟಗಳು", "Hills & peaks", "⛰", "#6D4C41", [10]],
       ["coast", "ಕರಾವಳಿ ಮತ್ತು ದ್ವೀಪ", "Coast & islands", "🏖", "#0277BD", [11]],
-      ["industry", "ಕೈಗಾರಿಕೆ ಮತ್ತು ವಿಜ್ಞಾನ", "Industry & science", "🏭", "#AD1457", [12]]
+      ["industry", "ಕೈಗಾರಿಕೆ ಮತ್ತು ವಿಜ್ಞಾನ", "Industry & science", "🏭", "#AD1457", [12]],
+      ["minerals", "ಖನಿಜಗಳು", "Minerals", "⛏", "#795548", []],
+      ["energy", "ವಿದ್ಯುತ್ ಕೇಂದ್ರಗಳು", "Power stations", "⚡", "#B26A00", []],
+      ["crops", "ಪ್ರಸಿದ್ಧ ಬೆಳೆಗಳು", "Famous crops", "🌱", "#558B2F", []]
     ],
     in: [
       ["news", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news", "📰", "#C62828", "news"],
@@ -31,7 +34,11 @@
       ["passes", "ಕಣಿವೆ ದಾರಿಗಳು", "Mountain passes", "🏔", "#455A64", []],
       ["ports", "ಪ್ರಮುಖ ಬಂದರುಗಳು", "Major ports", "⚓", "#283593", []],
       ["science", "ಅಣು ಮತ್ತು ಬಾಹ್ಯಾಕಾಶ", "Nuclear & space", "🚀", "#AD1457", [23]],
-      ["islands", "ದ್ವೀಪ ಮತ್ತು ತುದಿಗಳು", "Islands & extremes", "🏝", "#0277BD", [24]]
+      ["islands", "ದ್ವೀಪ ಮತ್ತು ತುದಿಗಳು", "Islands & extremes", "🏝", "#0277BD", [24]],
+      ["minerals", "ಖನಿಜಗಳು", "Minerals", "⛏", "#795548", []],
+      ["fuel", "ಕಲ್ಲಿದ್ದಲು ಮತ್ತು ತೈಲ", "Coal & oil", "🛢", "#424242", []],
+      ["industry", "ಕೈಗಾರಿಕೆಗಳು", "Industries", "🏭", "#AD1457", []],
+      ["crops", "ಪ್ರಸಿದ್ಧ ಬೆಳೆಗಳು", "Famous crops", "🌱", "#558B2F", []]
     ],
     w: [
       ["news", "ಸುದ್ದಿಯಲ್ಲಿ", "In the news", "📰", "#C62828", "news"],
@@ -57,6 +64,48 @@
 
   var EXTRA = {
     ka: {
+      minerals: [
+        ["ಸಂಡೂರು", "Sandur", 15.09, 76.55, "ಬಳ್ಳಾರಿ ಜಿಲ್ಲೆಯ ಕಬ್ಬಿಣ ಮತ್ತು ಮ್ಯಾಂಗನೀಸ್ ಅದಿರಿನ ಕಣಿವೆ; ಧಾರವಾಡ ಶಿಲಾ ವರ್ಗ.", "Iron and manganese ore valley in Ballari district; Dharwar rocks."],
+        ["ಕುದುರೆಮುಖ", "Kudremukh", 13.13, 75.25, "ಮ್ಯಾಗ್ನೆಟೈಟ್ ಕಬ್ಬಿಣದ ಗಣಿ; ಅರಣ್ಯ ರಕ್ಷಣೆಗಾಗಿ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಆದೇಶದಂತೆ 2005ರ ಅಂತ್ಯಕ್ಕೆ ಸ್ಥಗಿತ.", "Magnetite iron mine; stopped at the end of 2005 under a Supreme Court order to protect the forest."],
+        ["ಬಾಬಾಬುಡನ್‌ಗಿರಿ", "Bababudangiri", 13.42, 75.75, "ಚಿಕ್ಕಮಗಳೂರಿನ ಬೆಟ್ಟ ಶ್ರೇಣಿ; ಕಬ್ಬಿಣದ ಅದಿರಿನ ನಿಕ್ಷೇಪ ಮತ್ತು ಭಾರತದ ಕಾಫಿಯ ತವರು.", "Hill range in Chikkamagaluru; iron ore deposits and the birthplace of Indian coffee."],
+        ["ಹಟ್ಟಿ", "Hutti", 16.2, 76.65, "ರಾಯಚೂರು ಜಿಲ್ಲೆ; ಭಾರತದ ಪ್ರಮುಖ ಚಿನ್ನದ ಗಣಿ. 2024–25ರಲ್ಲಿ ದೇಶದ ಬಹುತೇಕ ಚಿನ್ನ ಹಟ್ಟಿ ಗಣಿ ಕಂಪನಿಯದು (IBM).", "Raichur district; India's main gold mine. Hutti Gold Mines produced almost all of India's mined gold in 2024-25 (IBM)."],
+        ["ಕೋಲಾರ ಚಿನ್ನದ ಗಣಿ", "Kolar Gold Fields (KGF)", 12.95, 78.27, "ವಿಶ್ವದ ಅತಿ ಆಳದ ಗಣಿಗಳಲ್ಲಿ ಒಂದಾಗಿತ್ತು; 2001ರಲ್ಲಿ ಮುಚ್ಚಿತು.", "Once among the deepest mines in the world; closed in 2001."],
+        ["ಇಂಗಳದಾಳ್", "Ingaldhal", 14.18, 76.42, "ಚಿತ್ರದುರ್ಗ ಬಳಿಯ ತಾಮ್ರದ ಅದಿರಿನ ಸ್ಥಳ.", "Copper ore site near Chitradurga."],
+        ["ನುಗ್ಗೆಹಳ್ಳಿ", "Nuggehalli", 13.01, 76.47, "ಹಾಸನ ಜಿಲ್ಲೆಯ ಕ್ರೋಮೈಟ್ ನಿಕ್ಷೇಪ.", "Chromite deposit in Hassan district."],
+        ["ಶಹಾಬಾದ್", "Shahabad", 17.13, 76.94, "ಕಲಬುರಗಿ ಜಿಲ್ಲೆ; ಸುಣ್ಣದಕಲ್ಲು ಮತ್ತು ನೆಲಹಾಸಿನ 'ಶಹಾಬಾದ್ ಕಲ್ಲು'; ಸಿಮೆಂಟ್ ಉದ್ಯಮ.", "Kalaburagi district; limestone and the 'Shahabad stone' used for floors; cement industry."],
+        ["ಇಳಕಲ್", "Ilkal", 15.96, 76.11, "ಬಾಗಲಕೋಟೆ ಜಿಲ್ಲೆ; ಕೆಂಪು–ಗುಲಾಬಿ ಗ್ರಾನೈಟ್. GI ಮಾನ್ಯತೆಯ ಇಳಕಲ್ ಸೀರೆಗೂ ಪ್ರಸಿದ್ಧ.", "Bagalkote district; red-pink granite. Also famous for the GI-tagged Ilkal saree."],
+        ["ಕುಂಸಿ", "Kumsi", 14.05, 75.4, "ಶಿವಮೊಗ್ಗ ಜಿಲ್ಲೆಯ ಹಳೆಯ ಮ್ಯಾಂಗನೀಸ್ ಗಣಿ ಪ್ರದೇಶ.", "Old manganese mining area in Shivamogga district."],
+        ["ಮರ್ಲಗಲ್ಲ", "Marlagalla", 12.57, 76.75, "ಮಂಡ್ಯ ಜಿಲ್ಲೆ; ಪರಮಾಣು ಖನಿಜ ನಿರ್ದೇಶನಾಲಯ (AMD) ಲಿಥಿಯಂ ಸಂಪನ್ಮೂಲ ಗುರುತಿಸಿದ ಸ್ಥಳ.", "Mandya district; lithium resources identified by the Atomic Minerals Directorate (AMD)."]
+      ],
+      energy: [
+        ["ಶಿವನಸಮುದ್ರ", "Shivanasamudra", 12.27, 77.17, "1902: ಕಾವೇರಿಯ ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರ; ಮೊದಲು ಕೆಜಿಎಫ್ ಗಣಿಗೆ ವಿದ್ಯುತ್ ಪೂರೈಕೆ.", "1902: hydro-power station on the Kaveri; first supplied power to the KGF mines."],
+        ["ಶರಾವತಿ ವಿದ್ಯುದಾಗಾರ", "Sharavathi power house", 14.23, 74.81, "ಲಿಂಗನಮಕ್ಕಿ ನೀರಿನಿಂದ ನಡೆಯುವ ಜಲವಿದ್ಯುತ್ ಯೋಜನೆ; ಜೋಗದ ಬಳಿ.", "Hydro project fed by Linganamakki, near Jog."],
+        ["ನಾಗಝರಿ", "Nagjhari", 15.19, 74.57, "ಕಾಳಿ ನದಿಯ ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರ; ಉತ್ತರ ಕನ್ನಡ.", "Hydro-power station on the Kali; Uttara Kannada."],
+        ["ವಾರಾಹಿ", "Varahi", 13.68, 74.95, "ಕರಾವಳಿ–ಘಟ್ಟದ ಗಡಿಯಲ್ಲಿ ಭೂಗತ ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರ.", "Underground hydro-power station where the Ghats meet the coast."],
+        ["ಶಕ್ತಿನಗರ (RTPS)", "Raichur Thermal Power Station", 16.35, 77.35, "ಕೃಷ್ಣಾ ದಡದ ಕಲ್ಲಿದ್ದಲು ವಿದ್ಯುತ್ ಕೇಂದ್ರ; ರಾಜ್ಯದ ಮೊದಲ ದೊಡ್ಡ ಉಷ್ಣ ಸ್ಥಾವರ (1985).", "Coal power station on the Krishna; the state's first big thermal plant (1985)."],
+        ["ಕೂಡಗಿ", "Kudgi", 16.49, 75.84, "ವಿಜಯಪುರ ಜಿಲ್ಲೆ; NTPC ಸೂಪರ್ ಥರ್ಮಲ್ ವಿದ್ಯುತ್ ಕೇಂದ್ರ.", "Vijayapura district; NTPC super thermal power station."],
+        ["ಕುಡತಿನಿ (BTPS)", "Ballari Thermal Power Station", 15.19, 76.72, "ಬಳ್ಳಾರಿ ಜಿಲ್ಲೆಯ ಕಲ್ಲಿದ್ದಲು ವಿದ್ಯುತ್ ಕೇಂದ್ರ.", "Coal power station at Kudithini, Ballari district."],
+        ["ಕೈಗಾ", "Kaiga", 14.86, 74.44, "ಕಾಳಿ ನದಿ ದಡದ ಅಣು ವಿದ್ಯುತ್ ಕೇಂದ್ರ; ಭಾರಜಲ (PHWR) ರಿಯಾಕ್ಟರ್‌ಗಳು.", "Nuclear power station on the Kali; heavy-water (PHWR) reactors."],
+        ["ಪಾವಗಡ ಸೌರ ಪಾರ್ಕ್", "Pavagada Solar Park", 14.25, 77.45, "ತುಮಕೂರು ಜಿಲ್ಲೆ; 2,050 ಮೆಗಾವ್ಯಾಟ್; ರೈತರಿಂದ ಗುತ್ತಿಗೆಗೆ ಪಡೆದ ಜಮೀನು.", "Tumakuru district; 2,050 MW, on land leased from farmers."]
+      ],
+      industry: [
+        ["ತೋರಣಗಲ್ಲು", "Toranagallu", 15.18, 76.66, "ಬಳ್ಳಾರಿ ಜಿಲ್ಲೆ; JSW ವಿಜಯನಗರ ಉಕ್ಕು ಕಾರ್ಖಾನೆ, ಅದಿರಿನ ಸಮೀಪದಲ್ಲೇ.", "Ballari district; JSW Vijayanagar steel plant, close to the ore."],
+        ["ದಾಂಡೇಲಿ", "Dandeli", 15.25, 74.62, "ಉತ್ತರ ಕನ್ನಡ; ಕಾಳಿ ನದಿ ದಡದ ಕಾಗದ ಕಾರ್ಖಾನೆ.", "Uttara Kannada; paper mill on the Kali."],
+        ["ಬಿಡದಿ", "Bidadi", 12.8, 77.39, "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ ಜಿಲ್ಲೆ; ವಾಹನ ಉದ್ಯಮ (ಟೊಯೋಟಾ).", "Bengaluru South district; car industry (Toyota)."],
+        ["ಗುಬ್ಬಿ", "Gubbi", 13.31, 76.94, "ತುಮಕೂರು ಜಿಲ್ಲೆ; HAL ಹೆಲಿಕಾಪ್ಟರ್ ಕಾರ್ಖಾನೆ, 2023ರಲ್ಲಿ ಉದ್ಘಾಟನೆ.", "Tumakuru district; HAL helicopter factory, opened in 2023."],
+        ["ಸೇಡಂ", "Sedam", 17.18, 77.28, "ಕಲಬುರಗಿ ಜಿಲ್ಲೆ; ಸುಣ್ಣದಕಲ್ಲು ಆಧಾರಿತ ಸಿಮೆಂಟ್ ಕಾರ್ಖಾನೆಗಳು.", "Kalaburagi district; cement plants based on local limestone."],
+        ["ಚನ್ನಪಟ್ಟಣ", "Channapatna", 12.65, 77.21, "'ಗೊಂಬೆಗಳ ನಗರ'; GI ಮಾನ್ಯತೆಯ ಮರದ ಅರಗಿನ ಗೊಂಬೆಗಳು.", "'Toy town'; GI-tagged lacquered wooden toys."]
+      ],
+      crops: [
+        ["ಗಂಗಾವತಿ", "Gangavathi", 15.43, 76.53, "ಕೊಪ್ಪಳ ಜಿಲ್ಲೆ; ತುಂಗಭದ್ರಾ ನೀರಾವರಿಯ 'ಭತ್ತದ ಕಣಜ'.", "Koppal district; 'rice bowl' irrigated by the Tungabhadra."],
+        ["ತಿಪಟೂರು", "Tiptur", 13.26, 76.48, "ತುಮಕೂರು ಜಿಲ್ಲೆ; ತೆಂಗು ಮತ್ತು ಕೊಬ್ಬರಿ ಮಾರುಕಟ್ಟೆ.", "Tumakuru district; coconut and copra market."],
+        ["ಶ್ರೀನಿವಾಸಪುರ", "Srinivaspur", 13.34, 78.21, "ಕೋಲಾರ ಜಿಲ್ಲೆ; ಮಾವಿಗೆ ಪ್ರಸಿದ್ಧ.", "Kolar district; famous for mangoes."],
+        ["ಬ್ಯಾಡಗಿ", "Byadgi", 14.68, 75.49, "ಹಾವೇರಿ ಜಿಲ್ಲೆ; ಕಡು ಕೆಂಪು ಬಣ್ಣದ GI ಮಾನ್ಯತೆಯ ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ.", "Haveri district; the deep-red, GI-tagged Byadgi chilli."],
+        ["ತಿಕೋಟಾ", "Tikota", 16.84, 75.53, "ವಿಜಯಪುರ ಜಿಲ್ಲೆ; ದ್ರಾಕ್ಷಿ ಮತ್ತು ಒಣದ್ರಾಕ್ಷಿ.", "Vijayapura district; grapes and raisins."],
+        ["ನಂಜನಗೂಡು", "Nanjangud", 12.12, 76.68, "ಮೈಸೂರು ಜಿಲ್ಲೆ; GI ಮಾನ್ಯತೆಯ ನಂಜನಗೂಡು ರಸಬಾಳೆ.", "Mysuru district; the GI-tagged Nanjangud rasabale banana."],
+        ["ಹುಣಸೂರು", "Hunsur", 12.31, 76.29, "ಮೈಸೂರು ಜಿಲ್ಲೆ; ಹೊಗೆಸೊಪ್ಪು (ವರ್ಜೀನಿಯಾ ತಂಬಾಕು) ಪ್ರದೇಶ.", "Mysuru district; Virginia tobacco belt."],
+        ["ರಾಮನಗರ", "Ramanagara", 12.72, 77.28, "ರೇಷ್ಮೆಗೂಡಿನ ದೊಡ್ಡ ಮಾರುಕಟ್ಟೆ.", "Large silk cocoon market."]
+      ],
       hq: [
         ["ಬೆಂಗಳೂರು", "Bengaluru", 12.97, 77.59, "ರಾಜ್ಯದ ರಾಜಧಾನಿ ಮತ್ತು ಬೆಂಗಳೂರು ನಗರ ಜಿಲ್ಲೆಯ ಕೇಂದ್ರ.", "State capital and headquarters of Bengaluru Urban district."],
         ["ದೇವನಹಳ್ಳಿ", "Devanahalli", 13.25, 77.71, "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ ಜಿಲ್ಲಾಡಳಿತ ಕಚೇರಿ ಈ ತಾಲ್ಲೂಕಿನಲ್ಲಿದೆ; ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಜನ್ಮಸ್ಥಳ; ಕೆಂಪೇಗೌಡ ವಿಮಾನ ನಿಲ್ದಾಣ.", "The Bengaluru Rural district offices are in this taluk; birthplace of Tipu Sultan; Kempegowda airport."],
@@ -85,6 +134,69 @@
       ]
     },
     in: {
+      minerals: [
+        ["ಬೈಲಾಡಿಲ", "Bailadila", 18.65, 81.2, "ಛತ್ತೀಸ್‌ಗಢದ ಉತ್ತಮ ದರ್ಜೆಯ ಹೆಮಟೈಟ್ ಕಬ್ಬಿಣದ ಗಣಿ (NMDC).", "High-grade haematite iron mines in Chhattisgarh (NMDC)."],
+        ["ನೋವಾಮುಂಡಿ", "Noamundi", 22.16, 85.5, "ಜಾರ್ಖಂಡ್‌ನ ಸಿಂಘಭೂಮ್ ಕಬ್ಬಿಣದ ಪಟ್ಟಿ.", "Singhbhum iron belt of Jharkhand."],
+        ["ದಲ್ಲಿ–ರಾಜಹರಾ", "Dalli-Rajhara", 20.58, 81.08, "ಛತ್ತೀಸ್‌ಗಢ; ಭಿಲಾಯಿ ಉಕ್ಕು ಕಾರ್ಖಾನೆಗೆ ಅದಿರು.", "Chhattisgarh; supplied ore to the Bhilai steel plant."],
+        ["ಬಾಲಾಘಾಟ್", "Balaghat", 21.81, 80.19, "ಮಧ್ಯಪ್ರದೇಶದ ಮ್ಯಾಂಗನೀಸ್ ಕೇಂದ್ರ; MOIL ಗಣಿ.", "Manganese centre of Madhya Pradesh; MOIL mine."],
+        ["ಪಂಚಪಟ್ಮಾಲಿ", "Panchpatmali", 18.83, 82.98, "ಒಡಿಶಾದ ಕೋರಾಪುಟ್; NALCO ಬಾಕ್ಸೈಟ್ ಗಣಿ.", "Koraput, Odisha; NALCO bauxite mine."],
+        ["ಸುಕಿಂದಾ", "Sukinda", 21.03, 85.8, "ಒಡಿಶಾದ ಕ್ರೋಮೈಟ್ ಕಣಿವೆ. 2024–25ರಲ್ಲಿ ದೇಶದ ಎಲ್ಲ ಕ್ರೋಮೈಟ್ ಒಡಿಶಾದಿಂದ (IBM).", "Chromite valley in Odisha. All of India's chromite came from Odisha in 2024-25 (IBM)."],
+        ["ಮಲಾಂಜ್‌ಖಂಡ್", "Malanjkhand", 22.02, 80.71, "ಮಧ್ಯಪ್ರದೇಶದ ತಾಮ್ರದ ಗಣಿ (ಹಿಂದೂಸ್ತಾನ್ ಕಾಪರ್).", "Copper mine in Madhya Pradesh (Hindustan Copper)."],
+        ["ಖೇತ್ರಿ", "Khetri", 28.0, 75.79, "ರಾಜಸ್ಥಾನದ ತಾಮ್ರದ ಪಟ್ಟಿ; ಅರಾವಳಿ.", "Copper belt of Rajasthan, in the Aravallis."],
+        ["ಝಾವರ್", "Zawar", 24.35, 73.7, "ಉದಯಪುರ ಬಳಿ; ಪ್ರಾಚೀನ ಕಾಲದಿಂದ ಸತುವಿನ ಗಣಿಗಾರಿಕೆ.", "Near Udaipur; zinc mined since ancient times."],
+        ["ರಾಂಪುರ ಅಗುಚಾ", "Rampura Agucha", 25.83, 74.73, "ರಾಜಸ್ಥಾನದ ದೊಡ್ಡ ಸೀಸ–ಸತು ಗಣಿ. 2024–25ರಲ್ಲಿ ಸೀಸ–ಸತು ಉತ್ಪಾದಿಸಿದ ಏಕೈಕ ರಾಜ್ಯ ರಾಜಸ್ಥಾನ (IBM).", "Large lead-zinc mine in Rajasthan, the only state producing lead and zinc ore in 2024-25 (IBM)."],
+        ["ಜಾದುಗೋಡ", "Jaduguda", 22.65, 86.35, "ಜಾರ್ಖಂಡ್; ಭಾರತದ ಮೊದಲ ಯುರೇನಿಯಂ ಗಣಿ.", "Jharkhand; India's first uranium mine."],
+        ["ತುಮ್ಮಲಪಲ್ಲೆ", "Tummalapalle", 14.32, 78.26, "ಆಂಧ್ರದ ಯುರೇನಿಯಂ ಗಣಿ ಮತ್ತು ಸಂಸ್ಕರಣಾ ಘಟಕ.", "Uranium mine and mill in Andhra Pradesh."],
+        ["ಕೊಡರ್ಮಾ", "Koderma", 24.47, 85.6, "ಜಾರ್ಖಂಡ್‌ನ ಅಭ್ರಕ (ಮೈಕಾ) ಪಟ್ಟಿ.", "Mica belt of Jharkhand."],
+        ["ಪನ್ನಾ", "Panna", 24.72, 80.18, "ಮಧ್ಯಪ್ರದೇಶದ ವಜ್ರದ ಗಣಿ; ಹುಲಿ ಮೀಸಲು ಕೂಡ.", "Diamond mines of Madhya Pradesh; also a tiger reserve."],
+        ["ಚವರ", "Chavara", 9.0, 76.53, "ಕೇರಳ ಕರಾವಳಿಯ ಮರಳಿನಲ್ಲಿ ಮೋನಜೈಟ್ (ಥೋರಿಯಂ), ಇಲ್ಮನೈಟ್.", "Monazite (thorium) and ilmenite in Kerala's beach sand."],
+        ["ರಿಯಾಸಿ", "Reasi", 33.08, 74.83, "ಜಮ್ಮು; 2023ರಲ್ಲಿ GSI ಲಿಥಿಯಂ ಸಂಪನ್ಮೂಲ ಘೋಷಿಸಿತು.", "Jammu; lithium resources announced by the GSI in 2023."]
+      ],
+      fuel: [
+        ["ಝರಿಯಾ", "Jharia", 23.75, 86.42, "ಜಾರ್ಖಂಡ್‌ನ ದಾಮೋದರ್ ಕಣಿವೆ; ಕೋಕಿಂಗ್ ಕಲ್ಲಿದ್ದಲು; ಭೂಗತ ಬೆಂಕಿಯ ಸಮಸ್ಯೆ.", "Damodar valley, Jharkhand; coking coal; long-burning underground fires."],
+        ["ರಾಣಿಗಂಜ್", "Raniganj", 23.62, 87.13, "ಪಶ್ಚಿಮ ಬಂಗಾಳ; 1774ರಲ್ಲಿ ಭಾರತದ ಮೊದಲ ಕಲ್ಲಿದ್ದಲು ಗಣಿಗಾರಿಕೆ.", "West Bengal; India's first coal mining, 1774."],
+        ["ಕೊರ್ಬಾ", "Korba", 22.35, 82.7, "ಛತ್ತೀಸ್‌ಗಢ; ಗೇವ್ರಾ ತೆರೆದ ಗಣಿ, ವಿದ್ಯುತ್ ಮತ್ತು ಅಲ್ಯೂಮಿನಿಯಂ (BALCO).", "Chhattisgarh; Gevra open-cast mine, power and aluminium (BALCO)."],
+        ["ತಾಲ್ಚೇರ್", "Talcher", 20.95, 85.22, "ಒಡಿಶಾದ ಮಹಾನದಿ ಕಣಿವೆಯ ಕಲ್ಲಿದ್ದಲು.", "Coal of the Mahanadi valley, Odisha."],
+        ["ಸಿಂಗ್ರೌಲಿ", "Singrauli", 24.2, 82.66, "ಮ.ಪ್ರ.–ಉ.ಪ್ರ. ಗಡಿ; ಕಲ್ಲಿದ್ದಲು ಮತ್ತು ಉಷ್ಣ ವಿದ್ಯುತ್ ಕೇಂದ್ರಗಳು.", "MP–UP border; coal and thermal power stations."],
+        ["ಸಿಂಗರೇಣಿ", "Singareni", 17.55, 80.62, "ತೆಲಂಗಾಣದ ಗೋದಾವರಿ ಕಣಿವೆ; ದಕ್ಷಿಣ ಭಾರತದ ಕಲ್ಲಿದ್ದಲು.", "Godavari valley, Telangana; south India's coal."],
+        ["ನೈವೇಲಿ", "Neyveli", 11.6, 79.48, "ತಮಿಳುನಾಡಿನ ಲಿಗ್ನೈಟ್ (ಕಂದು ಕಲ್ಲಿದ್ದಲು).", "Lignite (brown coal) in Tamil Nadu."],
+        ["ಡಿಗ್ಬೋಯ್", "Digboi", 27.39, 95.62, "ಅಸ್ಸಾಂ; 1889ರ ತೈಲ ಬಾವಿ ಮತ್ತು 1901ರ ಸಂಸ್ಕರಣಾಗಾರ.", "Assam; oil well of 1889 and refinery of 1901."],
+        ["ಮುಂಬೈ ಹೈ", "Mumbai High", 19.4, 71.3, "ಅರಬ್ಬಿ ಸಮುದ್ರದ ಕಡಲಾಚೆಯ ತೈಲ ಕ್ಷೇತ್ರ; 1974ರಲ್ಲಿ ಪತ್ತೆ.", "Offshore oil field in the Arabian Sea; found in 1974."],
+        ["ಅಂಕಲೇಶ್ವರ", "Ankleshwar", 21.6, 73.0, "ಗುಜರಾತ್‌ನ ಖಂಭಾತ್ ಜಲಾನಯನದ ತೈಲ ಕ್ಷೇತ್ರ.", "Oil field of the Cambay basin, Gujarat."],
+        ["ಬಾರ್ಮೇರ್", "Barmer", 25.75, 71.4, "ರಾಜಸ್ಥಾನ; 2004ರಲ್ಲಿ ಪತ್ತೆಯಾದ ಮಂಗಳಾ ತೈಲ ಕ್ಷೇತ್ರ; ಲಿಗ್ನೈಟ್ ಕೂಡ.", "Rajasthan; Mangala oil field found in 2004; lignite too."],
+        ["ಜಾಮ್‌ನಗರ", "Jamnagar", 22.35, 69.85, "ಗುಜರಾತ್; ವಿಶ್ವದ ಅತಿ ದೊಡ್ಡ ತೈಲ ಸಂಸ್ಕರಣಾ ಸಂಕೀರ್ಣಗಳಲ್ಲಿ ಒಂದು.", "Gujarat; one of the world's largest refinery complexes."],
+        ["ಪಾದೂರು", "Padur", 13.23, 74.78, "ಉಡುಪಿ ಜಿಲ್ಲೆ; ಭೂಗತ ತುರ್ತು ಕಚ್ಚಾ ತೈಲ ಸಂಗ್ರಹ (SPR). ಇತರ ತಾಣ: ಮಂಗಳೂರು, ವಿಶಾಖಪಟ್ಟಣಂ.", "Udupi district; underground strategic petroleum reserve. The others are Mangaluru and Visakhapatnam."]
+      ],
+      industry: [
+        ["ಜಮ್‌ಶೆಡ್‌ಪುರ", "Jamshedpur", 22.8, 86.2, "ಜಾರ್ಖಂಡ್; 1907ರಲ್ಲಿ ಸ್ಥಾಪನೆಯಾದ ಟಾಟಾ ಉಕ್ಕು ಕಂಪನಿಯ ನಗರ.", "Jharkhand; city of the Tata steel company, founded in 1907."],
+        ["ಭಿಲಾಯಿ", "Bhilai", 21.19, 81.38, "ಛತ್ತೀಸ್‌ಗಢ; ಸೋವಿಯತ್ ನೆರವಿನ ಉಕ್ಕು ಕಾರ್ಖಾನೆ (1959).", "Chhattisgarh; steel plant built with Soviet help (1959)."],
+        ["ರೂರ್ಕೆಲಾ", "Rourkela", 22.23, 84.86, "ಒಡಿಶಾ; ಪಶ್ಚಿಮ ಜರ್ಮನಿ ನೆರವಿನ ಉಕ್ಕು ಕಾರ್ಖಾನೆ.", "Odisha; steel plant built with West German help."],
+        ["ದುರ್ಗಾಪುರ", "Durgapur", 23.55, 87.3, "ಪಶ್ಚಿಮ ಬಂಗಾಳ; ಬ್ರಿಟನ್ ನೆರವಿನ ಉಕ್ಕು ಕಾರ್ಖಾನೆ.", "West Bengal; steel plant built with British help."],
+        ["ಬೊಕಾರೊ", "Bokaro", 23.67, 86.15, "ಜಾರ್ಖಂಡ್; ಸೋವಿಯತ್ ನೆರವಿನ ಉಕ್ಕು ಕಾರ್ಖಾನೆ.", "Jharkhand; steel plant built with Soviet help."],
+        ["ಸೇಲಂ", "Salem", 11.66, 78.15, "ತಮಿಳುನಾಡು; ಸ್ಟೇನ್‌ಲೆಸ್ ಉಕ್ಕು.", "Tamil Nadu; stainless steel."],
+        ["ರೇಣುಕೂಟ್", "Renukoot", 24.2, 83.03, "ಉತ್ತರ ಪ್ರದೇಶ; ಹಿಂಡಾಲ್ಕೊ ಅಲ್ಯೂಮಿನಿಯಂ; ರಿಹಂದ್ ಅಣೆಕಟ್ಟಿನ ಬಳಿ.", "Uttar Pradesh; Hindalco aluminium, near the Rihand dam."],
+        ["ಅಹಮದಾಬಾದ್", "Ahmedabad", 23.02, 72.57, "ಹತ್ತಿ ಜವಳಿ; 'ಭಾರತದ ಮ್ಯಾಂಚೆಸ್ಟರ್'.", "Cotton textiles; 'Manchester of India'."],
+        ["ಕೊಯಮತ್ತೂರು", "Coimbatore", 11.01, 76.96, "ಹತ್ತಿ ಗಿರಣಿ, ಪಂಪ್‌ಸೆಟ್; 'ದಕ್ಷಿಣ ಭಾರತದ ಮ್ಯಾಂಚೆಸ್ಟರ್'.", "Cotton mills and pump sets; 'Manchester of South India'."],
+        ["ಸೂರತ್", "Surat", 21.17, 72.83, "ಗುಜರಾತ್; ಕೃತಕ ನಾರಿನ ಬಟ್ಟೆ ಮತ್ತು ವಜ್ರ ಹೊಳಪು.", "Gujarat; synthetic textiles and diamond polishing."],
+        ["ಲುಧಿಯಾನ", "Ludhiana", 30.9, 75.85, "ಪಂಜಾಬ್; ಉಣ್ಣೆ ಹೊಸೈರಿ ಮತ್ತು ಸೈಕಲ್.", "Punjab; woollen hosiery and bicycles."],
+        ["ರಿಶ್ರಾ", "Rishra", 22.71, 88.35, "ಹೂಗ್ಲಿ ದಡ; 1855ರ ಸುಮಾರಿಗೆ ಭಾರತದ ಮೊದಲ ಸೆಣಬಿನ ಗಿರಣಿ.", "On the Hooghly; India's first jute mill, about 1855."],
+        ["ನೇಪಾನಗರ", "Nepanagar", 21.45, 76.4, "ಮಧ್ಯಪ್ರದೇಶ; ಭಾರತದ ಮೊದಲ ನ್ಯೂಸ್‌ಪ್ರಿಂಟ್ ಕಾರ್ಖಾನೆ.", "Madhya Pradesh; India's first newsprint mill."]
+      ],
+      crops: [
+        ["ಡಾರ್ಜಿಲಿಂಗ್", "Darjeeling", 27.04, 88.26, "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಚಹಾ; ಭಾರತದ ಮೊದಲ GI ಉತ್ಪನ್ನ (2004).", "Tea of West Bengal; India's first GI product (2004)."],
+        ["ಜೋರ್ಹಾಟ್", "Jorhat", 26.75, 94.22, "ಅಸ್ಸಾಂ ಚಹಾ ಪ್ರದೇಶ; ಟೊಕ್ಲೈ ಚಹಾ ಸಂಶೋಧನಾ ಸಂಸ್ಥೆ.", "Assam tea country; Tocklai tea research institute."],
+        ["ನೀಲಗಿರಿ", "Nilgiris", 11.41, 76.7, "ತಮಿಳುನಾಡಿನ ಬೆಟ್ಟದ ಚಹಾ.", "Hill tea of Tamil Nadu."],
+        ["ಕೊಡಗು", "Kodagu", 12.34, 75.81, "ಕರ್ನಾಟಕದ ಕಾಫಿ; ನೆರಳಿನಲ್ಲಿ ಬೆಳೆ, ಜೊತೆಗೆ ಕಾಳುಮೆಣಸು.", "Coffee of Karnataka; shade-grown along with pepper."],
+        ["ಕೊಟ್ಟಾಯಂ", "Kottayam", 9.59, 76.52, "ಕೇರಳದ ರಬ್ಬರ್; ರಬ್ಬರ್ ಮಂಡಳಿಯ ಕೇಂದ್ರ ಕಚೇರಿ.", "Kerala's rubber; headquarters of the Rubber Board."],
+        ["ಇಡುಕ್ಕಿ", "Idukki", 9.85, 77.05, "ಕೇರಳದ ಏಲಕ್ಕಿ ಬೆಟ್ಟಗಳು; ಕಾಳುಮೆಣಸು.", "Cardamom Hills of Kerala; pepper."],
+        ["ಪಾಂಪೋರ್", "Pampore", 34.02, 74.93, "ಕಾಶ್ಮೀರದ ಕೇಸರಿ; ಕರೇವಾ ಮಣ್ಣು; GI ಮಾನ್ಯತೆ.", "Kashmir saffron, grown on karewa soil; GI-tagged."],
+        ["ಗುಂಟೂರು", "Guntur", 16.31, 80.44, "ಆಂಧ್ರದ ಮೆಣಸಿನಕಾಯಿ ಮಾರುಕಟ್ಟೆ; GI ಮಾನ್ಯತೆಯ ಸಣ್ಣಂ ಮೆಣಸಿನಕಾಯಿ.", "Chilli market of Andhra Pradesh; GI-tagged Sannam chilli."],
+        ["ತಂಜಾವೂರು", "Thanjavur", 10.79, 79.14, "ಕಾವೇರಿ ಮುಖಜ ಭೂಮಿ; 'ತಮಿಳುನಾಡಿನ ಭತ್ತದ ಕಣಜ'.", "Kaveri delta; 'rice bowl of Tamil Nadu'."],
+        ["ಕೊಲ್ಹಾಪುರ", "Kolhapur", 16.7, 74.24, "ಮಹಾರಾಷ್ಟ್ರದ ಕಬ್ಬು; GI ಮಾನ್ಯತೆಯ ಕೊಲ್ಹಾಪುರಿ ಬೆಲ್ಲ.", "Sugarcane of Maharashtra; GI-tagged Kolhapur jaggery."],
+        ["ಯವತ್ಮಾಳ್", "Yavatmal", 20.39, 78.13, "ವಿದರ್ಭದ ಕಪ್ಪು ಮಣ್ಣಿನ ಹತ್ತಿ.", "Cotton on the black soil of Vidarbha."],
+        ["ಭರತ್‌ಪುರ", "Bharatpur", 27.22, 77.49, "ರಾಜಸ್ಥಾನದ ಸಾಸಿವೆ; ಸಾಸಿವೆ ಸಂಶೋಧನಾ ಸಂಸ್ಥೆ.", "Mustard of Rajasthan; rapeseed-mustard research institute."],
+        ["ಇಂದೋರ್", "Indore", 22.72, 75.86, "ಮಾಳ್ವಾ ಪ್ರಸ್ಥಭೂಮಿಯ ಸೋಯಾಬೀನ್; ಸೋಯಾಬೀನ್ ಸಂಶೋಧನಾ ಸಂಸ್ಥೆ.", "Soyabean of the Malwa plateau; soyabean research institute."]
+      ],
       caps: [
         ["ನವದೆಹಲಿ", "New Delhi", 28.61, 77.21, "ಭಾರತದ ರಾಜಧಾನಿ; 1911ರಲ್ಲಿ ಕಲ್ಕತ್ತಾದಿಂದ ವರ್ಗಾವಣೆ ಘೋಷಣೆ, 1931ರಲ್ಲಿ ಉದ್ಘಾಟನೆ. ಯಮುನಾ ದಡ.", "India's capital; shift from Calcutta announced in 1911, inaugurated in 1931. On the Yamuna."],
         ["ಬೆಂಗಳೂರು", "Bengaluru", 12.97, 77.59, "ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ; 1537ರಲ್ಲಿ ಕೆಂಪೇಗೌಡರು ಕಟ್ಟಿದ ನಗರ.", "Capital of Karnataka; founded by Kempegowda in 1537."],
@@ -192,7 +304,7 @@
       var k = norm(p[1]), o = by[k];
       if (!o) { o = by[k] = { key: k, kn: p[0], en: p[1], lat: p[2], lon: p[3], layers: [], facts: [] }; out.push(o); }
       layers.forEach(function (l) { if (l && o.layers.indexOf(l) < 0) o.layers.push(l); });
-      o.facts.push({ kn: p[4], en: p[5], lv: lv });
+      o.facts.push({ kn: p[4], en: p[5], lv: lv, ly: layers });
     }
     (window.PIN_LEVELS || []).forEach(function (lv, i) {
       if (lv[0] !== m) return;
@@ -208,7 +320,7 @@
   /* Pin Drop deck for one layer: [[kn, en, lat, lon, fact kn, fact en]] */
   function deck(m, id) {
     return places(m).filter(function (p) { return p.layers.indexOf(id) >= 0; }).map(function (p) {
-      var f = (id === "news" ? p.facts : p.facts.filter(function (x) { return !x.lv; }).concat(p.facts))[0];
+      var f = (id === "news" ? p.facts : p.facts.filter(function (x) { return !x.lv && x.ly.indexOf(id) >= 0; }).concat(p.facts.filter(function (x) { return !x.lv; }), p.facts))[0];
       return [p.kn, p.en, p.lat, p.lon, f.kn, f.en];
     });
   }

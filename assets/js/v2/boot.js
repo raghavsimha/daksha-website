@@ -1,11 +1,11 @@
 /* Daksha 2.0 switch. Runs first in <head> and decides which interface this page shows.
    - "1" = the current site, untouched. No V2 file is downloaded.
    - "2" = adds <html class="v2"> and loads the V2 styles; DUI.page("<name>") then loads that page's V2 script.
-   SAFETY: on dakshacivilsprep.com the default is "1", so merging this branch changes nothing for students.
-   Going live later = change LIVE_DEFAULT to "2" (website) and, separately, LIVE_APP_DEFAULT (app). Going back = change it to "1".
+   Since 2026-12-10 the live WEBSITE shows 2.0; the app stays on 1.0 until its own switch changes.
+   LIVE_DEFAULT = website, LIVE_APP_DEFAULT = app. Going back = change it to "1" (with a new ?v= tag).
    ?ui=1 / ?ui=2 switches and remembers the choice on this device; ?uix=1 / ?uix=2 is for one page view only (review frames). */
 (function () {
-  var LIVE_DEFAULT = "1";      /* website visitors on dakshacivilsprep.com */
+  var LIVE_DEFAULT = "2";      /* website visitors on dakshacivilsprep.com */
   var LIVE_APP_DEFAULT = "1";  /* the Android / installed app, which opens the same site: switched on its own */
   var d = document.documentElement, host = location.hostname, live = /(^|\.)dakshacivilsprep\.com$|^daksha-website\.pages\.dev$|^dakshacivilsprep\.netlify\.app$/.test(host);   /* with the two older production addresses */
   var me = (document.currentScript && document.currentScript.src) || "", tag = me.indexOf("?") > 0 ? me.slice(me.indexOf("?")) : "";

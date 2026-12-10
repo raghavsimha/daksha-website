@@ -304,7 +304,7 @@
       card(L("ಎಲ್ಲಾ ವಿಷಯಗಳು", "All topics"), L("ಒಂದು ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಪ್ರತಿ ವಿಷಯಕ್ಕೆ ಕೆಲವೇ ಪ್ರಶ್ನೆಗಳಿರುತ್ತವೆ. ಹೆಚ್ಚು ಟೆಸ್ಟ್ ಬರೆದಂತೆ ಸರಣಿ ವರದಿ ಹೆಚ್ಚು ನಿಖರವಾಗುತ್ತದೆ.", "One test has only a few questions per topic. The series report gets more reliable with every test you write."), topicCards(E, TT)) +
       '<div class="sr-acts"><a class="btn btn-gold" href="#' + E.id + '/report">' + L("ಸರಣಿ ವರದಿ", "Series report") + '</a><a class="btn btn-line" href="#' + E.id + '">' + L("ಎಲ್ಲಾ ಟೆಸ್ಟ್", "All tests") + "</a></div>" +
       D.shareRow(L("ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ:", "Send to friends:"), "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · " + E.kn + " · ಟೆಸ್ಟ್ " + n + "\nನನಗೆ " + num(mk) + "/" + P.n + " ಅಂಕ ಬಂತು. ನೀವೂ ಉಚಿತವಾಗಿ ಬರೆಯಿರಿ 👇", location.origin + "/series/#" + E.id + "/t" + n) +
-      '<section id="rvw"><h2>' + L("ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ", "Answers and explanations") + '</h2><div class="chips" id="flt"></div><div id="rl"><div class="skel" style="height:160px"></div></div></section></div>';
+      '<section id="rvw"><h2>' + L("ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ", "Answers and explanations") + '</h2><div class="chips" id="flt"></div><div id="rl"><div class="skel" style="height:160px"></div></div></section><div class="sr-acts"><a class="btn btn-navy" href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ 20 ಟೆಸ್ಟ್", "All 20 tests") + "</a></div></div>";
     var rl = document.getElementById("rl"), fl = document.getElementById("flt"), my = location.hash;
     load(E, n).then(function (all) { if (location.hash === my) review(E, x, all.slice(P.from, P.from + P.n), rl, fl); }, function () { rl.innerHTML = '<div class="empty">' + L("ವಿವರಣೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಈ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.", "The explanations did not load. Open this page again when you are online.") + "</div>"; });
   }

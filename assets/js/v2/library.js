@@ -35,21 +35,26 @@
     grid.innerHTML = list.map(card).join("") + (hits ? '<section class="v-card vl-hits"><h2>' + L("ಅಧ್ಯಾಯಗಳು", "Chapters") + '</h2><div class="v-list">' + hits + "</div></section>" : "") ||
       '<p class="v-empty">' + L("“" + esc(q.value) + "” ಸಿಗಲಿಲ್ಲ. ಚಿಕ್ಕ ಪದ ಅಥವಾ ಇಂಗ್ಲಿಷ್ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ.", "No match for “" + esc(q.value) + "”. Try a shorter word.") + "</p>";
   }
-  function open(slug, ch) {
+  function open(slug, ch, old) {                                 /* old: the address already names this book (page load, Forward) */
     var b = books.concat(other).filter(function (x) { return LIB.slugOf(x) === slug; })[0]; if (!b) return;
     from = slug; body.innerHTML = b.chapters ? LIB.folder(b) : LIB.card(b);
     body.querySelectorAll(".rv").forEach(function (e) { e.classList.add("in"); });
     var det = body.querySelector("details.more"); if (det) det.open = true;
     body.querySelectorAll("[data-chprev]").forEach(function (a) { if (read[a.dataset.chprev]) a.closest(".chap").classList.add("read"); });
     pan.hidden = false; document.body.style.overflow = "hidden"; pan.querySelector(".box").scrollTop = 0; pan.querySelector(".v-ib").focus();
-    history.replaceState(null, "", "#" + slug);
+    if (!old) history.pushState({ book: 1 }, "", "#" + slug);     /* so the phone's Back closes the book, not the library */
     var a = ch && body.querySelector('[data-chn="' + ch + '"]');
     if (a) { a = a.closest(".chap"); a.classList.add("hit"); a.scrollIntoView({ block: "center" }); }
   }
   function close() {
-    if (pan.hidden) return; pan.hidden = true; body.innerHTML = ""; document.body.style.overflow = ""; history.replaceState(null, "", location.pathname);
+    if (pan.hidden) return;
+    if (history.state && history.state.book) history.back(); else { history.replaceState(null, "", location.pathname); shut(); }
+  }
+  function shut() {
+    if (pan.hidden) return; pan.hidden = true; body.innerHTML = ""; document.body.style.overflow = "";
     read = D.get("daksha-read"); render(); var f = grid.querySelector('[data-b="' + from + '"]'); if (f) f.focus();
   }
+  window.addEventListener("popstate", function () { var h = decodeURIComponent(location.hash.slice(1)); if (h) open(h, 0, 1); else shut(); });
   LIB.bind(body);
   grid.addEventListener("click", function (e) { var b = e.target.closest("[data-b]"); if (b) open(b.dataset.b, b.dataset.c); });
   pan.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) close(); });
@@ -69,6 +74,6 @@
   }
   LIB.load().then(function (all) {
     books = all.filter(function (b) { return b.chapters && b.chapters.length; }); other = all.filter(function (b) { return !(b.chapters && b.chapters.length); });
-    chips(); render(); var h = decodeURIComponent(location.hash.slice(1)); if (h) open(h);
+    chips(); render(); var h = decodeURIComponent(location.hash.slice(1)); if (h) open(h, 0, 1);
   }).catch(function () { grid.innerHTML = '<p class="v-empty">' + L("ಪುಸ್ತಕಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.", "The books did not load. Check your internet and reload.") + "</p>"; });
 })();

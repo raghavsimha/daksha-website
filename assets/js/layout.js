@@ -101,6 +101,59 @@
   markTab();
   window.addEventListener("hashchange", markTab);
 
+  /* ---------- back button in the top bar, on every page except home ----------
+     daksha-trail (this tab only) = the screens that led here. Back goes to the one before; with none (page opened from a link) it goes to the
+     screen above. Running tests and games are never a place to go back to: opening one again would start it afresh. */
+  var TRAIL = "daksha-trail", HOME = APP ? "/app/" : "/", LISTS = /^(ka|in|sc|pr|lr|up|kn|en|cs)?$/;
+  function here() { return location.pathname + location.search + location.hash; }
+  function spot(u) {                                                   // [path, screen]: filters and tabs of one screen count as the same screen
+    var i = u.indexOf("#"), p = (i < 0 ? u : u.slice(0, i)).split("?")[0].replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1"), h = i < 0 ? "" : u.slice(i + 1);
+    if (p === "/tests") h = LISTS.test(h) ? "" : h;
+    else if (p === "/mind") h = /^(L\d+|P\d+|match|order|pinmix|pinnews|lyr-.+)$/.test(h) ? h : "";
+    else if (p === "/app") { h = h.split("?")[0]; if (h === "home") h = ""; }
+    else if (p !== "/series") h = "";
+    return [p, h];
+  }
+  function same(a, b) { a = spot(a); b = spot(b); return a[0] === b[0] && a[1] === b[1]; }
+  function once(u) { var s = spot(u); return !!s[1] && (s[0] === "/tests" || s[0] === "/mind" || /\/write$/.test(s[1]) || s[1] === "welcome"); }
+  function holds(a, b) { var x = /^ch-(\d+)$/.exec(spot(a)[1]), y = /^(?:ch|rev)-(\d+)-\d+$/.exec(spot(b)[1]); return !!x && !!y && x[1] === y[1]; }   // list of sets > one set
+  function above(u) {
+    var s = spot(u), p = s[0], h = s[1], m;
+    if (p === "/tests" && h) {
+      if ((m = /^(?:ch|rev)-(\d+)-\d+$/.exec(h))) return "/tests#ch-" + m[1];
+      if ((m = /^(?:ch|rev)-(\d+)$/.exec(h))) return "/tests#" + (["", "in", "lr", "up", "sc", "pr", "kn", "en", "cs"][Math.floor(m[1] / 100)] || "");
+      return "/tests#";
+    }
+    if (p === "/mind" && h) return /^(P|pin|lyr)/.test(h) ? "/mind/#pin" : "/mind/#levels";
+    if (p === "/series") { m = h.split("/"); return !h ? "/tests" : m.length > 1 ? "/series/#" + m[0] : "/series/#"; }
+    return HOME;
+  }
+  function trail() { try { return JSON.parse(sessionStorage.getItem(TRAIL)) || []; } catch (e) { return []; } }
+  function keepTrail(t) { try { sessionStorage.setItem(TRAIL, JSON.stringify(t.slice(-30))); } catch (e) {} }
+  function atHome(u) { var s = spot(u); return s[0] === "/" || (s[0] === "/app" && (!s[1] || s[1] === "welcome")); }
+  var bar = document.querySelector(".v-hdr, .abar, .hdr .wrap"), bk = document.createElement("button");
+  bk.type = "button"; bk.className = "nav-back"; bk.setAttribute("aria-label", APP ? "Back" : "ಹಿಂದೆ ಹೋಗಿ"); bk.title = APP ? "Back" : "ಹಿಂದೆ ಹೋಗಿ";
+  bk.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg>';
+  if (bar) bar.insertBefore(bk, bar.firstChild);
+  function seen() {
+    var u = here(), t = trail(), i;
+    if (atHome(u)) t = [];
+    for (i = 0; i < t.length; i++) if (same(t[i], u)) { t = t.slice(0, i); break; }
+    while (t.length && once(t[t.length - 1]) && !holds(t[t.length - 1], u)) t.pop();
+    t.push(u); keepTrail(t); bk.hidden = atHome(u) || page === "reader";   // the PDF reader has its own back button
+  }
+  bk.addEventListener("click", function () {
+    var t = trail(), to = t.length > 1 ? t[t.length - 2] : above(here()), N = window.navigation, e = N && N.currentEntry && N.entries()[N.currentEntry.index - 1];
+    keepTrail(t.slice(0, -1));                                         // this screen is left behind, so the next Back cannot return to it
+    if (e && e.url && same(e.url.replace(location.origin, ""), to)) { history.back(); return; }   // really the page before: the browser also restores the scroll position
+    if (location.hash && to.indexOf("#") < 0 && to.split("?")[0] === location.pathname) to += "#";
+    location.replace(to);
+  });
+  seen();
+  window.addEventListener("hashchange", seen);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) seen(); });
+  window.addEventListener("pagehide", function () { var t = trail(); if (t.length && same(t[t.length - 1], here())) { t[t.length - 1] = here(); keepTrail(t); } });   // filters chosen on this page
+
   var sheet = document.getElementById("more-sheet") || document.createElement("div"), mb = document.querySelector(".bnav button") || document.createElement("button");
   if (!sheet.querySelector(".bg")) sheet.innerHTML = '<div class="bg"></div>';
   function setSheet(o) { sheet.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); }

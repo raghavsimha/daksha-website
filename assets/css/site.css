@@ -48,6 +48,10 @@ p { margin: 0 0 1em; }
 .dnav a:hover { background: var(--paper); }
 .dnav a[aria-current="page"] { color: var(--tx-navy); background: var(--gold-soft); }
 .hdr-cta { margin-left: 8px; }
+/* back button in every top bar (layout.js) */
+.nav-back { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -6px 0 -8px; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; } .nav-back:hover { background: rgba(127,127,127,.16); } .nav-back[hidden] { display: none; } .abar .nav-back { margin-right: 2px; }
+@media print { .nav-back { display: none; } }
+@media (max-width: 960px) { .nav-back + a { margin-right: auto; } }
 @media (max-width: 1080px) { .hdr .dnav, .hdr .hdr-cta { display: none; } .brand { margin-right: auto; } .hdr .wrap { height: 62px; } }
 @media (max-width: 640px) { main .phero { padding: 28px 0 26px; } main .phero h1 { font-size: 1.6rem; } main .phero p { font-size: .95rem; } main .crumbs { margin-bottom: 8px; } }
 

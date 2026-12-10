@@ -19,7 +19,7 @@
       return '<li><a href="' + r[0] + '" class="' + (r[3] ? "done" : r === nx ? "now" : "") + '"><i>' + (r[3] ? ic("check") : i + 1) + "</i><span><b>" + r[1] + "</b><small>" + r[2] + "</small></span>" + ic("next") + "</a></li>";
     }).join("") + "</ol>" + (nx ? "" : '<p class="vh-all">ಇಂದಿನ ಗುರಿ ಪೂರ್ಣ. ನಾಳೆ ಹೊಸ ಪ್ರಶ್ನೆಗಳು ಸಿದ್ಧವಾಗಿರುತ್ತವೆ.</p>');
   }
-  var QK = [["/library/", "book", "lav", "ಉಚಿತ ಪುಸ್ತಕಗಳು"], ["/tests", "test", "sky", "ಅಧ್ಯಾಯ ಟೆಸ್ಟ್"], ["/pyq/", "pyq", "peach", "PYQ ಬ್ಯಾಂಕ್"], ["/mind/#pin", "pin", "rose", "ಪಿನ್ ಡ್ರಾಪ್"], ["/current-affairs/", "news", "teal", "ಪ್ರಚಲಿತ"], ["/videos/", "video", "mint", "ವಿಡಿಯೋ"]];
+  var QK = [["/library/", "book", "lav", "ಉಚಿತ ಪುಸ್ತಕಗಳು"], ["/tests", "test", "sky", "ಅಧ್ಯಾಯ ಟೆಸ್ಟ್"], ["/pyq/", "pyq", "peach", "PYQ ಬ್ಯಾಂಕ್"], ["/mind/", "mind", "rose", "ಮೈಂಡ್ ಜಿಮ್"], ["/current-affairs/", "news", "teal", "ಪ್ರಚಲಿತ"], ["/videos/", "video", "mint", "ವಿಡಿಯೋ"]];
 
   function progress() {
     var st = DY.streak();

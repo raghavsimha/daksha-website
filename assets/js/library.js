@@ -29,6 +29,7 @@
       (x.size ? '<span class="badge g">' + esc(x.size) + "</span>" : "") + (x.date ? '<span class="badge g">' + D.date(x.date) + "</span>" : "") + "</div>" +
       '<div class="act"><button class="btn btn-line" type="button" data-prev="' + esc(s) + '">' + ic("eye") + "ಓದಿ</button>" +
       '<a class="btn btn-navy" href="' + safe(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : " download") + ">" + ic("dl") + "ಡೌನ್‌ಲೋಡ್</a>" +
+      (x.tests ? '<a class="btn btn-gold" href="/tests' + esc(x.tests) + '">ಟೆಸ್ಟ್ ಬರೆಯಿರಿ</a>' : "") +   // a magazine or single book with its own test
       '<button class="icon-btn" type="button" data-share="' + esc(s) + '" aria-label="ಹಂಚಿಕೊಳ್ಳಿ">' + ic("share") + "</button></div></article>";
   }
 

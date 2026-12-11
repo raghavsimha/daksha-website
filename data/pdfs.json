@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "title": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳು · ಡಿಸೆಂಬರ್ 2026",
+      "title_en": "Current Affairs Monthly · December 2026 (Kannada)",
+      "category": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ",
+      "description": "2026ರ ನವೆಂಬರ್ 1–30ರ ವಿದ್ಯಮಾನಗಳು: ರಾಷ್ಟ್ರೀಯ, ಅಂತರರಾಷ್ಟ್ರೀಯ, ಆರ್ಥಿಕತೆ, ಪರಿಸರ, ವಿಜ್ಞಾನ, ಕರ್ನಾಟಕ ವಿಶೇಷ, ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು. 57 ಪುಟ, 20 ನಕ್ಷೆ, 33 ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 50 ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು. ಓದಿದ ನಂತರ ಅದೇ 50 ಪ್ರಶ್ನೆಗಳ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ. UPSC · KPSC · KEA · PSI · PDO · VAO.",
+      "size": "22 MB",
+      "date": "2026-12-11",
+      "cover": "/assets/covers/ca-2026-12.webp",
+      "slug": "current-affairs-dec-2026",
+      "file": "/assets/pdf/daksha-current-affairs-dec-2026.pdf",
+      "tests": "#t-ca-2026-12"
+    },
+    {
       "title": "ಸಾಮಾನ್ಯ ಕನ್ನಡ – PYQ ಬ್ಯಾಂಕ್",
       "title_en": "General Kannada – PYQ Bank, Paper-2 (Full Book)",
       "category": "PYQ",

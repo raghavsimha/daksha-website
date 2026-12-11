@@ -629,7 +629,7 @@
           if (!q) return null;
           var o = q.o || [q.o1, q.o2, q.o3, q.o4];
           var a = q.answer != null ? +q.answer - 1 : +q.a;   // CMS stores the answer as 1–4
-          return { tag: q.tag || "", q: q.q, o: o, a: a, x: q.x || "", pyq: q.pyq || undefined, q_en: q.q_en || undefined };
+          return { tag: q.tag || "", q: q.q, o: o, a: a, x: q.x || "", pyq: q.pyq || undefined, q_en: q.q_en || undefined, m: q.m || undefined };   // m: statements on separate lines (<br>)
         }).filter(function (q) { return q && q.q && q.o.length === 4 && q.o.every(Boolean) && q.a >= 0 && q.a < 4; }) };
     }).filter(function (t) { return t.qs.length; });
     if (XT.length && !cur) route();

@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "ದಕ್ಷ ಅಟ್ಲಾಸ್: ನಕ್ಷೆಗಳ ಮೂಲಕ ಭೂಗೋಳ",
+      "title_en": "Daksha Atlas – Geography through Maps (Full Book)",
+      "category": "ಭೂಗೋಳ",
+      "description": "560 ಪುಟಗಳ ಕನ್ನಡ ಅಟ್ಲಾಸ್: ವಿಶ್ವ → ಭಾರತ → ಕರ್ನಾಟಕ. 74 ಅಧ್ಯಾಯ, 6 ಭಾಗ, 80 ನಕ್ಷೆ ಫಲಕಗಳು (ಎರಡು ಪುಟದ ದೊಡ್ಡ ನಕ್ಷೆಗಳು), ಪ್ರತಿ ಅಧ್ಯಾಯದ ನಂತರ UPSC · KPSC · KEA ನಕ್ಷೆ PYQ, 1,100+ ಸ್ಥಳಗಳ ಸೂಚಿ, 10 ಅಭ್ಯಾಸ ಹೊರರೇಖೆ ನಕ್ಷೆ ಮತ್ತು ಪದಕೋಶ. ದೊಡ್ಡ ಫೈಲ್: Wi-Fi ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. UPSC · KAS · PSI · FDA · SDA · ಅರಣ್ಯ ಇಲಾಖೆ.",
+      "size": "234 MB",
+      "date": "2026-12-11",
+      "cover": "/assets/covers/atlas-book.webp",
+      "slug": "atlas-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-atlas.pdf"
+    },
+    {
       "title": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳು · ಡಿಸೆಂಬರ್ 2026",
       "title_en": "Current Affairs Monthly · December 2026 (Kannada)",
       "category": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ",

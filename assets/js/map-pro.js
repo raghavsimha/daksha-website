@@ -405,8 +405,8 @@
           var cap = o.cap && L(o.cap[0], o.cap[1]), ins = inside(o);
           if (topic && !topic.pol) {
             var tc = clsAt(o), val = topic.v && topic.v[o.en];
-            h += "<dl><dt>" + topic.ic + " " + esc(nm(topic)) + "</dt><dd>" + (tc ? '<i class="mp-sw" style="background:' + tc.c + '"></i><b>' + (topic.v ? esc(value(topic, val)) + (topic.wb ? "" : " " + esc(L("ದೇಶದ ಉತ್ಪಾದನೆಯಲ್ಲಿ ಪಾಲು", "of India's output"))) : esc(nm(tc))) + "</b>" + (tc.f ? "<br>" + esc(L(tc.f[0], tc.f[1])) : "")
-              : esc(topic.v ? L("ಈ ಮೂಲದಲ್ಲಿ ಉತ್ಪಾದನೆ ದಾಖಲಾಗಿಲ್ಲ.", "No output recorded in this source.") : topic.hist ? L("ಈ ಸ್ಥಳ ಅಂದಾಜು ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿದೆ.", "This spot is outside the approximate extent.") : L("ಮಾಹಿತಿ ಇಲ್ಲ.", "No data."))) + "</dd></dl>";
+            h += "<dl><dt>" + topic.ic + " " + esc(nm(topic)) + "</dt><dd>" + (tc ? '<i class="mp-sw" style="background:' + tc.c + '"></i><b>' + (topic.v ? esc(value(topic, val)) + (topic.wb ? "" : " " + esc(topic.vl ? L(topic.vl[0], topic.vl[1]) : L("ದೇಶದ ಉತ್ಪಾದನೆಯಲ್ಲಿ ಪಾಲು", "of India's output"))) : esc(nm(tc))) + "</b>" + (tc.f ? "<br>" + esc(L(tc.f[0], tc.f[1])) : "")
+              : esc(topic.vn ? L(topic.vn[0], topic.vn[1]) : topic.v ? L("ಈ ಮೂಲದಲ್ಲಿ ಉತ್ಪಾದನೆ ದಾಖಲಾಗಿಲ್ಲ.", "No output recorded in this source.") : topic.hist ? L("ಈ ಸ್ಥಳ ಅಂದಾಜು ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿದೆ.", "This spot is outside the approximate extent.") : L("ಮಾಹಿತಿ ಇಲ್ಲ.", "No data."))) + "</dd></dl>";
           }
           if (cap) h += "<dl><dt>🏛 " + esc(L("ರಾಜಧಾನಿ", "Capital")) + "</dt><dd>" + esc(cap) + "</dd></dl>";
           var fx = facts(o); if (fx.length) h += '<div class="mp-fx">' + fx.map(function (f) { return "<div><small>" + esc(f[0]) + " · " + f[2] + "</small><b>" + esc(f[1]) + "</b></div>"; }).join("") + '</div><p class="mp-sr">' + esc(L("ಮೂಲ: ವಿಶ್ವ ಬ್ಯಾಂಕ್, ನವೆಂಬರ್ 2026 ಆವೃತ್ತಿ", "Source: World Bank, November 2026 release")) + "</p>";

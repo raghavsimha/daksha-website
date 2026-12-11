@@ -176,6 +176,11 @@ html.v2 .vh-prog.new > .v-free { display: flex; align-items: center; gap: 6px; m
 .vh-game.lav, .vg-card.lav { background: var(--lav); --c: var(--lav-i); } .vh-game.rose, .vg-card.rose { background: var(--rose); --c: var(--rose-i); } .vh-game.mint, .vg-card.mint { background: var(--mint); --c: var(--mint-i); } .vh-game.peach, .vg-card.peach { background: var(--peach); --c: var(--peach-i); }
 .vh-game > .vi { color: var(--c); } .vh-game .v-bar i, .vg-card .v-bar i { background: var(--c); }
 .vh-ca { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .vh-ca .skel { min-height: 170px; }
+.vh-mag { display: flex; gap: 22px; align-items: center; text-decoration: none; color: var(--v-ink); transition: border-color .15s; } .vh-mag:hover { border-color: var(--v-indigo) !important; }
+.vh-mag img { width: 104px; height: auto; aspect-ratio: 300 / 425; object-fit: cover; border-radius: 8px; box-shadow: var(--d-2); flex: none; }
+.vm-t { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; } .vm-t b { font-size: var(--t-xl); } .vm-t small { font-size: var(--t-sm); color: var(--v-ink-2); }
+.vm-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .vm-steps i { font-style: normal; font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--lav); color: var(--lav-i); }
+.vm-t em { font-style: normal; font-weight: 700; font-size: var(--t-sm); color: var(--v-ind-t); margin-top: 4px; }
 .vh-news { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; color: var(--v-ink); transition: border-color .15s; } .vh-news:hover { border-color: var(--v-indigo) !important; }
 .vh-news b { margin: 9px 0 4px; font-size: var(--t-md); line-height: 1.55; } .vh-news p { margin: 0 0 10px; font-size: var(--t-sm); color: var(--v-ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .vh-news small { margin-top: auto; font-size: .77rem; color: var(--v-ink-2); }
 

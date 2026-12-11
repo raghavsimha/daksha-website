@@ -54,7 +54,7 @@
     item("/maps/pro/#ka/dams,riv,nm", "layers", "teal", "ಕರ್ನಾಟಕದ ಅಣೆಕಟ್ಟುಗಳು", "ನದಿ ಮತ್ತು ಜಿಲ್ಲೆಗಳೊಂದಿಗೆ") + item("/maps/pro/#w/news,nm", "news", "rose", "ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "ವಿಶ್ವ ನಕ್ಷೆ · ಏಕೆ ಸುದ್ದಿಯಲ್ಲಿದೆ?") + "</div></section>" +
     '<section class="v-card"><div class="v-ch"><h2>ಮೈಂಡ್ ಜಿಮ್</h2><a href="/mind/">ಎಲ್ಲ ಆಟಗಳು</a></div><div class="vh-games">' + game("/mind/#levels", "steps", "lav", "100 ಹಂತಗಳು", done + "/100 ಪೂರ್ಣ", done) + game("/mind/#pin", "pin", "rose", "ಪಿನ್ ಡ್ರಾಪ್", pins + "/46 ಪೂರ್ಣ", 100 * pins / 46) +
     game("/mind/#match", "cards", "mint", "ಮೆಮೊರಿ ಮ್ಯಾಚ್", "6 ಜೋಡಿ · 2 ನಿಮಿಷ") + game("/mind/#order", "time", "peach", "ಕಾಲಾನುಕ್ರಮ", "5 ಘಟನೆ · 1 ನಿಮಿಷ") + "</div></section></div>" +
-    '<section class="vh-sec"><div class="v-ch"><h2>ಇತ್ತೀಚಿನ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</h2><a href="/current-affairs/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="vh-ca" id="vh-ca"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section></div>';
+    '<section class="vh-sec"><div class="v-ch"><h2>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಿಕ</h2><a href="/current-affairs/">ಮ್ಯಾಗಜಿನ್ ಪುಟ</a></div><div id="vh-ca"><span class="skel" style="display:block;min-height:170px"></span></div></section></div>';
   document.getElementById("qotd-sec").appendChild(qotd);
   qotd.addEventListener("click", function () { setTimeout(function () { document.getElementById("vh-plan").innerHTML = plan(); }, 0); });
   UI.ready();
@@ -66,11 +66,13 @@
     }).join("");
   }).catch(function () { document.getElementById("vh-books").innerHTML = '<p class="v-empty">ಪುಸ್ತಕಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.</p>'; });
 
-  D.json("/data/current-affairs.json").then(function (d) {
-    var C = ["sky", "peach", "mint"];
-    document.getElementById("vh-ca").innerHTML = (d.items || []).filter(function (x) { return x.date; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 3).map(function (x, i) {
-      return '<a class="v-card vh-news" href="/current-affairs/#' + encodeURIComponent(x.date) + '"><span class="v-tag ' + C[i] + '">' + esc(x.category || "") + "</span><b>" + esc(x.title) + "</b><p>" + esc(x.summary) + "</p><small>" + D.date(x.date) + "</small></a>";
-    }).join("");
+  /* current affairs = the latest monthly magazine and its test (data/current-affairs.json "issues" + its library entry) */
+  Promise.all([D.json("/data/current-affairs.json"), LIB.load()]).then(function (r) {
+    var s = (r[0].issues || [])[0], b = s && r[1].find(function (x) { return LIB.slugOf(x) === s.slug; }), box = document.getElementById("vh-ca");
+    if (!s || !b) { box.closest(".vh-sec").hidden = true; return; }
+    box.innerHTML = '<a class="v-card vh-mag" href="/current-affairs/"><img src="' + D.safe(b.cover) + '" alt="" loading="lazy" width="300" height="425">' +
+      '<span class="vm-t"><span class="v-tag mint">ಹೊಸ ಸಂಚಿಕೆ · ಉಚಿತ</span><b>' + esc(s.issue) + " ಸಂಚಿಕೆ</b><small>" + esc(s.news) + " · " + s.pages + " ಪುಟ · " + s.maps + " ನಕ್ಷೆ</small>" +
+      "<span class=\"vm-steps\"><i>① ಓದಿ</i><i>② " + s.questions + " ಪ್ರಶ್ನೆ ಟೆಸ್ಟ್</i><i>③ ಅಂಕ ನೋಡಿ</i></span><em>ಮ್ಯಾಗಜಿನ್ ತೆರೆಯಿರಿ →</em></span></a>";
   }).catch(function () { document.getElementById("vh-ca").innerHTML = '<p class="v-empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>'; });
 
   /* place of the day: the real Karnataka map behind the welcome panel. Loaded after everything else. */

@@ -54,11 +54,9 @@
   }).catch(function () { grid.innerHTML = '<div class="empty err">PDF ಪಟ್ಟಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.</div>'; });
 
   var ca = document.getElementById("home-ca");
-  D.json("/data/current-affairs.json").then(function (d) {
-    var it = (d.items || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 3);
-    ca.innerHTML = it.map(function (x) {
-      return '<a class="it rv" href="/current-affairs/#' + encodeURIComponent(x.date) + '"><span class="badge f">' + esc(x.category || "") + '</span> <span class="badge g">' + D.date(x.date) + "</span><h3>" + esc(x.title) + "</h3><p>" + esc(x.summary) + "</p></a>";
-    }).join("") || '<div class="empty">ಶೀಘ್ರದಲ್ಲೇ.</div>';
+  D.json("/data/current-affairs.json").then(function (d) {   /* current affairs = the monthly magazine now */
+    var s = (d.issues || [])[0];
+    ca.innerHTML = s ? '<a class="it rv" href="/current-affairs/"><span class="badge f">ಹೊಸ ಸಂಚಿಕೆ · ಉಚಿತ</span><h3>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಿಕ · ' + esc(s.issue) + "</h3><p>" + esc(s.news) + ". " + s.pages + " ಪುಟ, " + s.maps + " ನಕ್ಷೆ. ಓದಿ, ನಂತರ " + s.questions + " ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ →</p></a>" : '<div class="empty">ಶೀಘ್ರದಲ್ಲೇ.</div>';
     D.reveal(ca);
   }).catch(function () { ca.innerHTML = '<div class="empty err">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</div>'; });
 })();

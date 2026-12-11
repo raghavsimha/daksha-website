@@ -26,4 +26,9 @@
   }
   new MutationObserver(paint).observe(app, { childList: true });
   paint();
+
+  /* optional Google sign-in + sync (same account.js cards as the app's Profile), so website students never need /app/, which switches the tab to app mode (1.0) */
+  var L = window.LEARN, outer = document.createElement("div"), box = document.createElement("div");
+  outer.className = "wrap"; box.className = "vp-acct"; outer.appendChild(box); app.parentNode.insertBefore(outer, app);
+  if (L && L.acct && navigator.onLine !== false) L.acct().then(function (A) { if (A && A.render) A.render(box, UI.L, UI.L); }, function () {});
 })();

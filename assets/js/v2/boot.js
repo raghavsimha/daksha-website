@@ -17,6 +17,22 @@
   if (once) v = once[1];
 
   var UI = window.DUI = { on: v === "2", live: live, preview: !live, framed: !!once, tag: tag };
+
+  /* Language. Website: Kannada unless the visitor picked English (localStorage "daksha-lang", the header button).
+     App: always English, as before (its own screens are English-only). ?lang=en / ?lang=kn also sets it.
+     In English, i18n-en.js + i18n.js swap the interface words as the page is built (they are not loaded in Kannada). */
+  var APPM = d.classList.contains("app"), lq = location.search.match(/[?&]lang=(en|kn)/), lg = "kn";
+  try { if (lq) localStorage.setItem("daksha-lang", lq[1]); lg = localStorage.getItem("daksha-lang") || "kn"; } catch (e) { if (lq) lg = lq[1]; }
+  UI.lang = APPM ? "en" : lg; UI.en = UI.lang === "en"; UI.site_en = UI.en && !APPM;
+  UI.L = function (kn, en) { return UI.en ? en : kn; };
+  UI.setLang = function (l) {
+    try { localStorage.setItem("daksha-lang", l); localStorage.removeItem("daksha-map-lang"); } catch (e) {}
+    location.href = location.pathname + location.hash; if (location.hash) location.reload();
+  };
+  if (UI.site_en) {
+    d.setAttribute("lang", "en"); d.classList.add("lang-en");
+    document.write('<script src="/assets/js/i18n-en.js' + tag + '"><\/script><script src="/assets/js/i18n.js' + tag + '"><\/script>');
+  }
   try { if (UI.on) { if (!once) localStorage.setItem("daksha-ui-now", "2"); } else if (!once) localStorage.removeItem("daksha-ui-now"); } catch (e) {}     /* the offline page cannot load this file, so it reads this */
   UI.set = function (n) {
     try { localStorage.setItem("daksha-ui", n); } catch (e) {}

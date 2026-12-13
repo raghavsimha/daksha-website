@@ -10,7 +10,7 @@
    Device data (synced via LEARN.KEYS): daksha-mind = { L: { n: best stars 0–3 }, w: match wins, last: n, sk: {d, n} streak, ... } */
 (function () {
   var D = window.D, esc = D.esc, APP = D.APP, LV = window.MIND_LEVELS || { MATCH: [], ORDER: [] };
-  function L(kn, en) { return APP ? en : kn; }
+  function L(kn, en) { return (window.DUI && DUI.L) ? DUI.L(kn, en) : APP ? en : kn; }   /* visitor's language (boot.js) */
   var KEY = "daksha-mind", root = document.getElementById("mg");
   var ME = (document.currentScript && document.currentScript.src) || "", VT = ME.indexOf("?") > 0 ? ME.slice(ME.indexOf("?")) : "";
 

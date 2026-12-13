@@ -9,3 +9,5 @@ node_modules/
 # local Cloudflare Functions testing
 .dev.vars
 .wrangler/
+
+tools-i18n/

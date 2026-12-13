@@ -2,7 +2,7 @@
    No learning logic lives here. layout.js calls DUI.chrome() and inserts the HTML it returns. */
 (function () {
   var UI = window.DUI, page = document.body.getAttribute("data-page") || "", APP = document.documentElement.classList.contains("app");
-  UI.L = function (kn, en) { return APP ? en : kn; };          /* website = Kannada, app = English (owner's rule) */
+  /* UI.L comes from boot.js: the visitor's language (website default Kannada, app English) */
   var L = UI.L;
 
   var P = UI.paths = {

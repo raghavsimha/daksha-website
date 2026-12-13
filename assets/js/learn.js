@@ -21,7 +21,7 @@
   function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   function qid(q) {
     if (q && q.qid) return q.qid;                      // Paper-2 PYQs carry their own id (many share one stem: "Choose the synonym")
-    var s = norm(q && (q.q || q.q_en)), h = 5381;
+    var s = norm(q && (q.q_kn || q.q || q.q_en)), h = 5381;   // q_kn: the Kannada text when English mode shows q_en
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return "q" + (h >>> 0).toString(36) + s.length.toString(36);
   }
@@ -31,6 +31,13 @@
   function rich(q, s) {
     s = String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
     return q && q.m ? s.replace(/&lt;(\/?)u&gt;/g, "<$1u>").replace(/&lt;br&gt;/g, "<br>") : s;
+  }
+  /* the other-language question in a fold-out: the English original in Kannada mode, the Kannada in English mode */
+  function other(q) {
+    var t = q.q_kn != null ? q.q_kn : q.q_en, o = q.q_kn != null ? q.o_kn : q.o_en;
+    if (!t || t === q.q) return "";
+    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary><p>" + rich(null, t) + "</p>" +
+      (o ? '<ol type="a">' + o.map(function (x) { return "<li>" + rich(null, x) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
   }
   function passage(q, shut) {
     return q.pas ? '<details class="pas"' + (shut ? "" : " open") + "><summary>" + (/[ಀ-೿]/.test(q.pas) ? "ಗದ್ಯಭಾಗ · Passage" : "Passage") + "</summary><p>" + rich(null, q.pas) + "</p></details>" : "";
@@ -116,7 +123,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { acct: acct, qid: qid, ok: ok, rich: rich, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { acct: acct, qid: qid, ok: ok, rich: rich, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

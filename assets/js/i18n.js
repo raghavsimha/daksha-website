@@ -83,6 +83,23 @@
   walk(document.documentElement);
   document.addEventListener("DOMContentLoaded", function () { walk(document.documentElement); });
 
+  /* questions: show the English version the test files already carry (q_en, o_en; Science explanations "ಕನ್ನಡ · English").
+     The Kannada stays in q_kn / o_kn / x_kn (ids, the "In Kannada" fold-out). Questions without q_en stay Kannada. */
+  function enQ(q) {
+    if (!q || q.q_kn != null || !q.q_en) return q;
+    q.q_kn = q.q; q.q = q.q_en;
+    if (q.o_en && q.o && q.o_en.length === q.o.length) { q.o_kn = q.o; q.o = q.o_en; }
+    if (q.x) { var p = String(q.x).split(" · "), t = p[p.length - 1]; if (p.length > 1 && !KN.test(t) && t.length > 20) { q.x_kn = q.x; q.x = t; } }
+    return q;
+  }
+  function enT(list) { if (list && list.forEach) list.forEach(function (t) { if (t && t.qs) t.qs.forEach(enQ); if (t && t.gr) t.gr.forEach(enQ); }); return list; }
+  window.DQ_EN = enQ;
+  var TS; Object.defineProperty(window, "TESTS", { configurable: true, get: function () { return TS; }, set: function (v) { TS = enT(v); } });
+  var CMv; Object.defineProperty(window, "COMM", { configurable: true, get: function () { return CMv; }, set: function (v) {
+    CMv = v;
+    if (v && v.put && !v.put._en) { var put = v.put; v.put = function (sec, d) { var r = put.apply(this, arguments); enT(v.T); return r; }; v.put._en = 1; }
+  } });
+
   /* dialogs built by the scripts */
   ["alert", "confirm"].forEach(function (f) { var o = window[f]; window[f] = function (m) { return o.call(window, window.DT(String(m == null ? "" : m))); }; });
   var op = window.prompt; window.prompt = function (m, d) { return op.call(window, window.DT(String(m == null ? "" : m)), d); };

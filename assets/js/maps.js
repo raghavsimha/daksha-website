@@ -86,7 +86,7 @@
   }
   function pyqHtml(m) {
     var t = (window.TESTS || []).find(function (x) { return x.ch === 100 + m.chapter; });
-    var qs = t ? m.pyq.map(function (p) { return t.qs.find(function (x) { return x.pyq && x.q.slice(0, 60) === p; }); }).filter(Boolean) : [];
+    var qs = t ? m.pyq.map(function (p) { return t.qs.find(function (x) { return x.pyq && (x.q_kn || x.q).slice(0, 60) === p; }); }).filter(Boolean) : [];
     if (!qs.length) return "";
     return qs.map(function (x, i) {
       return '<div class="mpq"><div class="mpq-h"><span class="tag pyq">PYQ · ' + esc(x.pyq) + '</span></div><p class="mpq-q">' + (i + 1) + ". " + esc(x.q) + "</p><ol class=\"mpq-o\">" +

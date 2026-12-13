@@ -9,7 +9,7 @@
   var D = window.D, LN = window.LEARN, S = window.SERIES, APP = D.APP, esc = D.esc, app = document.getElementById("app");
   var title = document.getElementById("q-title"), sub = document.getElementById("q-sub");
   var KEY = "daksha-series", NOW = "daksha-seriesnow", cur = null, tick = null, files = {}, redraw = null, passOpen = true;
-  function L(kn, en) { return APP ? en : kn; }                         // website = Kannada, app = English
+  function L(kn, en) { return (window.DUI && DUI.L) ? DUI.L(kn, en) : APP ? en : kn; }   // visitor's language (boot.js): website Kannada by default, app English
   function nm(o) { return L(o.kn, o.en); }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
   function num(x) { return String(Math.round(x * 100) / 100).replace("-", "−"); }

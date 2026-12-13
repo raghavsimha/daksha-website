@@ -91,6 +91,14 @@
   if (DUI.on && DUI.chrome) { var v2 = DUI.chrome({ hdr: hdr, bnav: bnav, ftr: ftr }); hdr = v2.hdr; bnav = v2.bnav; ftr = v2.ftr; }
   document.body.insertAdjacentHTML("afterbegin", hdr);
   document.body.insertAdjacentHTML("beforeend", ftr + bnav);
+  /* language switch (website only; the app is English): Kannada <-> English, remembered on this device. See boot.js + i18n.js */
+  if (!APP && DUI.setLang) (function () {
+    var en = DUI.en, b = '<button type="button" class="lang-sw" data-noi18n data-lang-to="' + (en ? "kn" : "en") + '" lang="' + (en ? "kn" : "en") + '" aria-label="' + (en ? "ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿ · Switch to Kannada" : "Switch to English · ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಿಸಿ") + '" title="' + (en ? "ಕನ್ನಡ" : "English") + '">' +
+      icon("lang") + '<span class="ls-l">' + (en ? "ಕನ್ನಡ" : "English") + '</span><span class="ls-s">' + (en ? "ಕ" : "EN") + "</span></button>";
+    var spot = document.querySelector(".v-hact") || document.querySelector(".hdr .wrap");
+    if (spot) { if (spot.classList.contains("v-hact")) spot.insertAdjacentHTML("afterbegin", b); else { var cta = spot.querySelector(".hdr-cta"); if (cta) cta.insertAdjacentHTML("beforebegin", b); else spot.insertAdjacentHTML("beforeend", b); } }
+    document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-lang-to]"); if (t) DUI.setLang(t.getAttribute("data-lang-to")); });
+  })();
   function markTab() {
     if (!APP) return;
     var cur = tabOf();

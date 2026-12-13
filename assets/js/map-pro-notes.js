@@ -176,5 +176,5 @@
   };
   /* language of the map page: the person's choice, else Kannada on the website and English in the app */
   var lang = ""; try { lang = localStorage.getItem("daksha-map-lang") || ""; } catch (e) {}
-  window.MAP_PRO_L = function (kn, en) { return (lang ? lang === "en" : window.D && window.D.APP) ? en : kn; };
+  window.MAP_PRO_L = function (kn, en) { return (lang ? lang === "en" : window.DUI && DUI.L ? DUI.en : window.D && window.D.APP) ? en : kn; };   /* map's own choice, else the site language */
 })();

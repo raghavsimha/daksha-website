@@ -1,7 +1,7 @@
 /* Daksha 2.0 home dashboard. Rearranges the V1 home page: the question of the day (home.js + daily.js), library and
    current-affairs data are the same; this file only builds the new layout around them. */
 (function () {
-  var UI = window.DUI, D = window.D, LN = window.LEARN, DY = window.DAILY, ic = UI.icon, esc = D.esc, main = document.getElementById("main");
+  var UI = window.DUI, D = window.D, LN = window.LEARN, DY = window.DAILY, ic = UI.icon, esc = D.esc, L = UI.L, main = document.getElementById("main");
   if (D.APP) { UI.ready(); return; }
   var qotd = document.getElementById("qotd"), S = LN.stats(), R = LN.revision(), due = R.due.length + R.overdue.length, MG = D.get("daksha-mind");
   function tx(id) { var e = document.getElementById(id); return e ? e.textContent : "—"; }
@@ -83,9 +83,9 @@
       M = r[0];
       var ps = MAP_PRO.places("ka").filter(function (x) { return x.lat > 12.4 && x.lat < 17.4 && x.layers[0] !== "news" && x.layers[0] !== "hq" && x.facts.some(function (f) { return !f.lv; }); });
       p = ps[Math.floor(Date.parse(DY.today()) / 864e5) * 7 % ps.length];
-      var ly = MAP_PRO.layer("ka", p.layers[0]), f = p.facts.filter(function (x) { return !x.lv; })[0].kn, a = document.getElementById("vh-place");
+      var ly = MAP_PRO.layer("ka", p.layers[0]), f0 = p.facts.filter(function (x) { return !x.lv; })[0], f = L(f0.kn, f0.en || f0.kn), a = document.getElementById("vh-place");
       a.href = "/maps/pro/#ka/" + ly[0] + ",nm,riv/" + encodeURIComponent(p.en);
-      a.innerHTML = "<small>ಇಂದಿನ ಸ್ಥಳ · " + esc(ly[1]) + "</small><b>" + esc(p.kn) + "</b><p>" + esc(f) + "</p><span>ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ " + ic("next") + "</span>";
+      a.innerHTML = "<small>ಇಂದಿನ ಸ್ಥಳ · " + esc(L(ly[1], ly[2])) + "</small><b>" + esc(L(p.kn, p.en)) + "</b><p>" + esc(f) + "</p><span>ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ " + ic("next") + "</span>";
       a.hidden = false; draw(); if (window.ResizeObserver) new ResizeObserver(draw).observe(box); box.classList.add("on");
     }).catch(function () {});                                   /* decoration: the dashboard works without it */
     function draw() {
@@ -93,8 +93,8 @@
       var wide = w > 760, vw = wide ? 900 : 520, u = vw / w, x = (p.lon - M.lon0) * M.k * M.c, y = (M.lat0 - p.lat) * M.k, vh = h * u;
       var vx = x - vw * (wide ? .6 : .5), vy = y - (wide ? vh * .36 : 96 * u);
       box.innerHTML = '<svg viewBox="' + [vx, vy, vw, vh].join(" ") + '"><g class="b">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="r">' + M.regions.map(function (r) { return '<path d="' + r.d + '"/>'; }).join("") + '</g><g class="v">' +
-        M.rivers.map(function (r) { return '<path class="w' + r.w + '" d="' + r.d + '"/>'; }).join("") + "</g>" + M.regions.filter(function (r) { return Math.hypot(r.c[0] - x, r.c[1] - y) > 46 * u; }).map(function (r) { return '<text x="' + r.c[0] + '" y="' + r.c[1] + '" font-size="' + 12 * u + '" stroke-width="' + 3 * u + '">' + esc(r.kn) + "</text>"; }).join("") +
-        '<circle class="h" cx="' + x + '" cy="' + y + '" r="' + 20 * u + '"/><circle class="p" cx="' + x + '" cy="' + y + '" r="' + 7 * u + '" stroke-width="' + 3 * u + '"/><text class="pn" x="' + x + '" y="' + (y - 16 * u) + '" font-size="' + 15 * u + '" stroke-width="' + 4 * u + '">' + esc(p.kn) + "</text></svg>";
+        M.rivers.map(function (r) { return '<path class="w' + r.w + '" d="' + r.d + '"/>'; }).join("") + "</g>" + M.regions.filter(function (r) { return Math.hypot(r.c[0] - x, r.c[1] - y) > 46 * u; }).map(function (r) { return '<text x="' + r.c[0] + '" y="' + r.c[1] + '" font-size="' + 12 * u + '" stroke-width="' + 3 * u + '">' + esc(L(r.kn, r.en || r.kn)) + "</text>"; }).join("") +
+        '<circle class="h" cx="' + x + '" cy="' + y + '" r="' + 20 * u + '"/><circle class="p" cx="' + x + '" cy="' + y + '" r="' + 7 * u + '" stroke-width="' + 3 * u + '"/><text class="pn" x="' + x + '" y="' + (y - 16 * u) + '" font-size="' + 15 * u + '" stroke-width="' + 4 * u + '">' + esc(L(p.kn, p.en)) + "</text></svg>";
     }
   }
   var net = navigator.connection || {}; if (net.saveData || /2g/.test(net.effectiveType || "")) return;      /* about 370 KB (before gzip): not on data saver or 2G */

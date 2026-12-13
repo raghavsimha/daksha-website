@@ -1172,3 +1172,14 @@ html[data-theme="dark"] .jr-tf .t { box-shadow: 0 5px 0 #0D2A1D; } html[data-the
 html[data-theme="dark"] .jr-path path.dash { stroke: rgba(255,255,255,.25); }
 html.v2 .jr-rank { background: linear-gradient(140deg, #4F46E5, #272361); } html.v2 .jr-cont em { background: var(--v-indigo); }
 @media (prefers-reduced-motion: reduce) { .jr-n.cur, .jr-badge, .jr-combo span { animation: none; } }
+/* language switch in the header (layout.js): Kannada <-> English */
+.lang-sw { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: 99px; background: none; color: inherit; font: 700 .86rem/1 "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none; opacity: .9; }
+.lang-sw:hover { opacity: 1; }
+.lang-sw .ico { width: 17px; height: 17px; }
+.lang-sw[lang="kn"] { font-family: "Noto Sans Kannada", system-ui, sans-serif; }
+.hdr .lang-sw { margin-left: auto; color: var(--navy, #10263D); }
+@media (max-width: 1080px) { .hdr .lang-sw { margin-left: 0; } }
+.v-hact .lang-sw { align-self: center; height: 36px; padding: 0 11px; color: var(--v-ink-2); border-color: var(--v-line, rgba(23,32,51,.18)); }
+.v-hact .lang-sw:hover { background: var(--lav); color: var(--v-ind-t); }
+.lang-sw .ls-s { display: none; }
+@media (max-width: 420px) { .lang-sw .ls-l { display: none; } .lang-sw .ls-s { display: inline; } .lang-sw { padding: 0 10px; gap: 4px; } }

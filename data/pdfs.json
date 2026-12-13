@@ -1,6 +1,221 @@
 {
   "items": [
     {
+      "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
+      "title_en": "Ancient Indian History – NCERT-based (Full Book)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "469 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಶಿಲಾಯುಗದಿಂದ ಚಾಲುಕ್ಯರವರೆಗೆ 21 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಸ್ಮಾರಕಗಳ ಫೋಟೋ, ಪ್ರತಿ ಅಧ್ಯಾಯದ ‘ಕರ್ನಾಟಕದ ಕೊಂಡಿ’, 291 ನೈಜ UPSC · KPSC · KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
+      "size": "59 MB",
+      "date": "2026-12-13",
+      "cover": "/assets/covers/ah-book.webp",
+      "slug": "ancient-india-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-ancient-india.pdf",
+      "tests": "#ah",
+      "ch_offset": 1000,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸದ ಮೂಲಗಳು",
+          "title_en": "Sources of Ancient Indian History",
+          "file": "/assets/book-ah/ch01.pdf",
+          "pages": 22,
+          "size": "13.5 MB",
+          "cover": "/assets/covers/ah-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಶಿಲಾಯುಗಗಳು: ಕಲ್ಲಿನಿಂದ ಕೃಷಿಯವರೆಗೆ",
+          "title_en": "Stone Ages",
+          "file": "/assets/book-ah/ch02.pdf",
+          "pages": 20,
+          "size": "10.3 MB",
+          "cover": "/assets/covers/ah-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ತಾಮ್ರ, ಕಬ್ಬಿಣ ಮತ್ತು ಕಲ್ಲಿನ ಸಮಾಧಿಗಳು",
+          "title_en": "Chalcolithic, Iron Age & Megaliths",
+          "file": "/assets/book-ah/ch03.pdf",
+          "pages": 19,
+          "size": "12.0 MB",
+          "cover": "/assets/covers/ah-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಹರಪ್ಪ ನಾಗರಿಕತೆ: ಭಾರತದ ಮೊದಲ ನಗರಗಳು",
+          "title_en": "Harappan Civilisation",
+          "file": "/assets/book-ah/ch04.pdf",
+          "pages": 30,
+          "size": "14.3 MB",
+          "cover": "/assets/covers/ah-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಋಗ್ವೇದ ಕಾಲ: ಸ್ತೋತ್ರಗಳಲ್ಲಿ ಉಳಿದ ಸಮಾಜ",
+          "title_en": "Rigvedic Age",
+          "file": "/assets/book-ah/ch05.pdf",
+          "pages": 27,
+          "size": "14.7 MB",
+          "cover": "/assets/covers/ah-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ನಂತರದ ವೇದ ಕಾಲ: ಕಬ್ಬಿಣ, ರಾಜ್ಯ ಮತ್ತು ಉಪನಿಷತ್",
+          "title_en": "Later Vedic Age, Upanishads & Darshanas",
+          "file": "/assets/book-ah/ch06.pdf",
+          "pages": 25,
+          "size": "15.5 MB",
+          "cover": "/assets/covers/ah-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಮಹಾಜನಪದಗಳು ಮತ್ತು ಮಗಧದ ಉದಯ",
+          "title_en": "Mahajanapadas, Magadha, Persians & Alexander",
+          "file": "/assets/book-ah/ch07.pdf",
+          "pages": 25,
+          "size": "15.9 MB",
+          "cover": "/assets/covers/ah-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಬೌದ್ಧ, ಜೈನ ಮತ್ತು ಇತರ ಪಂಥಗಳು",
+          "title_en": "Buddhism, Jainism & Ajivikas",
+          "file": "/assets/book-ah/ch08.pdf",
+          "pages": 33,
+          "size": "12.9 MB",
+          "cover": "/assets/covers/ah-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಮೌರ್ಯ ಸಾಮ್ರಾಜ್ಯ ಮತ್ತು ಅಶೋಕ",
+          "title_en": "The Mauryas",
+          "file": "/assets/book-ah/ch09.pdf",
+          "pages": 20,
+          "size": "8.5 MB",
+          "cover": "/assets/covers/ah-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಮೌರ್ಯೋತ್ತರ ಉತ್ತರ ಭಾರತ",
+          "title_en": "Post-Mauryan North India & Kushanas",
+          "file": "/assets/book-ah/ch10.pdf",
+          "pages": 23,
+          "size": "15.3 MB",
+          "cover": "/assets/covers/ah-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಶಾತವಾಹನರು ಮತ್ತು ಡೆಕ್ಕನ್",
+          "title_en": "Satavahanas, Kharavela & the Deccan",
+          "file": "/assets/book-ah/ch11.pdf",
+          "pages": 22,
+          "size": "15.1 MB",
+          "cover": "/assets/covers/ah-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಸಂಗಮ ಯುಗ: ತಮಿಳಕಂನ ಮೊದಲ ಇತಿಹಾಸ",
+          "title_en": "Sangam Age",
+          "file": "/assets/book-ah/ch12.pdf",
+          "pages": 22,
+          "size": "14.8 MB",
+          "cover": "/assets/covers/ah-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಗುಪ್ತ ಸಾಮ್ರಾಜ್ಯ: ‘ಶಾಸ್ತ್ರೀಯ ಯುಗ’",
+          "title_en": "The Guptas",
+          "file": "/assets/book-ah/ch13.pdf",
+          "pages": 25,
+          "size": "15.9 MB",
+          "cover": "/assets/covers/ah-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಗುಪ್ತರ ನಂತರ: ವಾಕಾಟಕರು ಮತ್ತು ಹರ್ಷವರ್ಧನ",
+          "title_en": "Vakatakas & Harsha",
+          "file": "/assets/book-ah/ch14.pdf",
+          "pages": 22,
+          "size": "15.1 MB",
+          "cover": "/assets/covers/ah-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಕದಂಬರು ಮತ್ತು ಪಶ್ಚಿಮ ಗಂಗರು",
+          "title_en": "Kadambas & Western Gangas",
+          "file": "/assets/book-ah/ch15.pdf",
+          "pages": 19,
+          "size": "14.7 MB",
+          "cover": "/assets/covers/ah-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಬಾದಾಮಿ ಚಾಲುಕ್ಯರು ಮತ್ತು ಕಂಚಿಯ ಪಲ್ಲವರು",
+          "title_en": "Badami Chalukyas & Pallavas",
+          "file": "/assets/book-ah/ch16.pdf",
+          "pages": 20,
+          "size": "15.2 MB",
+          "cover": "/assets/covers/ah-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಪ್ರಾಚೀನ ಆರ್ಥಿಕತೆ ಮತ್ತು ವ್ಯಾಪಾರ",
+          "title_en": "Economy & Trade",
+          "file": "/assets/book-ah/ch17.pdf",
+          "pages": 17,
+          "size": "12.5 MB",
+          "cover": "/assets/covers/ah-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಪ್ರಾಚೀನ ಸಮಾಜ, ಕುಟುಂಬ ಮತ್ತು ಶಿಕ್ಷಣ",
+          "title_en": "Society, Family & Education",
+          "file": "/assets/book-ah/ch18.pdf",
+          "pages": 16,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/ah-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಸಾಹಿತ್ಯ",
+          "title_en": "Literature",
+          "file": "/assets/book-ah/ch19.pdf",
+          "pages": 17,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/ah-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Science & Technology",
+          "file": "/assets/book-ah/ch20.pdf",
+          "pages": 15,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/ah-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಭಾರತ ಮತ್ತು ಜಗತ್ತು",
+          "title_en": "India & the World",
+          "file": "/assets/book-ah/ch21.pdf",
+          "pages": 14,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/ah-ch21.webp"
+        }
+      ]
+    },
+    {
+      "title": "ಪ್ರಾಚೀನ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Ancient India – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "142 ಪುಟ, 10 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ 342 ಪ್ರಾಚೀನ ಇತಿಹಾಸ ಪ್ರಶ್ನೆಗಳು (118 ನೈಜ ಪತ್ರಿಕೆ, 2011–26). ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು ಎಂಬ ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. ‘ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ’ ಪುಸ್ತಕದ ಜೊತೆ ಓದಿ.",
+      "size": "12 MB",
+      "date": "2026-12-13",
+      "cover": "/assets/covers/ah-pyq-book.webp",
+      "slug": "ancient-pyq-book",
+      "file": "/assets/pdf/daksha-ancient-india-pyq.pdf"
+    },
+    {
       "title": "ದಕ್ಷ ಅಟ್ಲಾಸ್: ನಕ್ಷೆಗಳ ಮೂಲಕ ಭೂಗೋಳ",
       "title_en": "Daksha Atlas – Geography through Maps (Full Book)",
       "category": "ಭೂಗೋಳ",

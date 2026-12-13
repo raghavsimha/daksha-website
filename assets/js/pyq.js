@@ -86,7 +86,7 @@ T.forEach(function (t) { t.qs.concat(t.gr || []).forEach(function (q, i) {
       var n = (st.page - 1) * PER + i + 1;
       return '<div class="qbox rv"><div class="src">' + [q.pyq].concat(q.rep || []).map(function (p) { return '<span class="tag pyq">PYQ · ' + esc(p) + "</span>"; }).join("") + (q.sub ? '<span class="badge">' + esc(q.tag) + "</span>" : "") + '<a class="badge g" href="/tests#ch-' + q.ch + '">' + (q.sub ? esc(q.chT) : lbl(q.ch) + " · " + esc(q.chT)) + "</a></div>" +
         LN.passage(q, i && sl[i - 1].pas === q.pas) + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + n + ". " + LN.rich(q, q.q) + "</h2>" +
-        (q.q_en ? '<details class="en-q"><summary>English · ಮೂಲ ಪ್ರಶ್ನೆ</summary><p>' + esc(q.q_en) + "</p>" + (q.o_en ? '<ol type="a">' + q.o_en.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") + "</details>" : "") +
+        LN.other(q) +
         q.o.map(function (o, k) { return '<div class="opt" data-k="' + k + '" style="cursor:default"><span class="k">' + K[k] + "</span><span>" + LN.rich(q, o) + "</span></div>"; }).join("") +
         '<button class="btn btn-line btn-sm reveal" type="button" data-a="' + (q.a == null ? "" : [q.a].concat(q.also || []).join()) + '">ಉತ್ತರ ತೋರಿಸಿ</button>' +
         '<div class="ans" hidden>' + (q.a == null ? '<div class="kn-note"><b>ಈ ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಒಂದೇ ಆಯ್ಕೆ ಇಲ್ಲ.</b>' + (q.fix ? " " + esc(q.fix) : "") + "</div>" : "") + (q.x ? '<div class="expl"><b>ವಿವರಣೆ:</b> ' + LN.rich(q, q.x) + "</div>" : "") + (q.note ? '<div class="kn-note">ℹ️ ' + esc(q.note) + "</div>" : "") + "</div></div>";

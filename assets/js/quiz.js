@@ -108,11 +108,7 @@
   function qhead(q, shut) {
     var h = LEARN.passage(q, shut) + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + rich(q, q.q) + "</h2>" +
       (q.img && /^\/assets\/maps\//.test(q.img) ? '<button type="button" class="qimg" data-zoom="' + esc(q.img) + '" aria-label="ನಕ್ಷೆ ದೊಡ್ಡದಾಗಿ ನೋಡಿ"><img src="' + esc(q.img) + '" alt="ಅಭ್ಯಾಸ ನಕ್ಷೆ" loading="lazy"></button>' : "");
-    if (q.q_en) {
-      h += '<details class="en-q"><summary>English · ಮೂಲ ಪ್ರಶ್ನೆ</summary><p>' + esc(q.q_en) + "</p>" +
-        (q.o_en ? '<ol type="a">' + q.o_en.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
-    }
-    return h;
+    return h + LEARN.other(q);
   }
   function explain(q) {
     return (q.x ? '<div class="expl"><b>ವಿವರಣೆ:</b> ' + rich(q, q.x) + "</div>" : "") + (q.note ? '<div class="kn-note">ℹ️ ' + esc(q.note) + "</div>" : "");
@@ -630,8 +626,8 @@
           if (!q) return null;
           var o = q.o || [q.o1, q.o2, q.o3, q.o4];
           var a = q.answer != null ? +q.answer - 1 : +q.a;   // CMS stores the answer as 1–4
-          return { tag: q.tag || "", q: q.q, o: o, a: a, x: q.x || "", pyq: q.pyq || undefined, q_en: q.q_en || undefined, m: q.m || undefined };   // m: statements on separate lines (<br>)
-        }).filter(function (q) { return q && q.q && q.o.length === 4 && q.o.every(Boolean) && q.a >= 0 && q.a < 4; }) };
+          return { tag: q.tag || "", q: q.q, o: o, a: a, x: q.x || "", pyq: q.pyq || undefined, q_en: q.q_en || undefined, o_en: q.o_en || undefined, m: q.m || undefined };   // m: statements on separate lines (<br>)
+        }).filter(function (q) { return q && q.q && q.o.length === 4 && q.o.every(Boolean) && q.a >= 0 && q.a < 4; }).map(function (q) { return window.DQ_EN ? window.DQ_EN(q) : q; }) };   /* English site: q_en */
     }).filter(function (t) { return t.qs.length; });
     if (XT.length && !cur) route();
   }).catch(function () {});

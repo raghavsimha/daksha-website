@@ -23,7 +23,7 @@
   function limit(E, n) { return E.mins * 60 * n / 100; }
   function load(E, n) {
     var k = E.id + "/" + (n < 10 ? "0" : "") + n;
-    return files[k] ? Promise.resolve(files[k]) : D.json("/data/series/" + k + ".json").then(function (d) { return (files[k] = d.qs); });
+    return files[k] ? Promise.resolve(files[k]) : D.json("/data/series/" + k + ".json").then(function (d) { if (window.DQ_EN) d.qs.forEach(window.DQ_EN); return (files[k] = d.qs); });   /* English site: q_en where the question has one */
   }
   function failed(again) {
     app.innerHTML = '<div class="empty">' + L("ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.", "The questions did not load. Check your internet connection.") + '<br><br><button type="button" class="btn btn-navy" id="again">' + L("ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ", "Try again") + "</button></div>";
@@ -235,7 +235,7 @@
     for (var j = s.from; j < s.from + s.n; j++) dots += '<button type="button" data-go="' + j + '" class="' + (c.a[j] === "5" ? "s" : c.a[j] !== "-" ? "a" : "") + (c.mk[j] ? " m" : "") + (j === c.i ? " cur" : "") + '" aria-label="' + L("ಪ್ರಶ್ನೆ ", "Question ") + (j + 1) + '">' + (j + 1) + "</button>";
     var P = LN.passage(q, !passOpen);
     app.innerHTML = '<div class="sr-play"><div class="sr-top"><span>' + L("ಪ್ರಶ್ನೆ ", "Question ") + "<b>" + (c.i + 1) + "</b> / " + n + '</span><span class="sr-tm" role="timer"><small>' + L("ಉಳಿದ ಸಮಯ", "Time left") + '</small> <b id="tmr">' + mmss(left()) + "</b></span></div>" + tabs() +
-      '<div class="sr-main"><div class="qbox" id="qb">' + P + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + LN.rich(q, q.q) + "</h2>" + (q.q_en ? '<p class="sr-en">' + esc(q.q_en) + "</p>" : "") +
+      '<div class="sr-main"><div class="qbox" id="qb">' + P + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + LN.rich(q, q.q) + "</h2>" + (q.q_en && !q.q_kn ? '<p class="sr-en">' + esc(q.q_en) + "</p>" : "") +
       q.o.map(function (o, k) { return '<button type="button" class="opt' + (a === String(k) ? " sel" : "") + '" data-k="' + k + '" aria-pressed="' + (a === String(k)) + '"><span class="k">' + (k + 1) + "</span><span>" + LN.rich(q, o) + "</span></button>"; }).join("") +
       '<button type="button" class="opt dk' + (a === "5" ? " sel" : "") + '" data-k="5" aria-pressed="' + (a === "5") + '"><span class="k">5</span><span>' + L("ಉತ್ತರ ಗೊತ್ತಿಲ್ಲ", "I don't know") + " <small>" + L("ಅಂಕ ಕಡಿತವಿಲ್ಲ", "no marks lost") + "</small></span></button>" +
       '<div class="qtools"><button type="button" class="qtool mk" id="mk" aria-pressed="' + !!c.mk[c.i] + '">⚑ <span>' + L("ಮತ್ತೆ ನೋಡಲು ಗುರುತು", "Mark to review") + "</span></button>" + (a !== "-" ? '<button type="button" class="qtool" id="clr">✕ <span>' + L("ತೆರವುಗೊಳಿಸಿ", "Clear") + "</span></button>" : "") + "</div>" +
@@ -316,7 +316,7 @@
       rl.innerHTML = I.slice(0, shown).map(function (i, z) {
         var q = qs[i], a = x.a[i], r = x.r[i];
         return '<div class="qbox"><span class="tag">' + (i + 1) + " · " + { R: L("ಸರಿ ✓", "Right ✓"), W: L("ತಪ್ಪು ✕", "Wrong ✕"), S: L("5 · ಗೊತ್ತಿಲ್ಲ", "5 · Don't know"), B: L("ಖಾಲಿ", "Blank") }[r] + '</span> <span class="tag">' + esc(topic(q.ch).name) + "</span> " +
-          [q.pyq].concat(q.rep || []).map(function (p) { return '<span class="tag pyq">PYQ · ' + esc(p) + "</span>"; }).join(" ") + LN.passage(q, z && qs[I[z - 1]].pas === q.pas) + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + LN.rich(q, q.q) + "</h2>" + (q.q_en ? '<p class="sr-en">' + esc(q.q_en) + "</p>" : "") +
+          [q.pyq].concat(q.rep || []).map(function (p) { return '<span class="tag pyq">PYQ · ' + esc(p) + "</span>"; }).join(" ") + LN.passage(q, z && qs[I[z - 1]].pas === q.pas) + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + LN.rich(q, q.q) + "</h2>" + (q.q_en && !q.q_kn ? '<p class="sr-en">' + esc(q.q_en) + "</p>" : "") +
           q.o.map(function (o, k) { var g = LN.ok(q, k), me = a === String(k); return '<div class="opt' + (g ? " ok" : me ? " bad" : "") + '" style="cursor:default"><span class="k">' + (k + 1) + "</span><span>" + LN.rich(q, o) + (g || me ? " <b>· " + [g ? L("ಸರಿ ಉತ್ತರ", "right answer") : "", me ? L("ನಿಮ್ಮ ಉತ್ತರ", "your answer") : ""].filter(Boolean).join(" · ") + "</b>" : "") + "</span></div>"; }).join("") +
           '<div class="expl"><b>' + L("ವಿವರಣೆ:", "Explanation:") + "</b> " + LN.rich(q, q.x) + '</div><div class="qtools"><button type="button" class="qtool" data-bm="' + i + '" aria-pressed="' + LN.isBm(q) + '">☆ <span>' + (LN.isBm(q) ? L("ಉಳಿಸಲಾಗಿದೆ", "Saved") : L("ಉಳಿಸಿ", "Save")) + "</span></button></div></div>";
       }).join("") + (I.length > shown ? '<button type="button" class="btn btn-line" id="mor">' + L("ಇನ್ನೂ ", "Show ") + Math.min(20, I.length - shown) + L(" ಪ್ರಶ್ನೆ ತೋರಿಸಿ", " more") + "</button>" : "");

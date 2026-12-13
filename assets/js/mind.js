@@ -22,7 +22,7 @@
     { kn: "ಭಾರತದ ಇತಿಹಾಸ", en: "Indian History", sub: ["ಪ್ರಾಚೀನ, ಮಧ್ಯಕಾಲೀನ, ಆಧುನಿಕ · PYQ", "Ancient, medieval, modern · PYQs"], e: "🏯", c: "#B5524A,#6E2622", f: 1 },
     { kn: "ಕರ್ನಾಟಕ ಇತಿಹಾಸ ಮತ್ತು ಸಂಸ್ಕೃತಿ", en: "Karnataka History & Culture", sub: ["ರಾಜವಂಶಗಳು, ಸಾಹಿತ್ಯ, ಕಲೆ · PYQ", "Dynasties, literature, art · PYQs"], e: "🏛️", c: "#D07A2A,#8A4410", f: 1 },
     { kn: "ಭಾರತದ ಭೂಗೋಳ", en: "Indian Geography", sub: ["ಹಿಮಾಲಯ, ನದಿಗಳು, ವಾಯುಗುಣ, ಸಂಪನ್ಮೂಲಗಳು", "Himalaya, rivers, climate, resources"], e: "🏔️", c: "#3D8FB8,#1D5A7A", f: 1 },
-    { kn: "ಭಾರತದ ರಾಜ್ಯಶಾಸ್ತ್ರ", en: "Indian Polity", e: "⚖️", c: "#3D5A8C,#1B2E52", soon: 1 },
+    { kn: "ಭಾರತದ ರಾಜ್ಯಶಾಸ್ತ್ರ", en: "Indian Polity", sub: ["ಸಂವಿಧಾನ, ಸಂಸತ್ತು, ನ್ಯಾಯಾಂಗ, ತಿದ್ದುಪಡಿಗಳು", "Constitution, Parliament, courts, amendments"], e: "⚖️", c: "#3D5A8C,#1B2E52", f: 1 },
     { kn: "ಅರ್ಥಶಾಸ್ತ್ರ", en: "Economy", e: "📈", c: "#4E9A5B,#245C33", soon: 1 },
     { kn: "ಪರಿಸರ", en: "Environment", e: "🌿", c: "#5E8F3E,#2F5A1E", soon: 1 },
     { kn: "ಚಾಂಪಿಯನ್ ಸವಾಲು", en: "Champion Challenge", e: "🏆", c: "#B08A2E,#5A4210", soon: 1 }];

@@ -124,9 +124,9 @@
 
     /* Mind Gym: a short memory game on exam facts (/mind/, assets/js/mind.js) */
     var MG = L.get("daksha-mind", {}) || {}, MGn = Object.keys(MG.L || {}).filter(function (k) { return MG.L[k] > 0; }).length;   // levels cleared
-    html += sec("ಮೈಂಡ್ ಜಿಮ್", "Mind Gym") + '<a class="acard chal mind" href="/mind/"><div><small>' + Tp("100 ಹಂತಗಳು", "100 levels") + "</small><b>" +
-      T("ಮೆಮೊರಿ ಮ್ಯಾಚ್ · ಕಾಲಾನುಕ್ರಮ", "Memory Match · Chronology Sort") + "</b><span>" + Tp("ಪ್ರತಿ ಹಂತಕ್ಕೂ ಹೊಸ ಸಂಗತಿಗಳು · 2 ನಿಮಿಷ", "New facts in every level · 2 min") + "</span></div>" +
-      '<div class="cr">' + (MGn ? '<b class="ok">🧠 ' + MGn + "/100</b><span>" + Tp("ಹಂತಗಳು", "levels") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆಡಿ", "Play") + " →</span>") + "</div></a>";
+    html += sec("ಮೈಂಡ್ ಜಿಮ್", "Mind Gym") + '<a class="acard chal mind" href="/mind/"><div><small>' + Tp("500 ಹಂತಗಳು · 5 ಲೋಕಗಳು", "500 levels · 5 worlds") + "</small><b>" +
+      T("ಹಂತಗಳ ಪಯಣ · ಬಾಸ್ ಸುತ್ತುಗಳು", "Level Journey · Boss rounds") + "</b><span>" + Tp("ಮಿಂಚಿನ ಸುತ್ತು, ಮೆಮೊರಿ ಮ್ಯಾಚ್ ಮತ್ತು ಇನ್ನಷ್ಟು · 2 ನಿಮಿಷ", "Rapid Fire, Memory Match and more · 2 min") + "</span></div>" +
+      '<div class="cr">' + (MGn ? '<b class="ok">🧠 ' + MGn + "/500</b><span>" + Tp("ಹಂತಗಳು", "levels") + "</span>" : '<span class="btn btn-gold btn-sm">' + Tp("ಆಡಿ", "Play") + " →</span>") + "</div></a>";
 
     /* quick access: only sections that have real content */
     var Q = [["/library/", IC.book, "ಉಚಿತ ಪುಸ್ತಕಗಳು", "Free books"], ["/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank"], ["/tests", IC.test, "ಟೆಸ್ಟ್ ಸರಣಿ", "Test series"],
@@ -198,7 +198,7 @@
       row("/maps/pro/", IC.map, "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", Tp("ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ · ಪದರಗಳು + ಆಟ", "Interactive maps · layers + quiz")) +
       row("/maps/", IC.map, window.DUI && DUI.on ? "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು" : "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", window.DUI && DUI.on ? "Book maps" : "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
       row("/tests#mapq", IC.map, "ನಕ್ಷೆ ಕ್ವಿಜ್", "Map quiz", Tp("ಅಭ್ಯಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಗುರುತಿಸಿ · 15 ಪ್ರಶ್ನೆ", "Name the numbered places · 15 questions")) +
-      row("/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", Tp("100 ಹಂತಗಳು · ಮೆಮೊರಿ ಮ್ಯಾಚ್ + ಕಾಲಾನುಕ್ರಮ", "100 levels · Memory Match + Chronology Sort")) +
+      row("/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", Tp("500 ಹಂತಗಳು · 5 ಲೋಕಗಳು · ಪಿನ್ ಡ್ರಾಪ್", "500 levels · 5 worlds · Pin Drop")) +
       row("/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank", Tp("ಪರೀಕ್ಷೆ, ವರ್ಷ, ಅಧ್ಯಾಯವಾರು", "By exam, year and chapter")) +
       row("/current-affairs/", IC.ca, "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "Current affairs", Tp("ಕರ್ನಾಟಕ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ", "Karnataka and national")) +
       row("/videos/", IC.video, "ವಿಡಿಯೋ ಪಾಠಗಳು", "Video lessons", "YouTube") +

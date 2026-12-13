@@ -52,7 +52,7 @@
     '<div class="vh-two b"><section class="v-card"><div class="v-ch"><h2>ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</h2><a href="/maps/pro/">ನಕ್ಷೆ ತೆರೆಯಿರಿ</a></div><div class="v-list">' +
     item("/maps/pro/#in/nm,riv", "map", "sky", "ಭಾರತದ ನದಿಗಳು", "ರಾಜ್ಯಗಳ ಹೆಸರು + ನದಿಗಳು") + item("/maps/pro/#in/nm,t-ashoka", "star", "peach", "ಅಶೋಕನ ಸಾಮ್ರಾಜ್ಯ", "ಇತಿಹಾಸ ನಕ್ಷೆ · ಶಾಸನ ತಾಣಗಳು") +
     item("/maps/pro/#ka/dams,riv,nm", "layers", "teal", "ಕರ್ನಾಟಕದ ಅಣೆಕಟ್ಟುಗಳು", "ನದಿ ಮತ್ತು ಜಿಲ್ಲೆಗಳೊಂದಿಗೆ") + item("/maps/pro/#w/news,nm", "news", "rose", "ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "ವಿಶ್ವ ನಕ್ಷೆ · ಏಕೆ ಸುದ್ದಿಯಲ್ಲಿದೆ?") + "</div></section>" +
-    '<section class="v-card"><div class="v-ch"><h2>ಮೈಂಡ್ ಜಿಮ್</h2><a href="/mind/">ಎಲ್ಲ ಆಟಗಳು</a></div><div class="vh-games">' + game("/mind/#levels", "steps", "lav", "100 ಹಂತಗಳು", done + "/100 ಪೂರ್ಣ", done) + game("/mind/#pin", "pin", "rose", "ಪಿನ್ ಡ್ರಾಪ್", pins + "/46 ಪೂರ್ಣ", 100 * pins / 46) +
+    '<section class="v-card"><div class="v-ch"><h2>ಮೈಂಡ್ ಜಿಮ್</h2><a href="/mind/">ಎಲ್ಲ ಆಟಗಳು</a></div><div class="vh-games">' + game("/mind/#levels", "steps", "lav", "500 ಹಂತಗಳ ಪಯಣ", done + "/500 ಪೂರ್ಣ", done / 5) + game("/mind/#pin", "pin", "rose", "ಪಿನ್ ಡ್ರಾಪ್", pins + "/46 ಪೂರ್ಣ", 100 * pins / 46) +
     game("/mind/#match", "cards", "mint", "ಮೆಮೊರಿ ಮ್ಯಾಚ್", "6 ಜೋಡಿ · 2 ನಿಮಿಷ") + game("/mind/#order", "time", "peach", "ಕಾಲಾನುಕ್ರಮ", "5 ಘಟನೆ · 1 ನಿಮಿಷ") + "</div></section></div>" +
     '<section class="vh-sec"><div class="v-ch"><h2>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಿಕ</h2><a href="/current-affairs/">ಮ್ಯಾಗಜಿನ್ ಪುಟ</a></div><div id="vh-ca"><span class="skel" style="display:block;min-height:170px"></span></div></section></div>';
   document.getElementById("qotd-sec").appendChild(qotd);

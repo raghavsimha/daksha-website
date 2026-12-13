@@ -94,12 +94,24 @@
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return "q" + (h >>> 0).toString(36) + s.length.toString(36);
   }
+  /* QEN[key] = [question|null, options|null, explanation?] (tests-en.js) */
   function enQ(q) {
-    if (q && !q.q_en && q.q_kn == null && window.QEN) { var e = window.QEN[qkey(q)]; if (e && q.o && e[1].length === q.o.length) { q.q_en = e[0]; q.o_en = e[1]; } }
-    if (!q || q.q_kn != null || !q.q_en) return q;
-    q.q_kn = q.q; q.q = q.q_en;
-    if (q.o_en && q.o && q.o_en.length === q.o.length) { q.o_kn = q.o; q.o = q.o_en; }
-    if (q.x) { var p = String(q.x).split(" · "), t = p[p.length - 1]; if (p.length > 1 && !KN.test(t) && t.length > 20) { q.x_kn = q.x; q.x = t; } }
+    if (!q) return q;
+    if (q.q_kn == null && window.QEN) {
+      var e = window.QEN[qkey(q)];
+      if (e) {
+        if (!q.q_en && e[0] && e[1] && q.o && e[1].length === q.o.length) { q.q_en = e[0]; q.o_en = e[1]; }
+        if (e[2] && !q.x_en) q.x_en = e[2];
+      }
+    }
+    if (q.q_kn == null && q.q_en) {
+      q.q_kn = q.q; q.q = q.q_en;
+      if (q.o_en && q.o && q.o_en.length === q.o.length) { q.o_kn = q.o; q.o = q.o_en; }
+    }
+    if (q.x && q.x_kn == null) {
+      if (q.x_en) { q.x_kn = q.x; q.x = q.x_en; }
+      else { var p = String(q.x).split(" · "), t = p[p.length - 1]; if (p.length > 1 && !KN.test(t) && t.length > 20) { q.x_kn = q.x; q.x = t; } }
+    }
     return q;
   }
   function enT(list) { if (list && list.forEach) list.forEach(function (t) { if (t && t.qs) t.qs.forEach(enQ); if (t && t.gr) t.gr.forEach(enQ); }); return list; }

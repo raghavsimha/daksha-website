@@ -111,7 +111,8 @@
     return h + LEARN.other(q);
   }
   function explain(q) {
-    return (q.x ? '<div class="expl"><b>ವಿವರಣೆ:</b> ' + rich(q, q.x) + "</div>" : "") + (q.note ? '<div class="kn-note">ℹ️ ' + esc(q.note) + "</div>" : "");
+    return (q.x ? '<div class="expl"><b>ವಿವರಣೆ:</b> ' + rich(q, q.x) + "</div>" : "") +
+      (q.x_kn && q.x_kn !== q.x ? '<details class="en-q" data-noi18n><summary>ಕನ್ನಡದಲ್ಲಿ · In Kannada</summary><p>' + rich(null, q.x_kn) + "</p></details>" : "") + (q.note ? '<div class="kn-note">ℹ️ ' + esc(q.note) + "</div>" : "");
   }
   function stopTick() { if (tick) { clearInterval(tick); tick = null; } }
 

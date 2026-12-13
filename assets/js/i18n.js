@@ -85,7 +85,17 @@
 
   /* questions: show the English version the test files already carry (q_en, o_en; Science explanations "ಕನ್ನಡ · English").
      The Kannada stays in q_kn / o_kn / x_kn (ids, the "In Kannada" fold-out). Questions without q_en stay Kannada. */
+  /* Kannada-only questions: English from tests-en.js (window.QEN, key = LEARN.qid of the Kannada question) */
+  var me = document.currentScript, vt = me && me.src.match(/\?v=[\w-]+/);
+  if (document.readyState === "loading") document.write('<script src="/assets/js/tests-en.js' + (vt ? vt[0] : "") + '"><\/script>');
+  function qkey(q) {
+    if (q.qid) return q.qid;
+    var s = String(q.q || "").replace(/\s+/g, " ").trim(), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return "q" + (h >>> 0).toString(36) + s.length.toString(36);
+  }
   function enQ(q) {
+    if (q && !q.q_en && q.q_kn == null && window.QEN) { var e = window.QEN[qkey(q)]; if (e && q.o && e[1].length === q.o.length) { q.q_en = e[0]; q.o_en = e[1]; } }
     if (!q || q.q_kn != null || !q.q_en) return q;
     q.q_kn = q.q; q.q = q.q_en;
     if (q.o_en && q.o && q.o_en.length === q.o.length) { q.o_kn = q.o; q.o = q.o_en; }

@@ -1,3 +1,6 @@
 # Cloudflare Pages / Netlify redirects
 /library  /library/   301
+# Creator links: dakshacivilsprep.com/c/<name> -> home page, tagged for GoatCounter (Referrers + Campaigns).
+# Make a link + QR with tools\website\creator_link.py <name>
+/c/:name  /?utm_source=:name&utm_medium=creator&utm_campaign=creators  302
 # /tests needs no rule: Cloudflare Pages serves tests.html at /tests (and 308s /tests.html -> /tests)

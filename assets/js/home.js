@@ -9,9 +9,10 @@
   var X = window.SCI_N || { q: 0, p: 0 };   // Science & Technology bank (tests-sci.js is not loaded on the home page)
   var Y = window.PR_N || { q: 0, p: 0 };    // Panchayat Raj bank (tests-pr.js not loaded here either)
   var W = window.AH_N || { q: 0, p: 0 };    // Ancient India bank (tests-ah.js not loaded here either)
+  var M = window.MD_N || { q: 0, p: 0 };    // Medieval India bank (tests-md.js not loaded here either)
   var Z = window.COMM_N || { q: 0, p: 0 };  // Paper-2 PYQ books (tests-comm-*.js)
-  set("st-q", all.length + X.q + Y.q + Z.q + W.q);
-  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p + Z.p + W.p);
+  set("st-q", all.length + X.q + Y.q + Z.q + W.q + M.q);
+  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p + Z.p + W.p + M.p);
 
   /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */
   var qb = document.getElementById("qotd"), DY = window.DAILY;

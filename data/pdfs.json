@@ -1,6 +1,212 @@
 {
   "items": [
     {
+      "title": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
+      "title_en": "Medieval Indian History – NCERT-based (Full Book)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "496 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ರಜಪೂತರು, ರಾಷ್ಟ್ರಕೂಟರು, ಚೋಳರು, ಹೊಯ್ಸಳರಿಂದ ದೆಹಲಿ ಸುಲ್ತಾನರು, ವಿಜಯನಗರ, ಭಕ್ತಿ–ಸೂಫಿ, ಮೊಘಲರು, ಮರಾಠರು ಮತ್ತು ಮೈಸೂರು–ಕೆಳದಿವರೆಗೆ 20 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಸ್ಮಾರಕಗಳ ಫೋಟೋ, ಪ್ರತಿ ಅಧ್ಯಾಯದ ‘ಕರ್ನಾಟಕದ ಕೊಂಡಿ’, 440 ನೈಜ UPSC · KPSC · KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
+      "size": "84 MB",
+      "date": "2026-12-14",
+      "cover": "/assets/covers/md-book.webp",
+      "slug": "medieval-india-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-medieval-india.pdf",
+      "tests": "#md",
+      "ch_offset": 1100,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸದ ಮೂಲಗಳು",
+          "title_en": "Sources of Medieval Indian History",
+          "file": "/assets/book-md/ch01.pdf",
+          "pages": 27,
+          "size": "11.3 MB",
+          "cover": "/assets/covers/md-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ತ್ರಿಕೋನ ಸಂಘರ್ಷ ಮತ್ತು ರಜಪೂತ ರಾಜ್ಯಗಳು",
+          "title_en": "Tripartite Struggle & Rajput Kingdoms",
+          "file": "/assets/book-md/ch02.pdf",
+          "pages": 22,
+          "size": "11.6 MB",
+          "cover": "/assets/covers/md-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ರಾಷ್ಟ್ರಕೂಟರು ಮತ್ತು ಕಲ್ಯಾಣದ ಚಾಲುಕ್ಯರು",
+          "title_en": "Rashtrakutas & Kalyana Chalukyas",
+          "file": "/assets/book-md/ch03.pdf",
+          "pages": 26,
+          "size": "12.1 MB",
+          "cover": "/assets/covers/md-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಚೋಳ ಸಾಮ್ರಾಜ್ಯ",
+          "title_en": "The Chola Empire",
+          "file": "/assets/book-md/ch04.pdf",
+          "pages": 23,
+          "size": "10.9 MB",
+          "cover": "/assets/covers/md-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಹೊಯ್ಸಳರು ಮತ್ತು ಡೆಕ್ಕನ್‌ನ ರಾಜ್ಯಗಳು",
+          "title_en": "Hoysalas & the Deccan Kingdoms",
+          "file": "/assets/book-md/ch05.pdf",
+          "pages": 22,
+          "size": "10.7 MB",
+          "cover": "/assets/covers/md-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಅರಬ್ ಮತ್ತು ತುರ್ಕರ ಆಗಮನ",
+          "title_en": "Arab & Turkish Invasions",
+          "file": "/assets/book-md/ch06.pdf",
+          "pages": 20,
+          "size": "8.2 MB",
+          "cover": "/assets/covers/md-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ದೆಹಲಿ ಸುಲ್ತಾನರು I: ಗುಲಾಮ ಮತ್ತು ಖಿಲ್ಜಿ",
+          "title_en": "Delhi Sultanate I: Slave & Khalji",
+          "file": "/assets/book-md/ch07.pdf",
+          "pages": 31,
+          "size": "8.6 MB",
+          "cover": "/assets/covers/md-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ದೆಹಲಿ ಸುಲ್ತಾನರು II: ತುಘಲಕ್, ಸಯ್ಯದ್, ಲೋದಿ",
+          "title_en": "Delhi Sultanate II: Tughlaq, Sayyid & Lodi",
+          "file": "/assets/book-md/ch08.pdf",
+          "pages": 28,
+          "size": "9.5 MB",
+          "cover": "/assets/covers/md-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಸುಲ್ತಾನರ ಆಡಳಿತ, ಆರ್ಥಿಕತೆ ಮತ್ತು ಕಲೆ",
+          "title_en": "Sultanate Administration, Economy & Art",
+          "file": "/assets/book-md/ch09.pdf",
+          "pages": 22,
+          "size": "9.0 MB",
+          "cover": "/assets/covers/md-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಬಹಮನಿ ಮತ್ತು ಇತರ ಪ್ರಾದೇಶಿಕ ರಾಜ್ಯಗಳು",
+          "title_en": "Bahmani & Other Regional Kingdoms",
+          "file": "/assets/book-md/ch10.pdf",
+          "pages": 23,
+          "size": "8.1 MB",
+          "cover": "/assets/covers/md-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ",
+          "title_en": "Vijayanagara Empire",
+          "file": "/assets/book-md/ch11.pdf",
+          "pages": 25,
+          "size": "8.4 MB",
+          "cover": "/assets/covers/md-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಭಕ್ತಿ ಚಳವಳಿ",
+          "title_en": "Bhakti Movement",
+          "file": "/assets/book-md/ch12.pdf",
+          "pages": 26,
+          "size": "8.8 MB",
+          "cover": "/assets/covers/md-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಸೂಫಿ ಪಂಥ ಮತ್ತು ಸಿಖ್ ಧರ್ಮ",
+          "title_en": "Sufism & Sikhism",
+          "file": "/assets/book-md/ch13.pdf",
+          "pages": 24,
+          "size": "9.6 MB",
+          "cover": "/assets/covers/md-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಬಾಬರ್, ಹುಮಾಯೂನ್ ಮತ್ತು ಶೇರ್ ಶಾ ಸೂರಿ",
+          "title_en": "Babur, Humayun & Sher Shah Suri",
+          "file": "/assets/book-md/ch14.pdf",
+          "pages": 24,
+          "size": "8.4 MB",
+          "cover": "/assets/covers/md-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಅಕ್ಬರ್",
+          "title_en": "Akbar",
+          "file": "/assets/book-md/ch15.pdf",
+          "pages": 24,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/md-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಜಹಾಂಗೀರನಿಂದ ಔರಂಗಜೇಬನವರೆಗೆ",
+          "title_en": "Jahangir to Aurangzeb",
+          "file": "/assets/book-md/ch16.pdf",
+          "pages": 19,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/md-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಮೊಘಲ್ ಆಡಳಿತ, ಕೃಷಿ ಮತ್ತು ಆರ್ಥಿಕತೆ",
+          "title_en": "Mughal Administration, Agriculture & Economy",
+          "file": "/assets/book-md/ch17.pdf",
+          "pages": 25,
+          "size": "10.1 MB",
+          "cover": "/assets/covers/md-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಮೊಘಲ್ ಕಲೆ, ವಾಸ್ತು ಮತ್ತು ಸಾಹಿತ್ಯ",
+          "title_en": "Mughal Art, Architecture & Literature",
+          "file": "/assets/book-md/ch18.pdf",
+          "pages": 22,
+          "size": "8.6 MB",
+          "cover": "/assets/covers/md-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಮರಾಠರು: ಶಿವಾಜಿ ಮತ್ತು ಪೇಶ್ವೆಗಳು",
+          "title_en": "Marathas: Shivaji & the Peshwas",
+          "file": "/assets/book-md/ch19.pdf",
+          "pages": 26,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/md-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಮೊಘಲರ ಅವನತಿ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಶಕ್ತಿಗಳು",
+          "title_en": "Mughal Decline & Regional Powers",
+          "file": "/assets/book-md/ch20.pdf",
+          "pages": 23,
+          "size": "9.9 MB",
+          "cover": "/assets/covers/md-ch20.webp"
+        }
+      ]
+    },
+    {
+      "title": "ಮಧ್ಯಕಾಲೀನ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Medieval India – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "144 ಪುಟ, 8 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ ಮಧ್ಯಕಾಲೀನ ಇತಿಹಾಸದ ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು ಎಂಬ ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. ‘ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ’ ಪುಸ್ತಕದ ಜೊತೆ ಓದಿ.",
+      "size": "17 MB",
+      "date": "2026-12-14",
+      "cover": "/assets/covers/md-pyq-book.webp",
+      "slug": "medieval-pyq-book",
+      "file": "/assets/pdf/daksha-medieval-india-pyq.pdf"
+    },
+    {
       "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
       "title_en": "Ancient Indian History – NCERT-based (Full Book)",
       "category": "ಇತಿಹಾಸ",

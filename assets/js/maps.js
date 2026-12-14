@@ -5,8 +5,11 @@
   var D = window.D, esc = D.esc;
   var g = document.getElementById("m-grid"), tabs = document.getElementById("m-tabs"), q = document.getElementById("m-q");
   var REG = { karnataka: "ಕರ್ನಾಟಕ", india: "ಭಾರತ", world: "ಜಗತ್ತು" };
-  var reg = "karnataka", items = [], CH = {}, KEYS = {};
+  var reg = "karnataka", items = [], CH = {}, KEYS = {}, src = "all";
+  // Daksha Atlas maps (book "atlas") sit in the same region tabs; a second chip row picks book maps / atlas maps
+  var SRC = { all: "ಎಲ್ಲ", book: "ಭೂಗೋಳ ಪುಸ್ತಕಗಳು", atlas: "ದಕ್ಷ ಅಟ್ಲಾಸ್" };
   var h = location.hash.slice(1); if (REG[h]) reg = h;
+  if (h === "atlas") { reg = "world"; src = "atlas"; }
   // answer keys printed in the books for the numbered practice maps → "ನಕ್ಷೆ ಕ್ವಿಜ್" (quiz lives in /tests#mapq-…)
   var keysP = D.json("/data/map-keys.json").then(function (d) { KEYS = (d && d.keys) || {}; }, function () {});
   function quizUrl(m) {
@@ -16,7 +19,7 @@
   Promise.all([D.json("/data/maps.json"), keysP]).then(function (r) { return r[0]; }).then(function (d) {
     items = (d.items || []).filter(function (m) { return m && m.image; });
     CH = d.in_chapters || {};
-    var hit = items.find(function (m) { return m.id === h; }); if (hit) reg = hit.region;
+    var hit = items.find(function (m) { return m.id === h; }); if (hit) { reg = hit.region; src = "all"; }
     tabsR(); render();
     if (hit) { var b = g.querySelector('[data-id="' + hit.id + '"]'); if (b) b.click(); }
   })
@@ -29,17 +32,44 @@
       var n = items.filter(function (m) { return m.region === k; }).length;
       return '<button class="chip" type="button" aria-pressed="' + (k === reg) + '" data-r="' + k + '">' + REG[k] + " (" + n + ")</button>";
     }).join("");
+    // source chips only when this region has both book maps and atlas maps
+    var R = items.filter(function (m) { return m.region === reg; }), nA = R.filter(isAt).length, nB = R.length - nA;
+    if (!(nA && nB)) src = "all";
+    var row = document.getElementById("m-src");
+    if (!row) { row = document.createElement("div"); row.id = "m-src"; row.className = "chips m-src"; row.setAttribute("role", "group"); tabs.parentNode.insertAdjacentElement("afterend", row); }
+    row.hidden = !(nA && nB);
+    row.innerHTML = Object.keys(SRC).map(function (k) {
+      return '<button class="chip" type="button" aria-pressed="' + (k === src) + '" data-s="' + k + '">' + SRC[k] + " (" + (k === "all" ? R.length : k === "atlas" ? nA : nB) + ")</button>";
+    }).join("");
   }
-  tabs.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; reg = b.dataset.r; history.replaceState(null, "", "#" + reg); tabsR(); render(); });
+  tabs.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; reg = b.dataset.r; src = "all"; history.replaceState(null, "", "#" + reg); tabsR(); render(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("#m-src .chip"); if (!b) return;
+    src = b.dataset.s; history.replaceState(null, "", src === "atlas" && reg === "world" ? "#atlas" : "#" + reg); tabsR(); render();
+  });
   q.addEventListener("input", render);
+  window.addEventListener("hashchange", function () {
+    var k = location.hash.slice(1);
+    if (k === "atlas") { reg = "world"; src = "atlas"; } else if (REG[k]) { reg = k; src = "all"; } else return;
+    tabsR(); render(); tabs.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   function isIn(m) { return m.book === "in"; }
+  function isAt(m) { return m.book === "atlas"; }
+  var ATLAS_READ = "/library/#atlas-book";
+  var EN = !!(window.DUI && DUI.en);
+  var PART = { A: ["ನಕ್ಷೆ ಓದುವ ಕಲೆ", "Map skills"], B: ["ಪ್ರಾಕೃತಿಕ ವಿಶ್ವ ಮತ್ತು ಖಂಡಗಳು", "The physical world and continents"],
+    C: ["ವಿಶ್ವದ ವಿಷಯಾಧಾರಿತ ನಕ್ಷೆಗಳು", "World topic maps"], D: ["ಭಾರತ – ಪ್ರಾಕೃತಿಕ", "India – physical"],
+    E: ["ಭಾರತ – ಆರ್ಥಿಕ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ", "India – economic and cultural"], F: ["ಕರ್ನಾಟಕ", "Karnataka"], Z: ["ಖಾಲಿ ಅಭ್ಯಾಸ ನಕ್ಷೆಗಳು", "Blank practice maps"] };
   function testCh(m) { return isIn(m) ? 100 + m.chapter : m.chapter; }
   function card(m) {
     var np = (m.pyq || []).length;
-    return '<article class="mcard2 rv' + (isIn(m) ? " in" : "") + (m.wide ? " wide" : "") + '" id="' + esc(m.id) + '"><button class="mi" type="button" data-id="' + esc(m.id) + '" aria-label="' + esc(m.title) + ' – ದೊಡ್ಡದಾಗಿ ನೋಡಿ"><img src="' + D.safe(m.thumb || m.image) + '" alt="' + esc(m.title) + ' ನಕ್ಷೆ" loading="lazy" width="520" height="790"></button>' +
+    return '<article class="mcard2 rv' + (isIn(m) ? " in" : "") + (isAt(m) ? " at" : "") + (m.wide ? " wide" : "") + '" id="' + esc(m.id) + '"><button class="mi" type="button" data-id="' + esc(m.id) + '" aria-label="' + esc(m.title) + ' – ದೊಡ್ಡದಾಗಿ ನೋಡಿ"><img src="' + D.safe(m.thumb || m.image) + '" alt="' + esc(m.title) + ' ನಕ್ಷೆ" loading="lazy" width="520" height="790"></button>' +
       '<div class="mb2"><div class="mtags">' + (m.chapter ? '<span class="badge g">ಅಧ್ಯಾಯ ' + m.chapter + "</span>" : "") +
-      (np ? '<span class="badge pyqb">PYQ ' + np + "</span>" : "") + "</div><h3>" + esc(m.title) + "</h3>" + (m.title_en ? '<span class="en">' + esc(m.title_en) + "</span>" : "") +
+      (isAt(m) ? '<span class="badge g" title="' + esc((EN && m.chapter_en) || m.chapter_title || "") + '">' + (EN ? "Atlas " : "ಅಟ್ಲಾಸ್ ") + esc(m.chapter_code) + "</span>" + (m.plate ? '<span class="badge">ಫಲಕ ' + m.plate + "</span>" : "") : "") +
+      (np ? '<span class="badge pyqb">PYQ ' + np + "</span>" : "") + "</div>" +
+      (EN && m.title_en ? "<h3>" + esc(m.title_en) + '</h3><span class="en" data-noi18n>' + esc(m.title) + "</span>"
+        : "<h3>" + esc(m.title) + "</h3>" + (m.title_en ? '<span class="en">' + esc(m.title_en) + "</span>" : "")) +
       '<div class="l"><button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '">' + D.icon("eye") + "ನೋಡಿ</button>" +
       (np ? '<button class="btn btn-line btn-sm" type="button" data-id="' + esc(m.id) + '" data-go="pyq">PYQ</button>' : "") +
       (m.practice ? '<button class="btn btn-line btn-sm" type="button" data-prac="' + esc(m.id) + '">ಅಭ್ಯಾಸ ನಕ್ಷೆ</button>' : "") +
@@ -48,14 +78,39 @@
   }
   function render() {
     var t = q.value.trim().toLowerCase();
-    var L = items.filter(function (m) { return m.region === reg && (!t || (m.title + " " + (m.title_en || "") + " " + (m.caption || "")).toLowerCase().indexOf(t) >= 0); });
-    if (!L.length && !t) {
+    var L = items.filter(function (m) {
+      return m.region === reg && (src === "all" || (src === "atlas") === isAt(m)) &&
+        (!t || (m.title + " " + (m.title_en || "") + " " + (m.caption || "") + " " + (m.chapter_title || "") + " " + (m.chapter_en || "")).toLowerCase().indexOf(t) >= 0);
+    });
+    var A = L.filter(isAt); L = L.filter(function (m) { return !isAt(m); });
+    if (!L.length && !A.length && !t) {
       g.innerHTML = '<div class="soon" style="grid-column:1/-1"><h3>' + REG[reg] + ' ನಕ್ಷೆಗಳು ಸಿದ್ಧವಾಗುತ್ತಿವೆ</h3><p>ಅಧಿಕೃತ ಗಡಿಗಳೊಂದಿಗೆ, ನಿಖರವಾಗಿ ರಚಿಸಿದ ನಂತರವೇ ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುವುದು. ಹೊಸ ನಕ್ಷೆ ಬಂದಾಗ ತಿಳಿಯಲು Telegram ಸೇರಿ.</p>' +
         '<a class="btn btn-navy btn-sm" href="' + D.SOC.telegram + '" target="_blank" rel="noopener">Telegram ಸೇರಿ</a></div>';
       return;
     }
-    if (!L.length) { g.innerHTML = '<div class="empty">ಯಾವುದೇ ನಕ್ಷೆ ಸಿಗಲಿಲ್ಲ.</div>'; return; }
-    if (reg !== "india") { g.innerHTML = L.map(card).join(""); D.reveal(g); return; }
+    if (!L.length && !A.length) { g.innerHTML = '<div class="empty">ಯಾವುದೇ ನಕ್ಷೆ ಸಿಗಲಿಲ್ಲ.</div>'; return; }
+    var html = bookHtml(L) + atlasHtml(A, !!L.length);
+    g.innerHTML = html;
+    D.reveal(g);
+  }
+  // Daksha Atlas maps grouped by atlas chapter (book order), each group with a "read in the atlas" link
+  function atlasHtml(A, after) {
+    if (!A.length) return "";
+    var html = after ? '<div class="mch at-h"><h2><span>ದಕ್ಷ ಅಟ್ಲಾಸ್‌ನಿಂದ</span> ' + A.length + ' ನಕ್ಷೆಗಳು</h2><div class="mch-l"><a class="btn btn-navy btn-sm" href="' + ATLAS_READ + '">ಅಟ್ಲಾಸ್ ಓದಿ</a></div></div>' : "", last = null;
+    A.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (m) {
+      if (m.part !== last) {
+        last = m.part;
+        var P = PART[m.part] || ["", ""];
+        html += '<div class="mch"><h2><span>' + (EN ? "Daksha Atlas · " + (m.part === "Z" ? "Practice" : "Part " + m.part) : "ದಕ್ಷ ಅಟ್ಲಾಸ್ · " + (m.part === "Z" ? "ಅಭ್ಯಾಸ" : "ಭಾಗ " + m.part)) + "</span> " + esc(EN ? P[1] : P[0]) + "</h2>" +
+          (after ? "" : '<div class="mch-l"><a class="btn btn-line btn-sm" href="' + ATLAS_READ + '">ಅಟ್ಲಾಸ್ ಓದಿ</a></div>') + "</div>";
+      }
+      html += card(m);
+    });
+    return html;
+  }
+  function bookHtml(L) {
+    if (!L.length) return "";
+    if (reg !== "india") return L.map(card).join("");
     // India: India-book maps grouped by chapter, with a chapter PYQ-practice link; other maps after them
     var html = "", last = null;
     L.filter(isIn).forEach(function (m) {
@@ -71,8 +126,7 @@
     });
     var rest = L.filter(function (m) { return !isIn(m); });
     if (rest.length) html += '<div class="mch"><h2><span>ಕರ್ನಾಟಕ ಪುಸ್ತಕದಿಂದ</span></h2></div>' + rest.map(card).join("");
-    g.innerHTML = html;
-    D.reveal(g);
+    return html;
   }
 
   /* PYQs: tests-india.js is ~90 KB, so it is fetched only when a map with PYQs is opened */
@@ -111,7 +165,8 @@
       '<a class="btn btn-line" href="' + D.safe(img) + '" download>' + D.icon("dl") + "ಡೌನ್‌ಲೋಡ್</a>" +
       '<button class="btn btn-line" type="button" onclick="D.share(\'' + esc(m.title).replace(/'/g, "") + '\',\'/maps/#' + esc(m.id) + '\')">' + D.icon("share") + "ಹಂಚಿಕೊಳ್ಳಿ</button>" +
       (p && quizUrl(m) ? '<a class="btn btn-gold" href="' + quizUrl(m) + '">ಈ ನಕ್ಷೆಯ ಕ್ವಿಜ್</a>' : "") +
-      (m.chapter ? '<a class="btn btn-navy" href="' + read + '">ಅಧ್ಯಾಯ ' + m.chapter + " ಓದಿ</a>" : ""));
+      (m.chapter ? '<a class="btn btn-navy" href="' + read + '">ಅಧ್ಯಾಯ ' + m.chapter + " ಓದಿ</a>" : "") +
+      (isAt(m) ? '<a class="btn btn-navy" href="' + ATLAS_READ + '">ಅಟ್ಲಾಸ್ ಓದಿ</a>' : ""));
     if (hasP) loadTests().then(function () {
       var l = document.getElementById("mpyq-l"); if (!l) return;
       l.innerHTML = pyqHtml(m) || '<p class="muted">ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>';

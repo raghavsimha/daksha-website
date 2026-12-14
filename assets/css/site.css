@@ -469,6 +469,9 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .mpq.shown .mpq-o li[data-ok="1"]::after { content: " ✓"; }
 .mpyq-f { margin: 4px 0 0; }
 .region-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.m-src { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; } .m-src[hidden] { display: none; }
+.m-src .chip { font-size: .82rem; }
+.mp-ban.at-ban { background: linear-gradient(120deg, #1d3b2a, #2f7a55); margin-bottom: 12px; }
 .soon { background: var(--paper); border: 1px dashed var(--line-2); border-radius: 18px; padding: 30px; text-align: center; color: var(--muted); }
 
 /* ---------- about ---------- */

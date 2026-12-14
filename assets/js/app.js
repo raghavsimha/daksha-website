@@ -196,7 +196,7 @@
       sec("ದಕ್ಷ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ", "Daksha Digital Library", '<a class="more" href="/library/">' + Tp("ಎಲ್ಲಾ", "All") + " →</a>") + '<div id="books"><div class="skel" style="height:200px"></div></div>' +
       sec("ಇನ್ನಷ್ಟು ಕಲಿಕೆ", "More to learn") + '<div class="alist">' +
       row("/maps/pro/", IC.map, "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", Tp("ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ · ಪದರಗಳು + ಆಟ", "Interactive maps · layers + quiz")) +
-      row("/maps/", IC.map, window.DUI && DUI.on ? "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು" : "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", window.DUI && DUI.on ? "Book maps" : "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ ನಕ್ಷೆಗಳು", "Karnataka and India maps") + "</span>") +
+      row("/maps/", IC.map, window.DUI && DUI.on ? "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು" : "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", window.DUI && DUI.on ? "Book maps" : "Map Academy", '<span id="mapsn">' + Tp("ಕರ್ನಾಟಕ, ಭಾರತ ಮತ್ತು ವಿಶ್ವ ನಕ್ಷೆಗಳು", "Karnataka, India and world maps") + "</span>") +
       row("/tests#mapq", IC.map, "ನಕ್ಷೆ ಕ್ವಿಜ್", "Map quiz", Tp("ಅಭ್ಯಾಸ ನಕ್ಷೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಗುರುತಿಸಿ · 15 ಪ್ರಶ್ನೆ", "Name the numbered places · 15 questions")) +
       row("/mind/", IC.brain, "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", Tp("700 ಹಂತಗಳು · 7 ಲೋಕಗಳು · ಪಿನ್ ಡ್ರಾಪ್", "700 levels · 7 worlds · Pin Drop")) +
       row("/pyq/" + pyqHash(), IC.pyq, "PYQ ಬ್ಯಾಂಕ್", "PYQ bank", Tp("ಪರೀಕ್ಷೆ, ವರ್ಷ, ಅಧ್ಯಾಯವಾರು", "By exam, year and chapter")) +
@@ -214,8 +214,9 @@
       }).join("") + "</div>";
     }).catch(function () { var el = document.getElementById("books"); if (el) el.innerHTML = offlineNote(); });
     load("maps").then(function (m) {
-      var n = (m.items || []).length, ka = (m.items || []).filter(function (x) { return x.region === "karnataka"; }).length, el = document.getElementById("mapsn");
-      if (el && n) el.textContent = Tp(n + " ನಕ್ಷೆಗಳು · ಕರ್ನಾಟಕ " + ka + " · ಭಾರತ " + (n - ka), n + " maps · Karnataka " + ka + " · India " + (n - ka));
+      var I = (m.items || []).filter(function (x) { return x && x.image; }), el = document.getElementById("mapsn");
+      var c = function (r) { return I.filter(function (x) { return x.region === r; }).length; }, n = I.length, ka = c("karnataka"), ind = c("india"), w = c("world");
+      if (el && n) el.textContent = Tp(n + " ನಕ್ಷೆಗಳು · ಕರ್ನಾಟಕ " + ka + " · ಭಾರತ " + ind + " · ವಿಶ್ವ " + w, n + " maps · Karnataka " + ka + " · India " + ind + " · World " + w);
     }).catch(function () {});
   }
 

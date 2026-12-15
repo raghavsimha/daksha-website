@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orders – Daksha admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --in: #4338CA; --dd: #272361; --bg: #F5F7FB; --ink: #172033; --ink2: #55627A; --line: #E2E8F0; --line2: #CBD5E1; --soft: #EEF1F8;
+  --ok: #047857; --warn: #B45309; --bad: #BE123C; --d1: 0 1px 2px rgba(23,32,51,.05), 0 4px 14px rgba(23,32,51,.04); }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+.top { background: var(--dd); color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+.top b { font-size: 1rem; } .top small { color: #A5ACE8; }
+.top .sp { flex: 1; }
+.top a { color: #CBD0F5; font-size: .8rem; }
+.page { max-width: 1280px; margin: 0 auto; padding: 18px 20px 60px; }
+.login { max-width: 420px; margin: 60px auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--d1); }
+.login h1 { font-size: 1.2rem; margin: 0 0 6px; }
+.login p { color: var(--ink2); font-size: .85rem; margin: 0 0 14px; }
+input, select, textarea { border: 1.5px solid var(--line2); border-radius: 10px; padding: 8px 10px; background: #fff; color: var(--ink); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--in); box-shadow: 0 0 0 3px #E0E7FF; }
+.btn { border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: .82rem; background: var(--in); color: #fff; }
+.btn.o { background: #fff; color: var(--in); border: 1.5px solid var(--in); }
+.btn.g { background: var(--soft); color: var(--ink); }
+.btn.r { background: #fff; color: var(--bad); border: 1.5px solid #FBCFE8; }
+.btn:disabled { opacity: .5; cursor: default; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 4px 0 16px; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--d1); }
+.kpi small { color: var(--ink2); font-weight: 600; font-size: .72rem; }
+.kpi b { display: block; font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+.kpi span { font-size: .7rem; font-weight: 700; color: var(--ink2); }
+.tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.tabs { display: flex; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 3px; flex-wrap: wrap; }
+.tabs button { border: 0; background: none; padding: 7px 12px; border-radius: 9px; font-weight: 700; font-size: .78rem; color: var(--ink2); }
+.tabs button.on { background: var(--in); color: #fff; }
+.tools .q { flex: 1; min-width: 200px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--d1); font-size: .8rem; }
+th { text-align: left; background: #F8FAFC; color: var(--ink2); font-size: .66rem; text-transform: uppercase; letter-spacing: .04em; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 10px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+tr.sel td { background: #F5F4FF; }
+td small { display: block; color: var(--ink2); font-size: .7rem; margin-top: 1px; }
+td .addr { max-width: 260px; }
+.pill { display: inline-block; font-size: .66rem; font-weight: 800; border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+.p-paid { background: #FFEDD5; color: #B45309; } .p-sent { background: #EDE9FE; color: #5B21B6; } .p-shipped { background: #DBEAFE; color: #1D4ED8; }
+.p-delivered { background: #D1FAE5; color: #047857; } .p-problem { background: #FFE4E6; color: #BE123C; } .p-created, .p-failed, .p-cancelled, .p-refunded { background: #F1F5F9; color: #55627A; }
+.act { display: flex; gap: 6px; flex-wrap: wrap; }
+.act a, .act button { font-size: .72rem; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line2); background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; }
+.act a.wa { border-color: #BBF0CE; color: #15803D; background: #F0FDF4; }
+.trk { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.trk input { width: 110px; padding: 5px 7px; font-size: .74rem; }
+.selbar { position: sticky; bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--ink); color: #fff; border-radius: 14px; padding: 10px 14px; margin-top: 12px; box-shadow: 0 10px 30px rgba(23,32,51,.25); }
+.selbar[hidden] { display: none; }
+.selbar .sp { flex: 1; }
+td > b { white-space: nowrap; }
+.selbar select { padding: 6px 8px; font-size: .78rem; }
+.empty { text-align: center; color: var(--ink2); padding: 40px; background: #fff; border-radius: 14px; }
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+@media (max-width: 900px) { .panel { grid-template-columns: 1fr; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--d1); }
+.card h3 { margin: 0 0 6px; font-size: .9rem; }
+.card p { margin: 0 0 8px; color: var(--ink2); font-size: .78rem; }
+.card textarea { width: 100%; min-height: 90px; font-family: Consolas, monospace; font-size: .74rem; }
+#log { font-size: .78rem; color: var(--ink2); margin-top: 6px; white-space: pre-wrap; }
+.toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 99px; font-weight: 700; font-size: .8rem; opacity: 0; transition: .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.cb { width: 16px; height: 16px; accent-color: var(--in); }
+.mode { font-size: .7rem; font-weight: 800; border-radius: 99px; padding: 2px 9px; background: #FEF3C7; color: #92400E; }
+</style>
+</head>
+<body>
+<div class="top"><b>Daksha Admin</b><small>Print Edition orders</small><span class="sp"></span><span id="mode"></span><a href="/store/" target="_blank">Open store ›</a><a href="#" id="out">Sign out</a></div>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var root = $("#root");
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var rs = function (n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); };
+  var when = function (t) { return t ? new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) : ""; };
+  var TABS = [["paid", "New"], ["sent", "Sent to printer"], ["shipped", "Shipped"], ["delivered", "Delivered"], ["problem", "Problems"], ["unpaid", "Unpaid"], ["all", "All"]];
+  var LABEL = { paid: "New", sent: "Sent to printer", shipped: "Shipped", delivered: "Delivered", problem: "Problem", cancelled: "Cancelled", refunded: "Refunded", created: "Unpaid", failed: "Failed" };
+  var S = { tab: "paid", q: "", orders: [], sel: {}, data: null };
+  var tok = function () { return sessionStorage.getItem("dk-store-tok") || ""; };
+
+  var tt;
+  function toast(t) { var x = $("#toast"); x.textContent = t; x.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { x.classList.remove("on"); }, 2200); }
+  function api(method, body, qs) {
+    return fetch("/api/store/admin" + (qs || ""), { method: method, cache: "no-store", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok() }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (r.status === 401) { login("That admin key is not right."); throw new Error("unauthorised"); } if (!r.ok) throw new Error(d.error || r.status); return d; }); });
+  }
+
+  function login(msg) {
+    root.innerHTML = '<form class="login" id="lf"><h1>Orders</h1><p>Enter the admin key (the STORE_ADMIN_TOKEN saved in Cloudflare). It is kept only in this browser tab.</p>' +
+      '<input id="k" type="password" autocomplete="current-password" style="width:100%" placeholder="Admin key">' +
+      '<button class="btn" style="margin-top:12px;width:100%">Open orders</button>' + (msg ? '<p style="color:var(--bad);margin-top:10px">' + esc(msg) + "</p>" : "") + "</form>";
+    $("#lf").onsubmit = function (e) { e.preventDefault(); sessionStorage.setItem("dk-store-tok", $("#k").value.trim()); load(); };
+    $("#k").focus();
+  }
+  $("#out").onclick = function (e) { e.preventDefault(); sessionStorage.removeItem("dk-store-tok"); login(); };
+
+  function load() {
+    if (!tok()) { login(); return; }
+    var qs = "?status=" + encodeURIComponent(S.tab) + (S.q ? "&q=" + encodeURIComponent(S.q) : "");
+    return api("GET", null, qs).then(function (d) {
+      S.data = d; S.orders = d.orders; S.sel = {};
+      render();
+    }, function (e) { if (e.message !== "unauthorised") root.innerHTML = '<div class="page"><div class="empty">Could not load orders: ' + esc(e.message) + "</div></div>"; });
+  }
+  fetch("/api/store/order", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    var m = { live: "", test: "Razorpay TEST mode", demo: "Local demo mode", off: "Payments off" }[d.pay];
+    if (m) $("#mode").innerHTML = '<span class="mode">' + m + "</span>";
+  }).catch(function () {});
+
+  function trackLink(o) { return location.origin + "/order/?id=" + encodeURIComponent(o.code) + "&k=" + encodeURIComponent(o.k); }
+  function books(o) { return o.items.map(function (l) { return l.title + " ×" + l.qty; }).join(", "); }
+  function waText(o) {
+    var first = (o.name || "").split(" ")[0], link = trackLink(o);
+    var t = {
+      paid: "Namaskara " + first + ", your Daksha Print Edition order " + o.code + " (" + rs(o.amount) + ") is confirmed. Track it here: " + link,
+      sent: "Namaskara " + first + ", your order " + o.code + " has gone for printing. We will send the courier details soon. Track: " + link,
+      shipped: "Namaskara " + first + ", your order " + o.code + " is shipped" + (o.courier ? " by " + o.courier : "") + (o.awb ? ", tracking number " + o.awb : "") + ". Track: " + link,
+      delivered: "Namaskara " + first + ", your order " + o.code + " is delivered. Thank you for choosing Daksha Print Edition! All the best for your exam.",
+      problem: "Namaskara " + first + ", about your Daksha order " + o.code + ": ",
+    }[o.status] || "Namaskara " + first + ", about your Daksha order " + o.code + ": ";
+    return "https://wa.me/91" + o.phone + "?text=" + encodeURIComponent(t);
+  }
+
+  function render() {
+    var d = S.data, st = d.stats, c = d.counts;
+    var nNew = c.paid || 0, nPrint = c.sent || 0, nShip = c.shipped || 0;
+    root.innerHTML = '<div class="page">' +
+      '<div class="kpis">' +
+      '<div class="kpi"><small>Today\'s orders</small><b>' + st.today + "</b><span>" + st.yesterday + " yesterday</span></div>" +
+      '<div class="kpi"><small>Today\'s sales</small><b>' + rs(st.today_amt) + "</b><span>before Razorpay fee (~2%)</span></div>" +
+      '<div class="kpi"><small>New: send to printer</small><b style="color:var(--warn)">' + nNew + "</b><span>waiting for you</span></div>" +
+      '<div class="kpi"><small>With printer / shipped</small><b>' + (nPrint + nShip) + "</b><span>" + nPrint + " printing · " + nShip + " shipped</span></div>" +
+      '<div class="kpi"><small>This month</small><b>' + rs(st.month_amt) + "</b><span>" + st.month + " orders · " + st.month_books + " books</span></div></div>" +
+      '<div class="tools"><div class="tabs">' + TABS.map(function (t) {
+        var n = t[0] === "unpaid" ? (c.created || 0) + (c.failed || 0) : t[0] === "all" ? "" : c[t[0]] || 0;
+        return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + (n !== "" ? " (" + n + ")" : "") + "</button>";
+      }).join("") + "</div>" +
+      '<input class="q" id="q" placeholder="Search order no., name, phone, PIN, city or AWB" value="' + esc(S.q) + '"><button class="btn g" id="rf">Refresh</button>' +
+      '<button class="btn o" id="xall">Excel: this list</button></div>' +
+      (S.orders.length ? table() : '<div class="empty">' + (S.tab === "paid" ? "No new orders. 🎉" : "Nothing here.") + "</div>") +
+      '<div class="selbar" id="selbar" hidden></div>' +
+      '<div class="panel"><div class="card"><h3>Paste tracking numbers from the printing partner</h3><p>One order per line: <b>order no, courier, tracking number</b>. Example: <code>DK-1042, DTDC, D41827736</code>. Each order becomes "Shipped".</p>' +
+      '<textarea id="paste" placeholder="DK-1042, DTDC, D41827736"></textarea><button class="btn" id="pastego" style="margin-top:8px">Save tracking numbers</button><div id="log"></div></div>' +
+      '<div class="card"><h3>Daily routine</h3><p>1. <b>New</b> tab: tick the orders → "Excel for printer" (or "Copy for WhatsApp") → send to the printing partner → "Mark Sent to printer".<br>' +
+      '2. When the partner sends tracking numbers, paste them on the left (or type them in the <b>Sent to printer</b> tab).<br>' +
+      '3. Press the green WhatsApp button on an order to send the student its update.<br>' +
+      '4. Refunds: open the payment in Razorpay (link under each order), refund there, then mark the order "Refunded".</p></div></div></div>';
+    bind(); bar();
+  }
+  function table() {
+    var showTrk = S.tab === "sent" || S.tab === "shipped";
+    return "<table><thead><tr><th><input type=checkbox class=cb id=all></th><th>Order</th><th>Student</th><th>Address</th><th>Books</th><th>Paid</th><th>Status</th><th>Actions</th></tr></thead><tbody>" +
+      S.orders.map(function (o) {
+        return '<tr data-code="' + esc(o.code) + '" class="' + (S.sel[o.code] ? "sel" : "") + '">' +
+          '<td><input type=checkbox class="cb pick" ' + (S.sel[o.code] ? "checked" : "") + "></td>" +
+          "<td><b>" + esc(o.code) + "</b><small>" + when(o.paid_at || o.created) + "</small></td>" +
+          "<td>" + esc(o.name) + "<small>" + esc(o.phone) + "</small>" + (o.email ? "<small>" + esc(o.email) + "</small>" : "") + "</td>" +
+          '<td><div class="addr">' + esc(o.addr) + "<small>" + esc(o.city) + ", " + esc(o.state) + " " + esc(o.pin) + "</small></div></td>" +
+          "<td>" + o.items.map(function (l) { return esc(l.title) + " ×" + l.qty + (l.includes ? "<small>(" + esc(l.includes.join(" + ")) + ")</small>" : "") + (l.preorder ? "<small>pre-order</small>" : ""); }).join("<br>") + "<small>" + o.books + " book(s)</small></td>" +
+          "<td><b>" + rs(o.amount) + "</b><small>" + esc(o.method || o.mode || "") + "</small>" +
+          (o.rzp_payment && o.mode !== "demo" ? '<small><a href="https://dashboard.razorpay.com/app/payments/' + encodeURIComponent(o.rzp_payment) + '" target="_blank" rel="noopener">' + esc(o.rzp_payment) + "</a></small>" : "") + "</td>" +
+          '<td><span class="pill p-' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + "</span>" +
+          (o.awb ? "<small>" + esc(o.courier || "") + " " + esc(o.awb) + "</small>" : "") + (o.note ? '<small style="color:var(--bad)">' + esc(o.note) + "</small>" : "") + "</td>" +
+          '<td><div class="act">' + (o.phone ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waText(o)) + '">WhatsApp</a>' : "") +
+          '<a href="' + esc(trackLink(o)) + '" target="_blank" rel="noopener">Track page</a>' +
+          '<button data-note="' + esc(o.code) + '">Note</button></div>' +
+          (showTrk ? '<div class="trk"><input placeholder="Courier" data-c value="' + esc(o.courier) + '"><input placeholder="Tracking no." data-a value="' + esc(o.awb) + '"><button class="btn" style="padding:5px 9px;font-size:.72rem" data-ship="' + esc(o.code) + '">' + (o.status === "shipped" ? "Save" : "Shipped") + "</button></div>" : "") +
+          "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+  function picked() { return S.orders.filter(function (o) { return S.sel[o.code]; }); }
+  function bar() {
+    var p = picked(), b = $("#selbar");
+    if (!b) return;
+    b.hidden = !p.length;
+    if (!p.length) return;
+    var nb = p.reduce(function (s, o) { return s + o.books; }, 0);
+    b.innerHTML = "<b>" + p.length + " order(s) · " + nb + " book(s)</b><span class=sp></span>" +
+      '<button class="btn g" id="cw">Copy for WhatsApp</button><button class="btn g" id="xl">Excel for printer</button>' +
+      (S.tab === "paid" ? '<button class="btn" id="ms">Mark "Sent to printer"</button>' : "") +
+      '<select id="setst"><option value="">Change status…</option>' + ["paid", "sent", "shipped", "delivered", "problem", "cancelled", "refunded"].map(function (s) { return '<option value="' + s + '">' + LABEL[s] + "</option>"; }).join("") + "</select>";
+    $("#cw").onclick = copyWA; $("#xl").onclick = function () { excel(picked(), "daksha-orders-for-printer"); };
+    if ($("#ms")) $("#ms").onclick = function () { setStatus(p.map(function (o) { return o.code; }), "sent"); };
+    $("#setst").onchange = function () {
+      var v = this.value; if (!v) return;
+      if ((v === "cancelled" || v === "refunded") && !confirm("Mark " + p.length + " order(s) as " + LABEL[v] + "? (Money is refunded only from the Razorpay dashboard.)")) { this.value = ""; return; }
+      setStatus(p.map(function (o) { return o.code; }), v);
+    };
+  }
+  function setStatus(codes, status, extra) {
+    var body = Object.assign({ codes: codes, status: status }, extra || {});
+    return api("POST", body).then(function (r) { toast(r.changed + " order(s) updated"); return load(); }, function (e) { toast("Failed: " + e.message); });
+  }
+  function bind() {
+    root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute("data-tab"); load(); }; });
+    var qt; $("#q").oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { S.q = v.trim(); load().then(function () { var q = $("#q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 400); };
+    $("#rf").onclick = load;
+    $("#xall").onclick = function () { excel(S.orders, "daksha-orders-" + S.tab); };
+    var all = $("#all");
+    if (all) all.onchange = function () { var on = this.checked; S.orders.forEach(function (o) { S.sel[o.code] = on; }); root.querySelectorAll(".pick").forEach(function (c) { c.checked = on; c.closest("tr").classList.toggle("sel", on); }); bar(); };
+    root.querySelectorAll(".pick").forEach(function (c) {
+      c.onchange = function () { var tr = c.closest("tr"), code = tr.getAttribute("data-code"); S.sel[code] = c.checked; tr.classList.toggle("sel", c.checked); bar(); };
+    });
+    root.querySelectorAll("[data-ship]").forEach(function (b) {
+      b.onclick = function () {
+        var tr = b.closest("tr"), cour = tr.querySelector("[data-c]").value.trim(), awb = tr.querySelector("[data-a]").value.trim();
+        if (!awb) { toast("Type the tracking number first"); return; }
+        setStatus([b.getAttribute("data-ship")], "shipped", { courier: cour, awb: awb });
+      };
+    });
+    root.querySelectorAll("[data-note]").forEach(function (b) {
+      b.onclick = function () {
+        var o = S.orders.filter(function (x) { return x.code === b.getAttribute("data-note"); })[0];
+        var n = prompt("Note for " + o.code + " (only you see it). Empty to clear:", o.note || "");
+        if (n === null) return;
+        api("POST", { codes: [o.code], note: n }).then(function () { toast("Note saved"); load(); }, function (e) { toast("Failed: " + e.message); });
+      };
+    });
+    $("#pastego").onclick = pasteTracking;
+  }
+  function pasteTracking() {
+    var lines = $("#paste").value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var log = $("#log"); log.textContent = "";
+    var jobs = [], bad = [];
+    lines.forEach(function (l) {
+      var p = l.split(/\s*[,\t;]\s*/);
+      var code = String(p[0] || "").toUpperCase().replace(/^DK-?/, "DK-");
+      if (!/^DK-\d+$/.test(code) || p.length < 3 || !p[2]) { bad.push(l); return; }
+      jobs.push({ code: code, courier: p[1], awb: p[2] });
+    });
+    if (bad.length) log.textContent = "Skipped (needs: order no, courier, tracking no):\n" + bad.join("\n") + "\n";
+    if (!jobs.length) return;
+    var done = 0;
+    (function next(i) {
+      if (i >= jobs.length) { log.textContent += done + " order(s) marked Shipped."; $("#paste").value = bad.join("\n"); load(); return; }
+      var j = jobs[i];
+      api("POST", { codes: [j.code], status: "shipped", courier: j.courier, awb: j.awb }).then(function (r) { done += r.changed; next(i + 1); },
+        function (e) { log.textContent += j.code + ": " + e.message + "\n"; next(i + 1); });
+    })(0);
+  }
+  function copyWA() {
+    var p = picked();
+    var t = "*Daksha Print Edition – " + p.length + " order(s), " + p.reduce(function (s, o) { return s + o.books; }, 0) + " book(s)*\n\n" + p.map(function (o, n) {
+      return (n + 1) + ". *" + o.code + "*\n" + o.name + ", " + o.phone + "\n" + o.addr + ", " + o.city + ", " + o.state + " - " + o.pin + "\nBooks: " + books(o);
+    }).join("\n\n");
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Copied. Paste it in WhatsApp."); }, function () { prompt("Copy this:", t); });
+  }
+  function excel(list, name) {
+    var rows = [["Order", "Date", "Name", "Phone", "Address", "City", "State", "PIN", "Book", "Qty", "Paid (Rs)", "Status", "Courier", "Tracking no."]];
+    list.forEach(function (o) {
+      o.items.forEach(function (l, i) {
+        var titles = l.includes && l.includes.length ? l.includes : [l.title];
+        titles.forEach(function (t, j) {
+          rows.push([o.code, when(o.paid_at || o.created), o.name, o.phone, o.addr, o.city, o.state, o.pin, t, l.qty, i === 0 && j === 0 ? o.amount : "", LABEL[o.status] || o.status, o.courier || "", o.awb || ""]);
+        });
+      });
+    });
+    var csv = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = name + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  load();
+})();
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@
   }
   function open(slug, ch, old) {                                 /* old: the address already names this book (page load, Forward) */
     var b = books.concat(other).filter(function (x) { return LIB.slugOf(x) === slug; })[0]; if (!b) return;
-    from = slug; body.innerHTML = b.chapters ? LIB.folder(b) : LIB.card(b);
+    from = slug; body.innerHTML = (b.chapters ? LIB.folder(b) : LIB.card(b)) + printStrip(slug);
     body.querySelectorAll(".rv").forEach(function (e) { e.classList.add("in"); });
     var det = body.querySelector("details.more"); if (det) det.open = true;
     body.querySelectorAll("[data-chprev]").forEach(function (a) { if (read[a.dataset.chprev]) a.closest(".chap").classList.add("read"); });
@@ -45,6 +45,16 @@
     if (!old) history.pushState({ book: 1 }, "", "#" + slug);     /* so the phone's Back closes the book, not the library */
     var a = ch && body.querySelector('[data-chn="' + ch + '"]');
     if (a) { a = a.closest(".chap"); a.classList.add("hit"); a.scrollIntoView({ block: "center" }); }
+  }
+  /* Daksha Print Edition: one quiet link at the end of a book, only when the store is open and sells this book. No price here: the Library stays free. */
+  var STORE = null;
+  fetch("/data/store.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { STORE = s; }, function () {});
+  function printStrip(slug) {
+    var it = STORE && STORE.open && (STORE.items || []).filter(function (i) { return i.pdf === slug && (i.status === "available" || i.status === "preorder"); })[0];
+    if (!it) return "";
+    return '<a data-noi18n href="/store/#b/' + esc(it.id) + '" style="display:flex;align-items:center;gap:12px;margin:18px 0 4px;background:#17142A;color:#E9DDB0;border-radius:14px;padding:12px 14px;text-decoration:none;font-size:.8rem;line-height:1.4">' +
+      '<span style="font-size:.56rem;font-weight:800;letter-spacing:.08em;border:1px solid #C9A84C;color:#E3C66E;border-radius:7px;padding:5px 6px;text-align:center;line-height:1.2">PRINT<br>EDITION</span>' +
+      '<span style="flex:1"><b style="color:#fff;font-size:.86rem">' + L("ಕಾಗದದಲ್ಲಿ ಬೇಕೇ?", "Want it on paper?") + "</b><br>" + L("ಪ್ರತ್ಯೇಕ, ನವೀಕರಿಸಿದ ಪ್ರೀಮಿಯಂ ಮುದ್ರಿತ ಆವೃತ್ತಿ", "A separate, updated, premium printed edition") + '</span><span style="font-weight:800">›</span></a>';
   }
   function close() {
     if (pan.hidden) return;

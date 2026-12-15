@@ -96,7 +96,7 @@ export async function markPaid(D, row, paymentId, method) {
 export function publicOrder(o) {
   return {
     code: o.code, status: o.status, name: (o.name || "").split(" ")[0], city: o.city, pin: o.pin,
-    items: JSON.parse(o.items || "[]"), books: o.books, amount: o.amount, method: o.method,
+    items: JSON.parse(o.items || "[]"), books: o.books, amount: o.amount, method: o.method, payment: o.rzp_payment || "",
     courier: o.courier, awb: o.awb, track_url: o.track_url,
     created: o.created, paid_at: o.paid_at, sent_at: o.sent_at, shipped_at: o.shipped_at, delivered_at: o.delivered_at,
   };

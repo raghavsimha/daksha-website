@@ -1,81 +1,112 @@
 {
-  "_help": "Daksha Print Edition catalogue. Prices in rupees (whole numbers). status: available | soon | hidden. 'open': false keeps the store closed (no orders) and hides the Library strip and menu link. Server prices come from this file, so a change here changes what students pay.",
+  "_help": "Daksha Print Edition catalogue. Prices in rupees (whole numbers). status: available | soon | hidden. 'open': false keeps the store closed (no orders). Server prices come from this file, so a change here changes what students pay. *_kn fields are the Kannada text. look = number of Look-inside pages in /assets/store/look/<id>/. reviews: only real reviews students sent, with their OK: {name, town, text}. support_whatsapp: 91XXXXXXXXXX.",
   "open": false,
   "edition": "Print Edition 2027",
   "delivery": 0,
   "ships": "7–10 days",
+  "ship_days": [7, 10],
   "support_whatsapp": "",
+  "seller": { "name": "", "address": "", "email": "", "phone": "" },
+  "note": {
+    "kn": "ಪ್ರತಿಯೊಂದು ಪುಸ್ತಕವೂ ಗ್ರಂಥಾಲಯದಲ್ಲಿ ಉಚಿತ PDF ಆಗಿಯೇ ಇರುತ್ತದೆ. ಕಾಗದದಲ್ಲಿ ಓದಲು ಇಷ್ಟಪಡುವವರಿಗಾಗಿ ಈ ಮುದ್ರಿತ ಆವೃತ್ತಿ: ಹೊಸ ಮಾಹಿತಿ ಸೇರಿಸಿ, ಮುದ್ರಣಕ್ಕೆಂದೇ ವಿನ್ಯಾಸ ಮಾಡಿದ್ದೇವೆ. ನೀವು ಕೊಳ್ಳುವ ಪ್ರತಿ ಪುಸ್ತಕವೂ ಉಚಿತ ಗ್ರಂಥಾಲಯ ಮುಂದುವರಿಯಲು ನೆರವಾಗುತ್ತದೆ.",
+    "en": "Every book stays a free PDF in the Library. This printed edition is for those who like to study on paper: updated with new material and designed for print. Every copy you buy helps keep the free Library going.",
+    "by_kn": "ರಾಘವ್, ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್",
+    "by_en": "Raghav, Daksha Civils Prep",
+    "photo": "/assets/img/raghav.jpg"
+  },
   "compare": [
-    ["Updated to 2027 news & exams", "Later", "Now"],
-    ["Design", "Made for screen", "Premium, made for paper"],
-    ["Fold-out maps & revision sheets", "—", "Included"],
-    ["Delivered to your home", "—", "Free"],
-    ["Price", "Free, always", "@price"]
+    ["Updated to 2027 news & exams", "Later", "Now", "2027ರ ಸುದ್ದಿ ಮತ್ತು ಪರೀಕ್ಷೆಗಳಿಗೆ ನವೀಕರಣ", "ನಂತರ", "ಈಗಲೇ"],
+    ["Design", "Made for screen", "Premium, made for paper", "ವಿನ್ಯಾಸ", "ಪರದೆಗಾಗಿ", "ಪ್ರೀಮಿಯಂ, ಕಾಗದಕ್ಕಾಗಿ"],
+    ["Fold-out maps & revision sheets", "—", "Included", "ಮಡಚುವ ನಕ್ಷೆಗಳು ಮತ್ತು ಪುನರಾವರ್ತನೆ ಹಾಳೆಗಳು", "—", "ಇವೆ"],
+    ["Delivered to your home", "—", "Free", "ಮನೆಗೇ ತಲುಪಿಸುವಿಕೆ", "—", "ಉಚಿತ"],
+    ["Price", "Free, always", "@price", "ಬೆಲೆ", "ಯಾವಾಗಲೂ ಉಚಿತ", "@price"]
   ],
+  "tags": { "History": "ಇತಿಹಾಸ", "Polity": "ರಾಜ್ಯಶಾಸ್ತ್ರ", "Combo": "ಸೆಟ್", "Science": "ವಿಜ್ಞಾನ", "Geography": "ಭೂಗೋಳ", "Economy": "ಅರ್ಥಶಾಸ್ತ್ರ" },
   "items": [
     {
-      "id": "medieval-india", "title": "Medieval Indian History", "tag": "History",
-      "cover": "/assets/covers/md-book.webp", "pdf": "medieval-india-book",
+      "id": "medieval-india", "title": "Medieval Indian History", "title_kn": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ", "tag": "History",
+      "cover": "/assets/covers/md-book.webp", "pdf": "medieval-india-book", "look": 6,
       "price": 499, "mrp": 599, "status": "available",
       "spec": "A4 · about 500 pages · Kannada · perfect binding · laminated cover",
-      "about": "Rajputs, Rashtrakutas, Cholas and Hoysalas to the Delhi Sultanate, Vijayanagara, the Mughals, Bhakti–Sufi, Marathas and Mysore–Keladi, with every chapter's PYQs."
+      "spec_kn": "A4 · ಸುಮಾರು 500 ಪುಟಗಳು · ಕನ್ನಡ · ಪರ್ಫೆಕ್ಟ್ ಬೈಂಡಿಂಗ್ · ಲ್ಯಾಮಿನೇಟೆಡ್ ಮುಖಪುಟ",
+      "about": "Rajputs, Rashtrakutas, Cholas and Hoysalas to the Delhi Sultanate, Vijayanagara, the Mughals, Bhakti–Sufi, Marathas and Mysore–Keladi, with every chapter's PYQs.",
+      "about_kn": "ರಜಪೂತರು, ರಾಷ್ಟ್ರಕೂಟರು, ಚೋಳರು ಮತ್ತು ಹೊಯ್ಸಳರಿಂದ ದೆಹಲಿ ಸುಲ್ತಾನರು, ವಿಜಯನಗರ, ಮೊಘಲರು, ಭಕ್ತಿ–ಸೂಫಿ, ಮರಾಠರು ಮತ್ತು ಮೈಸೂರು–ಕೆಳದಿವರೆಗೆ. ಪ್ರತಿ ಅಧ್ಯಾಯದ ಕೊನೆಗೆ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (PYQ) ಇವೆ.",
+      "inside": ["20 chapters", "440 real past exam questions (UPSC, KPSC, KEA) with explanations", "Maps, timelines and photos of monuments in every chapter", "Exam-wise analysis and a 30-day study plan"],
+      "inside_kn": ["20 ಅಧ್ಯಾಯಗಳು", "UPSC, KPSC, KEA ಪರೀಕ್ಷೆಗಳ 440 ನೈಜ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆಯೊಂದಿಗೆ", "ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲೂ ನಕ್ಷೆಗಳು, ಕಾಲರೇಖೆಗಳು ಮತ್ತು ಸ್ಮಾರಕಗಳ ಚಿತ್ರಗಳು", "ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದಿನ ಯೋಜನೆ"]
     },
     {
-      "id": "ancient-india", "title": "Ancient Indian History", "tag": "History",
-      "cover": "/assets/covers/ah-book.webp", "pdf": "ancient-india-book",
+      "id": "ancient-india", "title": "Ancient Indian History", "title_kn": "ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ", "tag": "History",
+      "cover": "/assets/covers/ah-book.webp", "pdf": "ancient-india-book", "look": 6,
       "price": 499, "mrp": 599, "status": "available",
       "spec": "A4 · about 470 pages · Kannada · perfect binding · laminated cover",
-      "about": "From the Stone Age and the Harappan civilisation to the Guptas and the dynasties of South India, written so every past exam question can be answered from the text."
+      "spec_kn": "A4 · ಸುಮಾರು 470 ಪುಟಗಳು · ಕನ್ನಡ · ಪರ್ಫೆಕ್ಟ್ ಬೈಂಡಿಂಗ್ · ಲ್ಯಾಮಿನೇಟೆಡ್ ಮುಖಪುಟ",
+      "about": "From the Stone Age and the Harappan civilisation to the Guptas and the dynasties of South India, written so every past exam question can be answered from the text.",
+      "about_kn": "ಶಿಲಾಯುಗ ಮತ್ತು ಹರಪ್ಪ ನಾಗರಿಕತೆಯಿಂದ ಗುಪ್ತರು ಮತ್ತು ದಕ್ಷಿಣ ಭಾರತದ ರಾಜವಂಶಗಳವರೆಗೆ. ಹಿಂದಿನ ಪರೀಕ್ಷೆಗಳ ಪ್ರತಿಯೊಂದು ಪ್ರಶ್ನೆಗೂ ಪುಸ್ತಕದಲ್ಲೇ ಉತ್ತರ ಸಿಗುವಂತೆ ಬರೆಯಲಾಗಿದೆ.",
+      "inside": ["21 chapters", "291 real past exam questions (UPSC, KPSC, KEA) with explanations", "Maps, timelines and photos in every chapter", "Exam-wise analysis and how-to-study pages"],
+      "inside_kn": ["21 ಅಧ್ಯಾಯಗಳು", "UPSC, KPSC, KEA ಪರೀಕ್ಷೆಗಳ 291 ನೈಜ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆಯೊಂದಿಗೆ", "ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲೂ ನಕ್ಷೆಗಳು, ಕಾಲರೇಖೆಗಳು ಮತ್ತು ಚಿತ್ರಗಳು", "ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಓದುವ ವಿಧಾನದ ಪುಟಗಳು"]
     },
     {
-      "id": "panchayat-raj", "title": "Karnataka Panchayat Raj, Rural Development & Cooperatives", "tag": "Polity",
-      "cover": "/assets/covers/pr-book.webp", "pdf": "panchayat-raj-book",
+      "id": "panchayat-raj", "title": "Karnataka Panchayat Raj, Rural Development & Cooperatives", "title_kn": "ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ರಾಜ್, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸಹಕಾರ", "tag": "Polity",
+      "cover": "/assets/covers/pr-book.webp", "pdf": "panchayat-raj-book", "look": 6,
       "price": 449, "mrp": 549, "status": "available",
       "spec": "A4 · about 250 pages · Kannada · perfect binding · laminated cover",
-      "about": "The Karnataka Panchayat Raj Act, rural development schemes and the cooperative movement, with national context and real KPSC/KEA PYQs."
+      "spec_kn": "A4 · ಸುಮಾರು 250 ಪುಟಗಳು · ಕನ್ನಡ · ಪರ್ಫೆಕ್ಟ್ ಬೈಂಡಿಂಗ್ · ಲ್ಯಾಮಿನೇಟೆಡ್ ಮುಖಪುಟ",
+      "about": "The Karnataka Panchayat Raj Act, rural development schemes and the cooperative movement, with national context and real KPSC/KEA PYQs.",
+      "about_kn": "ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ರಾಜ್ ಅಧಿನಿಯಮ, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು ಮತ್ತು ಸಹಕಾರ ಚಳವಳಿ. ರಾಷ್ಟ್ರೀಯ ಹಿನ್ನೆಲೆ ಮತ್ತು KPSC/KEA ಪರೀಕ್ಷೆಗಳ ನೈಜ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ.",
+      "inside": ["30 chapters in 5 parts", "Real KPSC and KEA past exam questions in every chapter", "Tables, flow charts and Karnataka maps", "National context for every topic"],
+      "inside_kn": ["5 ಭಾಗಗಳಲ್ಲಿ 30 ಅಧ್ಯಾಯಗಳು", "ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲೂ KPSC ಮತ್ತು KEA ಪರೀಕ್ಷೆಗಳ ನೈಜ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು", "ಕೋಷ್ಟಕಗಳು, ಹರಿವು ಚಿತ್ರಗಳು ಮತ್ತು ಕರ್ನಾಟಕದ ನಕ್ಷೆಗಳು", "ಪ್ರತಿ ವಿಷಯಕ್ಕೂ ರಾಷ್ಟ್ರೀಯ ಹಿನ್ನೆಲೆ"]
     },
     {
-      "id": "history-set", "title": "History set: Ancient + Medieval India", "tag": "Combo",
-      "includes": ["ancient-india", "medieval-india"],
+      "id": "history-set", "title": "History set: Ancient + Medieval India", "title_kn": "ಇತಿಹಾಸ ಸೆಟ್: ಪ್ರಾಚೀನ + ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "tag": "Combo",
+      "includes": ["ancient-india", "medieval-india"], "look": 6,
       "cover": "/assets/covers/ah-book.webp", "cover2": "/assets/covers/md-book.webp",
       "price": 849, "mrp": 998, "status": "available",
       "spec": "2 books · about 970 pages in all",
-      "about": "Both history books together, at a lower price."
+      "spec_kn": "2 ಪುಸ್ತಕಗಳು · ಒಟ್ಟು ಸುಮಾರು 970 ಪುಟಗಳು",
+      "about": "Both history books together, at a lower price.",
+      "about_kn": "ಎರಡೂ ಇತಿಹಾಸ ಪುಸ್ತಕಗಳು ಒಟ್ಟಿಗೆ, ಕಡಿಮೆ ಬೆಲೆಯಲ್ಲಿ.",
+      "inside": ["41 chapters across both books", "731 real past exam questions with explanations", "Maps, timelines and photos in every chapter"],
+      "inside_kn": ["ಎರಡೂ ಪುಸ್ತಕಗಳಲ್ಲಿ ಒಟ್ಟು 41 ಅಧ್ಯಾಯಗಳು", "ವಿವರಣೆಯೊಂದಿಗೆ 731 ನೈಜ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು", "ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲೂ ನಕ್ಷೆಗಳು, ಕಾಲರೇಖೆಗಳು ಮತ್ತು ಚಿತ್ರಗಳು"]
     },
     {
-      "id": "science-technology", "title": "Science & Technology (Bilingual)", "tag": "Science",
+      "id": "science-technology", "title": "Science & Technology (Bilingual)", "title_kn": "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ (ದ್ವಿಭಾಷಾ)", "tag": "Science",
       "cover": "/assets/covers/sci-book.webp", "pdf": "science-technology-book",
       "price": 699, "mrp": 799, "status": "soon",
-      "spec": "A4 · Kannada + English · perfect binding",
-      "about": "All 28 chapters of the bilingual Science & Technology book, with UPSC PYQs."
+      "spec": "A4 · Kannada + English · perfect binding", "spec_kn": "A4 · ಕನ್ನಡ + ಇಂಗ್ಲಿಷ್ · ಪರ್ಫೆಕ್ಟ್ ಬೈಂಡಿಂಗ್",
+      "about": "All 28 chapters of the bilingual Science & Technology book, with UPSC PYQs.",
+      "about_kn": "ದ್ವಿಭಾಷಾ ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಪುಸ್ತಕದ ಎಲ್ಲ 28 ಅಧ್ಯಾಯಗಳು, UPSC ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ."
     },
     {
-      "id": "karnataka-geography", "title": "Karnataka Geography – Through Maps", "tag": "Geography",
+      "id": "karnataka-geography", "title": "Karnataka Geography – Through Maps", "title_kn": "ಕರ್ನಾಟಕದ ಭೂಗೋಳ – ನಕ್ಷೆಗಳ ಮೂಲಕ", "tag": "Geography",
       "cover": "/assets/covers/book.webp", "pdf": "karnataka-geography-book",
       "price": 399, "mrp": 499, "status": "soon",
-      "spec": "A4 · Kannada · full-colour maps",
-      "about": "Karnataka's geography explained through maps, with KAS Prelims PYQs."
+      "spec": "A4 · Kannada · full-colour maps", "spec_kn": "A4 · ಕನ್ನಡ · ಪೂರ್ಣ ಬಣ್ಣದ ನಕ್ಷೆಗಳು",
+      "about": "Karnataka's geography explained through maps, with KAS Prelims PYQs.",
+      "about_kn": "ನಕ್ಷೆಗಳ ಮೂಲಕ ಕರ್ನಾಟಕದ ಭೂಗೋಳ, KAS ಪೂರ್ವಭಾವಿ ಪರೀಕ್ಷೆಯ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ."
     },
     {
-      "id": "indian-geography", "title": "Indian Geography – Map-based Handbook, Part 1", "tag": "Geography",
+      "id": "indian-geography", "title": "Indian Geography – Map-based Handbook, Part 1", "title_kn": "ಭಾರತದ ಭೂಗೋಳ – ನಕ್ಷೆ ಆಧಾರಿತ ಕೈಪಿಡಿ, ಭಾಗ 1", "tag": "Geography",
       "cover": "/assets/covers/in-book.webp", "pdf": "indian-geography-book",
       "price": 449, "mrp": 549, "status": "soon",
-      "spec": "A4 · Kannada · full-colour maps",
-      "about": "India's physical geography through maps, with UPSC PYQs."
+      "spec": "A4 · Kannada · full-colour maps", "spec_kn": "A4 · ಕನ್ನಡ · ಪೂರ್ಣ ಬಣ್ಣದ ನಕ್ಷೆಗಳು",
+      "about": "India's physical geography through maps, with UPSC PYQs.",
+      "about_kn": "ನಕ್ಷೆಗಳ ಮೂಲಕ ಭಾರತದ ಪ್ರಾಕೃತಿಕ ಭೂಗೋಳ, UPSC ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ."
     },
     {
-      "id": "land-reforms", "title": "Land Reforms – India and Karnataka", "tag": "Economy",
+      "id": "land-reforms", "title": "Land Reforms – India and Karnataka", "title_kn": "ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ", "tag": "Economy",
       "cover": "/assets/covers/lr-book.webp", "pdf": "land-reforms-book",
       "price": 349, "mrp": 449, "status": "soon",
-      "spec": "A4 · Kannada",
-      "about": "Land reforms in India and Karnataka, from the Zamindari era to today."
+      "spec": "A4 · Kannada", "spec_kn": "A4 · ಕನ್ನಡ",
+      "about": "Land reforms in India and Karnataka, from the Zamindari era to today.",
+      "about_kn": "ಜಮೀನ್ದಾರಿ ಕಾಲದಿಂದ ಇಂದಿನವರೆಗೆ ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಭೂ ಸುಧಾರಣೆಗಳು."
     },
     {
-      "id": "atlas", "title": "Daksha Atlas – Geography through Maps", "tag": "Geography",
+      "id": "atlas", "title": "Daksha Atlas – Geography through Maps", "title_kn": "ದಕ್ಷ ಅಟ್ಲಾಸ್ – ನಕ್ಷೆಗಳ ಮೂಲಕ ಭೂಗೋಳ", "tag": "Geography",
       "cover": "/assets/covers/atlas-book.webp", "pdf": "atlas-book",
       "price": 999, "mrp": 1199, "status": "soon",
-      "spec": "A4 · World, India and Karnataka plates · full colour",
-      "about": "The world, India and Karnataka in 80 plates, with the gazetteer and UPSC map PYQs."
+      "spec": "A4 · World, India and Karnataka plates · full colour", "spec_kn": "A4 · ವಿಶ್ವ, ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ನಕ್ಷೆಫಲಕಗಳು · ಪೂರ್ಣ ಬಣ್ಣ",
+      "about": "The world, India and Karnataka in 80 plates, with the gazetteer and UPSC map PYQs.",
+      "about_kn": "80 ನಕ್ಷೆಫಲಕಗಳಲ್ಲಿ ವಿಶ್ವ, ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ; ಸ್ಥಳಸೂಚಿ ಮತ್ತು UPSC ನಕ್ಷೆ ಪ್ರಶ್ನೆಗಳೊಂದಿಗೆ."
     }
   ]
 }

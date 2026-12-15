@@ -126,7 +126,7 @@ td > b { white-space: nowrap; }
       paid: "Namaskara " + first + ", your Daksha Print Edition order " + o.code + " (" + rs(o.amount) + ") is confirmed. Track it here: " + link,
       sent: "Namaskara " + first + ", your order " + o.code + " has gone for printing. We will send the courier details soon. Track: " + link,
       shipped: "Namaskara " + first + ", your order " + o.code + " is shipped" + (o.courier ? " by " + o.courier : "") + (o.awb ? ", tracking number " + o.awb : "") + ". Track: " + link,
-      delivered: "Namaskara " + first + ", your order " + o.code + " is delivered. Thank you for choosing Daksha Print Edition! All the best for your exam.",
+      delivered: "Namaskara " + first + ", your order " + o.code + " is delivered. Thank you for choosing Daksha Print Edition! All the best for your exam. If the book helps you, please reply with 2-3 lines about it and your town; with your OK we may show it on our store.",
       problem: "Namaskara " + first + ", about your Daksha order " + o.code + ": ",
     }[o.status] || "Namaskara " + first + ", about your Daksha order " + o.code + ": ";
     return "https://wa.me/91" + o.phone + "?text=" + encodeURIComponent(t);

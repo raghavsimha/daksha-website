@@ -47,6 +47,9 @@
     '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
     '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>KEA ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ ಪತ್ರಿಕೆ · 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
+    /* Daksha Print Edition: one quiet card; the study above stays free */
+    '<a class="print-link" data-noi18n href="/store/"><span class="pe-mk">PRINT<br>EDITION</span><span><b>' + L("ದಕ್ಷ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Daksha Print Edition") + "</b><small>" +
+    L("ಹೊಸದಾಗಿ ನವೀಕರಿಸಿದ ಪ್ರೀಮಿಯಂ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು, ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ. PDFಗಳು ಎಂದಿನಂತೆ ಉಚಿತ.", "Updated, premium printed books delivered to your home. The PDFs stay free.") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em></a>" +
     '<div class="vh-two"><section id="qotd-sec" class="vh-q" aria-labelledby="qotd-h"></section><div class="vh-side">' + progress() + cont() + "</div></div>" +
     '<section class="vh-sec"><div class="v-ch"><h2>ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +
     '<div class="vh-two b"><section class="v-card"><div class="v-ch"><h2>ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</h2><a href="/maps/pro/">ನಕ್ಷೆ ತೆರೆಯಿರಿ</a></div><div class="v-list">' +

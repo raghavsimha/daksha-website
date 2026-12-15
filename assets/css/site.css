@@ -1065,6 +1065,12 @@ html[data-theme="dark"] .mo-it.no { background: #3A1E1E; }
 /* link from the chapter tests to the exam-wise series */
 .series-link { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; margin-bottom: 16px; border-radius: 18px; background: var(--paper); border: 1.5px solid var(--gold); color: var(--ink); text-decoration: none; }
 @media (min-width: 1100px) { .series-link { border: 1px solid var(--line); } .series-link em { padding: 8px 18px; border-radius: 10px; background: var(--navy); font-size: .9rem; } html .series-link em { color: #fff; } }
+/* Daksha Print Edition card on the home page (dark + gold, like the store) */
+.print-link { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 16px; border-radius: 18px; background: linear-gradient(110deg, #17142A, #2A2148); border: 1px solid #3A3354; color: #E9DDB0; text-decoration: none; }
+.print-link .pe-mk { flex: none; font-size: .58rem; font-weight: 800; letter-spacing: .08em; line-height: 1.25; text-align: center; border: 1px solid #C9A84C; color: #E3C66E; border-radius: 8px; padding: 6px 7px; }
+.print-link > span:nth-child(2) { flex: 1; }
+.print-link b { display: block; color: #fff; } .print-link small { display: block; color: #C9C3E0; font-size: .84rem; line-height: 1.5; }
+.print-link em { font-style: normal; font-weight: 800; white-space: nowrap; color: #E3C66E; }
 .series-link b { display: block; color: var(--tx-navy); } .series-link small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; } .series-link em { font-style: normal; font-weight: 700; white-space: nowrap; color: var(--tx-navy); }
 
 /* ---------- Mind Gym level journey (mind.js: .jr-*) ---------- */

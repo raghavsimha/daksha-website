@@ -23,7 +23,8 @@
     pin: '<path d="M12 21c-.6-3.500-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-5.900 7.500-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
     cards: '<rect x="4" y="6" width="10" height="13" rx="2"/><path d="M8.500 3.500H18a2 2 0 0 1 2 2V16"/>', time: '<path d="M4 12h16M7 9v6M12 7v10M17 9v6"/>',
     steps: '<path d="M4 19h4v-4h4v-4h4V7h4"/>', star: '<path d="m12 4 2.400 5 5.600.8-4 3.900.9 5.500L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/>', dice: '<rect x="4.500" y="4.500" width="15" height="15" rx="3.500"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01" stroke-width="2.600"/>',
-    layers: '<path d="m12 4 8.500 4.500L12 13 3.500 8.500z"/><path d="m3.500 12.500 8.500 4.500 8.500-4.500"/>', note: '<path d="M6 3.500h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.500a1 1 0 0 1 1-1z"/><path d="M9 12h6M9 16h4M14.500 3.500V8H19"/>', plan: '<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M8 3.500v3M16 3.500v3M4 10h16M9 14.500l2 2 4-4"/>', target: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".6"/>'
+    layers: '<path d="m12 4 8.500 4.500L12 13 3.500 8.500z"/><path d="m3.500 12.500 8.500 4.500 8.500-4.500"/>', note: '<path d="M6 3.500h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.500a1 1 0 0 1 1-1z"/><path d="M9 12h6M9 16h4M14.500 3.500V8H19"/>', plan: '<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M8 3.500v3M16 3.500v3M4 10h16M9 14.500l2 2 4-4"/>', target: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".6"/>',
+    bag: '<path d="M5.500 8h13l-1 12.500h-11z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>'
   };
   UI.svg = function (p) { return '<svg class="vi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; };
   UI.icon = function (n) { return UI.svg(P[n] || ""); };
@@ -51,7 +52,7 @@
   var NAV = [["home", "/", "ಮುಖಪುಟ", "Home", "home"], ["maps", "/maps/pro/", "ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ", "Daksha Map Pro", "map"], ["library", "/library/", "ಗ್ರಂಥಾಲಯ", "Library", "book"],
     ["tests", "/tests", "ಟೆಸ್ಟ್", "Tests", "test"], ["revise", "/revise/", "ಪುನರಾವರ್ತನೆ", "Revise", "revise"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "Mind Gym", "mind"]];
   var MORE = [["plan", "/plan/", "ನನ್ನ ದಿನದ ಯೋಜನೆ", "plan", "peach"], ["series", "/series/", "ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್", "target", "sky"], ["mind", "/mind/", "ಮೈಂಡ್ ಜಿಮ್", "mind", "lav"], ["pyq", "/pyq/", "PYQ ಬ್ಯಾಂಕ್", "pyq", "sky"], ["ca", "/current-affairs/", "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "news", "peach"], ["videos", "/videos/", "ವಿಡಿಯೋ ಅಕಾಡೆಮಿ", "video", "rose"],
-    ["plates", "/maps/", "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು", "layers", "teal"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart", "mint"], ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user", "lav"], ["tg", "https://t.me/dakshacivilsprep", "Telegram ಸೇರಿ", "send", "sky"]];
+    ["plates", "/maps/", "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು", "layers", "teal"], ["progress", "/progress/", "ನನ್ನ ಪ್ರಗತಿ", "chart", "mint"], ["about", "/about/", "ಸಂಸ್ಥಾಪಕರು", "user", "lav"], ["store", "/store/", L("ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Print Edition"), "bag", "peach"], ["tg", "https://t.me/dakshacivilsprep", "Telegram ಸೇರಿ", "send", "sky"]];
   function cur(k) { return k === page || (k === "tests" && page === "series") ? ' aria-current="page"' : ""; }
   function demoOn() { try { return localStorage.getItem("daksha-demo") === "1"; } catch (e) { return false; } }
   UI.demoOn = demoOn;
@@ -75,7 +76,9 @@
       MORE.map(function (m) { return '<a href="' + m[1] + '"' + cur(m[0]) + (m[0] === "tg" ? ' target="_blank" rel="noopener"' : "") + '><i class="v-tile ' + m[4] + '">' + ic(m[3]) + "</i>" + m[2] + "</a>"; }).join("") +
       '<a href="#install-app" class="app-inst" hidden>' + ic("dl") + "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</a></div>" +
       (UI.preview ? '<div class="v-lab"><b>Daksha 2.0 preview</b><span>Only on this test site.</span><div><button type="button" data-v2="demo">' + (demoOn() ? "Remove sample progress" : "Show sample progress") + '</button><button type="button" data-v2="v1">Open Daksha 1.0</button></div></div>' : "") + "</div></div>";
-    return { hdr: hdr, bnav: bnav, ftr: v1.ftr.replace('<a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a>', '<a href="/maps/pro/">ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</a>').replace('footer class="ftr"', 'footer class="ftr v-ftr"').replace('<img src="/assets/img/logo.jpg" alt="" width="42" height="42"', '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="84" height="52"') };
+    return { hdr: hdr, bnav: bnav, ftr: v1.ftr.replace('<a href="/maps/">ನಕ್ಷೆ ಅಕಾಡೆಮಿ</a>', '<a href="/maps/pro/">ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</a>').replace('footer class="ftr"', 'footer class="ftr v-ftr"')
+      /* Daksha Print Edition: store + the policy pages Razorpay asks for (website only; the app keeps its own footer) */
+      .replace('<a href="/disclaimer/" style="color:inherit">ಹಕ್ಕು ನಿರಾಕರಣೆ</a>', '<a href="/disclaimer/" style="color:inherit">ಹಕ್ಕು ನಿರಾಕರಣೆ</a></span><span data-noi18n style="display:block;margin-top:6px"><a href="/store/" style="color:#E3C66E;font-weight:700">' + L("ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು (Print Edition)", "Print Edition (printed books)") + '</a> · <a href="/policies/terms/" style="color:inherit">Terms</a> · <a href="/policies/refund/" style="color:inherit">Refund</a> · <a href="/policies/shipping/" style="color:inherit">Shipping</a> · <a href="/policies/contact/" style="color:inherit">Contact us</a>').replace('<img src="/assets/img/logo.jpg" alt="" width="42" height="42"', '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="84" height="52"') };
   };
 
   document.addEventListener("click", function (e) {

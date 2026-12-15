@@ -133,6 +133,8 @@ html.v2 .vh-glass h1 { font-size: 1.5rem; line-height: 1.45; margin: 2px 0 14px;
 .vh-plan .done i { background: var(--mint); color: var(--mint-i); } .vh-plan .done b { color: var(--v-ink-2); }
 .vh-plan .now { background: var(--v-indigo); color: #fff; } .vh-plan .now:hover { background: var(--v-indigo-d); }
 .vh-plan .now i { background: var(--v-card); color: var(--v-ind-t); } .vh-plan .now small, .vh-plan .now > .vi { color: #DDDDFB; }
+.vh-dp { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid var(--v-line, #E2E8F0); border-radius: var(--r-m); background: var(--v-card); color: var(--v-ink); text-decoration: none; transition: border-color .15s; }
+.vh-dp:hover { border-color: var(--v-indigo); } .vh-dp > span { flex: 1; min-width: 0; } .vh-dp b { display: block; font-weight: 600; line-height: 1.45; } .vh-dp small { display: block; font-size: .8rem; line-height: 1.5; color: var(--v-ink-2); } .vh-dp > .vi { width: 18px; height: 18px; color: #94A3B8; }
 .vh-all { margin: 10px 0 0; font-size: var(--t-sm); color: var(--v-ok); }
 .vh-place { position: absolute; right: 18px; bottom: 18px; width: 300px; padding: 15px 17px; border-radius: var(--r-l); background: var(--v-sheet); border: 1px solid var(--v-glass-line); box-shadow: var(--d-2); text-decoration: none; color: var(--v-ink); transition: transform .2s var(--ease); }
 .vh-place[hidden] { display: none; }

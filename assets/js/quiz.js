@@ -57,7 +57,7 @@
      Land Reforms (ch 201–204 = Parts ಎ–ಡಿ; one test per part, read PDF = that part) */
   /* + UPSC CSE Prelims year papers (ch 300 + yy, from tests-upsc.js; "read" = that year in the PYQ bank) */
   /* + Paper-2 PYQ books: General Kannada 601+, General English 701+, Computer 801+ (tests-comm.js: index; questions load on demand, long chapters in sets) */
-  function bookOf(n) { return n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  function bookOf(n) { return n > 3000 ? "bf" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
   function isIn(n) { return bookOf(n) === "in"; }
   function dn(n) { return n % 100; }
   var PL = ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"];
@@ -65,7 +65,7 @@
   function UB(bk) { return UWD[bk] || "ಅಧ್ಯಾಯ"; }                          // unit word of a book
   function U(n) { return UB(bookOf(n)); }                                   // unit word: chapter / part / paper
   function num(n) { var b = bookOf(n); return b === "lr" ? PL[dn(n)] : b === "up" ? String(2000 + dn(n)) : String(dn(n)); }
-  function lbl(n) { return bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · ", pr: "ಪಂಚಾಯತ್ ರಾಜ್ · ", ah: "ಪ್ರಾಚೀನ ಭಾರತ · ", md: "ಮಧ್ಯಕಾಲೀನ ಭಾರತ · ", kn: "ಕನ್ನಡ · ", en: "English · ", cs: "ಕಂಪ್ಯೂಟರ್ · " }[bookOf(n)] + (n === 531 ? "ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್" : U(n) + " " + num(n)); }
+  function lbl(n) { return n > 3000 ? "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · " + (LN && LN.seriesNames[n] || [n])[0] : bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · ", pr: "ಪಂಚಾಯತ್ ರಾಜ್ · ", ah: "ಪ್ರಾಚೀನ ಭಾರತ · ", md: "ಮಧ್ಯಕಾಲೀನ ಭಾರತ · ", kn: "ಕನ್ನಡ · ", en: "English · ", cs: "ಕಂಪ್ಯೂಟರ್ · " }[bookOf(n)] + (n === 531 ? "ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್" : U(n) + " " + num(n)); }
   function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
   function pdf(n) {
     if (bookOf(n) === "up") return "/pyq/#ex=" + encodeURIComponent("UPSC CSE Prelims") + "&yr=" + num(n);
@@ -121,7 +121,7 @@
   /* Paper-2 question files this address needs (nothing for the other books) */
   function need(h) {
     var m, s = {}; if (!CM) return [];
-    if ((m = h.match(/^(?:ch|rev|srs)-(\d+)/))) s[CM.secOf(+m[1])] = 1;
+    if ((m = h.match(/^(?:ch|rev|srs)-(\d+)/))) { if (+m[1] < 3000) s[CM.secOf(+m[1])] = 1; }
     else if (MIXB[h]) s[MIXB[h]] = 1;
     else if (/^pyq\?/.test(h)) { m = new URLSearchParams(h.slice(4)); s[m.get("bk") || CM.secOf(+m.get("ch"))] = 1; }
     else if (h === "srs" || h === "bm") {
@@ -130,14 +130,22 @@
     }
     return ["kn", "en", "cs"].filter(function (k) { return s[k] && !CM.done[k]; });
   }
+  /* Beat Forester series questions (ids bf…) for Smart Revision and saved questions: fetched from the series files */
+  var SQ = {};
+  function needSeries(h) {
+    if (!LN || !/^(srs(-\d+)?|bm)$/.test(h)) return [];
+    var R = LN.revision();
+    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^bf\d/.test(id) && !(id in SQ); });
+  }
   var turn = 0;
   function route() {
     stopTick();
-    var h = location.hash.replace("#", ""), m, my = ++turn, nd = need(h);
-    if (nd.length) {
-      cur = null; title.textContent = BK[nd[0]].name; sub.textContent = "ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…";
+    var h = location.hash.replace("#", ""), m, my = ++turn, nd = need(h), sq = needSeries(h);
+    if (/^(ch|rev)-3\d{3}$/.test(h)) { location.replace("/series/#kea-beat-forester"); return; }      // topics of the Beat Forester series have no chapter test
+    if (nd.length || sq.length) {
+      cur = null; title.textContent = nd.length ? BK[nd[0]].name : "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಟೆಸ್ಟ್ ಸರಣಿ"; sub.textContent = "ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…";
       app.innerHTML = '<div class="skel" style="height:260px"></div>';
-      Promise.all(nd.map(CM.load)).then(function () { if (my === turn) route(); }, function () {
+      Promise.all(nd.map(CM.load).concat(sq.length ? LN.seriesQs(sq).then(function (Q) { sq.forEach(function (id) { SQ[id] = Q[id] || null; }); }) : [])).then(function () { if (my === turn) route(); }, function () {
         if (my !== turn) return;
         sub.textContent = "";
         app.innerHTML = '<div class="player"><div class="empty">ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.<br><small>The questions did not load.</small><br><br><button type="button" class="btn btn-navy" id="again">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button></div></div>';
@@ -286,7 +294,7 @@
   function seriesCard() {       // the exam-wise series lives on its own page (/series/, series.js)
     var A = document.documentElement.classList.contains("app");
     return '<a class="series-link" href="/series/"><span><b>' + (A ? "Exam-wise test series" : "ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ") + "</b><small>" +
-      (A ? "KEA Group-C Communication paper · 20 full tests · strength and weakness graphs" : "KEA ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ ಪತ್ರಿಕೆ · 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್") + "</small></span><em>" + (A ? "Open" : "ತೆರೆಯಿರಿ") + " →</em></a>";
+      (A ? "KEA Beat Forester and Group-C Communication · 20 full tests each · strength and weakness graphs" : "KEA ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ · ತಲಾ 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್") + "</small></span><em>" + (A ? "Open" : "ತೆರೆಯಿರಿ") + " →</em></a>";
   }
   function resume() {
     var p = LN && LN.inprog();
@@ -310,6 +318,7 @@
     var m = {};
     T.concat(XT).forEach(function (x) { x.qs.forEach(function (q) { var id = LN.qid(q); if (!m[id]) m[id] = Object.assign({ ch: x.ch }, q); }); });
     MQ.forEach(function (q) { var id = LN.qid(q); if (!m[id]) m[id] = q; });
+    Object.keys(SQ).forEach(function (id) { if (SQ[id]) m[id] = SQ[id]; });
     return m;
   }
   function startSrs(h) {

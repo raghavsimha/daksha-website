@@ -1186,3 +1186,7 @@ html.v2 .jr-rank { background: linear-gradient(140deg, #4F46E5, #272361); } html
 .v-hact .lang-sw:hover { background: var(--lav); color: var(--v-ind-t); }
 .lang-sw .ls-s { display: none; }
 @media (max-width: 420px) { .lang-sw .ls-l { display: none; } .lang-sw .ls-s { display: inline; } .lang-sw { padding: 0 10px; gap: 4px; } }
+
+/* matrices and determinants in questions (LEARN.rich) */
+.mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 2px 14px; vertical-align: middle; margin: 4px 3px; padding: 3px 9px; position: relative; font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.5; text-align: center; white-space: nowrap; } .mx i { font-style: normal; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border: 1.5px solid currentColor; } .mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; } .mx.det::before, .mx.det::after { width: 0; border-width: 0 0 0 1.5px; }

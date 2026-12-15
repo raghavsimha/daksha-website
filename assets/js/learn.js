@@ -30,17 +30,31 @@
   /* escaped text; only questions marked m keep their underline / line breaks */
   function rich(q, s) {
     s = String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+    if (/[⟦⟪]/.test(s)) s = s.replace(/([⟦⟪])([^⟧⟫]*)[⟧⟫]/g, function (_, k, t) {     // ⟦1 2; 3 4⟧ matrix, ⟪1 2; 3 4⟫ determinant
+      var rows = t.split(";").map(function (r) { return r.trim().split(/\s+/); });
+      return '<span class="mx' + (k === "⟪" ? " det" : "") + '" style="--c:' + rows[0].length + '">' + rows.map(function (r) { return r.map(function (x) { return "<i>" + x + "</i>"; }).join(""); }).join("") + "</span>";
+    });
     return q && q.m ? s.replace(/&lt;(\/?)u&gt;/g, "<$1u>").replace(/&lt;br&gt;/g, "<br>") : s;
   }
   /* the other-language question in a fold-out: the English original in Kannada mode, the Kannada in English mode */
   function other(q) {
     var t = q.q_kn != null ? q.q_kn : q.q_en, o = q.q_kn != null ? q.o_kn : q.o_en;
     if (!t || t === q.q) return "";
-    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary><p>" + rich(null, t) + "</p>" +
-      (o ? '<ol type="a">' + o.map(function (x) { return "<li>" + rich(null, x) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
+    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary><p>" + rich(q, t) + "</p>" +
+      (o ? '<ol type="a">' + o.map(function (x) { return "<li>" + rich(q, x) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
   }
   function passage(q, shut) {
     return q.pas ? '<details class="pas"' + (shut ? "" : " open") + "><summary>" + (/[ಀ-೿]/.test(q.pas) ? "ಗದ್ಯಭಾಗ · Passage" : "Passage") + "</summary><p>" + rich(null, q.pas) + "</p></details>" : "";
+  }
+
+  /* Beat Forester test series (/series/#kea-beat-forester): topic ids 3001+, question ids bf<test>-<no>. These questions are not in the test banks,
+     so Smart Revision and saved questions get them from the series files. Names = the topics in series-data.js (tools/website/bfo_series.py) */
+  var SN = {"3001":["ಗಣ, ಸಂಬಂಧ ಮತ್ತು ಫಲನ","Sets, relations and functions"],"3002":["ತ್ರಿಕೋನಮಿತಿ","Trigonometry"],"3003":["ಬೀಜಗಣಿತ","Algebra"],"3004":["ಶ್ರೇಢಿಗಳು","Sequences and series"],"3005":["ಕ್ರಮಯೋಜನೆ, ವಿಕಲ್ಪ ಮತ್ತು ದ್ವಿಪದ ಪ್ರಮೇಯ","Permutations, combinations and binomial theorem"],"3006":["ಮಾತೃಕೆ ಮತ್ತು ನಿರ್ಧಾರಕ","Matrices and determinants"],"3007":["ರೇಖೆಗಳು ಮತ್ತು ಶಂಕುಜಗಳು","Straight lines and conics"],"3008":["ಸದಿಶ ಮತ್ತು 3D ಜ್ಯಾಮಿತಿ","Vectors and 3D geometry"],"3009":["ಮಿತಿ ಮತ್ತು ಅವಕಲನ","Limits and derivatives"],"3010":["ಅವಕಲನದ ಅನ್ವಯ ಮತ್ತು LPP","Uses of derivatives and LPP"],"3011":["ಅನುಕಲನ ಮತ್ತು ಅವಕಲ ಸಮೀಕರಣ","Integrals and differential equations"],"3012":["ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಮತ್ತು ಸಂಭವನೀಯತೆ","Statistics and probability"],"3013":["ಅಂಕಗಣಿತ ಮತ್ತು ಕ್ಷೇತ್ರಗಣಿತ","Arithmetic and mensuration"],"3101":["ಪ್ರಾಚೀನ ಭಾರತ","Ancient India"],"3102":["ಮಧ್ಯಕಾಲೀನ ಭಾರತ","Medieval India"],"3103":["ಆಧುನಿಕ ಭಾರತ","Modern India"],"3104":["ಕರ್ನಾಟಕ ಇತಿಹಾಸ","Karnataka history"],"3105":["ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ","Art and culture"],"3201":["ಕರ್ನಾಟಕ ಭೂಗೋಳ","Karnataka geography"],"3202":["ಭಾರತ ಮತ್ತು ವಿಶ್ವ ಭೂಗೋಳ","Indian and world geography"],"3203":["ಪರಿಸರ","Environment"],"3301":["ಸಂವಿಧಾನ ಮತ್ತು ಆಡಳಿತ","Constitution and governance"],"3302":["ಪಂಚಾಯತ್ ರಾಜ್","Panchayat Raj"],"3303":["ಆರ್ಥಿಕತೆ","Economy"],"3304":["ಭೂ ಸುಧಾರಣೆ","Land reforms"],"3305":["ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸಹಕಾರ","Rural development and cooperation"],"3401":["ಭೌತ ಮತ್ತು ರಸಾಯನ ವಿಜ್ಞಾನ","Physics and chemistry"],"3402":["ಜೀವಶಾಸ್ತ್ರ ಮತ್ತು ಆರೋಗ್ಯ","Biology and health"],"3403":["ಬಾಹ್ಯಾಕಾಶ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ","Space and technology"],"3404":["ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ","Current affairs"],"3405":["ಸಾಮಾನ್ಯ ಜ್ಞಾನ","General knowledge"]}, SF = {};
+  function seriesQs(ids) {                              // → { id: question } for the bf ids in the list
+    var F = {}; ids.forEach(function (id) { var m = /^bf(\d\d)-\d+$/.exec(id); if (m) F[m[1]] = 1; });
+    return Promise.all(Object.keys(F).map(function (n) {
+      return SF[n] = SF[n] || window.D.json("/data/series/kea-beat-forester/" + n + ".json").then(function (d) { if (window.DQ_EN) d.qs.forEach(window.DQ_EN); return d.qs; }).catch(function (e) { delete SF[n]; throw e; });
+    })).then(function (L) { var m = {}; L.forEach(function (Q) { Q.forEach(function (q) { m[q.qid] = q; }); }); return m; });
   }
 
   /* "KAS Prelims 2023 (Paper I)" → "KAS Prelims" (same rule as the PYQ bank filters) */
@@ -123,7 +137,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { acct: acct, qid: qid, ok: ok, rich: rich, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

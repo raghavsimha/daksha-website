@@ -44,6 +44,7 @@
     });
     return function (id) {
       var c = m[id]; if (c) return { name: L(c.kn, c.en), book: L(c.book.category || c.book.title, c.book.title_en || ""), cover: c.book.cover };
+      var f = (window.LEARN && LEARN.seriesNames || {})[id]; if (f) return { name: L(f[0], f[1]), book: L("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಸರಣಿ", "Beat Forester series"), cover: "" };
       return { name: id > 300 && id < 400 ? "UPSC Prelims " + (2000 + id % 100) : L("ಅಧ್ಯಾಯ ", "Chapter ") + id, book: "", cover: "" };
     };
   };

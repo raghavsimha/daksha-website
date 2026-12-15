@@ -57,7 +57,7 @@
   var line = Promise.resolve();                                  /* one file at a time: the files share window.TESTS */
   function questions(d) {
     var c = +d.dataset.ch, box = d.querySelector(".qs");
-    line = line.then(function () { return bank(c); }).then(function (T) { return c > 600 && c < 1000 ? COMM.load(COMM.secOf(c)).then(function () { return COMM.T; }) : T; }).then(function (T) {
+    line = line.then(function () { return c > 3000 ? LN.seriesQs(by[c].ids.map(function (s) { return s.id; })).then(function (m) { return [{ qs: Object.keys(m).map(function (k) { return m[k]; }) }]; }) : bank(c); }).then(function (T) { return c > 600 && c < 1000 ? COMM.load(COMM.secOf(c)).then(function () { return COMM.T; }) : T; }).then(function (T) {
       var m = {}; T.forEach(function (t) { t.qs.forEach(function (q) { m[LN.qid(q)] = q; }); });
       box.innerHTML = by[c].ids.slice(0, 8).map(function (s) {
         var q = m[s.id]; return q ? '<article>' + LN.passage(q, true) + "<p>" + LN.rich(q, q.q) + "</p><b>" + ic("check") + LN.rich(q, q.o[q.a]) + "</b>" + (q.x ? "<small>" + LN.rich(q, q.x) + "</small>" : "") + "</article>" : "";

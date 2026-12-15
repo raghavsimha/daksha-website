@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "ಆಧುನಿಕ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Modern India – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "266 ಪುಟ, 12 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ ಆಧುನಿಕ ಇತಿಹಾಸದ 634 ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಯುರೋಪಿಯನ್ನರ ಆಗಮನದಿಂದ 1857, ಸುಧಾರಣಾ ಚಳವಳಿಗಳು, ಕಾಂಗ್ರೆಸ್, ಗಾಂಧಿ ಯುಗ ಮತ್ತು 1947ರ ಸ್ವಾತಂತ್ರ್ಯದವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. NCERT ಆಧಾರಿತ.",
+      "size": "24 MB",
+      "date": "2026-12-15",
+      "cover": "/assets/covers/mod-pyq-book.webp",
+      "slug": "modern-pyq-book",
+      "file": "/assets/pdf/daksha-modern-india-pyq.pdf"
+    },
+    {
       "title": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
       "title_en": "Medieval Indian History – NCERT-based (Full Book)",
       "category": "ಇತಿಹಾಸ",

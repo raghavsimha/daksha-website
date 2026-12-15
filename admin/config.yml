@@ -254,6 +254,109 @@ collections:
               - { name: practice, label: "Blank practice map (optional)", widget: image, required: false, media_folder: /assets/maps, public_folder: /assets/maps }
               - { name: source, label: "Source / credit", widget: string, required: false }
 
+  # ---------------------------------------------------------------- Print Edition store (paid printed books)
+  - name: store
+    label: "🛒 Print Edition store"
+    editor: { preview: false }
+    files:
+      - name: catalogue
+        label: "Books, prices and store settings"
+        file: data/store.json
+        format: json
+        fields:
+          - { name: _help, widget: hidden }
+          - { name: open, label: "Store open for orders (OFF = shows 'Orders open soon', nobody can pay)", widget: boolean, default: false }
+          - { name: edition, label: "Edition name (e.g. Print Edition 2027)", widget: string }
+          - { name: delivery, label: "Delivery charge in ₹ (0 = free delivery)", widget: number, value_type: int, min: 0, default: 0 }
+          - { name: ships, label: "Delivery time text (English, e.g. 7–10 days)", widget: string }
+          - { name: ship_days, label: "Delivery days: fastest, slowest (used for the date shown to students)", widget: list, field: { name: d, label: "Days", widget: number, value_type: int, min: 1 } }
+          - { name: support_whatsapp, label: "WhatsApp number for the Help button (91 + 10 digits, e.g. 919876543210)", widget: string, required: false, pattern: ['^(91[6-9]\d{9})?$', '91 followed by the 10-digit mobile number'] }
+          - name: seller
+            label: "Seller details (shown on receipts)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: name, label: "Business name", widget: string, required: false }
+              - { name: address, label: "Business address", widget: text, required: false }
+              - { name: email, label: "Email", widget: string, required: false }
+              - { name: phone, label: "Phone", widget: string, required: false }
+          - name: note
+            label: "Your note on the store page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: kn, label: "Note (Kannada)", widget: text }
+              - { name: en, label: "Note (English)", widget: text }
+              - { name: by_kn, label: "Signed (Kannada)", widget: string }
+              - { name: by_en, label: "Signed (English)", widget: string }
+              - { name: photo, label: "Photo", widget: image, media_folder: /assets/img, public_folder: /assets/img }
+          - name: compare
+            label: "Free PDF vs Print Edition table (write @price to show the book's price)"
+            label_singular: "Row"
+            widget: list
+            collapsed: true
+            summary: "{{fields.row}}"
+            fields:
+              - { name: row, label: "Row (English)", widget: string }
+              - { name: pdf, label: "Free PDF (English)", widget: string }
+              - { name: print, label: "Print Edition (English)", widget: string }
+              - { name: row_kn, label: "Row (Kannada)", widget: string }
+              - { name: pdf_kn, label: "Free PDF (Kannada)", widget: string }
+              - { name: print_kn, label: "Print Edition (Kannada)", widget: string }
+          - name: tags
+            label: "Subject names in Kannada"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: History, label: "History", widget: string }
+              - { name: Polity, label: "Polity", widget: string }
+              - { name: Combo, label: "Combo", widget: string }
+              - { name: Science, label: "Science", widget: string }
+              - { name: Geography, label: "Geography", widget: string }
+              - { name: Economy, label: "Economy", widget: string }
+          - name: items
+            label: "Books (shown in this order)"
+            label_singular: "Book"
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}} · ₹{{fields.price}} · {{fields.status}}"
+            fields:
+              - { name: id, label: "Book ID (English, never change after the first order)", widget: string, pattern: ['^[a-z0-9-]+$', 'Use a-z, 0-9 and dashes only'] }
+              - name: status
+                label: "Status"
+                widget: select
+                options:
+                  - { label: "On sale (students can buy)", value: "available" }
+                  - { label: "Coming soon (shown, cannot buy)", value: "soon" }
+                  - { label: "Hidden", value: "hidden" }
+              - { name: price, label: "Selling price ₹ (what the student pays)", widget: number, value_type: int, min: 1 }
+              - { name: mrp, label: "MRP ₹ (shown struck out; leave equal to price for no discount)", widget: number, value_type: int, min: 1, required: false }
+              - { name: title, label: "Title (English)", widget: string }
+              - { name: title_kn, label: "Title (Kannada)", widget: string, required: false }
+              - { name: tag, label: "Subject", widget: select, options: ["History", "Polity", "Combo", "Science", "Geography", "Economy"] }
+              - { name: spec, label: "Details line (English, e.g. A4 · 500 pages · Kannada)", widget: string, required: false }
+              - { name: spec_kn, label: "Details line (Kannada)", widget: string, required: false }
+              - { name: about, label: "About (English)", widget: text, required: false }
+              - { name: about_kn, label: "About (Kannada)", widget: text, required: false }
+              - { name: inside, label: "What's inside (English, one point each)", widget: list, required: false, field: { name: p, label: "Point", widget: string } }
+              - { name: inside_kn, label: "What's inside (Kannada, one point each)", widget: list, required: false, field: { name: p, label: "Point", widget: string } }
+              - { name: cover, label: "Cover image", widget: image, media_folder: /assets/covers, public_folder: /assets/covers }
+              - { name: cover2, label: "Second cover (sets only)", widget: image, required: false, media_folder: /assets/covers, public_folder: /assets/covers }
+              - { name: includes, label: "Books in this set (Book IDs; sets only)", widget: list, required: false, field: { name: b, label: "Book ID", widget: string } }
+              - { name: pdf, label: "Free PDF share-link name in the Library (don't change)", widget: string, required: false }
+              - { name: look, label: "Look-inside pages (number; Claude makes these)", widget: number, value_type: int, required: false }
+              - name: reviews
+                label: "Student reviews (real ones only, with the student's OK)"
+                label_singular: "Review"
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.name}}, {{fields.town}}"
+                fields:
+                  - { name: name, label: "Student name", widget: string }
+                  - { name: town, label: "Town", widget: string, required: false }
+                  - { name: text, label: "What they said", widget: text }
+
   # ---------------------------------------------------------------- Settings
   - name: settings
     label: "⚙️ Settings"

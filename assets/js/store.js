@@ -163,8 +163,9 @@
       '<div class="cmp" role="table" aria-label="' + L("ಉಚಿತ PDF ಮತ್ತು ಮುದ್ರಿತ ಆವೃತ್ತಿ ಹೋಲಿಕೆ", "Free PDF compared with Print Edition") + '">' +
       '<div role="row"><span></span><span>' + L("ಉಚಿತ PDF", "Free PDF") + '</span><span class="g">' + L("ಮುದ್ರಿತ ಆವೃತ್ತಿ", "Print Edition") + "</span></div>" +
       cmp.map(function (r) {
-        var o = KN && r[3] ? 3 : 0;
-        return '<div role="row"><span>' + esc(r[o]) + "</span><span>" + esc(r[o + 1]) + '</span><span class="g">' + esc(r[o + 2] === "@price" ? rs(i.price) : r[o + 2]) + "</span></div>";
+        if (Array.isArray(r)) r = { row: r[0], pdf: r[1], print: r[2], row_kn: r[3], pdf_kn: r[4], print_kn: r[5] };
+        var pr = T(r, "print");
+        return '<div role="row"><span>' + esc(T(r, "row")) + "</span><span>" + esc(T(r, "pdf")) + '</span><span class="g">' + esc(pr === "@price" ? rs(i.price) : pr) + "</span></div>";
       }).join("") + "</div>" +
       '<p class="freenote">' + L('ಓದಲು ಮಾತ್ರ ಬೇಕೇ? ಉಚಿತ PDF <a href="' + lib + '">ಗ್ರಂಥಾಲಯದಲ್ಲಿ</a> ಇದೆ.', 'Just want to read? The free PDF is in the <a href="' + lib + '">Library</a>.') + "</p>" +
       "</div></div></div>";

@@ -34,10 +34,10 @@ export async function onRequestPost({ request, env }) {
     const it = byId[l && l.id];
     const qty = Math.floor(Number(l && l.qty));
     if (!it || seen.has(it.id) || !(qty >= 1 && qty <= 10)) return json({ error: "Your cart has an item that is no longer available. Please check it again." }, 400);
-    if (it.status !== "available" && it.status !== "preorder") return json({ error: it.title + " cannot be ordered right now." }, 400);
+    if (it.status !== "available") return json({ error: it.title + " cannot be ordered right now." }, 400);
     seen.add(it.id);
     const per = it.includes ? it.includes.length : 1;
-    lines.push({ id: it.id, title: it.title, qty, price: it.price, includes: it.includes ? it.includes.map((x) => (byId[x] || {}).title || x) : undefined, preorder: it.status === "preorder" || undefined });
+    lines.push({ id: it.id, title: it.title, qty, price: it.price, includes: it.includes ? it.includes.map((x) => (byId[x] || {}).title || x) : undefined });
     total += it.price * qty; books += per * qty;
   }
   if (!lines.length) return json({ error: "Your cart is empty." }, 400);

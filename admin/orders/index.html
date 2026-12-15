@@ -167,7 +167,7 @@ td > b { white-space: nowrap; }
           "<td><b>" + esc(o.code) + "</b><small>" + when(o.paid_at || o.created) + "</small></td>" +
           "<td>" + esc(o.name) + "<small>" + esc(o.phone) + "</small>" + (o.email ? "<small>" + esc(o.email) + "</small>" : "") + "</td>" +
           '<td><div class="addr">' + esc(o.addr) + "<small>" + esc(o.city) + ", " + esc(o.state) + " " + esc(o.pin) + "</small></div></td>" +
-          "<td>" + o.items.map(function (l) { return esc(l.title) + " ×" + l.qty + (l.includes ? "<small>(" + esc(l.includes.join(" + ")) + ")</small>" : "") + (l.preorder ? "<small>pre-order</small>" : ""); }).join("<br>") + "<small>" + o.books + " book(s)</small></td>" +
+          "<td>" + o.items.map(function (l) { return esc(l.title) + " ×" + l.qty + (l.includes ? "<small>(" + esc(l.includes.join(" + ")) + ")</small>" : ""); }).join("<br>") + "<small>" + o.books + " book(s)</small></td>" +
           "<td><b>" + rs(o.amount) + "</b><small>" + esc(o.method || o.mode || "") + "</small>" +
           (o.rzp_payment && o.mode !== "demo" ? '<small><a href="https://dashboard.razorpay.com/app/payments/' + encodeURIComponent(o.rzp_payment) + '" target="_blank" rel="noopener">' + esc(o.rzp_payment) + "</a></small>" : "") + "</td>" +
           '<td><span class="pill p-' + esc(o.status) + '">' + esc(LABEL[o.status] || o.status) + "</span>" +

@@ -30,14 +30,13 @@
   /* ---------- catalogue ---------- */
   function item(id) { return CAT && (CAT.items || []).filter(function (i) { return i.id === id && i.status !== "hidden"; })[0]; }
   function open() { return CAT && (CAT.open || PAY.pay === "demo"); }
-  function buyable(i) { return i && open() && (i.status === "available" || i.status === "preorder"); }
+  function buyable(i) { return i && open() && i.status === "available"; }
   function cover(i, cls) {
     if (i.includes && i.cover2) return '<span class="pc two ' + (cls || "") + '">' + cv(i.cover) + cv(i.cover2) + "</span>";
     return cv(i.cover, cls);
   }
   function cv(src, cls) { return '<span class="pc ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy"><span>Print · 2027</span></span>'; }
   function statusBadge(i) {
-    if (i.status === "preorder") return '<span class="badge pre">Pre-order</span>';
     if (i.status === "soon") return '<span class="badge soon">Coming soon</span>';
     return "";
   }
@@ -68,7 +67,7 @@
         var pos = ["left:0;top:22%;transform:rotate(-9deg)", "left:31%;top:2%;z-index:2", "right:0;top:22%;transform:rotate(9deg)"][n];
         return '<span class="pc" style="' + pos + '"><img src="' + esc(i.cover) + '" alt=""><span>Print · 2027</span></span>';
       }).join("") + "</div></section>" +
-      '<ul class="perks"><li>✦ Updated 2027</li><li>✦ Premium print</li><li>✦ No ad pages</li><li>✦ ' + (CAT.delivery ? "Delivery " + rs(CAT.delivery) : "Free delivery") + "</li><li>✦ UPI · cards · netbanking</li></ul>" +
+      '<ul class="perks"><li>✦ Updated 2027</li><li>✦ Premium print</li><li>✦ Maps &amp; revision sheets</li><li>✦ ' + (CAT.delivery ? "Delivery " + rs(CAT.delivery) : "Free delivery") + "</li><li>✦ UPI · cards · netbanking</li></ul>" +
       (open() ? "" : '<div class="closed"><b>Orders open soon.</b> We are finishing the Print Edition. Meanwhile every book is free to read in the <a href="/library/">Library</a>.</div>') +
       '<div class="chips" role="group" aria-label="Subject">' + tags.map(function (t) {
         return '<button type="button" data-tag="' + esc(t) + '" aria-pressed="' + (t === filter) + '">' + esc(t) + "</button>";
@@ -98,9 +97,9 @@
       '<div class="pr"><span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + '</span><span class="save">You save ' + rs(i.mrp - i.price) + "</span>" : "") + statusBadge(i) + "</div>" +
       '<p class="about">' + esc(i.about) + "</p>" +
       (inc.length ? '<p class="about">Includes: ' + inc.map(function (x) { return '<a href="#b/' + esc(x.id) + '">' + esc(x.title) + "</a>"; }).join(" + ") + "</p>" : "") +
-      (b ? '<button type="button" class="gbtn wide" data-add="' + esc(i.id) + '" data-go="1">' + (i.status === "preorder" ? "Pre-order" : "Add to cart") + " · " + rs(i.price) + "</button>"
+      (b ? '<button type="button" class="gbtn wide" data-add="' + esc(i.id) + '" data-go="1">' + "Add to cart · " + rs(i.price) + "</button>"
          : '<button type="button" class="gbtn wide" disabled>' + (open() ? "Coming soon" : "Orders open soon") + "</button>") +
-      '<p class="ship">' + (i.status === "preorder" ? "Pre-order: " + esc(CAT.preorder_ships) : "Delivered in " + esc(CAT.ships) + " anywhere in India.") + "</p>" +
+      '<p class="ship">Delivered in ' + esc(CAT.ships) + " anywhere in India.</p>" +
       '<div class="cmp" role="table" aria-label="Free PDF compared with Print Edition">' +
       '<div role="row"><span></span><span>Free PDF</span><span class="g">Print Edition</span></div>' +
       (CAT.compare || []).map(function (r) {
@@ -130,11 +129,11 @@
     var saved = load("daksha-ship", {});
     var sub = 0, books = 0;
     c.forEach(function (l) { var i = item(l.id); sub += i.price * l.qty; books += (i.includes ? i.includes.length : 1) * l.qty; });
-    var del = Number(CAT.delivery || 0), pre = c.some(function (l) { return item(l.id).status === "preorder"; });
+    var del = Number(CAT.delivery || 0);
     app.innerHTML = '<div class="wrap"><h1 class="h1">Checkout</h1><div class="co"><div>' +
       '<div class="box"><h2>Your books</h2>' + c.map(function (l) {
         var i = item(l.id);
-        return '<div class="li">' + cv(i.cover) + '<div class="t">' + esc(i.title) + "<small>" + rs(i.price) + (i.status === "preorder" ? " · pre-order" : "") + "</small></div>" +
+        return '<div class="li">' + cv(i.cover) + '<div class="t">' + esc(i.title) + "<small>" + rs(i.price) + "</small></div>" +
           '<div class="qty"><button type="button" data-q="' + esc(i.id) + '" data-d="-1" aria-label="One less">−</button><span>' + l.qty + '</span><button type="button" data-q="' + esc(i.id) + '" data-d="1" aria-label="One more">+</button></div></div>';
       }).join("") + "</div>" +
       '<form class="box" id="ship" style="margin-top:16px" novalidate><h2>Delivery address</h2>' +
@@ -152,7 +151,7 @@
       '<div class="tot"><span>' + books + (books === 1 ? " book" : " books") + "</span><span>" + rs(sub) + "</span></div>" +
       '<div class="tot"><span>Delivery</span><span style="color:var(--s-ok);font-weight:700">' + (del ? rs(del) : "Free") + "</span></div>" +
       '<div class="tot b"><span>To pay</span><span>' + rs(sub + del) + "</span></div>" +
-      (pre ? '<div class="msg info">Pre-order: ' + esc(CAT.preorder_ships) + "</div>" : "") +
+      '<div class="msg info">Delivered in ' + esc(CAT.ships) + " anywhere in India.</div>" +
       '<label class="agree"><input type="checkbox" id="agree"> <span>I agree to the <a href="/policies/terms/" target="_blank">Terms</a>, <a href="/policies/refund/" target="_blank">Refund</a> and <a href="/policies/shipping/" target="_blank">Shipping</a> policies.</span></label>' +
       '<button type="button" class="gbtn wide" id="pay" style="margin-top:12px">🔒 Pay ' + rs(sub + del) + "</button>" +
       '<div class="secure">UPI · cards · netbanking · secured by Razorpay</div>' +

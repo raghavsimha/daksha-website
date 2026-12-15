@@ -1,15 +1,13 @@
 {
-  "_help": "Daksha Print Edition catalogue. Prices in rupees (whole numbers). status: available | preorder | soon | hidden. 'open': false keeps the store closed (no orders) and hides the Library strip and menu link. Server prices come from this file, so a change here changes what students pay.",
+  "_help": "Daksha Print Edition catalogue. Prices in rupees (whole numbers). status: available | soon | hidden. 'open': false keeps the store closed (no orders) and hides the Library strip and menu link. Server prices come from this file, so a change here changes what students pay.",
   "open": false,
   "edition": "Print Edition 2027",
   "delivery": 0,
   "ships": "7–10 days",
-  "preorder_ships": "Printing starts when pre-orders close; we share the dispatch date on WhatsApp.",
   "support_whatsapp": "",
   "compare": [
     ["Updated to 2027 news & exams", "Later", "Now"],
     ["Design", "Made for screen", "Premium, made for paper"],
-    ["Ad / promo pages", "Yes", "None"],
     ["Fold-out maps & revision sheets", "—", "Included"],
     ["Delivered to your home", "—", "Free"],
     ["Price", "Free, always", "@price"]
@@ -18,21 +16,21 @@
     {
       "id": "medieval-india", "title": "Medieval Indian History", "tag": "History",
       "cover": "/assets/covers/md-book.webp", "pdf": "medieval-india-book",
-      "price": 499, "mrp": 599, "status": "preorder",
+      "price": 499, "mrp": 599, "status": "available",
       "spec": "A4 · about 500 pages · Kannada · perfect binding · laminated cover",
       "about": "Rajputs, Rashtrakutas, Cholas and Hoysalas to the Delhi Sultanate, Vijayanagara, the Mughals, Bhakti–Sufi, Marathas and Mysore–Keladi, with every chapter's PYQs."
     },
     {
       "id": "ancient-india", "title": "Ancient Indian History", "tag": "History",
       "cover": "/assets/covers/ah-book.webp", "pdf": "ancient-india-book",
-      "price": 499, "mrp": 599, "status": "preorder",
+      "price": 499, "mrp": 599, "status": "available",
       "spec": "A4 · about 470 pages · Kannada · perfect binding · laminated cover",
       "about": "From the Stone Age and the Harappan civilisation to the Guptas and the dynasties of South India, written so every past exam question can be answered from the text."
     },
     {
       "id": "panchayat-raj", "title": "Karnataka Panchayat Raj, Rural Development & Cooperatives", "tag": "Polity",
       "cover": "/assets/covers/pr-book.webp", "pdf": "panchayat-raj-book",
-      "price": 449, "mrp": 549, "status": "preorder",
+      "price": 449, "mrp": 549, "status": "available",
       "spec": "A4 · about 250 pages · Kannada · perfect binding · laminated cover",
       "about": "The Karnataka Panchayat Raj Act, rural development schemes and the cooperative movement, with national context and real KPSC/KEA PYQs."
     },
@@ -40,7 +38,7 @@
       "id": "history-set", "title": "History set: Ancient + Medieval India", "tag": "Combo",
       "includes": ["ancient-india", "medieval-india"],
       "cover": "/assets/covers/ah-book.webp", "cover2": "/assets/covers/md-book.webp",
-      "price": 849, "mrp": 998, "status": "preorder",
+      "price": 849, "mrp": 998, "status": "available",
       "spec": "2 books · about 970 pages in all",
       "about": "Both history books together, at a lower price."
     },

@@ -1,6 +1,210 @@
 {
   "items": [
     {
+      "title": "ಆಧುನಿಕ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
+      "title_en": "Modern Indian History – NCERT-based (Full Book)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "402 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಯುರೋಪಿಯನ್ನರ ಆಗಮನ, ಪ್ಲಾಸಿ, 1857ರ ದಂಗೆ, ಸಮಾಜ ಸುಧಾರಣೆ, ಕಾಂಗ್ರೆಸ್, ಗಾಂಧಿ ಯುಗ, ಕ್ವಿಟ್ ಇಂಡಿಯಾ, ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ವಿಭಜನೆ, ಸಂವಿಧಾನದ ಬೆಳವಣಿಗೆ ಹಾಗೂ ಆಧುನಿಕ ಕರ್ನಾಟಕದವರೆಗೆ 21 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಫೋಟೋ, 763 ನೈಜ UPSC · KPSC · KEA · ಪೊಲೀಸ್ ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
+      "size": "57 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/mo-book.webp",
+      "slug": "modern-india-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-modern-india.pdf",
+      "tests": "#mo",
+      "ch_offset": 1200,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಯುರೋಪಿಯನ್ನರ ಆಗಮನ ಮತ್ತು ಕರ್ನಾಟಿಕ್ ಯುದ್ಧಗಳು",
+          "title_en": "Coming of the Europeans & the Carnatic Wars",
+          "file": "/assets/book-mo/ch01.pdf",
+          "pages": 25,
+          "size": "7.6 MB",
+          "cover": "/assets/covers/mo-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಬಂಗಾಳದ ವಿಜಯ: ಪ್ಲಾಸಿಯಿಂದ ದಿವಾನಿವರೆಗೆ",
+          "title_en": "British Conquest of Bengal: Plassey to the Diwani",
+          "file": "/assets/book-mo/ch02.pdf",
+          "pages": 17,
+          "size": "7.4 MB",
+          "cover": "/assets/covers/mo-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಬ್ರಿಟಿಷ್ ವಿಸ್ತರಣೆ: ಮೈಸೂರು, ಮರಾಠ, ಸಿಖ್ ಯುದ್ಧಗಳು",
+          "title_en": "British Expansion: Mysore, the Marathas & the Sikhs",
+          "file": "/assets/book-mo/ch03.pdf",
+          "pages": 21,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/mo-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಬ್ರಿಟಿಷ್ ಆಡಳಿತ: ಗವರ್ನರ್ ಜನರಲ್‌ಗಳು ಮತ್ತು ವೈಸ್‌ರಾಯ್‌ಗಳು",
+          "title_en": "Governors-General, Viceroys & British Administration",
+          "file": "/assets/book-mo/ch04.pdf",
+          "pages": 16,
+          "size": "7.6 MB",
+          "cover": "/assets/covers/mo-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಬ್ರಿಟಿಷ್ ಆಳ್ವಿಕೆಯ ಆರ್ಥಿಕ ಪರಿಣಾಮ",
+          "title_en": "Economic Impact of British Rule",
+          "file": "/assets/book-mo/ch05.pdf",
+          "pages": 22,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/mo-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ರೈತ ಮತ್ತು ಬುಡಕಟ್ಟು ದಂಗೆಗಳು",
+          "title_en": "Peasant, Tribal & Sepoy Uprisings",
+          "file": "/assets/book-mo/ch06.pdf",
+          "pages": 17,
+          "size": "7.4 MB",
+          "cover": "/assets/covers/mo-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "1857ರ ಮಹಾದಂಗೆ",
+          "title_en": "The Great Revolt of 1857",
+          "file": "/assets/book-mo/ch07.pdf",
+          "pages": 17,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/mo-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಸಾಮಾಜಿಕ–ಧಾರ್ಮಿಕ ಸುಧಾರಣೆ I",
+          "title_en": "Social & Religious Reform I",
+          "file": "/assets/book-mo/ch08.pdf",
+          "pages": 17,
+          "size": "10.9 MB",
+          "cover": "/assets/covers/mo-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಸಾಮಾಜಿಕ–ಧಾರ್ಮಿಕ ಸುಧಾರಣೆ II",
+          "title_en": "Social & Religious Reform II",
+          "file": "/assets/book-mo/ch09.pdf",
+          "pages": 19,
+          "size": "11.1 MB",
+          "cover": "/assets/covers/mo-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಶಿಕ್ಷಣ, ಪತ್ರಿಕೆ ಮತ್ತು ಸಾಹಿತ್ಯ",
+          "title_en": "Education, Press & Literature",
+          "file": "/assets/book-mo/ch10.pdf",
+          "pages": 15,
+          "size": "10.4 MB",
+          "cover": "/assets/covers/mo-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ರಾಷ್ಟ್ರೀಯತೆ, ಕಾಂಗ್ರೆಸ್ ಮತ್ತು ಮಂದಗಾಮಿಗಳು",
+          "title_en": "Nationalism, the Congress & the Moderates",
+          "file": "/assets/book-mo/ch11.pdf",
+          "pages": 15,
+          "size": "10.1 MB",
+          "cover": "/assets/covers/mo-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಬಂಗಾಳ ವಿಭಜನೆ, ಸ್ವದೇಶಿ ಮತ್ತು ತೀವ್ರಗಾಮಿಗಳು",
+          "title_en": "Partition of Bengal, Swadeshi & the Extremists",
+          "file": "/assets/book-mo/ch12.pdf",
+          "pages": 18,
+          "size": "10.1 MB",
+          "cover": "/assets/covers/mo-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಕ್ರಾಂತಿಕಾರಿಗಳು, ಗದರ್ ಮತ್ತು ಹೋಂ ರೂಲ್",
+          "title_en": "Revolutionaries, Ghadar & Home Rule",
+          "file": "/assets/book-mo/ch13.pdf",
+          "pages": 15,
+          "size": "9.4 MB",
+          "cover": "/assets/covers/mo-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಗಾಂಧೀಜಿಯ ಆಗಮನ ಮತ್ತು ಅಸಹಕಾರ ಚಳವಳಿ",
+          "title_en": "Arrival of Gandhi & Non-Cooperation",
+          "file": "/assets/book-mo/ch14.pdf",
+          "pages": 20,
+          "size": "9.6 MB",
+          "cover": "/assets/covers/mo-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಸ್ವರಾಜ್ ಪಕ್ಷದಿಂದ ಪೂರ್ಣ ಸ್ವರಾಜ್‌ವರೆಗೆ",
+          "title_en": "Swaraj Party to Purna Swaraj",
+          "file": "/assets/book-mo/ch15.pdf",
+          "pages": 12,
+          "size": "9.2 MB",
+          "cover": "/assets/covers/mo-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ನಾಗರಿಕ ಕಾನೂನುಭಂಗ ಚಳವಳಿ",
+          "title_en": "Civil Disobedience Movement",
+          "file": "/assets/book-mo/ch16.pdf",
+          "pages": 17,
+          "size": "7.2 MB",
+          "cover": "/assets/covers/mo-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ರೈತ, ಕಾರ್ಮಿಕ, ಎಡಪಂಥ ಮತ್ತು ದಲಿತ ಚಳವಳಿಗಳು",
+          "title_en": "Peasant, Labour, Left & Dalit Movements",
+          "file": "/assets/book-mo/ch17.pdf",
+          "pages": 16,
+          "size": "9.3 MB",
+          "cover": "/assets/covers/mo-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಪ್ರಾಂತೀಯ ಸರ್ಕಾರದಿಂದ ಕ್ವಿಟ್ ಇಂಡಿಯಾವರೆಗೆ",
+          "title_en": "Provincial Ministries to Quit India & the INA",
+          "file": "/assets/book-mo/ch18.pdf",
+          "pages": 17,
+          "size": "10.8 MB",
+          "cover": "/assets/covers/mo-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ವಿಭಜನೆ",
+          "title_en": "Independence & Partition",
+          "file": "/assets/book-mo/ch19.pdf",
+          "pages": 16,
+          "size": "7.0 MB",
+          "cover": "/assets/covers/mo-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಸಂವಿಧಾನಾತ್ಮಕ ಬೆಳವಣಿಗೆ (1773–1947)",
+          "title_en": "Constitutional Development (1773–1947)",
+          "file": "/assets/book-mo/ch20.pdf",
+          "pages": 22,
+          "size": "10.4 MB",
+          "cover": "/assets/covers/mo-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಆಧುನಿಕ ಕರ್ನಾಟಕ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ",
+          "title_en": "Modern Karnataka & the Freedom Struggle",
+          "file": "/assets/book-mo/ch21.pdf",
+          "pages": 33,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/mo-ch21.webp"
+        }
+      ]
+    },
+    {
       "title": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ – PYQ ವಿಶ್ಲೇಷಣೆ",
       "title_en": "Karnataka History – PYQ Analysis (Full Book)",
       "category": "PYQ",
@@ -16,7 +220,7 @@
       "title_en": "Modern India – PYQ Analysis (Full Book)",
       "category": "PYQ",
       "description": "266 ಪುಟ, 12 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ ಆಧುನಿಕ ಇತಿಹಾಸದ 634 ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಯುರೋಪಿಯನ್ನರ ಆಗಮನದಿಂದ 1857, ಸುಧಾರಣಾ ಚಳವಳಿಗಳು, ಕಾಂಗ್ರೆಸ್, ಗಾಂಧಿ ಯುಗ ಮತ್ತು 1947ರ ಸ್ವಾತಂತ್ರ್ಯದವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. NCERT ಆಧಾರಿತ.",
-      "size": "24 MB",
+      "size": "25 MB",
       "date": "2026-12-15",
       "cover": "/assets/covers/mod-pyq-book.webp",
       "slug": "modern-pyq-book",

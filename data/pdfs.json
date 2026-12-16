@@ -216,6 +216,16 @@
       "file": "/assets/pdf/daksha-karnataka-history-pyq.pdf"
     },
     {
+      "title": "Karnataka History – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 200 pages, 14 chapters: 454 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the Kadambas, Chalukyas, Rashtrakutas, Hoysalas and Vijayanagara to the Wodeyars of Mysore, the freedom struggle and unification. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "13 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/ka-pyq-book-en.webp",
+      "slug": "karnataka-history-pyq-book-english",
+      "file": "/assets/pdf/daksha-karnataka-history-pyq-english.pdf"
+    },
+    {
       "title": "ಆಧುನಿಕ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
       "title_en": "Modern India – PYQ Analysis (Full Book)",
       "category": "PYQ",
@@ -225,6 +235,16 @@
       "cover": "/assets/covers/mod-pyq-book.webp",
       "slug": "modern-pyq-book",
       "file": "/assets/pdf/daksha-modern-india-pyq.pdf"
+    },
+    {
+      "title": "Modern India – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 244 pages, 12 chapters: 634 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the coming of the Europeans to 1857, the reform movements, the Congress, the Gandhian era and Independence in 1947. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "17 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/mod-pyq-book-en.webp",
+      "slug": "modern-pyq-book-english",
+      "file": "/assets/pdf/daksha-modern-india-pyq-english.pdf"
     },
     {
       "title": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
@@ -431,6 +451,16 @@
       "cover": "/assets/covers/md-pyq-book.webp",
       "slug": "medieval-pyq-book",
       "file": "/assets/pdf/daksha-medieval-india-pyq.pdf"
+    },
+    {
+      "title": "Medieval India – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 132 pages, 8 chapters: 299 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the Rajputs and Cholas to the Delhi Sultanate, the Bhakti and Sufi movements, the Mughals and the Marathas. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "12 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/med-pyq-book-en.webp",
+      "slug": "medieval-pyq-book-english",
+      "file": "/assets/pdf/daksha-medieval-india-pyq-english.pdf"
     },
     {
       "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
@@ -646,6 +676,16 @@
       "cover": "/assets/covers/ah-pyq-book.webp",
       "slug": "ancient-pyq-book",
       "file": "/assets/pdf/daksha-ancient-india-pyq.pdf"
+    },
+    {
+      "title": "Ancient India – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 139 pages, 10 chapters: 345 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the Stone Age, Harappa and the Vedic Age to Buddhism and Jainism, the Mauryas, the Guptas and the Pallavas. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "11 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/anc-pyq-book-en.webp",
+      "slug": "ancient-pyq-book-english",
+      "file": "/assets/pdf/daksha-ancient-india-pyq-english.pdf"
     },
     {
       "title": "ದಕ್ಷ ಅಟ್ಲಾಸ್: ನಕ್ಷೆಗಳ ಮೂಲಕ ಭೂಗೋಳ",

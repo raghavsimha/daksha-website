@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Karnataka History – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "211 ಪುಟ, 14 ಅಧ್ಯಾಯ: KEA, KPSC, KAS, PSI, ಪೇದೆ ಮತ್ತು UPSC ಪರೀಕ್ಷೆಗಳ ಕರ್ನಾಟಕ ಇತಿಹಾಸದ 454 ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಕದಂಬರು, ಚಾಲುಕ್ಯರು, ರಾಷ್ಟ್ರಕೂಟರು, ಹೊಯ್ಸಳರು ಮತ್ತು ವಿಜಯನಗರದಿಂದ ಮೈಸೂರು ಒಡೆಯರು, ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ, ಏಕೀಕರಣ ಮತ್ತು ಕನ್ನಡ ಸಾಹಿತ್ಯದವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ ಮತ್ತು Traps.",
+      "size": "20 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/ka-pyq-book.webp",
+      "slug": "karnataka-history-pyq-book",
+      "file": "/assets/pdf/daksha-karnataka-history-pyq.pdf"
+    },
+    {
       "title": "ಆಧುನಿಕ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
       "title_en": "Modern India – PYQ Analysis (Full Book)",
       "category": "PYQ",

@@ -1,6 +1,147 @@
 {
   "items": [
     {
+      "title": "ಕರ್ನಾಟಕದ ಇತಿಹಾಸ",
+      "title_en": "History of Karnataka (Full Book)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "269 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಶಿಲಾಯುಗದಿಂದ ಏಕೀಕರಣದವರೆಗೆ ಕರ್ನಾಟಕದ ಇತಿಹಾಸ 14 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಕದಂಬ, ಗಂಗ, ಚಾಲುಕ್ಯ, ರಾಷ್ಟ್ರಕೂಟ, ಹೊಯ್ಸಳ, ವಿಜಯನಗರ, ಬಹಮನಿ, ಮೈಸೂರು ಒಡೆಯರ್, ಸ್ವಾತಂತ್ರ್ಯ ಚಳವಳಿ, ಏಕೀಕರಣ ಮತ್ತು ಕನ್ನಡ ಸಾಹಿತ್ಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 621 ನೈಜ KPSC · KEA · ಪೊಲೀಸ್ · UPSC ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, 70 ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KAS · PSI · FDA · SDA · VAO · KEA · UPSC.",
+      "size": "40 MB",
+      "date": "2026-12-17",
+      "cover": "/assets/covers/kh-book.webp",
+      "slug": "karnataka-history-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-karnataka-history.pdf",
+      "tests": "#kh",
+      "ch_offset": 1300,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಇತಿಹಾಸ ಪೂರ್ವ ಕಾಲದಿಂದ ಶಾತವಾಹನರವರೆಗೆ",
+          "title_en": "Prehistory to the Satavahanas",
+          "file": "/assets/book-kh/ch01.pdf",
+          "pages": 18,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/kh-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಕದಂಬರು ಮತ್ತು ತಲಕಾಡಿನ ಗಂಗರು",
+          "title_en": "The Kadambas & the Gangas of Talakad",
+          "file": "/assets/book-kh/ch02.pdf",
+          "pages": 16,
+          "size": "7.8 MB",
+          "cover": "/assets/covers/kh-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಬಾದಾಮಿಯ ಚಾಲುಕ್ಯರು",
+          "title_en": "The Chalukyas of Badami",
+          "file": "/assets/book-kh/ch03.pdf",
+          "pages": 15,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/kh-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಮಾನ್ಯಖೇಟದ ರಾಷ್ಟ್ರಕೂಟರು",
+          "title_en": "The Rashtrakutas of Manyakheta",
+          "file": "/assets/book-kh/ch04.pdf",
+          "pages": 15,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/kh-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಕಲ್ಯಾಣದ ಚಾಲುಕ್ಯರು, ಕಳಚುರಿಗಳು ಮತ್ತು ವಚನ ಚಳವಳಿ",
+          "title_en": "The Kalyana Chalukyas, Kalachuris & the Vachana Movement",
+          "file": "/assets/book-kh/ch05.pdf",
+          "pages": 16,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/kh-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಹೊಯ್ಸಳರು ಮತ್ತು ಸೇವುಣರು",
+          "title_en": "The Hoysalas & the Sevunas",
+          "file": "/assets/book-kh/ch06.pdf",
+          "pages": 17,
+          "size": "6.9 MB",
+          "cover": "/assets/covers/kh-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ",
+          "title_en": "The Vijayanagara Empire",
+          "file": "/assets/book-kh/ch07.pdf",
+          "pages": 21,
+          "size": "6.9 MB",
+          "cover": "/assets/covers/kh-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಬಹಮನಿ ಮತ್ತು ಆದಿಲ್ ಷಾಹಿ ಸುಲ್ತಾನರು",
+          "title_en": "The Bahmani & Adil Shahi Sultans",
+          "file": "/assets/book-kh/ch08.pdf",
+          "pages": 19,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/kh-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ನಾಯಕ ಅರಸರು ಮತ್ತು ಕೊಡಗು",
+          "title_en": "Nayaka Rulers & Kodagu",
+          "file": "/assets/book-kh/ch09.pdf",
+          "pages": 13,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/kh-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಮೈಸೂರು ಒಡೆಯರ್, ಹೈದರ್ ಅಲಿ ಮತ್ತು ಟಿಪ್ಪು ಸುಲ್ತಾನ್",
+          "title_en": "The Mysore Wodeyars, Haidar Ali & Tipu Sultan",
+          "file": "/assets/book-kh/ch10.pdf",
+          "pages": 17,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/kh-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಕಮಿಷನರ್‌ಗಳು, ದಿವಾನರು ಮತ್ತು ಮಾದರಿ ಮೈಸೂರು",
+          "title_en": "Commissioners, Dewans & Model Mysore",
+          "file": "/assets/book-kh/ch11.pdf",
+          "pages": 18,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/kh-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಸಶಸ್ತ್ರ ಹೋರಾಟಗಳು ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ ಚಳವಳಿ",
+          "title_en": "Armed Uprisings & the Freedom Movement",
+          "file": "/assets/book-kh/ch12.pdf",
+          "pages": 22,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/kh-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಏಕೀಕರಣ ಮತ್ತು ಸಾಮಾಜಿಕ ಚಳವಳಿಗಳು",
+          "title_en": "Unification & Social Movements",
+          "file": "/assets/book-kh/ch13.pdf",
+          "pages": 19,
+          "size": "7.3 MB",
+          "cover": "/assets/covers/kh-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಕನ್ನಡ ಸಾಹಿತ್ಯ, ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ",
+          "title_en": "Kannada Literature, Art & Culture",
+          "file": "/assets/book-kh/ch14.pdf",
+          "pages": 22,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/kh-ch14.webp"
+        }
+      ]
+    },
+    {
       "title": "ಆಧುನಿಕ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
       "title_en": "Modern Indian History – NCERT-based (Full Book)",
       "category": "ಇತಿಹಾಸ",

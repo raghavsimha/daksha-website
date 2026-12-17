@@ -48,7 +48,7 @@
   /* the missed questions with their answers: only the question file of that chapter's book is downloaded */
   var files = {};
   function bank(c) {
-    var f = c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests";
+    var f = c > 1300 ? "tests-kh" : c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests";
     return files[f] = files[f] || new Promise(function (ok, no) {
       var old = window.TESTS || [], s = document.createElement("script"); window.TESTS = []; s.src = "/assets/js/" + f + ".js" + UI.tag;
       s.onload = function () { var t = window.TESTS; window.TESTS = old.concat(t); ok(t); }; s.onerror = function () { window.TESTS = old; delete files[f]; no(); }; document.body.appendChild(s);

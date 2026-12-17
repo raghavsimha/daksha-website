@@ -28,12 +28,26 @@
 
   function ok(q, a) { return a != null && (a === q.a || !!(q.also && q.also.indexOf(a) >= 0)); }   // also = other options that are right too
   /* escaped text; only questions marked m keep their underline / line breaks */
+  /* "Match the lists" questions taken from book tables come row by row: <b>(a)</b>X <b>(i)</b>Y <b>(b)</b>... Show list I, then list II: (a) X (b) ... ‖ (i) Y ...
+     Only the shown text changes: the stored question text is the key for saved mistakes and for the English version. */
+  function flat(s) {
+    s = String(s == null ? "" : s);
+    var p = s.split(/<b>([^<]{1,6})<\/b>/), A = [], B = [], h = "";
+    if (p.length < 9) return s;
+    function kind(l) { return /^\W*[A-Ea-e]\W*$/.test(l) ? 1 : /\d/.test(l) ? 2 : 3; }      // a b c / 1 2 3 / i ii iii
+    for (var i = 1, first = kind(p[1]); i < p.length; i += 2) {
+      var t = p[i + 1].replace(/[\s.;:,—–-]*(ಪಟ್ಟಿ\s*-?\s*(?:II|2|೨)[^:<]*:)\s*$/, function (_, x) { h = x + " "; return ""; }).replace(/;\s*([^;]+?)\s*—\s*$/, function (_, x) { h = x + " — "; return ""; }).replace(/[\s;,]+$/, "").trim();
+      (kind(p[i]) === first ? A : B).push(p[i].trim() + " " + t);
+    }
+    return B.length ? p[0] + A.join(" ") + " ‖ " + h + B.join(" ") : s;
+  }
   function rich(q, s) {
-    s = String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+    s = flat(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
     if (/[⟦⟪]/.test(s)) s = s.replace(/([⟦⟪])([^⟧⟫]*)[⟧⟫]/g, function (_, k, t) {     // ⟦1 2; 3 4⟧ matrix, ⟪1 2; 3 4⟫ determinant
       var rows = t.split(";").map(function (r) { return r.trim().split(/\s+/); });
       return '<span class="mx' + (k === "⟪" ? " det" : "") + '" style="--c:' + rows[0].length + '">' + rows.map(function (r) { return r.map(function (x) { return "<i>" + x + "</i>"; }).join(""); }).join("") + "</span>";
     });
+    if (!(q && q.qid)) s = s.replace(/&lt;(b|i|u|sub|sup)&gt;(.*?)&lt;\/\1&gt;/g, "<$1>$2</$1>");      // simple bold etc. in the books' explanations (the computer bank, which asks about HTML tags, has qids)
     return q && q.m ? s.replace(/&lt;(\/?)u&gt;/g, "<$1u>").replace(/&lt;br&gt;/g, "<br>") : s;
   }
   /* the other-language question in a fold-out: the English original in Kannada mode, the Kannada in English mode */
@@ -137,7 +151,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, flat: flat, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

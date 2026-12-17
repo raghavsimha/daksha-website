@@ -6,7 +6,7 @@
   var V = document.getElementById("aview");
   var EXAMS = [["upsc", "UPSC ನಾಗರಿಕ ಸೇವೆ", "UPSC Civil Services", "UPSC CSE Prelims"], ["kas", "KPSC KAS", "KPSC KAS", "KAS Prelims"],
     ["groupc", "KEA ಗ್ರೂಪ್ C", "KEA Group C"], ["fdasda", "FDA / SDA", "FDA / SDA", "KPSC FDA"], ["vao", "ಗ್ರಾಮ ಆಡಳಿತ ಅಧಿಕಾರಿ (VAO)", "VAO"],
-    ["psi", "PSI / ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "PSI / Police Constable", "KEA PSI"], ["forest", "ಅರಣ್ಯ ಇಲಾಖೆ ಪರೀಕ್ಷೆಗಳು", "Forest Department exams"],
+    ["psi", "PSI / ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "PSI / Police Constable", "KEA PSI"], ["forest", "ಫಾರೆಸ್ಟ್ ಗಾರ್ಡ್ ಪರೀಕ್ಷೆಗಳು", "Forest Guard exams"],
     ["ieo", "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ", "Industrial Extension Officer"], ["other", "ಇತರ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳು", "Other competitive exams"]];
   var data = {};                               // cached JSON: pdfs, maps, ca
 

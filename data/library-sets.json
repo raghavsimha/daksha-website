@@ -10,7 +10,7 @@
     { "id": "more", "kn": "ಇತರ ಪುಸ್ತಕಗಳು", "en": "More books", "cats": [] }
   ],
   "sets": [
-    { "id": "ancient-india", "shelf": "history", "kn": "ಪ್ರಾಚೀನ ಭಾರತ", "en": "Ancient India", "tone": "peach", "dark": "#5A2410", "study": "ancient-india-book", "pyq": "ancient-pyq-book", "soon": ["study"], "q": 486 },
+    { "id": "ancient-india", "shelf": "history", "kn": "ಪ್ರಾಚೀನ ಭಾರತ", "en": "Ancient India", "tone": "peach", "dark": "#5A2410", "study": "ancient-india-book", "pyq": "ancient-pyq-book", "q": 486 },
     { "id": "medieval-india", "shelf": "history", "kn": "ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "en": "Medieval India", "tone": "lav", "dark": "#2B2A63", "study": "medieval-india-book", "pyq": "medieval-pyq-book", "q": 665 },
     { "id": "modern-india", "shelf": "history", "kn": "ಆಧುನಿಕ ಭಾರತ", "en": "Modern India", "tone": "mint", "dark": "#0C4434", "study": "modern-india-book", "pyq": "modern-pyq-book", "q": 926,
       "blurb_kn": "402 ಪುಟ, 21 ಅಧ್ಯಾಯ ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಟೆಸ್ಟ್: ವಾಸ್ಕೋ ಡ ಗಾಮನಿಂದ ಸ್ವಾತಂತ್ರ್ಯದವರೆಗೆ.", "blurb_en": "402 pages, 21 chapters and a test for every chapter, from Vasco da Gama to Independence." },

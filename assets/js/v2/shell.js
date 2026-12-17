@@ -36,6 +36,7 @@
   UI.chapters = function (items) {
     var m = {};
     items.forEach(function (b) {
+      if (/-english$/.test(b.slug || "")) return;          /* same chapter ids as the Kannada edition, which has both names */
       (b.chapters || []).forEach(function (c) {
         var id = +c.test || (+b.ch_offset || 0) + c.n;
         if (c.test && m[id]) return;

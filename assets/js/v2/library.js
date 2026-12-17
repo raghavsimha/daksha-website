@@ -68,6 +68,10 @@
   function setHas(s, l) { return !l || s.parts.some(function (p) { return has(p, l); }); }
   function siteLang() { return str("daksha-lang"); }              /* only when the visitor chose one; the site's default says nothing about books */
   function edition(p, l) { l = l || lang || str("daksha-lib-ed") || siteLang() || "kn"; return p[l] || p.kn || p.en; }
+  function chBook(s, set) {                                       /* chapters to read: the chosen edition when it has its own, else the first book that has them. Same test ids in both. */
+    var b = s.tb, p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0], e = p && edition(p, set && pick[p.kind]);
+    return e && (e.chapters || []).length ? e : b;
+  }
   function name(s) { return L(s.kn, s.en); }
   function part(s, p) { return (p.kind === "study" && s.what_en && L(s.what_kn, s.what_en)) || NAMES[p.kind]; }
   function other(s) { return L(s.en, s.kn); }
@@ -81,7 +85,7 @@
   /* ---------- top: newest book + continue reading ---------- */
   function next() {                                               /* the chapter after the one read last */
     var r = D.get("daksha-read"), best = null;
-    sets.forEach(function (s) { var b = s.tb; if (b) (b.chapters || []).forEach(function (c, i) { var at = +r[testId(b, c)] || 0; if (at && (!best || at > best.at)) best = { at: at, s: s, b: b, i: i }; }); });
+    sets.forEach(function (s) { var b = chBook(s); if (b) (b.chapters || []).forEach(function (c, i) { var at = +r[testId(b, c)] || 0; if (at && (!best || at > best.at)) best = { at: at, s: s, b: b, i: i }; }); });
     if (!best) return null;
     var ch = best.b.chapters, n = ch.slice(best.i + 1).concat(ch.slice(0, best.i)).filter(function (c) { return c.file && !r[testId(best.b, c)]; })[0];
     return n ? Object.assign(best, { c: n }) : null;
@@ -154,15 +158,15 @@
     return '<div class="ed off"><span><b>' + t + "</b><small>" + (p.soon ? L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ", "Coming soon") : L("ಇನ್ನೂ ಬಂದಿಲ್ಲ", "Not available yet")) + "</small></span>" + (p.soon ? '<em class="vs-p s">' + L("ಶೀಘ್ರ", "Soon") + "</em>" : wantBtn(cur, "wb")) + "</div>";
   }
   function partHTML(p) {
-    var b = edition(p, pick[p.kind]), chs = cur.tb && (b === cur.tb || cur.tb === p.kn) && (cur.tb.chapters || []).length, d = T(b.description || "");
+    var b = edition(p, pick[p.kind]), chs = cur.tb && b === chBook(cur, 1) && (b.chapters || []).length, d = T(b.description || "");
     return '<article class="pt" data-part="' + p.kind + '"><div class="im">' + cover(b, 176) + '</div><div class="inf"><h3>' + part(cur, p) + '</h3><p class="d">' + LINES[p.kind] + '</p><div class="eds" role="radiogroup" aria-label="' + L("ಆವೃತ್ತಿ", "Edition") + '">' + edRow(p, "kn") + edRow(p, "en") + '</div><div class="ac">' +
-      (b.file ? '<button type="button" class="vs-b" data-read="' + esc(slug(b)) + '">' + ic("book") + L("ಓದಿ", "Read") + "</button>" : chs && !b.file && b === cur.tb ? '<button type="button" class="vs-b" data-to="chapters">' + ic("book") + NAMES.read + "</button>" : "") +
+      (b.file ? '<button type="button" class="vs-b" data-read="' + esc(slug(b)) + '">' + ic("book") + L("ಓದಿ", "Read") + "</button>" : chs ? '<button type="button" class="vs-b" data-to="chapters">' + ic("book") + NAMES.read + "</button>" : "") +
       '<a class="vs-b o" href="' + safe(url(b)) + '"' + (b.file ? " download" : ' target="_blank" rel="noopener"') + ' data-dl="' + esc(slug(b)) + '">' + ic("dl") + L("ಡೌನ್‌ಲೋಡ್", "Download") + '</a><button type="button" class="vs-b o sq" data-share="' + esc(slug(b)) + '" aria-label="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '" title="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '">' + ic("send") + "</button></div>" +
       (d ? "<details><summary>" + L("ಈ ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ", "What is in this book") + "</summary><p>" + esc(d) + "</p></details>" : "") + "</div></article>";
   }
   var all = false;
   function chapters(s) {
-    var b = s.tb, r = D.get("daksha-read"), ch = (b && b.chapters) || [], p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0]; if (!ch.length) return "";
+    var b = chBook(s, 1), r = D.get("daksha-read"), ch = (b && b.chapters) || [], p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0]; if (!ch.length) return "";
     var first = all || ch.length <= 8 ? ch : ch.slice(0, 6), tag = p.both ? BI : p.en === b ? "English" : "ಕನ್ನಡ";
     return '<section class="chs" id="vs-ch"><h3>' + L("ಅಧ್ಯಾಯಗಳು", "Chapters") + "<small>" + L(ch.length + " ರಲ್ಲಿ " + readOf(b) + " ಓದಿದ್ದೀರಿ", readOf(b) + " of " + ch.length + " read") + "</small></h3>" + first.map(function (c) {
       var id = testId(b, c), done = r[id];

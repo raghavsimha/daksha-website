@@ -608,7 +608,7 @@
       "title_en": "Ancient Indian History – NCERT-based (Full Book)",
       "category": "ಇತಿಹಾಸ",
       "description": "469 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಶಿಲಾಯುಗದಿಂದ ಚಾಲುಕ್ಯರವರೆಗೆ 21 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಸ್ಮಾರಕಗಳ ಫೋಟೋ, ಪ್ರತಿ ಅಧ್ಯಾಯದ ‘ಕರ್ನಾಟಕದ ಕೊಂಡಿ’, 291 ನೈಜ UPSC · KPSC · KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
-      "size": "69 MB",
+      "size": "68 MB",
       "date": "2026-12-13",
       "cover": "/assets/covers/ah-book.webp",
       "slug": "ancient-india-book",
@@ -649,7 +649,7 @@
           "title_en": "Harappan Civilisation",
           "file": "/assets/book-ah/ch04.pdf",
           "pages": 30,
-          "size": "16.4 MB",
+          "size": "16.3 MB",
           "cover": "/assets/covers/ah-ch04.webp"
         },
         {
@@ -712,7 +712,7 @@
           "title_en": "Satavahanas, Kharavela & the Deccan",
           "file": "/assets/book-ah/ch11.pdf",
           "pages": 22,
-          "size": "15.1 MB",
+          "size": "15.2 MB",
           "cover": "/assets/covers/ah-ch11.webp"
         },
         {
@@ -739,7 +739,7 @@
           "title_en": "Vakatakas & Harsha",
           "file": "/assets/book-ah/ch14.pdf",
           "pages": 22,
-          "size": "15.3 MB",
+          "size": "15.2 MB",
           "cover": "/assets/covers/ah-ch14.webp"
         },
         {
@@ -804,6 +804,188 @@
           "pages": 14,
           "size": "5.4 MB",
           "cover": "/assets/covers/ah-ch21.webp"
+        }
+      ]
+    },
+    {
+      "title": "Ancient Indian History – NCERT-based (English Edition)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "Full book in English. 472 pages, 21 chapters: from the Stone Age to the Chalukyas. Maps, infographics, photos of monuments, a Karnataka link in every chapter, 291 real UPSC, KPSC and KEA questions with explanations, exam-wise analysis and a 30-day study plan. An online test for every chapter. UPSC · KAS · PSI · FDA · SDA · KEA.",
+      "size": "47 MB",
+      "date": "2026-12-17",
+      "cover": "/assets/covers/ah-book-en.webp",
+      "slug": "ancient-india-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-ancient-india-english.pdf",
+      "tests": "#ah",
+      "ch_offset": 1000,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Sources of Ancient Indian History",
+          "file": "/assets/book-ah-en/ch01.pdf",
+          "pages": 22,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ah-en-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "The Stone Ages",
+          "file": "/assets/book-ah-en/ch02.pdf",
+          "pages": 20,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ah-en-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "Copper, Iron and Megaliths",
+          "file": "/assets/book-ah-en/ch03.pdf",
+          "pages": 19,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ah-en-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "The Harappan Civilisation",
+          "file": "/assets/book-ah-en/ch04.pdf",
+          "pages": 30,
+          "size": "5.8 MB",
+          "cover": "/assets/covers/ah-en-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "The Rigvedic Age",
+          "file": "/assets/book-ah-en/ch05.pdf",
+          "pages": 27,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ah-en-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "The Later Vedic Age",
+          "file": "/assets/book-ah-en/ch06.pdf",
+          "pages": 25,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ah-en-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "The Mahajanapadas and the Rise of Magadha",
+          "file": "/assets/book-ah-en/ch07.pdf",
+          "pages": 25,
+          "size": "5.0 MB",
+          "cover": "/assets/covers/ah-en-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "Buddhism, Jainism and Other Sects",
+          "file": "/assets/book-ah-en/ch08.pdf",
+          "pages": 34,
+          "size": "4.5 MB",
+          "cover": "/assets/covers/ah-en-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "The Mauryan Empire and Ashoka",
+          "file": "/assets/book-ah-en/ch09.pdf",
+          "pages": 21,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/ah-en-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "Post-Mauryan North India",
+          "file": "/assets/book-ah-en/ch10.pdf",
+          "pages": 23,
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ah-en-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "The Satavahanas and the Deccan",
+          "file": "/assets/book-ah-en/ch11.pdf",
+          "pages": 22,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ah-en-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "The Sangam Age",
+          "file": "/assets/book-ah-en/ch12.pdf",
+          "pages": 23,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/ah-en-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "The Gupta Empire",
+          "file": "/assets/book-ah-en/ch13.pdf",
+          "pages": 24,
+          "size": "4.5 MB",
+          "cover": "/assets/covers/ah-en-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "Vakatakas and Harshavardhana",
+          "file": "/assets/book-ah-en/ch14.pdf",
+          "pages": 22,
+          "size": "3.7 MB",
+          "cover": "/assets/covers/ah-en-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "Kadambas and Western Gangas",
+          "file": "/assets/book-ah-en/ch15.pdf",
+          "pages": 20,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ah-en-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "Badami Chalukyas and Pallavas",
+          "file": "/assets/book-ah-en/ch16.pdf",
+          "pages": 20,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/ah-en-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "Ancient Economy and Trade",
+          "file": "/assets/book-ah-en/ch17.pdf",
+          "pages": 17,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/ah-en-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "Society, Family and Education",
+          "file": "/assets/book-ah-en/ch18.pdf",
+          "pages": 17,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/ah-en-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "Literature of Ancient India",
+          "file": "/assets/book-ah-en/ch19.pdf",
+          "pages": 16,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/ah-en-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "Science and Technology",
+          "file": "/assets/book-ah-en/ch20.pdf",
+          "pages": 15,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/ah-en-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "India and the Wider World",
+          "file": "/assets/book-ah-en/ch21.pdf",
+          "pages": 15,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/ah-en-ch21.webp"
         }
       ]
     },

@@ -55,6 +55,7 @@
   var CHN = {};
   function chapterNames(pdfs) {
     (pdfs.items || []).forEach(function (b) {
+      if (/-english$/.test(b.slug || "")) return;          /* same chapter ids as the Kannada edition, which has both names */
       (b.chapters || []).forEach(function (c) {
         var id = +c.test || (+b.ch_offset || 0) + c.n;
         if (c.test) { if (!CHN[id]) CHN[id] = { kn: "ಭೂ ಸುಧಾರಣೆ · ಭಾಗ " + ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"][id - 200], en: "Land Reforms · Part " + "ABCD"[id - 201] }; }

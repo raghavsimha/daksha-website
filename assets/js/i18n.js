@@ -85,20 +85,22 @@
 
   /* questions: show the English version the test files already carry (q_en, o_en; Science explanations "ಕನ್ನಡ · English").
      The Kannada stays in q_kn / o_kn / x_kn (ids, the "In Kannada" fold-out). Questions without q_en stay Kannada. */
-  /* Kannada-only questions: English from tests-en.js (window.QEN, key = LEARN.qid of the Kannada question) */
+  /* Kannada-only questions: English from tests-en.js (window.QEN, key = LEARN.qid of the Kannada question;
+     questions with the same text but different options: that key + "." + okey) */
   var me = document.currentScript, vt = me && me.src.match(/\?v=[\w-]+/);
   if (document.readyState === "loading") document.write('<script src="/assets/js/tests-en.js' + (vt ? vt[0] : "") + '"><\/script>');
-  function qkey(q) {
-    if (q.qid) return q.qid;
-    var s = String(q.q || "").replace(/\s+/g, " ").trim(), h = 5381;
-    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-    return "q" + (h >>> 0).toString(36) + s.length.toString(36);
+  function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function hash(s) {
+    for (var i = 0, h = 5381; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36) + s.length.toString(36);
   }
+  function qkey(q) { return q.qid || "q" + hash(norm(q.q)); }
+  function okey(q) { return hash((q.o || []).map(norm).join("|")); }      /* same as okey in tools/website/qen_extract.py */
   /* QEN[key] = [question|null, options|null, explanation?] (tests-en.js) */
   function enQ(q) {
     if (!q) return q;
     if (q.q_kn == null && window.QEN) {
-      var e = window.QEN[qkey(q)];
+      var k = qkey(q), e = window.QEN[k + "." + okey(q)] || window.QEN[k];
       if (e) {
         if (!q.q_en && e[0] && e[1] && q.o && e[1].length === q.o.length) { q.q_en = e[0]; q.o_en = e[1]; }
         if (e[2] && !q.x_en) q.x_en = e[2];

@@ -245,7 +245,67 @@
   D.track = function (name, title) {
     if (gsent[name]) return; gsent[name] = 1;
     if (window.goatcounter && window.goatcounter.count) gsend([name, title]); else gq.push([name, title]);
+    var cr = D.creator(); if (cr && CRX[name]) D.track("creator/" + cr + "/" + CRX[name], "Creator " + cr + ": " + CRX[name]);
   };
+
+  /* ---------- creator links: /c/<name> lands with ?utm_source=<name>&utm_medium=creator ----------
+     Events (GoatCounter Pages, filter "creator/"): creator/<name> = visit from the link, creator/<name>/return = came back on a later day,
+     creator/<name>/book | test | install = what those students did afterwards. The name is kept on this device for 60 days (first link wins). */
+  var CRK = "daksha-creator", CRX = { "book-open": "book", "daily-finish": "test", "series-finish": "test", "test-finish": "test", "app-installed": "install", "app-install-yes": "install", "signin-done": "signin" };
+  D.creator = function () {
+    try { var o = JSON.parse(localStorage.getItem(CRK) || "null"); return o && Date.now() - o.t < 60 * 864e5 ? o.n : ""; } catch (e) { return ""; }
+  };
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), n = String(p.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40);
+      var today = new Date().toDateString(), o = JSON.parse(localStorage.getItem(CRK) || "null");
+      if (p.get("utm_medium") === "creator" && n) {
+        if (!o || Date.now() - o.t >= 60 * 864e5) { o = { n: n, t: Date.now(), d: today }; localStorage.setItem(CRK, JSON.stringify(o)); }
+        D.track("creator/" + n, "Creator link: " + n);
+        if (o.n !== n) return;                                   /* came again through another creator's link: the first one keeps the student */
+      } else if (o && Date.now() - o.t < 60 * 864e5 && o.d !== today) {
+        o.d = today; localStorage.setItem(CRK, JSON.stringify(o));
+        D.track("creator/" + o.n + "/return", "Creator " + o.n + ": came back");
+      }
+    } catch (e) {}
+  })();
+
+  /* ---------- book analytics: which book, which edition (Kannada / English), read or download, which chapter ----------
+     Events (filter "book/"): book/<slug>/read | download | ch-<n>. English editions have slugs ending in -english.
+     Also one roll-up per page: books-english / books-kannada. Runs in the capture phase, before a click can leave the page. */
+  function bookIndex() {
+    var ix = {}, items = (window.LIB && LIB.items) || [];
+    items.forEach(function (b) {
+      var s = (window.LIB && LIB.slugOf) ? LIB.slugOf(b) : b.slug; if (!s) return;
+      [b.file, b.link].forEach(function (u) { if (u) ix[pathOf(u)] = { s: s, b: b }; });
+      (b.chapters || []).forEach(function (c) { if (c.file) ix[pathOf(c.file)] = { s: s, b: b, n: c.n }; });
+      ix["slug:" + s] = { s: s, b: b };
+    });
+    return ix;
+  }
+  function pathOf(u) { try { var x = new URL(u, location.origin); return decodeURIComponent(x.origin === location.origin ? x.pathname : x.href.split("#")[0]); } catch (e) { return String(u); } }
+  function isPdf(u) { return /\.pdf($|[?#])/i.test(u) || /github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(u); }
+  D.trackBook = function (key, act) {                             /* key: a book slug or a PDF address */
+    var ix = bookIndex(), hit = ix["slug:" + key] || ix[pathOf(key)], s, nm, en;
+    if (hit) { s = hit.s; nm = (hit.b.title_en || hit.b.title || s); if (hit.n) act = "ch-" + hit.n; }
+    else { s = "pdf" + pathOf(key).replace(/^https?:\/\/[^/]+/, "").replace(/\.pdf$/i, ""); nm = s; }
+    en = /-english$/.test(s) || /-en\//.test(s) || /-english\b/.test(s);
+    D.track("book/" + s + "/" + act, nm + " · " + (en ? "English" : "Kannada") + " · " + act);
+    D.track(en ? "books-english" : "books-kannada", en ? "Books: English edition opened" : "Books: Kannada edition opened");
+    D.track("book-open", "Book or chapter opened");
+  };
+  document.addEventListener("click", function (e) {
+    var t = e.target, x;
+    if (!t || !t.closest) return;
+    try {
+      if ((x = t.closest("[data-read]"))) return D.trackBook(x.dataset.read, "read");
+      if ((x = t.closest("[data-prev]"))) return D.trackBook(x.dataset.prev, "read");
+      if ((x = t.closest("[data-dl]"))) return D.trackBook(x.dataset.dl, "download");
+      x = t.closest("a[href]"); if (!x) return;
+      var h = x.getAttribute("href");
+      if (isPdf(h)) D.trackBook(h, x.hasAttribute("download") ? "download" : "read");
+    } catch (er) {}
+  }, true);
   /* D.shareRow(label, text, url): an invite row with WhatsApp, Telegram and (on phones) the system share sheet */
   D.shareRow = function (label, text, url) {
     var e = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };

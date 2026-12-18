@@ -503,6 +503,7 @@
     var isDaily = cur.id === "daily", DY = window.DAILY, first = false, streakN = 0;
     if (isDaily && DY) { first = DY.record(right, n); streakN = DY.streak(); }
     if (isDaily && window.D && D.track) D.track("daily-finish", "ದೈನಂದಿನ ಟೆಸ್ಟ್ ಮುಗಿಸಿದರು");
+    else if (window.D && D.track) D.track("test-finish", "Test finished");
     var net = Math.round((right - cur.neg * wrong) * 100) / 100;
     var hx = { id: cur.id, pct: pct, at: Date.now(), secs: secs, n: n, r: right, w: wrong };
     if (cur.exam) { hx.exam = 1; hx.neg = cur.neg; hx.net = net; }

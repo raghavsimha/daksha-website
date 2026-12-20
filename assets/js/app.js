@@ -301,7 +301,7 @@
       '<div class="acard disc"><b>' + T("ಹಕ್ಕು ನಿರಾಕರಣೆ", "Disclaimer") + "</b><p class=\"muted small\" style=\"margin:6px 0 0;line-height:1.6\">" +
       T("ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಶೈಕ್ಷಣಿಕ ಆ್ಯಪ್. ಇದು ಸರ್ಕಾರಿ ಆ್ಯಪ್ ಅಲ್ಲ; UPSC, KPSC, KEA ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುವುದಿಲ್ಲ. PYQಗಳು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟವಾದ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳಿಂದ; ಉತ್ತರಗಳು ನಮ್ಮವು. ಅಧಿಕೃತ ಮಾಹಿತಿಗೆ:",
         "Daksha Civils Prep is an independent, private education app. It is not a government app and does not represent UPSC, KPSC, KEA or any government body. PYQs come from publicly released question papers; answers are our own. For official information:") +
-      ' <a href="https://upsc.gov.in" target="_blank" rel="noopener">upsc.gov.in</a> · <a href="https://kpsc.karnataka.gov.in" target="_blank" rel="noopener">kpsc.karnataka.gov.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener">KEA</a></p></div>' +
+      ' <a href="https://kpsc.karnataka.gov.in" target="_blank" rel="noopener">kpsc.karnataka.gov.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener">KEA</a></p></div>' +
       '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely<br><small>Daksha Civils Prep · ' + Tp("ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ", "a completely free initiative") + "</small></p>";
     V.querySelectorAll("[data-theme-set]").forEach(function (b) { b.onclick = function () { setTheme(b.dataset.themeSet); profile(); }; });
     V.querySelector('a[href="' + D.SOC.telegram + '"]').setAttribute("target", "_blank");

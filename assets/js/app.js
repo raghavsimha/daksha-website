@@ -6,7 +6,7 @@
   var V = document.getElementById("aview");
   var EXAMS = [["upsc", "UPSC ನಾಗರಿಕ ಸೇವೆ", "UPSC Civil Services", "UPSC CSE Prelims"], ["kas", "KPSC KAS", "KPSC KAS", "KAS Prelims"],
     ["groupc", "KEA ಗ್ರೂಪ್ C", "KEA Group C"], ["fdasda", "FDA / SDA", "FDA / SDA", "KPSC FDA"], ["vao", "ಗ್ರಾಮ ಆಡಳಿತ ಅಧಿಕಾರಿ (VAO)", "VAO"],
-    ["psi", "PSI / ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "PSI / Police Constable", "KEA PSI"], ["forest", "ಅರಣ್ಯ ಇಲಾಖೆ ಪರೀಕ್ಷೆಗಳು", "Forest Department exams"],
+    ["psi", "PSI / ಪೊಲೀಸ್ ಕಾನ್‌ಸ್ಟೆಬಲ್", "PSI / Police Constable", "KEA PSI"], ["forest", "ಫಾರೆಸ್ಟ್ ಗಾರ್ಡ್ ಪರೀಕ್ಷೆಗಳು", "Forest Guard exams"],
     ["ieo", "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ", "Industrial Extension Officer"], ["other", "ಇತರ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳು", "Other competitive exams"]];
   var data = {};                               // cached JSON: pdfs, maps, ca
 
@@ -55,14 +55,15 @@
   var CHN = {};
   function chapterNames(pdfs) {
     (pdfs.items || []).forEach(function (b) {
+      if (/-english$/.test(b.slug || "")) return;          /* same chapter ids as the Kannada edition, which has both names */
       (b.chapters || []).forEach(function (c) {
         var id = +c.test || (+b.ch_offset || 0) + c.n;
         if (c.test) { if (!CHN[id]) CHN[id] = { kn: "ಭೂ ಸುಧಾರಣೆ · ಭಾಗ " + ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"][id - 200], en: "Land Reforms · Part " + "ABCD"[id - 201] }; }
-        else CHN[id] = { kn: (id > 1100 ? "ಮಧ್ಯಕಾಲೀನ " + (id - 1100) : id > 1000 ? "ಪ್ರಾಚೀನ " + (id - 1000) : id > 800 ? "ಕಂಪ್ಯೂಟರ್ " + (id - 800) : id > 700 ? "English " + (id - 700) : id > 600 ? "ಕನ್ನಡ " + (id - 600) : id > 500 ? "ಪಂಚಾಯತ್ " + (id - 500) : id > 400 ? "ವಿಜ್ಞಾನ " + (id - 400) : id > 100 ? "ಭಾರತ " + (id - 100) : id) + ". " + c.title, en: c.title_en || "" };
+        else CHN[id] = { kn: (id > 1400 ? "ರಾಜ್ಯವ್ಯವಸ್ಥೆ " + (id - 1400) : id > 1300 ? "ಕರ್ನಾಟಕ ಇತಿಹಾಸ " + (id - 1300) : id > 1200 ? "ಆಧುನಿಕ " + (id - 1200) : id > 1100 ? "ಮಧ್ಯಕಾಲೀನ " + (id - 1100) : id > 1000 ? "ಪ್ರಾಚೀನ " + (id - 1000) : id > 800 ? "ಕಂಪ್ಯೂಟರ್ " + (id - 800) : id > 700 ? "English " + (id - 700) : id > 600 ? "ಕನ್ನಡ " + (id - 600) : id > 500 ? "ಪಂಚಾಯತ್ " + (id - 500) : id > 400 ? "ವಿಜ್ಞಾನ " + (id - 400) : id > 100 ? "ಭಾರತ " + (id - 100) : id) + ". " + c.title, en: c.title_en || "" };
       });
     });
   }
-  function chName(id) { if (id > 300 && id < 400) return "UPSC " + (2000 + id % 100) + " · GS I"; var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
+  function chName(id) { if (id > 300 && id < 400) return "UPSC " + (2000 + id % 100) + " · GS I"; var f = L.seriesNames[id]; if (f) return (id > 3600 ? "IEO · " : Tp("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ", "Beat Forester · ")) + Tp(f[0], f[1]); var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
 
   /* ---------- router ---------- */
   var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome, stats: perf, saved: saved, notices: noticesView };
@@ -119,7 +120,7 @@
     }
 
     /* exam-wise test series (/series/) */
-    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>KEA Group-C</small><b>' + T("ಸಂವಹನ ಪತ್ರಿಕೆ · 20 ಟೆಸ್ಟ್", "Communication paper · 20 tests") +
+    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>KEA</small><b>' + T("IEO ಪತ್ರಿಕೆ-2 · ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ", "IEO Paper-2 · Beat Forester · Group-C Communication") +
       "</b><span>" + Tp("ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್ ಸಹಿತ", "With strength and weakness graphs") + '</span></div><div class="cr"><span class="btn btn-gold btn-sm">' + Tp("ತೆರೆಯಿರಿ", "Open") + " →</span></div></a>";
 
     /* Mind Gym: a short memory game on exam facts (/mind/, assets/js/mind.js) */
@@ -300,7 +301,7 @@
       '<div class="acard disc"><b>' + T("ಹಕ್ಕು ನಿರಾಕರಣೆ", "Disclaimer") + "</b><p class=\"muted small\" style=\"margin:6px 0 0;line-height:1.6\">" +
       T("ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಶೈಕ್ಷಣಿಕ ಆ್ಯಪ್. ಇದು ಸರ್ಕಾರಿ ಆ್ಯಪ್ ಅಲ್ಲ; UPSC, KPSC, KEA ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುವುದಿಲ್ಲ. PYQಗಳು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟವಾದ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳಿಂದ; ಉತ್ತರಗಳು ನಮ್ಮವು. ಅಧಿಕೃತ ಮಾಹಿತಿಗೆ:",
         "Daksha Civils Prep is an independent, private education app. It is not a government app and does not represent UPSC, KPSC, KEA or any government body. PYQs come from publicly released question papers; answers are our own. For official information:") +
-      ' <a href="https://upsc.gov.in" target="_blank" rel="noopener">upsc.gov.in</a> · <a href="https://kpsc.kar.nic.in" target="_blank" rel="noopener">kpsc.kar.nic.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener">KEA</a></p></div>' +
+      ' <a href="https://kpsc.karnataka.gov.in" target="_blank" rel="noopener">kpsc.karnataka.gov.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener">KEA</a></p></div>' +
       '<p class="brand-line">Study Smarter · Test Regularly · Revise Scientifically · Learn Freely<br><small>Daksha Civils Prep · ' + Tp("ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ", "a completely free initiative") + "</small></p>";
     V.querySelectorAll("[data-theme-set]").forEach(function (b) { b.onclick = function () { setTheme(b.dataset.themeSet); profile(); }; });
     V.querySelector('a[href="' + D.SOC.telegram + '"]').setAttribute("target", "_blank");
@@ -355,7 +356,7 @@
   function loadTests() {                       // the question bank (tests*.js), loaded once and only when needed
     if (testsP) return testsP;
     var v = (document.querySelector('script[src*="app.js"]').src.split("?v=")[1] || "");
-    return (testsP = ["tests.js", "tests-india.js", "tests-lr.js", "tests-upsc.js", "tests-sci.js", "tests-pr.js", "tests-ah.js", "tests-md.js", "tests-comm.js"].reduce(function (pr, f) {
+    return (testsP = ["tests.js", "tests-india.js", "tests-lr.js", "tests-upsc.js", "tests-sci.js", "tests-pr.js", "tests-ah.js", "tests-md.js", "tests-mo.js", "tests-kh.js", "tests-po.js", "tests-comm.js"].reduce(function (pr, f) {
       return pr.then(function () { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = "/assets/js/" + f + "?v=" + v; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); });
     }, Promise.resolve()).catch(function (e) { testsP = null; throw e; }));
   }
@@ -364,7 +365,7 @@
     return loadTests().then(function () { return Promise.all(["kn", "en", "cs"].map(COMM.load)); }).then(function () {      // + the Paper-2 books
       QIDX = [];
       (window.TESTS || []).forEach(function (t) { t.qs.concat(t.gr || []).forEach(function (q) {
-        var tx = q.m ? q.q.replace(/<[^>]+>/g, "") : q.q;
+        var tx = q.m ? q.q.replace(/<[^>]+>/g, "") : window.LEARN && LEARN.flat ? LEARN.flat(q.q) : q.q;
         QIDX.push({ k: q.pyq ? "pyq" : "q", t: tx, s: (q.pyq ? "PYQ · " + q.pyq : "") , ch: t.ch, b: t.sec || "", id: q.qid, x: (tx + " " + (q.q_en || "") + " " + q.o.join(" ")).toLowerCase() });
       }); });
       return QIDX;
@@ -461,8 +462,8 @@
       (wk && pw ? " · " + (wk >= pw ? "▲ " : "▼ ") + Math.abs(Math.round(100 * (wk - pw) / pw)) + "%" : "") + "</p></div>";
 
     /* by book */
-    var BKS = [["ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ", "Karnataka geography"], ["in", "ಭಾರತದ ಭೂಗೋಳ", "Indian geography"], ["sc", "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "Science & Technology"], ["pr", "ಪಂಚಾಯತ್ ರಾಜ್", "Panchayat Raj"], ["ah", "ಪ್ರಾಚೀನ ಭಾರತ", "Ancient India"], ["md", "ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "Medieval India"], ["kn", "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "General Kannada"], ["en", "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "General English"], ["cs", "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "Computer knowledge"], ["lr", "ಭೂ ಸುಧಾರಣೆ", "Land reforms"], ["up", "UPSC ಪ್ರಿಲಿಮ್ಸ್", "UPSC Prelims papers"], ["x", "ಇತರ ಟೆಸ್ಟ್‌ಗಳು", "Other tests"]];
-    var bb = {}; Object.keys(S.byCh).forEach(function (c) { var n = +c, k = !n ? "x" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka", b = S.byCh[c]; bb[k] = bb[k] || { c: 0, n: 0 }; bb[k].c += b.c; bb[k].n += b.c + b.w; });
+    var BKS = [["ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ", "Karnataka geography"], ["in", "ಭಾರತದ ಭೂಗೋಳ", "Indian geography"], ["sc", "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "Science & Technology"], ["pr", "ಪಂಚಾಯತ್ ರಾಜ್", "Panchayat Raj"], ["ah", "ಪ್ರಾಚೀನ ಭಾರತ", "Ancient India"], ["md", "ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "Medieval India"], ["mo", "ಆಧುನಿಕ ಭಾರತ", "Modern India"], ["kh", "ಕರ್ನಾಟಕ ಇತಿಹಾಸ", "Karnataka History"], ["po", "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ", "Indian Polity"], ["kn", "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "General Kannada"], ["en", "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "General English"], ["cs", "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "Computer knowledge"], ["lr", "ಭೂ ಸುಧಾರಣೆ", "Land reforms"], ["bf", "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಸರಣಿ", "Beat Forester series"], ["ie", "IEO ಪತ್ರಿಕೆ-2 ಸರಣಿ", "IEO Paper-2 series"], ["up", "UPSC ಪ್ರಿಲಿಮ್ಸ್", "UPSC Prelims papers"], ["x", "ಇತರ ಟೆಸ್ಟ್‌ಗಳು", "Other tests"]];
+    var bb = {}; Object.keys(S.byCh).forEach(function (c) { var n = +c, k = !n ? "x" : n > 3600 ? "ie" : n > 3000 ? "bf" : n > 1400 ? "po" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka", b = S.byCh[c]; bb[k] = bb[k] || { c: 0, n: 0 }; bb[k].c += b.c; bb[k].n += b.c + b.w; });
     html += sec("ಪುಸ್ತಕವಾರು", "By book") + '<div class="acard">' + BKS.filter(function (b) { return bb[b[0]] && bb[b[0]].n; }).map(function (b) {
       return hbar(T(b[1], b[2]), bb[b[0]].n + " " + Tp("ಉತ್ತರ", "answers"), bb[b[0]].c, bb[b[0]].n);
     }).join("") + "</div>";
@@ -504,6 +505,8 @@
     var m;
     if ((m = /^ch-(\d+)(?:-(\d+))?$/.exec(id))) return chName(+m[1]) + (m[2] ? Tp(" · ಸೆಟ್ ", " · Set ") + m[2] : "");
     if ((m = /^s-kea-gc-comm-(\d+)-(\w+)$/.exec(id))) return Tp("KEA ಸಂವಹನ · ಟೆಸ್ಟ್ ", "KEA Communication · Test ") + m[1] + ({ kn: Tp(" · ಕನ್ನಡ", " · Kannada"), en: Tp(" · ಇಂಗ್ಲಿಷ್", " · English"), cs: Tp(" · ಕಂಪ್ಯೂಟರ್", " · Computer") }[m[2]] || "");
+    if ((m = /^s-kea-ieo-(\d+)-(\w+)$/.exec(id))) return Tp("IEO ಪತ್ರಿಕೆ-2 · ಟೆಸ್ಟ್ ", "IEO Paper-2 · Test ") + m[1] + ({ po: Tp(" · ಸಂವಿಧಾನ", " · Polity"), mg: Tp(" · ನಿರ್ವಹಣೆ", " · Management"), ep: Tp(" · ಉದ್ಯಮಶೀಲತೆ", " · Entrepreneurship"), cm: Tp(" · ಸಂವಹನ", " · Communication"), bp: Tp(" · ವ್ಯವಹಾರ ಯೋಜನೆ", " · Business plan"), ms: Tp(" · MSME", " · MSME"), ac: Tp(" · ಕಾಯಿದೆಗಳು", " · Acts") }[m[2]] || "");
+    if ((m = /^s-kea-beat-forester-(\d+)-(\w+)$/.exec(id))) return Tp("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ಟೆಸ್ಟ್ ", "Beat Forester · Test ") + m[1] + ({ ma: Tp(" · ಗಣಿತ", " · Maths"), hi: Tp(" · ಇತಿಹಾಸ", " · History"), gs: Tp(" · ಭೂಗೋಳ", " · Geography"), pe: Tp(" · ಸಂವಿಧಾನ", " · Polity"), sc: Tp(" · ವಿಜ್ಞಾನ", " · Science") }[m[2]] || "");
     return { "mix": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕರ್ನಾಟಕ", "Mock · Karnataka"), "mix-in": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭಾರತ", "Mock · India"), "mix-lr": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭೂ ಸುಧಾರಣೆ", "Mock · Land reforms"), "mix-sc": Tp("ಮಿಶ್ರ ಮಾಕ್ · ವಿಜ್ಞಾನ", "Mock · Science"), "mix-kn": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕನ್ನಡ", "Mock · General Kannada"), "mix-en": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಇಂಗ್ಲಿಷ್", "Mock · General English"), "mix-cs": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕಂಪ್ಯೂಟರ್", "Mock · Computer"), pyq: Tp("PYQ ಅಭ್ಯಾಸ", "PYQ practice") }[id] || id;
   }
 
@@ -520,8 +523,8 @@
     V.innerHTML = html + '<p class="lede">' + T(ids.length + " ಪ್ರಶ್ನೆಗಳು. ಉತ್ತರ ನೋಡಲು ಒತ್ತಿ.", ids.length + " questions. Tap to see the answer.") + '</p><a class="btn btn-gold wide" href="/tests#bm">' +
       Tp("ಇವುಗಳ ಅಭ್ಯಾಸ ಟೆಸ್ಟ್", "Practice these as a test") + ' →</a><div id="svl" style="margin-top:14px"><div class="skel" style="height:200px"></div></div>';
     var p2 = ["kn", "en", "cs"].filter(function (s) { return ids.some(function (id) { return id.indexOf(s + "-") === 0; }); });      // Paper-2 books with a saved question
-    Promise.all([loadTests().then(function () { return Promise.all(p2.map(COMM.load)); }), load("pdfs").then(chapterNames).catch(function () {})]).then(function () {
-      var M = {}, K = ["ಅ", "ಆ", "ಇ", "ಈ"];
+    Promise.all([loadTests().then(function () { return Promise.all(p2.map(COMM.load)); }), load("pdfs").then(chapterNames).catch(function () {}), L.seriesQs(ids)]).then(function (got) {
+      var M = got[2], K = ["ಅ", "ಆ", "ಇ", "ಈ"];
       (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) { var id = L.qid(q); if (!M[id]) M[id] = Object.assign({ ch: t.ch }, q); }); });
       var el = document.getElementById("svl"); if (!el) return;
       var miss = 0;

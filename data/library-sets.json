@@ -1,0 +1,33 @@
+{
+  "_how": "Groups the books of data/pdfs.json into study sets. 'study' and 'pyq' are book slugs. An English edition needs no entry here: a book whose slug is '<slug>-english' joins its Kannada edition by itself. A book that is in no set is still shown, on the shelf of its category. both = one book in two languages, soon = show 'English soon' until the edition is published, tl = languages of the tests (default both).",
+  "shelves": [
+    { "id": "history", "kn": "ಇತಿಹಾಸ", "en": "History", "note_kn": "ಪುಸ್ತಕ, PYQ ಮತ್ತು ಟೆಸ್ಟ್ ಒಂದೇ ಕಡೆ", "note_en": "Study book, PYQ book and tests together", "cats": ["ಇತಿಹಾಸ"] },
+    { "id": "geography", "kn": "ಭೂಗೋಳ", "en": "Geography", "cats": ["ಭೂಗೋಳ", "ಪರಿಸರ"] },
+    { "id": "science", "kn": "ವಿಜ್ಞಾನ", "en": "Science", "cats": ["ವಿಜ್ಞಾನ", "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ"] },
+    { "id": "paper2", "kn": "ಪತ್ರಿಕೆ-2", "en": "Paper-2", "note_kn": "KPSC ಮತ್ತು KEA ಸಂವಹನ ಪತ್ರಿಕೆ", "note_en": "KPSC and KEA communication paper", "cats": [] },
+    { "id": "ca", "kn": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ", "en": "Current Affairs", "cats": ["ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ"] },
+    { "id": "gov", "kn": "ಆಡಳಿತ ಮತ್ತು ಭೂಮಿ", "en": "Governance & Land", "cats": ["ಪಂಚಾಯತ್ ರಾಜ್", "ಭೂ ಸುಧಾರಣೆ", "ರಾಜ್ಯಶಾಸ್ತ್ರ", "ಅರ್ಥಶಾಸ್ತ್ರ"] },
+    { "id": "more", "kn": "ಇತರ ಪುಸ್ತಕಗಳು", "en": "More books", "cats": [] }
+  ],
+  "sets": [
+    { "id": "ancient-india", "shelf": "history", "kn": "ಪ್ರಾಚೀನ ಭಾರತ", "en": "Ancient India", "tone": "peach", "dark": "#5A2410", "study": "ancient-india-book", "pyq": "ancient-pyq-book", "q": 486 },
+    { "id": "medieval-india", "shelf": "history", "kn": "ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "en": "Medieval India", "tone": "lav", "dark": "#2B2A63", "study": "medieval-india-book", "pyq": "medieval-pyq-book", "q": 665 },
+    { "id": "modern-india", "shelf": "history", "kn": "ಆಧುನಿಕ ಭಾರತ", "en": "Modern India", "tone": "mint", "dark": "#0C4434", "study": "modern-india-book", "pyq": "modern-pyq-book", "q": 926,
+      "blurb_kn": "402 ಪುಟ, 21 ಅಧ್ಯಾಯ ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಟೆಸ್ಟ್: ವಾಸ್ಕೋ ಡ ಗಾಮನಿಂದ ಸ್ವಾತಂತ್ರ್ಯದವರೆಗೆ.", "blurb_en": "402 pages, 21 chapters and a test for every chapter, from Vasco da Gama to Independence." },
+    { "id": "karnataka-history", "shelf": "history", "kn": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ", "en": "Karnataka History", "tone": "rose", "dark": "#5E1424", "study": "karnataka-history-book", "pyq": "karnataka-history-pyq-book", "q": 813,
+      "blurb_kn": "269 ಪುಟ, 14 ಅಧ್ಯಾಯ ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಟೆಸ್ಟ್: ಶಿಲಾಯುಗದಿಂದ ಏಕೀಕರಣದವರೆಗೆ.", "blurb_en": "269 pages, 14 chapters and a test for every chapter, from the Stone Age to Unification." },
+    { "id": "art-culture", "shelf": "history", "kn": "ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ", "en": "Art & Culture", "tone": "teal", "dark": "#134E4A", "study": "art-culture-book", "pyq": "art-culture-pyq-book" },
+    { "id": "atlas", "shelf": "geography", "kn": "ದಕ್ಷ ಅಟ್ಲಾಸ್", "en": "Daksha Atlas", "tone": "sky", "dark": "#0F2A4D", "study": "atlas-book", "what_kn": "ಅಟ್ಲಾಸ್", "what_en": "Atlas" },
+    { "id": "indian-geography", "shelf": "geography", "kn": "ಭಾರತದ ಭೂಗೋಳ", "en": "Indian Geography", "tone": "sky", "dark": "#0F2A4D", "study": "indian-geography-book", "q": 305 },
+    { "id": "karnataka-geography", "shelf": "geography", "kn": "ಕರ್ನಾಟಕದ ಭೂಗೋಳ", "en": "Karnataka Geography", "tone": "sky", "dark": "#0F2A4D", "study": "karnataka-geography-book", "q": 307 },
+    { "id": "science-technology", "shelf": "science", "kn": "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ", "en": "Science & Technology", "tone": "rose", "dark": "#7A1F4B", "study": "science-technology-book", "both": ["study"], "q": 1053 },
+    { "id": "general-kannada", "shelf": "paper2", "kn": "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "en": "General Kannada", "tone": "rose", "dark": "#5E1424", "pyq": "general-kannada-pyq-book", "tl": "kn", "noen": true },
+    { "id": "general-english", "shelf": "paper2", "kn": "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "en": "General English", "tone": "sky", "dark": "#15296B", "pyq": "general-english-pyq-book", "both": ["pyq"], "tl": "en" },
+    { "id": "computer-knowledge", "shelf": "paper2", "kn": "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "en": "Computer Knowledge", "tone": "mint", "dark": "#0C4434", "pyq": "computer-knowledge-pyq-book" },
+    { "id": "indian-polity", "shelf": "gov", "kn": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ", "en": "Indian Polity", "tone": "sky", "dark": "#173F7A", "study": "polity-book", "pyq": "polity-pyq-book", "q": 950,
+      "blurb_kn": "696 ಪುಟ, 33 ಅಧ್ಯಾಯ ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಟೆಸ್ಟ್: ಸಂವಿಧಾನದ ರಚನೆಯಿಂದ ಇಂದಿನ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳವರೆಗೆ.", "blurb_en": "696 pages, 33 chapters and a test for every chapter, from the making of the Constitution to today's current affairs." },
+    { "id": "panchayat-raj", "shelf": "gov", "kn": "ಪಂಚಾಯತ್ ರಾಜ್", "en": "Panchayat Raj", "tone": "peach", "dark": "#0C4434", "study": "panchayat-raj-book", "q": 423 },
+    { "id": "land-reforms", "shelf": "gov", "kn": "ಭೂ ಸುಧಾರಣೆಗಳು", "en": "Land Reforms", "tone": "mint", "dark": "#3F2A17", "study": "land-reforms-book", "q": 72 }
+  ],
+  "vote": ["medieval-india", "modern-india", "indian-geography", "panchayat-raj"]
+}

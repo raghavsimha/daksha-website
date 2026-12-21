@@ -60,7 +60,7 @@
     '<div><h4>ನವೀಕರಣಗಳು</h4><ul><li><a href="/current-affairs/">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ</a></li><li><a href="/videos/">ವಿಡಿಯೋ ಅಕಾಡೆಮಿ</a></li><li><a href="/plan/">ನನ್ನ ದಿನದ ಯೋಜನೆ</a></li><li><a href="/progress/">ನನ್ನ ಪ್ರಗತಿ</a></li><li><a href="/about/">ಸಂಸ್ಥಾಪಕರು</a></li></ul></div>' +
     '<div><h4>ಸಮುದಾಯ</h4><ul><li><a href="' + SOC.telegram + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="' + SOC.youtube + '" target="_blank" rel="noopener">YouTube</a></li><li><a href="' + SOC.instagram + '" target="_blank" rel="noopener">Instagram</a></li></ul></div>' +
     '</div><div class="base"><span>© ' + new Date().getFullYear() + ' Daksha Civils Prep · ಸಂಪೂರ್ಣ ಉಚಿತ ಉಪಕ್ರಮ · <a href="/privacy/" style="color:inherit">ಗೌಪ್ಯತಾ ನೀತಿ</a> · <a href="/disclaimer/" style="color:inherit">ಹಕ್ಕು ನಿರಾಕರಣೆ</a></span><span>ಸ್ಥಾಪಕರು: ರಾಘವ್</span></div>' +
-    '<p class="small" style="margin:12px 0 0;opacity:.75;font-size:.78rem;line-height:1.6">ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಶೈಕ್ಷಣಿಕ ಉಪಕ್ರಮ; ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ. UPSC, KPSC, KEA ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯೊಂದಿಗೆ ಸಂಬಂಧವಿಲ್ಲ. Independent private initiative, not a government website; not affiliated with UPSC, KPSC, KEA or any government body. Official sites: <a href="https://upsc.gov.in" target="_blank" rel="noopener" style="color:inherit">upsc.gov.in</a> · <a href="https://kpsc.kar.nic.in" target="_blank" rel="noopener" style="color:inherit">kpsc.kar.nic.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener" style="color:inherit">KEA</a></p></div></footer><div class="toast" role="status" aria-live="polite"></div>';
+    '<p class="small" style="margin:12px 0 0;opacity:.75;font-size:.78rem;line-height:1.6">ಸ್ವತಂತ್ರ ಖಾಸಗಿ ಶೈಕ್ಷಣಿಕ ಉಪಕ್ರಮ; ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ. UPSC, KPSC, KEA ಅಥವಾ ಯಾವುದೇ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆಯೊಂದಿಗೆ ಸಂಬಂಧವಿಲ್ಲ. Independent private initiative, not a government website; not affiliated with UPSC, KPSC, KEA or any government body. Official sites: <a href="https://kpsc.karnataka.gov.in" target="_blank" rel="noopener" style="color:inherit">kpsc.karnataka.gov.in</a> · <a href="https://cetonline.karnataka.gov.in/kea" target="_blank" rel="noopener" style="color:inherit">KEA</a></p></div></footer><div class="toast" role="status" aria-live="polite"></div>';
 
   /* ---------- app mode (Android app / installed PWA / /app/): app bar + 5 permanent tabs, no website footer ---------- */
   var APP = document.documentElement.classList.contains("app");
@@ -129,7 +129,7 @@
     var s = spot(u), p = s[0], h = s[1], m;
     if (p === "/tests" && h) {
       if ((m = /^(?:ch|rev)-(\d+)-\d+$/.exec(h))) return "/tests#ch-" + m[1];
-      if ((m = /^(?:ch|rev)-(\d+)$/.exec(h))) return "/tests#" + (["", "in", "lr", "up", "sc", "pr", "kn", "en", "cs", "", "ah", "md"][Math.floor(m[1] / 100)] || "");
+      if ((m = /^(?:ch|rev)-(\d+)$/.exec(h))) return "/tests#" + (["", "in", "lr", "up", "sc", "pr", "kn", "en", "cs", "", "ah", "md", "mo", "kh", "po"][Math.floor(m[1] / 100)] || "");
       return "/tests#";
     }
     if (p === "/mind" && h) return /^(P|pin|lyr)/.test(h) ? "/mind/#pin" : "/mind/#levels";
@@ -245,7 +245,67 @@
   D.track = function (name, title) {
     if (gsent[name]) return; gsent[name] = 1;
     if (window.goatcounter && window.goatcounter.count) gsend([name, title]); else gq.push([name, title]);
+    var cr = D.creator(); if (cr && CRX[name]) D.track("creator/" + cr + "/" + CRX[name], "Creator " + cr + ": " + CRX[name]);
   };
+
+  /* ---------- creator links: /c/<name> lands with ?utm_source=<name>&utm_medium=creator ----------
+     Events (GoatCounter Pages, filter "creator/"): creator/<name> = visit from the link, creator/<name>/return = came back on a later day,
+     creator/<name>/book | test | install = what those students did afterwards. The name is kept on this device for 60 days (first link wins). */
+  var CRK = "daksha-creator", CRX = { "book-open": "book", "daily-finish": "test", "series-finish": "test", "test-finish": "test", "app-installed": "install", "app-install-yes": "install", "signin-done": "signin" };
+  D.creator = function () {
+    try { var o = JSON.parse(localStorage.getItem(CRK) || "null"); return o && Date.now() - o.t < 60 * 864e5 ? o.n : ""; } catch (e) { return ""; }
+  };
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), n = String(p.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 40);
+      var today = new Date().toDateString(), o = JSON.parse(localStorage.getItem(CRK) || "null");
+      if (p.get("utm_medium") === "creator" && n) {
+        if (!o || Date.now() - o.t >= 60 * 864e5) { o = { n: n, t: Date.now(), d: today }; localStorage.setItem(CRK, JSON.stringify(o)); }
+        D.track("creator/" + n, "Creator link: " + n);
+        if (o.n !== n) return;                                   /* came again through another creator's link: the first one keeps the student */
+      } else if (o && Date.now() - o.t < 60 * 864e5 && o.d !== today) {
+        o.d = today; localStorage.setItem(CRK, JSON.stringify(o));
+        D.track("creator/" + o.n + "/return", "Creator " + o.n + ": came back");
+      }
+    } catch (e) {}
+  })();
+
+  /* ---------- book analytics: which book, which edition (Kannada / English), read or download, which chapter ----------
+     Events (filter "book/"): book/<slug>/read | download | ch-<n>. English editions have slugs ending in -english.
+     Also one roll-up per page: books-english / books-kannada. Runs in the capture phase, before a click can leave the page. */
+  function bookIndex() {
+    var ix = {}, items = (window.LIB && LIB.items) || [];
+    items.forEach(function (b) {
+      var s = (window.LIB && LIB.slugOf) ? LIB.slugOf(b) : b.slug; if (!s) return;
+      [b.file, b.link].forEach(function (u) { if (u) ix[pathOf(u)] = { s: s, b: b }; });
+      (b.chapters || []).forEach(function (c) { if (c.file) ix[pathOf(c.file)] = { s: s, b: b, n: c.n }; });
+      ix["slug:" + s] = { s: s, b: b };
+    });
+    return ix;
+  }
+  function pathOf(u) { try { var x = new URL(u, location.origin); return decodeURIComponent(x.origin === location.origin ? x.pathname : x.href.split("#")[0]); } catch (e) { return String(u); } }
+  function isPdf(u) { return /\.pdf($|[?#])/i.test(u) || /github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(u); }
+  D.trackBook = function (key, act) {                             /* key: a book slug or a PDF address */
+    var ix = bookIndex(), hit = ix["slug:" + key] || ix[pathOf(key)], s, nm, en;
+    if (hit) { s = hit.s; nm = (hit.b.title_en || hit.b.title || s); if (hit.n) act = "ch-" + hit.n; }
+    else { s = "pdf" + pathOf(key).replace(/^https?:\/\/[^/]+/, "").replace(/\.pdf$/i, ""); nm = s; }
+    en = /-english$/.test(s) || /-en\//.test(s) || /-english\b/.test(s);
+    D.track("book/" + s + "/" + act, nm + " · " + (en ? "English" : "Kannada") + " · " + act);
+    D.track(en ? "books-english" : "books-kannada", en ? "Books: English edition opened" : "Books: Kannada edition opened");
+    D.track("book-open", "Book or chapter opened");
+  };
+  document.addEventListener("click", function (e) {
+    var t = e.target, x;
+    if (!t || !t.closest) return;
+    try {
+      if ((x = t.closest("[data-read]"))) return D.trackBook(x.dataset.read, "read");
+      if ((x = t.closest("[data-prev]"))) return D.trackBook(x.dataset.prev, "read");
+      if ((x = t.closest("[data-dl]"))) return D.trackBook(x.dataset.dl, "download");
+      x = t.closest("a[href]"); if (!x) return;
+      var h = x.getAttribute("href");
+      if (isPdf(h)) D.trackBook(h, x.hasAttribute("download") ? "download" : "read");
+    } catch (er) {}
+  }, true);
   /* D.shareRow(label, text, url): an invite row with WhatsApp, Telegram and (on phones) the system share sheet */
   D.shareRow = function (label, text, url) {
     var e = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };

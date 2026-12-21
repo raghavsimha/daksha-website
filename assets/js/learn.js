@@ -28,19 +28,149 @@
 
   function ok(q, a) { return a != null && (a === q.a || !!(q.also && q.also.indexOf(a) >= 0)); }   // also = other options that are right too
   /* escaped text; only questions marked m keep their underline / line breaks */
+  /* "Match the lists" questions taken from book tables come row by row: <b>(a)</b>X <b>(i)</b>Y <b>(b)</b>... Show list I, then list II: (a) X (b) ... ‖ (i) Y ...
+     Only the shown text changes: the stored question text is the key for saved mistakes and for the English version. */
+  function flat(s) {
+    s = String(s == null ? "" : s);
+    var p = s.split(/<b>([^<]{1,6})<\/b>/), A = [], B = [], h = "";
+    if (p.length < 9) return s;
+    function kind(l) { return /^\W*[A-Ea-e]\W*$/.test(l) ? 1 : /\d/.test(l) ? 2 : 3; }      // a b c / 1 2 3 / i ii iii
+    for (var i = 1, first = kind(p[1]); i < p.length; i += 2) {
+      var t = p[i + 1].replace(/[\s.;:,—–-]*(ಪಟ್ಟಿ\s*-?\s*(?:II|2|೨)[^:<]*:)\s*$/, function (_, x) { h = x + " "; return ""; }).replace(/;\s*([^;]+?)\s*—\s*$/, function (_, x) { h = x + " — "; return ""; }).replace(/[\s;,]+$/, "").trim();
+      (kind(p[i]) === first ? A : B).push(p[i].trim() + " " + t);
+    }
+    return B.length ? p[0] + A.join(" ") + " ‖ " + h + B.join(" ") : s;
+  }
+  /* Question-paper layout for a question's text: list items written on one line ("a. Canada b. Japan …", "1. … 2. …",
+     "(a) … (d) … (i) … (iv)") are shown one under the other, two lists side by side as List I / List II, and the closing
+     "Which of the above …?" on its own line. Display only: the stored text (the key for saved mistakes / English) is unchanged. */
+  var ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 }, KV = "ಅಆಇಈಉಊ", KC = "ಕಖಗಘ";
+  var MK = /(^|[\s:;?,.—–‖|\/])(\((?:[a-hA-H]|[1-9]\d?|(?:i|I){1,3}|iv|IV|vi{0,3}|VI{0,3}|ix|IX|x|X|[ಅಆಇಈಉಊಕಖಗಘ])\)|(?:[a-hA-H]|[1-9]\d?|(?:i|I){1,3}|iv|IV|vi{0,3}|VI{0,3}|ix|IX|x|X|[ಅಆಇಈಉಊಕಖಗಘ])[.)])(?=\s)/g;
+  var TAIL = /^(?:ಇವುಗಳಲ್ಲಿ|ಇವುಗಳ ಪೈಕಿ|ಈ ಮೇಲಿನ|ಮೇಲಿನ|ಮೇಲ್ಕಂಡ|ಮೇಲೆ ನೀಡ|ಮೇಲೆ ಕೊಟ್ಟ|ಕೆಳಗೆ ನೀಡ|ಕೆಳಗಿನ ಸಂಕೇತ|ಕೆಳಗೆ ಕೊಟ್ಟ|ಸಂಕೇತ|ಸರಿಯಾದ (?:ಉತ್ತರ|ಸಂಕೇತ|ಜೋಡಿ|ಹೇಳಿಕೆ)|ಯಾವ|ಎಷ್ಟು|Which|How many|Select|Choose|Of the above|Codes?\b|Pick|Identify the|In the above)/;
+  function mark(m) {
+    var t = m.replace(/[().]/g, ""), br = m.charAt(0) === "(" ? "p" : m.slice(-1) === ")" ? "c" : "d";
+    if (/^\d+$/.test(t)) return { f: "n" + br, k: +t - 1 };
+    if (ROM[t]) return { f: "r" + br, k: ROM[t] - 1 };
+    if (ROM[t.toLowerCase()]) return { f: "R" + br, k: ROM[t.toLowerCase()] - 1 };
+    if (/^[a-h]$/.test(t)) return { f: "a" + br, k: t.charCodeAt(0) - 97 };
+    if (/^[A-H]$/.test(t)) return { f: "A" + br, k: t.charCodeAt(0) - 65 };
+    if (KV.indexOf(t) >= 0) return { f: "v" + br, k: KV.indexOf(t) };
+    return { f: "c" + br, k: KC.indexOf(t) };
+  }
+  function tail(t) {                                   // split the closing question off the last item
+    var r = /[.?!:]\s+(?=\S)/g, m;
+    while ((m = r.exec(t))) { var x = t.slice(m.index + m[0].length); if (/\?\s*$/.test(x) || TAIL.test(x)) return [t.slice(0, m.index + 1), x]; }
+    r = /\s(?=\S)/g;
+    while ((m = r.exec(t))) { x = t.slice(m.index + 1); if (TAIL.test(x) && (/[?:]\s*$/.test(x) || /^[A-Z]/.test(x)) && x.length < t.length - 2) return [t.slice(0, m.index), x]; }
+    return [t, ""];
+  }
+  function paper(q, s, H) {
+    if (!s || /[⟦⟪\n]|<br|&lt;br/.test(s) || (q && q.m)) return null;
+    /* error spotting: "part (1) / part (2) / … No error (4)" → one part per line */
+    if (/\((?:1|a|A)\)\s*\/[\s\S]*\((?:2|b|B)\)/.test(s)) {
+      var ps = s.replace(/(\((?:\d|[a-eA-E])\))\s*\/\s*/g, "$1\u0001").split("\u0001"), ld = "";
+      if (ps.length < 3) return null;
+      ps[0] = ps[0].replace(/^([^:]{4,140}:)\s+/, function (_, x) { ld = x; return ""; });
+      return (ld ? '<span class="qp-lead">' + H(ld) + "</span>" : "") + ps.map(function (p) { return '<span class="qp-e">' + H(p) + "</span>"; }).join("");
+    }
+    var C = [], m;
+    MK.lastIndex = 0;
+    while ((m = MK.exec(s))) {
+      var at = m.index + m[1].length, e = at + m[2].length;
+      if (/^\s*[A-Za-z]\.\s*[A-Za-z]?\.?\s/.test(s.slice(e, e + 6)) && /[A-Z]/.test(m[2])) continue;   // name initials "A. P. J."
+      var c = mark(m[2]); c.at = at; c.e = e; c.m = m[2]; C.push(c);
+      MK.lastIndex = e;
+    }
+    var S = [];                                         // runs of markers in order: a b c …, 1 2 3 …
+    C.forEach(function (c, i) {
+      if (c.k !== 0) return;
+      var run = [c];
+      for (var j = i + 1; j < C.length; j++) if (C[j].f === c.f && C[j].k === run[run.length - 1].k + 1) run.push(C[j]);
+      if (run.length >= 2) S.push(run);
+    });
+    if (!S.length) return null;
+    S.sort(function (x, y) { return y.length - x.length || x[0].at - y[0].at; });
+    var pick = [S[0]];
+    for (var i = 1; i < S.length && pick.length < 2; i++) {
+      var a = S[i], ok2 = pick.every(function (b) { return a[0].at > b[b.length - 1].at || b[0].at > a[a.length - 1].at; });
+      if (ok2) pick.push(a);
+    }
+    pick.sort(function (x, y) { return x[0].at - y[0].at; });
+    var lead = s.slice(0, pick[0][0].at), cols = [], hd = [], end = "", trail = 0;
+    pick.forEach(function (run, r) {
+      var stop = r + 1 < pick.length ? pick[r + 1][0].at : s.length, items = [];
+      run.forEach(function (c, k) { items.push([c.m, s.slice(c.e, k + 1 < run.length ? run[k + 1].at : stop)]); });
+      var last = items[items.length - 1];
+      var nx = run.length, f = run[0].f.charAt(0), RL = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi"];
+      nx = f === "a" ? String.fromCharCode(97 + nx) : f === "A" ? String.fromCharCode(65 + nx) : f === "n" ? String(nx + 1) : f === "r" ? RL[nx] : f === "R" ? RL[nx].toUpperCase() : "";
+      if (nx && new RegExp("\\s\\(?" + nx + "[.)]['\"‘’“”.)\\s]*$").test(last[1])) trail = 1;   // "The bad (A) habits (B) … (D)." labels after words
+      if (r + 1 < pick.length) {                          // "… (d) X — List-II:" → item X, header of the next list
+        var sp = last[1].match(/^([\s\S]*?)\s*(?:[—‖|]\s*|\s(?=(?:List|ಪಟ್ಟಿ)))([^—‖|]*)$/);
+        if (sp) { last[1] = sp[1]; hd[r + 1] = sp[2].trim(); }
+        if (!hd[r + 1]) {                                 // "… Achievement. ಲೇಖಕರು:" / "… ರೋಸ್; ವಶಪಡಿಸಿಕೊಂಡ ಸ್ಥಳ"
+          sp = last[1].match(/^([\s\S]*?)[.;]\s+([^.;:—‖|()]{1,30}:)\s*$/) || last[1].match(/^([\s\S]*?);\s+([^.;:—‖|()]{1,30}?)\s*$/);
+          if (sp) { last[1] = sp[1]; hd[r + 1] = sp[2].trim(); }
+        }
+      } else { var tl = tail(last[1]); last[1] = tl[0]; end = tl[1]; }
+      cols.push(items);
+    });
+    if (trail) return null;
+    if (pick.length === 2) {                            // header of list I: "List-I:" at the end of the lead
+      var lh = lead.match(/(?:^|[\s.:;?])((?:List|ಪಟ್ಟಿ)\s*[-–]?\s*(?:I|1|೧)(?![I\w])\s*(?:\([^()]{1,25}\))?\s*:?)\s*$/) ||
+        (hd[1] ? lead.match(/[.:?]\s+([^.:?()—–]{1,30}?:?)\s*[—–]?\s*$/) : null);
+      if (lh) { lead = lead.slice(0, lead.lastIndexOf(lh[1])); hd[0] = lh[1].trim(); }
+      else if (!hd[1]) {                                 // "ಲೇಖಕ : ಕೃತಿ —" / "Site : feature —" → the two column heads
+        var ab = lead.match(/^(?:([\s\S]*?)\s*[–—-]\s+)?([^:–—()\s][^:–—()]{0,29}?)\s*:\s*([^:–—()\s][^:–—()]{0,29}?)\s*[—–]?\s*$/);
+        if (ab) { lead = ab[1] || ""; hd[0] = ab[2]; hd[1] = ab[3]; }
+      }
+      lead = lead.replace(/\s*[—–:]\s*$/, function (x) { return /:/.test(x) ? ":" : ""; });
+    }
+    function it(x) { return '<span class="qp-i"><b>' + H(x[0]) + "</b><span>" + H(x[1].replace(/[\s;,—–‖|\/]+$/, "").trim()) + "</span></span>"; }
+    var out = lead.trim() ? '<span class="qp-lead">' + H(lead.trim()) + "</span>" : "";
+    if (pick.length === 1) out += '<span class="qp-l">' + cols[0].map(it).join("") + "</span>";
+    else {
+      var n = Math.max(cols[0].length, cols[1].length), g = "";
+      if (hd[0] || hd[1]) g += '<span class="qp-h">' + H((hd[0] || "").replace(/:$/, "")) + '</span><span class="qp-h">' + H((hd[1] || "").replace(/:$/, "")) + "</span>";
+      for (var k = 0; k < n; k++) g += (cols[0][k] ? it(cols[0][k]) : "<span></span>") + (cols[1][k] ? it(cols[1][k]) : "<span></span>");
+      out += '<span class="qp-m">' + g + "</span>";
+    }
+    return out + (end.trim() ? '<span class="qp-t">' + H(end.trim()) + "</span>" : "");
+  }
   function rich(q, s) {
-    s = String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+    if (q && s != null && (s === q.q || s === q.q_en || s === q.q_kn)) {
+      try { var p = paper(q, flat(s), function (t) { return rich0(q, t); }); if (p) return p; } catch (e) {}
+    }
+    return rich0(q, s);
+  }
+  function rich0(q, s) {
+    s = flat(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+    if (/[⟦⟪]/.test(s)) s = s.replace(/([⟦⟪])([^⟧⟫]*)[⟧⟫]/g, function (_, k, t) {     // ⟦1 2; 3 4⟧ matrix, ⟪1 2; 3 4⟫ determinant
+      var rows = t.split(";").map(function (r) { return r.trim().split(/\s+/); });
+      return '<span class="mx' + (k === "⟪" ? " det" : "") + '" style="--c:' + rows[0].length + '">' + rows.map(function (r) { return r.map(function (x) { return "<i>" + x + "</i>"; }).join(""); }).join("") + "</span>";
+    });
+    if (!(q && q.qid)) s = s.replace(/&lt;(b|i|u|sub|sup)&gt;(.*?)&lt;\/\1&gt;/g, "<$1>$2</$1>");      // simple bold etc. in the books' explanations (the computer bank, which asks about HTML tags, has qids)
     return q && q.m ? s.replace(/&lt;(\/?)u&gt;/g, "<$1u>").replace(/&lt;br&gt;/g, "<br>") : s;
   }
   /* the other-language question in a fold-out: the English original in Kannada mode, the Kannada in English mode */
   function other(q) {
     var t = q.q_kn != null ? q.q_kn : q.q_en, o = q.q_kn != null ? q.o_kn : q.o_en;
     if (!t || t === q.q) return "";
-    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary><p>" + rich(null, t) + "</p>" +
-      (o ? '<ol type="a">' + o.map(function (x) { return "<li>" + rich(null, x) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
+    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary><p>" + rich(q, t) + "</p>" +
+      (o ? '<ol type="a">' + o.map(function (x) { return "<li>" + rich(q, x) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
   }
   function passage(q, shut) {
     return q.pas ? '<details class="pas"' + (shut ? "" : " open") + "><summary>" + (/[ಀ-೿]/.test(q.pas) ? "ಗದ್ಯಭಾಗ · Passage" : "Passage") + "</summary><p>" + rich(null, q.pas) + "</p></details>" : "";
+  }
+
+  /* Test series questions: Beat Forester (/series/#kea-beat-forester) topic ids 3001-3405, question ids bf<test>-<no>;
+     KEA IEO Paper-2 (/series/#kea-ieo) topic ids 3601-3636, question ids ie<test>-<no>. These questions are not in the test banks,
+     so Smart Revision and saved questions get them from the series files. Names = the topics in series-data.js (tools/website/bfo_series.py) */
+  var SN = {"3001":["ಗಣ, ಸಂಬಂಧ ಮತ್ತು ಫಲನ","Sets, relations and functions"],"3002":["ತ್ರಿಕೋನಮಿತಿ","Trigonometry"],"3003":["ಬೀಜಗಣಿತ","Algebra"],"3004":["ಶ್ರೇಢಿಗಳು","Sequences and series"],"3005":["ಕ್ರಮಯೋಜನೆ, ವಿಕಲ್ಪ ಮತ್ತು ದ್ವಿಪದ ಪ್ರಮೇಯ","Permutations, combinations and binomial theorem"],"3006":["ಮಾತೃಕೆ ಮತ್ತು ನಿರ್ಧಾರಕ","Matrices and determinants"],"3007":["ರೇಖೆಗಳು ಮತ್ತು ಶಂಕುಜಗಳು","Straight lines and conics"],"3008":["ಸದಿಶ ಮತ್ತು 3D ಜ್ಯಾಮಿತಿ","Vectors and 3D geometry"],"3009":["ಮಿತಿ ಮತ್ತು ಅವಕಲನ","Limits and derivatives"],"3010":["ಅವಕಲನದ ಅನ್ವಯ ಮತ್ತು LPP","Uses of derivatives and LPP"],"3011":["ಅನುಕಲನ ಮತ್ತು ಅವಕಲ ಸಮೀಕರಣ","Integrals and differential equations"],"3012":["ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಮತ್ತು ಸಂಭವನೀಯತೆ","Statistics and probability"],"3013":["ಅಂಕಗಣಿತ ಮತ್ತು ಕ್ಷೇತ್ರಗಣಿತ","Arithmetic and mensuration"],"3101":["ಪ್ರಾಚೀನ ಭಾರತ","Ancient India"],"3102":["ಮಧ್ಯಕಾಲೀನ ಭಾರತ","Medieval India"],"3103":["ಆಧುನಿಕ ಭಾರತ","Modern India"],"3104":["ಕರ್ನಾಟಕ ಇತಿಹಾಸ","Karnataka history"],"3105":["ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ","Art and culture"],"3201":["ಕರ್ನಾಟಕ ಭೂಗೋಳ","Karnataka geography"],"3202":["ಭಾರತ ಮತ್ತು ವಿಶ್ವ ಭೂಗೋಳ","Indian and world geography"],"3203":["ಪರಿಸರ","Environment"],"3301":["ಸಂವಿಧಾನ ಮತ್ತು ಆಡಳಿತ","Constitution and governance"],"3302":["ಪಂಚಾಯತ್ ರಾಜ್","Panchayat Raj"],"3303":["ಆರ್ಥಿಕತೆ","Economy"],"3304":["ಭೂ ಸುಧಾರಣೆ","Land reforms"],"3305":["ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸಹಕಾರ","Rural development and cooperation"],"3401":["ಭೌತ ಮತ್ತು ರಸಾಯನ ವಿಜ್ಞಾನ","Physics and chemistry"],"3402":["ಜೀವಶಾಸ್ತ್ರ ಮತ್ತು ಆರೋಗ್ಯ","Biology and health"],"3403":["ಬಾಹ್ಯಾಕಾಶ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ","Space and technology"],"3404":["ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ","Current affairs"],"3405":["ಸಾಮಾನ್ಯ ಜ್ಞಾನ","General knowledge"],"3601":["ಸಂವಿಧಾನದ ರಚನೆ ಮತ್ತು ಪ್ರಸ್ತಾವನೆ","Making of the Constitution: Preamble and its Scope"],"3602":["ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ನಿರ್ದೇಶಕ ತತ್ವಗಳು ಮತ್ತು ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು","Fundamental Rights: Directive Principles: Fundamental Duties"],"3603":["ಸಂಸತ್ತು ಮತ್ತು ರಾಜ್ಯ ಶಾಸಕಾಂಗ","Parliament and State Legislature"],"3604":["ರಾಷ್ಟ್ರಪತಿ, ಉಪರಾಷ್ಟ್ರಪತಿ, ಪ್ರಧಾನ ಮಂತ್ರಿ ಮತ್ತು ಮಂತ್ರಿಮಂಡಲ","President: Vice-President: Prime Minister: Council of Ministers"],"3605":["ರಾಜ್ಯಪಾಲ, ಮುಖ್ಯಮಂತ್ರಿ ಮತ್ತು ರಾಜ್ಯ ಮಂತ್ರಿಮಂಡಲ","Governor: Chief Minister: State Council of Ministers"],"3606":["ಚುನಾವಣಾ ಆಯೋಗ, ಲೋಕಸೇವಾ ಆಯೋಗಗಳು, ಹಣಕಾಸು ಆಯೋಗ ಮತ್ತು ಮಹಾಲೇಖಪಾಲ","Election Commission: UPSC & KPSC: Finance Commission: CAG"],"3607":["ಪಂಚಾಯತ್ ರಾಜ್ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ನಗರ ಸ್ಥಳೀಯ ಸಂಸ್ಥೆಗಳು","Panchayat Raj Institutions: Urban Local Bodies"],"3608":["ತನ್ನನ್ನು ಮತ್ತು ಇತರರನ್ನು ನಿರ್ವಹಿಸುವುದು","Managing Self and Others"],"3609":["ನಾಯಕತ್ವ ಮತ್ತು ತಂಡ ನಿರ್ವಹಣೆ","Leadership and Team Management"],"3610":["ನಿರ್ಧಾರ, ಸಮಸ್ಯೆ ಪರಿಹಾರ, ಚಿಂತನೆ ಮತ್ತು ಸಂಧಾನ","Decision Making: Problem Solving: Critical Thinking: Negotiation"],"3611":["ಯೋಜನಾ ನಿರ್ವಹಣೆ: ವಿಧಗಳು, ಜೀವನ ಚಕ್ರ, ಆಯ್ಕೆ ಮತ್ತು ಕಾರ್ಯಸಾಧ್ಯತಾ ಅಧ್ಯಯನ","Project Management: Types: Life Cycle: Selection: Feasibility"],"3612":["ಯೋಜನೆ ಮೌಲ್ಯಮಾಪನ ವಿಧಾನಗಳು","Project Evaluation: ROI: Payback: NPV: IRR"],"3613":["ಉದ್ಯಮಶೀಲತೆ ಒಂದು ವೃತ್ತಿಯಾಗಿ: ಪರಿಕಲ್ಪನೆಗಳು ಮತ್ತು ಉದ್ಯಮಿಗಳ ವಿಧಗಳು","Entrepreneurship as a Career: Concepts: Types of Entrepreneurs"],"3614":["ಉದ್ಯಮಿಯ ವ್ಯಕ್ತಿಚಿತ್ರ ಮತ್ತು ಉದ್ಯಮಶೀಲ ಪ್ರೇರಣೆ","Entrepreneur's Profile: Entrepreneurial Motivation"],"3615":["ಉದ್ಯಮಿಯನ್ನು ರೂಪಿಸುವುದು","Making of an Entrepreneur"],"3616":["ಸಂವಹನ: ಅರ್ಥ, ಸ್ವರೂಪ, ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ವಿಧಗಳು","Communication: Meaning, Nature, Process, Types"],"3617":["ಪರಿಣಾಮಕಾರಿ ಸಂವಹನ: 7 Cs, ತಂತ್ರಗಳು ಮತ್ತು ಅಡೆತಡೆಗಳು","Effective Communication: 7 Cs, Techniques, Barriers"],"3618":["ಸಂಸ್ಥೆಯಲ್ಲಿ ಸಂವಹನ ಜಾಲಗಳು","Communication Networks in an Organisation"],"3619":["ಉದ್ಯಮ ಆರಂಭ: ವ್ಯವಹಾರ ಯೋಜನೆ ಮತ್ತು ಗುರಿ ನಿರ್ಧಾರ","Starting a Business: the Business Plan and Goal Setting"],"3620":["ಉದ್ಯಮದ ಸೋಲು ಮತ್ತು ಯಶಸ್ಸು: ಯೋಜನೆಯ ಅಗತ್ಯ ಅಂಶಗಳು","Why Businesses Fail, How to Succeed, and Plan Essentials"],"3621":["ವ್ಯವಹಾರ ಯೋಜನೆ ತಯಾರಿಕೆ: ಒಂದು ಸಂಪೂರ್ಣ ಮಾದರಿ","Preparing the Plan: a Complete Sample Business Plan"],"3622":["ಯೋಜನೆಯ ರೂಪಣೆ ಮತ್ತು ಪುನರ್‌ರೂಪಣೆ: ಪ್ರವರ್ತಕರು, ಸಂಘಟನಾ ರೂಪ, ಕಾನೂನು ಅನುಸರಣೆ","Formulating and Reformulating: Promoters, Forms of Constitution and Statutory Compliances"],"3623":["ಗ್ರಾಮೀಣ ಕೈಗಾರಿಕೀಕರಣ: ಅರ್ಥ, ಮಹತ್ವ, ಪಾತ್ರ, ಲಕ್ಷಣ ಮತ್ತು ಬಗೆಗಳು","Rural Industrialisation: Meaning, Significance, Role, Features and Types"],"3624":["ಗ್ರಾಮೀಣ ಕೈಗಾರಿಕೆಗಳ ಸವಾಲುಗಳು ಮತ್ತು ಉತ್ತೇಜನದ ಕ್ರಮಗಳು","Challenges of Rural Industries and Measures to Promote Them"],"3625":["MSME ವ್ಯಾಖ್ಯೆ ಮತ್ತು Udyam ನೋಂದಣಿ","MSME Definition: 2006 → 2020 → 2025: Udyam Registration"],"3626":["ಹೊಸ ಉದ್ಯಮದ ಯೋಜನೆ ಮತ್ತು ಸಂಸ್ಥೆಗಳ ರಚನೆ","Planning a New Enterprise and Constitution of Firms"],"3627":["ಹಣಕಾಸು ಸಂಸ್ಥೆಗಳು","Finance Institutions for Small and Rural Enterprises"],"3628":["ಉದ್ಯಮ ಪ್ರೋತ್ಸಾಹ ಯೋಜನೆಗಳು","Schemes for Small and Rural Enterprises"],"3629":["ಕಂಪನಿಗಳ ಕಾಯಿದೆ 2013","The Companies Act, 2013"],"3630":["ಕೇಂದ್ರ ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ ಕಾಯಿದೆ 2017","The Central Goods and Services Tax Act, 2017"],"3631":["ಸೂಕ್ಷ್ಮ, ಸಣ್ಣ ಮತ್ತು ಮಧ್ಯಮ ಉದ್ಯಮಗಳ ಅಭಿವೃದ್ಧಿ ಕಾಯಿದೆ 2006","The Micro, Small and Medium Enterprises Development Act, 2006"],"3632":["ಖಾದಿ ಮತ್ತು ಗ್ರಾಮೋದ್ಯೋಗ ಆಯೋಗ ಕಾಯಿದೆ 1956","The Khadi and Village Industries Commission Act, 1956"],"3633":["ಕರ್ನಾಟಕ ಕೈಗಾರಿಕೆಗಳ (ಸುಗಮೀಕರಣ) ಕಾಯಿದೆ 2002","The Karnataka Industries (Facilitation) Act, 2002"],"3634":["ಮಾಹಿತಿ ಹಕ್ಕು ಕಾಯಿದೆ 2005","The Right to Information Act, 2005"],"3635":["ಕರ್ನಾಟಕ ಸಾರ್ವಜನಿಕ ಸಂಗ್ರಹಣೆಗಳಲ್ಲಿ ಪಾರದರ್ಶಕತೆ ಕಾಯಿದೆ 1999 ಮತ್ತು ನಿಯಮಗಳು 2000","The KTPP Act, 1999 and the KTPP Rules, 2000"],"3636":["ಕರ್ನಾಟಕ ಕೈಗಾರಿಕಾ ನೀತಿ 2020-25","Karnataka Industrial Policy 2020-25 (with the 2025-30 update)"]}, SF = {};
+  function seriesQs(ids) {                              // → { id: question } for the bf ids in the list
+    var F = {}; ids.forEach(function (id) { var m = /^(bf|ie)(\d\d)-\d+$/.exec(id); if (m) F[m[1] + m[2]] = 1; });
+    return Promise.all(Object.keys(F).map(function (n) {
+      return SF[n] = SF[n] || window.D.json("/data/series/" + (n.slice(0, 2) === "ie" ? "kea-ieo/" : "kea-beat-forester/") + n.slice(2) + ".json").then(function (d) { if (window.DQ_EN) d.qs.forEach(window.DQ_EN); return d.qs; }).catch(function (e) { delete SF[n]; throw e; });
+    })).then(function (L) { var m = {}; L.forEach(function (Q) { Q.forEach(function (q) { m[q.qid] = q; }); }); return m; });
   }
 
   /* "KAS Prelims 2023 (Paper I)" → "KAS Prelims" (same rule as the PYQ bank filters) */
@@ -123,7 +253,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { acct: acct, qid: qid, ok: ok, rich: rich, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, flat: flat, paper: paper, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

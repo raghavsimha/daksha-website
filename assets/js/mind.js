@@ -472,7 +472,7 @@
     else if (wm && +wm[1] >= 1 && +wm[1] <= BUILT) { var w = +wm[1], s = wm[2] ? Math.min(10, Math.max(1, +wm[2])) - 1 : null; loadWorld(w, function () { worldView(w, s); }); }
     else if (PIN && h === "pin") PIN.hub(root);
     else if (PIN && (h === "pinmix" || h === "pinnews")) PIN.play(root, h);
-    else if (PIN && /^lyr-(ka|in|w)-[a-z]+$/.test(h)) PIN.layer(root, h);
+    else if (PIN && (/^lyr-(ka|in|w)-[a-z]+$/.test(h) || /^bk-(ah|md|mo|kh|at)-[a-z0-9_]+$/.test(h))) PIN.layer(root, h);   /* bk-: a book history map from Map Pro */
     else if (PIN && pn && +pn[1] >= 1 && +pn[1] <= PIN.count) PIN.play(root, +pn[1]);
     else if (h === "match" || h === "order") quick(h);
     else hub();

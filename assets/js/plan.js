@@ -50,6 +50,20 @@
     t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2800);
   }
 
+  /* anonymous totals in GoatCounter, also for students who are not signed in. Only the event name is sent, never what
+     was planned. Each event counts once per device per day, so a day's number is roughly "students that day":
+     plan-add = added a task, plan-done = finished a task, plan-habit = ticked a habit or set study hours,
+     plan-track = any of the last two. The note of what was counted today stays on the device (not synced). */
+  var EVK = "daksha-plan-ev";
+  function ev(n) {
+    if (!D.track) return;
+    var t = today(), o = {}; try { o = JSON.parse(localStorage.getItem(EVK)) || {}; } catch (e) {}
+    if (o.d !== t) o = { d: t }; if (o[n]) return;
+    o[n] = 1; try { localStorage.setItem(EVK, JSON.stringify(o)); } catch (e) {}
+    D.track(n, { "plan-add": "My Day Plan: task added", "plan-done": "My Day Plan: task finished", "plan-habit": "My Day Plan: habit or study hours", "plan-track": "My Day Plan: tracked today" }[n]);
+  }
+  function evTrack(n) { ev(n); ev("plan-track"); }
+
   /* ---------- data ---------- */
   function load() {
     P = get(KEY); ["d", "rep", "my", "hb", "g"].forEach(function (k) { if (!P[k] || typeof P[k] !== "object") P[k] = {}; });
@@ -136,6 +150,7 @@
         if (hit) { it.d = hit.at; it.au = 1; it.sc = (hit.r || 0) + "/" + (hit.n || 0) + " · " + (hit.pct || 0) + "%"; it.at = Date.now(); ch = true; }
       } else if (it.mind && mindDay() === s) { it.d = Date.now(); it.au = 1; it.at = Date.now(); ch = true; }
     });
+    if (ch && s === today()) evTrack("plan-done");
     return ch;
   }
 
@@ -475,7 +490,7 @@
       Object.keys(P.d).forEach(function (k) { if (k > s && P.d[k].s) delete P.d[k].s; });   /* later days pick it up */
       P.rep[rid] = r; f.rp = rid; id = rid + "@" + s;
     }
-    delete f.nx; delete f.nt2; f.id = id; o.i[id] = f;
+    delete f.nx; delete f.nt2; f.id = id; o.i[id] = f; ev("plan-add");
   }
 
   /* ---------- goal + settings sheets ---------- */
@@ -514,7 +529,7 @@
     else if (a === "day") { day = b.dataset.d; render(); }
     else if (a === "tick") {
       it = findItem(id); if (!it) return;
-      it.d = it.d ? 0 : Date.now(); it.au = 0; it.at = Date.now(); save(); render();
+      it.d = it.d ? 0 : Date.now(); it.au = 0; it.at = Date.now(); save(); render(); if (it.d) evTrack("plan-done");
       if (it.d) toast(items(day).every(function (x) { return x.d; }) ? L("🎉 ಅದ್ಭುತ! ಈ ದಿನದ ಸಂಪೂರ್ಣ ಯೋಜನೆ ಮುಗಿದಿದೆ.", "🎉 Brilliant! The whole plan for the day is done.") : L("✔ ಒಳ್ಳೆಯದು! ಇದನ್ನು ಮುಗಿದಿದೆ ಎಂದು ದಾಖಲಿಸಲಾಗಿದೆ.", "✔ Well done! Marked as done."));
     }
     else if (a === "edit") { it = findItem(id); if (it) openAdd(it); }
@@ -557,7 +572,7 @@
       save(); render(); toast(c ? L("✔ ಹಿಂದಿನ ದಿನದ " + c + " ಕೆಲಸಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.", "✔ Added " + c + " tasks from the day before.") : L("ಅವು ಈಗಾಗಲೇ ಯೋಜನೆಯಲ್ಲಿವೆ.", "They are already in the plan."));
     }
     else if (a === "hab") {
-      var o = dayOf(day), cur = o.h[id] && o.h[id].v; o.h[id] = { v: cur ? 0 : 1, at: Date.now() }; save(); b.setAttribute("aria-pressed", !cur);
+      var o = dayOf(day), cur = o.h[id] && o.h[id].v; o.h[id] = { v: cur ? 0 : 1, at: Date.now() }; save(); b.setAttribute("aria-pressed", !cur); if (!cur) evTrack("plan-habit");
       HIST = null; var side = root.querySelector(".pl-side"); if (side) side.innerHTML = progressCard() + targetCard() + habitCard() + heatCard() + weekCard();
     }
     else if (a === "habadd") {
@@ -614,7 +629,7 @@
     if (t.id === "pl-q") { A.q = t.value; A.pick = null; md.querySelector("#pl-pick").innerHTML = pickHtml(); }
     if (t.dataset.a === "hrs") { var o = dayOf(day); o.hr = { v: +t.value, at: Date.now() }; var hv = root.querySelector("#pl-hv"); if (hv) hv.textContent = t.value + L(" ಗಂಟೆ", " h"); }
   });
-  root.addEventListener("change", function (e) { if (e.target.dataset.a === "hrs") { save(); render(); } });
+  root.addEventListener("change", function (e) { if (e.target.dataset.a === "hrs") { if (+e.target.value) evTrack("plan-habit"); save(); render(); } });
   document.addEventListener("keydown", function (e) {
     if (!mine(e.target)) return;
     if (e.key === "Enter" && e.target.id === "pl-cn") { e.preventDefault(); md.querySelector('[data-a="custom"]').click(); }

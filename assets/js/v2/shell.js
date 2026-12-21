@@ -37,6 +37,7 @@
   UI.chapters = function (items) {
     var m = {};
     items.forEach(function (b) {
+      if (/-english$/.test(b.slug || "")) return;          /* same chapter ids as the Kannada edition, which has both names */
       (b.chapters || []).forEach(function (c) {
         var id = +c.test || (+b.ch_offset || 0) + c.n;
         if (c.test && m[id]) return;
@@ -45,6 +46,7 @@
     });
     return function (id) {
       var c = m[id]; if (c) return { name: L(c.kn, c.en), book: L(c.book.category || c.book.title, c.book.title_en || ""), cover: c.book.cover };
+      var f = (window.LEARN && LEARN.seriesNames || {})[id]; if (f) return { name: L(f[0], f[1]), book: id > 3600 ? L("IEO ಪತ್ರಿಕೆ-2 ಸರಣಿ", "IEO Paper-2 series") : L("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಸರಣಿ", "Beat Forester series"), cover: "" };
       return { name: id > 300 && id < 400 ? "UPSC Prelims " + (2000 + id % 100) : L("ಅಧ್ಯಾಯ ", "Chapter ") + id, book: "", cover: "" };
     };
   };

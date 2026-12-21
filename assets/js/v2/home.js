@@ -19,6 +19,12 @@
       return '<li><a href="' + r[0] + '" class="' + (r[3] ? "done" : r === nx ? "now" : "") + '"><i>' + (r[3] ? ic("check") : i + 1) + "</i><span><b>" + r[1] + "</b><small>" + r[2] + "</small></span>" + ic("next") + "</a></li>";
     }).join("") + "</ol>" + (nx ? "" : '<p class="vh-all">ಇಂದಿನ ಗುರಿ ಪೂರ್ಣ. ನಾಳೆ ಹೊಸ ಪ್ರಶ್ನೆಗಳು ಸಿದ್ಧವಾಗಿರುತ್ತವೆ.</p>');
   }
+  /* link to the student's own daily planner (/plan/), with today's count once something is planned */
+  function dayPlan() {
+    var o = ((D.get("daksha-plan").d || {})[DY.today()] || {}).i || {}, its = Object.keys(o).map(function (k) { return o[k]; }).filter(function (x) { return x && !x.x; }), n = its.filter(function (x) { return x.d; }).length;
+    return '<a class="vh-dp" href="/plan/"><i class="v-tile peach">' + ic("plan") + "</i><span><b>" + L("ನನ್ನ ದಿನದ ಯೋಜನೆ", "My Day Plan") + "</b><small>" +
+      (its.length ? L("ಇಂದು " + its.length + " ರಲ್ಲಿ " + n + " ಕೆಲಸ ಮುಗಿದಿದೆ", n + " of " + its.length + " tasks done today") : L("ನಿಮ್ಮ ಓದಿನ ವೇಳಾಪಟ್ಟಿ ಮಾಡಿ, ಪ್ರತಿದಿನದ ಪ್ರಗತಿ ದಾಖಲಿಸಿ", "Make your own timetable and track your study daily")) + "</small></span>" + ic("next") + "</a>";
+  }
   var QK = [["/library/", "book", "lav", "ಉಚಿತ ಪುಸ್ತಕಗಳು"], ["/tests", "test", "sky", "ಅಧ್ಯಾಯ ಟೆಸ್ಟ್"], ["/pyq/", "pyq", "peach", "PYQ ಬ್ಯಾಂಕ್"], ["/mind/", "mind", "rose", "ಮೈಂಡ್ ಜಿಮ್"], ["/current-affairs/", "news", "teal", "ಪ್ರಚಲಿತ"], ["/videos/", "video", "mint", "ವಿಡಿಯೋ"]];
 
   function progress() {
@@ -43,10 +49,10 @@
 
   main.innerHTML = '<div class="v-wrap vh">' +
     '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><div class="vh-map" id="vh-map" aria-hidden="true"></div>' +
-    '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div></div>" +
+    '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
     '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
-    '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>KEA ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ ಪತ್ರಿಕೆ · 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
+    '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ ಪತ್ರಿಕೆ-2, ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ · ತಲಾ 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
     /* Daksha Print Edition: one quiet card; the study above stays free */
     '<a class="print-link" data-noi18n href="/store/"><span class="pe-mk">PRINT<br>EDITION</span><span><b>' + L("ದಕ್ಷ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Daksha Print Edition") + "</b><small>" +
     L("ಹೊಸದಾಗಿ ನವೀಕರಿಸಿದ ಪ್ರೀಮಿಯಂ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು, ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ. PDFಗಳು ಎಂದಿನಂತೆ ಉಚಿತ.", "Updated, premium printed books delivered to your home. The PDFs stay free.") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em></a>" +
@@ -60,6 +66,7 @@
     '<section class="vh-sec"><div class="v-ch"><h2>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಿಕ</h2><a href="/current-affairs/">ಮ್ಯಾಗಜಿನ್ ಪುಟ</a></div><div id="vh-ca"><span class="skel" style="display:block;min-height:170px"></span></div></section></div>';
   document.getElementById("qotd-sec").appendChild(qotd);
   qotd.addEventListener("click", function () { setTimeout(function () { document.getElementById("vh-plan").innerHTML = plan(); }, 0); });
+  main.querySelector(".vh-dp").addEventListener("click", function () { if (D.track) D.track("home-plan", "Home page: My Day Plan opened"); });
   UI.ready();
 
   LIB.load().then(function (items) {

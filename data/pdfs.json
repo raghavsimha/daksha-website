@@ -1,11 +1,741 @@
 {
   "items": [
     {
+      "title": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ",
+      "title_en": "Indian Polity (Full Book)",
+      "category": "ರಾಜ್ಯಶಾಸ್ತ್ರ",
+      "description": "696 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ರಾಜ್ಯವ್ಯವಸ್ಥೆ 33 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಮೂಲ ಪರಿಕಲ್ಪನೆಗಳು, ಸಂವಿಧಾನದ ರಚನೆ, ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರ, ಸಂಸತ್ತು, ನ್ಯಾಯಾಂಗ, ಸ್ಥಳೀಯ ಸರ್ಕಾರ, ಚುನಾವಣೆ, ಸಾಂವಿಧಾನಿಕ ಸಂಸ್ಥೆಗಳು, ಪ್ರಮುಖ ತೀರ್ಪುಗಳು ಮತ್ತು 2025–26ರ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳು. ಕರ್ನಾಟಕದ ಉದಾಹರಣೆಗಳು, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 872 ನೈಜ UPSC · KPSC · KEA · ಪೊಲೀಸ್ ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ ಮತ್ತು 8 ಅನುಬಂಧಗಳು. 21 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KAS · PSI · FDA · SDA · KEA · UPSC.",
+      "size": "51 MB",
+      "date": "2026-12-21",
+      "cover": "/assets/covers/po-book.webp",
+      "slug": "polity-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-indian-polity.pdf",
+      "tests": "#po",
+      "ch_offset": 1400,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಮೂಲ ಪರಿಕಲ್ಪನೆಗಳು",
+          "title_en": "Basic Concepts",
+          "file": "/assets/book-po/ch01.pdf",
+          "pages": 16,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಐತಿಹಾಸಿಕ ಹಿನ್ನೆಲೆ",
+          "title_en": "Historical Background",
+          "file": "/assets/book-po/ch02.pdf",
+          "pages": 21,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಸಂವಿಧಾನದ ರಚನೆ",
+          "title_en": "Making of the Constitution",
+          "file": "/assets/book-po/ch03.pdf",
+          "pages": 23,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/po-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಸಂವಿಧಾನದ ಲಕ್ಷಣಗಳು ಮತ್ತು ಪ್ರಸ್ತಾವನೆ",
+          "title_en": "Salient Features and the Preamble",
+          "file": "/assets/book-po/ch04.pdf",
+          "pages": 23,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/po-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಒಕ್ಕೂಟ ಮತ್ತು ಅದರ ರಾಜ್ಯಕ್ಷೇತ್ರ",
+          "title_en": "The Union and its Territory",
+          "file": "/assets/book-po/ch05.pdf",
+          "pages": 20,
+          "size": "7.5 MB",
+          "cover": "/assets/covers/po-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಪೌರತ್ವ",
+          "title_en": "Citizenship",
+          "file": "/assets/book-po/ch06.pdf",
+          "pages": 19,
+          "size": "6.3 MB",
+          "cover": "/assets/covers/po-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು – 1",
+          "title_en": "Fundamental Rights I",
+          "file": "/assets/book-po/ch07.pdf",
+          "pages": 22,
+          "size": "5.5 MB",
+          "cover": "/assets/covers/po-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು – 2",
+          "title_en": "Fundamental Rights II",
+          "file": "/assets/book-po/ch08.pdf",
+          "pages": 19,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/po-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ನಿರ್ದೇಶಕ ತತ್ವಗಳು ಮತ್ತು ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು",
+          "title_en": "Directive Principles and Fundamental Duties",
+          "file": "/assets/book-po/ch09.pdf",
+          "pages": 23,
+          "size": "5.5 MB",
+          "cover": "/assets/covers/po-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಸಂವಿಧಾನದ ತಿದ್ದುಪಡಿ ಮತ್ತು ಮೂಲ ರಚನೆ",
+          "title_en": "Amendment and Basic Structure",
+          "file": "/assets/book-po/ch10.pdf",
+          "pages": 19,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/po-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಸಂಸದೀಯ ಪದ್ಧತಿ ಮತ್ತು ಒಕ್ಕೂಟ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Parliamentary System and Federalism",
+          "file": "/assets/book-po/ch11.pdf",
+          "pages": 19,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/po-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಕೇಂದ್ರ–ರಾಜ್ಯ ಮತ್ತು ಅಂತರರಾಜ್ಯ ಸಂಬಂಧಗಳು",
+          "title_en": "Centre–State and Inter-State Relations",
+          "file": "/assets/book-po/ch12.pdf",
+          "pages": 23,
+          "size": "9.1 MB",
+          "cover": "/assets/covers/po-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ತುರ್ತು ಪರಿಸ್ಥಿತಿಯ ಉಪಬಂಧಗಳು ಮತ್ತು ರಾಷ್ಟ್ರಪತಿ ಆಳ್ವಿಕೆ",
+          "title_en": "Emergency Provisions and President's Rule",
+          "file": "/assets/book-po/ch13.pdf",
+          "pages": 20,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/po-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ರಾಷ್ಟ್ರಪತಿ ಮತ್ತು ಉಪರಾಷ್ಟ್ರಪತಿ",
+          "title_en": "The President and the Vice-President",
+          "file": "/assets/book-po/ch14.pdf",
+          "pages": 23,
+          "size": "5.8 MB",
+          "cover": "/assets/covers/po-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಪ್ರಧಾನಮಂತ್ರಿ ಮತ್ತು ಮಂತ್ರಿಮಂಡಲ",
+          "title_en": "Prime Minister and Council of Ministers",
+          "file": "/assets/book-po/ch15.pdf",
+          "pages": 21,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/po-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಸಂಸತ್ತು – 1: ರಚನೆ, ಅಧಿವೇಶನ ಮತ್ತು ಪೀಠಾಸೀನರು",
+          "title_en": "Parliament I: Structure, Sessions, Presiding Officers",
+          "file": "/assets/book-po/ch16.pdf",
+          "pages": 21,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/po-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಸಂಸತ್ತು – 2: ಕಾನೂನು, ಹಣ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆ",
+          "title_en": "Parliament II: Law-making, Budget, Oversight",
+          "file": "/assets/book-po/ch17.pdf",
+          "pages": 28,
+          "size": "5.5 MB",
+          "cover": "/assets/covers/po-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ರಾಜ್ಯ ಕಾರ್ಯಾಂಗ: ರಾಜ್ಯಪಾಲರು, ಮುಖ್ಯಮಂತ್ರಿ ಮತ್ತು ಮಂತ್ರಿಮಂಡಲ",
+          "title_en": "The State Executive",
+          "file": "/assets/book-po/ch18.pdf",
+          "pages": 23,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ರಾಜ್ಯ ವಿಧಾನಮಂಡಲ",
+          "title_en": "State Legislature",
+          "file": "/assets/book-po/ch19.pdf",
+          "pages": 18,
+          "size": "7.0 MB",
+          "cover": "/assets/covers/po-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ವಿಶೇಷ ಉಪಬಂಧಗಳು ಮತ್ತು ವಿಶೇಷ ಪ್ರದೇಶಗಳು",
+          "title_en": "Special Provisions and Special Areas",
+          "file": "/assets/book-po/ch20.pdf",
+          "pages": 22,
+          "size": "9.7 MB",
+          "cover": "/assets/covers/po-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಸರ್ವೋಚ್ಚ ನ್ಯಾಯಾಲಯ",
+          "title_en": "The Supreme Court",
+          "file": "/assets/book-po/ch21.pdf",
+          "pages": 21,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/po-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "ಉಚ್ಚ ನ್ಯಾಯಾಲಯಗಳು ಮತ್ತು ಅಧೀನ ನ್ಯಾಯಾಲಯಗಳು",
+          "title_en": "High Courts and Subordinate Courts",
+          "file": "/assets/book-po/ch22.pdf",
+          "pages": 18,
+          "size": "7.3 MB",
+          "cover": "/assets/covers/po-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "ಸ್ಥಳೀಯ ಸರ್ಕಾರ ಮತ್ತು ಸಹಕಾರ ಸಂಘಗಳು",
+          "title_en": "Local Government and Co-operatives",
+          "file": "/assets/book-po/ch23.pdf",
+          "pages": 25,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/po-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "ಚುನಾವಣೆಗಳು",
+          "title_en": "Elections",
+          "file": "/assets/book-po/ch24.pdf",
+          "pages": 23,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "ಸಾಂವಿಧಾನಿಕ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Constitutional Bodies",
+          "file": "/assets/book-po/ch25.pdf",
+          "pages": 21,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/po-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "ಹಕ್ಕುಗಳ ಮತ್ತು ಕಾವಲು ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Rights and Watchdog Bodies",
+          "file": "/assets/book-po/ch26.pdf",
+          "pages": 16,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/po-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಯೋಜನೆ, ಸಲಹಾ ಮತ್ತು ಇತರ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Planning, Advisory and Other Bodies",
+          "file": "/assets/book-po/ch27.pdf",
+          "pages": 17,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/po-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "ರಾಜಕೀಯ ಚಲನಶೀಲತೆ",
+          "title_en": "Political Dynamics",
+          "file": "/assets/book-po/ch28.pdf",
+          "pages": 16,
+          "size": "6.0 MB",
+          "cover": "/assets/covers/po-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "ರಾಜಭಾಷೆ",
+          "title_en": "Official Language",
+          "file": "/assets/book-po/ch29.pdf",
+          "pages": 16,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/po-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು ಮತ್ತು ವಿಶೇಷ ಉಪಬಂಧಗಳು",
+          "title_en": "Public Services and Special Provisions",
+          "file": "/assets/book-po/ch30.pdf",
+          "pages": 16,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/po-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "ಆಡಳಿತ ಮತ್ತು ಹಕ್ಕು ಆಧಾರಿತ ಕಾನೂನುಗಳು",
+          "title_en": "Governance and Rights-based Laws",
+          "file": "/assets/book-po/ch31.pdf",
+          "pages": 18,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/po-ch31.webp"
+        },
+        {
+          "n": 32,
+          "title": "ಮೈಲಿಗಲ್ಲು ತೀರ್ಪುಗಳು ಮತ್ತು ಸಾಂವಿಧಾನಿಕ ಸಿದ್ಧಾಂತಗಳು",
+          "title_en": "Landmark Judgments and Constitutional Doctrines",
+          "file": "/assets/book-po/ch32.pdf",
+          "pages": 14,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/po-ch32.webp"
+        },
+        {
+          "n": 33,
+          "title": "ರಾಜ್ಯಶಾಸ್ತ್ರ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳು 2025–26",
+          "title_en": "Polity Current Affairs 2025–26",
+          "file": "/assets/book-po/ch33.pdf",
+          "pages": 14,
+          "size": "4.3 MB",
+          "cover": "/assets/covers/po-ch33.webp"
+        },
+        {
+          "n": 34,
+          "title": "ಅನುಬಂಧಗಳು",
+          "title_en": "Appendices: Parts & Schedules, Key Articles, Amendments, Judgments, Glossary",
+          "file": "/assets/book-po/ch34.pdf",
+          "pages": 22,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/po-ch34.webp",
+          "no_test": true
+        }
+      ]
+    },
+    {
+      "title": "ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ರಾಜ್ಯವ್ಯವಸ್ಥೆ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Indian Polity – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "405 ಪುಟ, 14 ಅಧ್ಯಾಯ: UPSC, KPSC, KAS, KEA ಮತ್ತು ಪೊಲೀಸ್ ಪರೀಕ್ಷೆಗಳ ಭಾರತೀಯ ರಾಜ್ಯವ್ಯವಸ್ಥೆಯ 872 ನೈಜ ಪ್ರಶ್ನೆಗಳು. ಸಂವಿಧಾನದ ರಚನೆ, ಪೀಠಿಕೆ, ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ನಿರ್ದೇಶಕ ತತ್ವಗಳು, ತಿದ್ದುಪಡಿ, ಒಕ್ಕೂಟ ವ್ಯವಸ್ಥೆ, ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರ, ಸಂಸತ್ತು, ನ್ಯಾಯಾಂಗ, ಸ್ಥಳೀಯ ಸರ್ಕಾರ, ಚುನಾವಣೆ, ಸಾಂವಿಧಾನಿಕ ಮತ್ತು ಶಾಸನಬದ್ಧ ಸಂಸ್ಥೆಗಳು ಹಾಗೂ ಅನುಸೂಚಿಗಳವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ ಮತ್ತು Traps.",
+      "size": "24 MB",
+      "date": "2026-12-21",
+      "cover": "/assets/covers/pol-pyq-book.webp",
+      "slug": "polity-pyq-book",
+      "file": "/assets/pdf/daksha-indian-polity-pyq.pdf"
+    },
+    {
+      "title": "Indian Polity – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 356 pages, 14 chapters: 872 real polity questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA and Karnataka Police exams. From the making of the Constitution, the Preamble, Fundamental Rights, Directive Principles and amendments to federalism, the Union and State governments, Parliament, the judiciary, local government, elections, constitutional and statutory bodies and the Schedules. Every question has the answer and an explanation; every chapter has a lesson summary and Traps.",
+      "size": "16 MB",
+      "date": "2026-12-21",
+      "cover": "/assets/covers/pol-pyq-book-en.webp",
+      "slug": "polity-pyq-book-english",
+      "file": "/assets/pdf/daksha-indian-polity-pyq-english.pdf"
+    },
+    {
+      "title": "ಕರ್ನಾಟಕದ ಇತಿಹಾಸ",
+      "title_en": "History of Karnataka (Full Book)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "269 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಶಿಲಾಯುಗದಿಂದ ಏಕೀಕರಣದವರೆಗೆ ಕರ್ನಾಟಕದ ಇತಿಹಾಸ 14 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಕದಂಬ, ಗಂಗ, ಚಾಲುಕ್ಯ, ರಾಷ್ಟ್ರಕೂಟ, ಹೊಯ್ಸಳ, ವಿಜಯನಗರ, ಬಹಮನಿ, ಮೈಸೂರು ಒಡೆಯರ್, ಸ್ವಾತಂತ್ರ್ಯ ಚಳವಳಿ, ಏಕೀಕರಣ ಮತ್ತು ಕನ್ನಡ ಸಾಹಿತ್ಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 621 ನೈಜ KPSC · KEA · ಪೊಲೀಸ್ · UPSC ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, 70 ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KAS · PSI · FDA · SDA · VAO · KEA · UPSC.",
+      "size": "40 MB",
+      "date": "2026-12-17",
+      "cover": "/assets/covers/kh-book.webp",
+      "slug": "karnataka-history-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-karnataka-history.pdf",
+      "tests": "#kh",
+      "ch_offset": 1300,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಇತಿಹಾಸ ಪೂರ್ವ ಕಾಲದಿಂದ ಶಾತವಾಹನರವರೆಗೆ",
+          "title_en": "Prehistory to the Satavahanas",
+          "file": "/assets/book-kh/ch01.pdf",
+          "pages": 18,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/kh-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಕದಂಬರು ಮತ್ತು ತಲಕಾಡಿನ ಗಂಗರು",
+          "title_en": "The Kadambas & the Gangas of Talakad",
+          "file": "/assets/book-kh/ch02.pdf",
+          "pages": 16,
+          "size": "7.8 MB",
+          "cover": "/assets/covers/kh-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಬಾದಾಮಿಯ ಚಾಲುಕ್ಯರು",
+          "title_en": "The Chalukyas of Badami",
+          "file": "/assets/book-kh/ch03.pdf",
+          "pages": 15,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/kh-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಮಾನ್ಯಖೇಟದ ರಾಷ್ಟ್ರಕೂಟರು",
+          "title_en": "The Rashtrakutas of Manyakheta",
+          "file": "/assets/book-kh/ch04.pdf",
+          "pages": 15,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/kh-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಕಲ್ಯಾಣದ ಚಾಲುಕ್ಯರು, ಕಳಚುರಿಗಳು ಮತ್ತು ವಚನ ಚಳವಳಿ",
+          "title_en": "The Kalyana Chalukyas, Kalachuris & the Vachana Movement",
+          "file": "/assets/book-kh/ch05.pdf",
+          "pages": 16,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/kh-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಹೊಯ್ಸಳರು ಮತ್ತು ಸೇವುಣರು",
+          "title_en": "The Hoysalas & the Sevunas",
+          "file": "/assets/book-kh/ch06.pdf",
+          "pages": 17,
+          "size": "6.9 MB",
+          "cover": "/assets/covers/kh-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ",
+          "title_en": "The Vijayanagara Empire",
+          "file": "/assets/book-kh/ch07.pdf",
+          "pages": 21,
+          "size": "6.9 MB",
+          "cover": "/assets/covers/kh-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಬಹಮನಿ ಮತ್ತು ಆದಿಲ್ ಷಾಹಿ ಸುಲ್ತಾನರು",
+          "title_en": "The Bahmani & Adil Shahi Sultans",
+          "file": "/assets/book-kh/ch08.pdf",
+          "pages": 19,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/kh-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ನಾಯಕ ಅರಸರು ಮತ್ತು ಕೊಡಗು",
+          "title_en": "Nayaka Rulers & Kodagu",
+          "file": "/assets/book-kh/ch09.pdf",
+          "pages": 13,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/kh-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಮೈಸೂರು ಒಡೆಯರ್, ಹೈದರ್ ಅಲಿ ಮತ್ತು ಟಿಪ್ಪು ಸುಲ್ತಾನ್",
+          "title_en": "The Mysore Wodeyars, Haidar Ali & Tipu Sultan",
+          "file": "/assets/book-kh/ch10.pdf",
+          "pages": 17,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/kh-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಕಮಿಷನರ್‌ಗಳು, ದಿವಾನರು ಮತ್ತು ಮಾದರಿ ಮೈಸೂರು",
+          "title_en": "Commissioners, Dewans & Model Mysore",
+          "file": "/assets/book-kh/ch11.pdf",
+          "pages": 18,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/kh-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಸಶಸ್ತ್ರ ಹೋರಾಟಗಳು ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ ಚಳವಳಿ",
+          "title_en": "Armed Uprisings & the Freedom Movement",
+          "file": "/assets/book-kh/ch12.pdf",
+          "pages": 22,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/kh-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಏಕೀಕರಣ ಮತ್ತು ಸಾಮಾಜಿಕ ಚಳವಳಿಗಳು",
+          "title_en": "Unification & Social Movements",
+          "file": "/assets/book-kh/ch13.pdf",
+          "pages": 19,
+          "size": "7.3 MB",
+          "cover": "/assets/covers/kh-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಕನ್ನಡ ಸಾಹಿತ್ಯ, ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ",
+          "title_en": "Kannada Literature, Art & Culture",
+          "file": "/assets/book-kh/ch14.pdf",
+          "pages": 22,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/kh-ch14.webp"
+        }
+      ]
+    },
+    {
+      "title": "ಆಧುನಿಕ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
+      "title_en": "Modern Indian History – NCERT-based (Full Book)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "402 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಯುರೋಪಿಯನ್ನರ ಆಗಮನ, ಪ್ಲಾಸಿ, 1857ರ ದಂಗೆ, ಸಮಾಜ ಸುಧಾರಣೆ, ಕಾಂಗ್ರೆಸ್, ಗಾಂಧಿ ಯುಗ, ಕ್ವಿಟ್ ಇಂಡಿಯಾ, ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ವಿಭಜನೆ, ಸಂವಿಧಾನದ ಬೆಳವಣಿಗೆ ಹಾಗೂ ಆಧುನಿಕ ಕರ್ನಾಟಕದವರೆಗೆ 21 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಫೋಟೋ, 763 ನೈಜ UPSC · KPSC · KEA · ಪೊಲೀಸ್ ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
+      "size": "57 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/mo-book.webp",
+      "slug": "modern-india-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-modern-india.pdf",
+      "tests": "#mo",
+      "ch_offset": 1200,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಯುರೋಪಿಯನ್ನರ ಆಗಮನ ಮತ್ತು ಕರ್ನಾಟಿಕ್ ಯುದ್ಧಗಳು",
+          "title_en": "Coming of the Europeans & the Carnatic Wars",
+          "file": "/assets/book-mo/ch01.pdf",
+          "pages": 25,
+          "size": "7.6 MB",
+          "cover": "/assets/covers/mo-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಬಂಗಾಳದ ವಿಜಯ: ಪ್ಲಾಸಿಯಿಂದ ದಿವಾನಿವರೆಗೆ",
+          "title_en": "British Conquest of Bengal: Plassey to the Diwani",
+          "file": "/assets/book-mo/ch02.pdf",
+          "pages": 17,
+          "size": "7.4 MB",
+          "cover": "/assets/covers/mo-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಬ್ರಿಟಿಷ್ ವಿಸ್ತರಣೆ: ಮೈಸೂರು, ಮರಾಠ, ಸಿಖ್ ಯುದ್ಧಗಳು",
+          "title_en": "British Expansion: Mysore, the Marathas & the Sikhs",
+          "file": "/assets/book-mo/ch03.pdf",
+          "pages": 21,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/mo-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಬ್ರಿಟಿಷ್ ಆಡಳಿತ: ಗವರ್ನರ್ ಜನರಲ್‌ಗಳು ಮತ್ತು ವೈಸ್‌ರಾಯ್‌ಗಳು",
+          "title_en": "Governors-General, Viceroys & British Administration",
+          "file": "/assets/book-mo/ch04.pdf",
+          "pages": 16,
+          "size": "7.6 MB",
+          "cover": "/assets/covers/mo-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಬ್ರಿಟಿಷ್ ಆಳ್ವಿಕೆಯ ಆರ್ಥಿಕ ಪರಿಣಾಮ",
+          "title_en": "Economic Impact of British Rule",
+          "file": "/assets/book-mo/ch05.pdf",
+          "pages": 22,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/mo-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ರೈತ ಮತ್ತು ಬುಡಕಟ್ಟು ದಂಗೆಗಳು",
+          "title_en": "Peasant, Tribal & Sepoy Uprisings",
+          "file": "/assets/book-mo/ch06.pdf",
+          "pages": 17,
+          "size": "7.4 MB",
+          "cover": "/assets/covers/mo-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "1857ರ ಮಹಾದಂಗೆ",
+          "title_en": "The Great Revolt of 1857",
+          "file": "/assets/book-mo/ch07.pdf",
+          "pages": 17,
+          "size": "8.0 MB",
+          "cover": "/assets/covers/mo-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಸಾಮಾಜಿಕ–ಧಾರ್ಮಿಕ ಸುಧಾರಣೆ I",
+          "title_en": "Social & Religious Reform I",
+          "file": "/assets/book-mo/ch08.pdf",
+          "pages": 17,
+          "size": "10.9 MB",
+          "cover": "/assets/covers/mo-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಸಾಮಾಜಿಕ–ಧಾರ್ಮಿಕ ಸುಧಾರಣೆ II",
+          "title_en": "Social & Religious Reform II",
+          "file": "/assets/book-mo/ch09.pdf",
+          "pages": 19,
+          "size": "11.1 MB",
+          "cover": "/assets/covers/mo-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಶಿಕ್ಷಣ, ಪತ್ರಿಕೆ ಮತ್ತು ಸಾಹಿತ್ಯ",
+          "title_en": "Education, Press & Literature",
+          "file": "/assets/book-mo/ch10.pdf",
+          "pages": 15,
+          "size": "10.4 MB",
+          "cover": "/assets/covers/mo-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ರಾಷ್ಟ್ರೀಯತೆ, ಕಾಂಗ್ರೆಸ್ ಮತ್ತು ಮಂದಗಾಮಿಗಳು",
+          "title_en": "Nationalism, the Congress & the Moderates",
+          "file": "/assets/book-mo/ch11.pdf",
+          "pages": 15,
+          "size": "10.1 MB",
+          "cover": "/assets/covers/mo-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಬಂಗಾಳ ವಿಭಜನೆ, ಸ್ವದೇಶಿ ಮತ್ತು ತೀವ್ರಗಾಮಿಗಳು",
+          "title_en": "Partition of Bengal, Swadeshi & the Extremists",
+          "file": "/assets/book-mo/ch12.pdf",
+          "pages": 18,
+          "size": "10.1 MB",
+          "cover": "/assets/covers/mo-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಕ್ರಾಂತಿಕಾರಿಗಳು, ಗದರ್ ಮತ್ತು ಹೋಂ ರೂಲ್",
+          "title_en": "Revolutionaries, Ghadar & Home Rule",
+          "file": "/assets/book-mo/ch13.pdf",
+          "pages": 15,
+          "size": "9.4 MB",
+          "cover": "/assets/covers/mo-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಗಾಂಧೀಜಿಯ ಆಗಮನ ಮತ್ತು ಅಸಹಕಾರ ಚಳವಳಿ",
+          "title_en": "Arrival of Gandhi & Non-Cooperation",
+          "file": "/assets/book-mo/ch14.pdf",
+          "pages": 20,
+          "size": "9.6 MB",
+          "cover": "/assets/covers/mo-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಸ್ವರಾಜ್ ಪಕ್ಷದಿಂದ ಪೂರ್ಣ ಸ್ವರಾಜ್‌ವರೆಗೆ",
+          "title_en": "Swaraj Party to Purna Swaraj",
+          "file": "/assets/book-mo/ch15.pdf",
+          "pages": 12,
+          "size": "9.2 MB",
+          "cover": "/assets/covers/mo-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ನಾಗರಿಕ ಕಾನೂನುಭಂಗ ಚಳವಳಿ",
+          "title_en": "Civil Disobedience Movement",
+          "file": "/assets/book-mo/ch16.pdf",
+          "pages": 17,
+          "size": "7.2 MB",
+          "cover": "/assets/covers/mo-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ರೈತ, ಕಾರ್ಮಿಕ, ಎಡಪಂಥ ಮತ್ತು ದಲಿತ ಚಳವಳಿಗಳು",
+          "title_en": "Peasant, Labour, Left & Dalit Movements",
+          "file": "/assets/book-mo/ch17.pdf",
+          "pages": 16,
+          "size": "9.3 MB",
+          "cover": "/assets/covers/mo-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಪ್ರಾಂತೀಯ ಸರ್ಕಾರದಿಂದ ಕ್ವಿಟ್ ಇಂಡಿಯಾವರೆಗೆ",
+          "title_en": "Provincial Ministries to Quit India & the INA",
+          "file": "/assets/book-mo/ch18.pdf",
+          "pages": 17,
+          "size": "10.8 MB",
+          "cover": "/assets/covers/mo-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ವಿಭಜನೆ",
+          "title_en": "Independence & Partition",
+          "file": "/assets/book-mo/ch19.pdf",
+          "pages": 16,
+          "size": "7.0 MB",
+          "cover": "/assets/covers/mo-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಸಂವಿಧಾನಾತ್ಮಕ ಬೆಳವಣಿಗೆ (1773–1947)",
+          "title_en": "Constitutional Development (1773–1947)",
+          "file": "/assets/book-mo/ch20.pdf",
+          "pages": 22,
+          "size": "10.4 MB",
+          "cover": "/assets/covers/mo-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಆಧುನಿಕ ಕರ್ನಾಟಕ ಮತ್ತು ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ",
+          "title_en": "Modern Karnataka & the Freedom Struggle",
+          "file": "/assets/book-mo/ch21.pdf",
+          "pages": 33,
+          "size": "8.3 MB",
+          "cover": "/assets/covers/mo-ch21.webp"
+        }
+      ]
+    },
+    {
+      "title": "ಕರ್ನಾಟಕ ಇತಿಹಾಸ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Karnataka History – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "211 ಪುಟ, 14 ಅಧ್ಯಾಯ: KEA, KPSC, KAS, PSI, ಪೇದೆ ಮತ್ತು UPSC ಪರೀಕ್ಷೆಗಳ ಕರ್ನಾಟಕ ಇತಿಹಾಸದ 454 ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಕದಂಬರು, ಚಾಲುಕ್ಯರು, ರಾಷ್ಟ್ರಕೂಟರು, ಹೊಯ್ಸಳರು ಮತ್ತು ವಿಜಯನಗರದಿಂದ ಮೈಸೂರು ಒಡೆಯರು, ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ, ಏಕೀಕರಣ ಮತ್ತು ಕನ್ನಡ ಸಾಹಿತ್ಯದವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ ಮತ್ತು Traps.",
+      "size": "20 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/ka-pyq-book.webp",
+      "slug": "karnataka-history-pyq-book",
+      "file": "/assets/pdf/daksha-karnataka-history-pyq.pdf"
+    },
+    {
+      "title": "Karnataka History – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 200 pages, 14 chapters: 454 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the Kadambas, Chalukyas, Rashtrakutas, Hoysalas and Vijayanagara to the Wodeyars of Mysore, the freedom struggle and unification. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "13 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/ka-pyq-book-en.webp",
+      "slug": "karnataka-history-pyq-book-english",
+      "file": "/assets/pdf/daksha-karnataka-history-pyq-english.pdf"
+    },
+    {
+      "title": "ಆಧುನಿಕ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Modern India – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "266 ಪುಟ, 12 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ ಆಧುನಿಕ ಇತಿಹಾಸದ 634 ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಯುರೋಪಿಯನ್ನರ ಆಗಮನದಿಂದ 1857, ಸುಧಾರಣಾ ಚಳವಳಿಗಳು, ಕಾಂಗ್ರೆಸ್, ಗಾಂಧಿ ಯುಗ ಮತ್ತು 1947ರ ಸ್ವಾತಂತ್ರ್ಯದವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. NCERT ಆಧಾರಿತ.",
+      "size": "25 MB",
+      "date": "2026-12-15",
+      "cover": "/assets/covers/mod-pyq-book.webp",
+      "slug": "modern-pyq-book",
+      "file": "/assets/pdf/daksha-modern-india-pyq.pdf"
+    },
+    {
+      "title": "Modern India – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 244 pages, 12 chapters: 634 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the coming of the Europeans to 1857, the reform movements, the Congress, the Gandhian era and Independence in 1947. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "17 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/mod-pyq-book-en.webp",
+      "slug": "modern-pyq-book-english",
+      "file": "/assets/pdf/daksha-modern-india-pyq-english.pdf"
+    },
+    {
       "title": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
       "title_en": "Medieval Indian History – NCERT-based (Full Book)",
       "category": "ಇತಿಹಾಸ",
       "description": "496 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ರಜಪೂತರು, ರಾಷ್ಟ್ರಕೂಟರು, ಚೋಳರು, ಹೊಯ್ಸಳರಿಂದ ದೆಹಲಿ ಸುಲ್ತಾನರು, ವಿಜಯನಗರ, ಭಕ್ತಿ–ಸೂಫಿ, ಮೊಘಲರು, ಮರಾಠರು ಮತ್ತು ಮೈಸೂರು–ಕೆಳದಿವರೆಗೆ 20 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಸ್ಮಾರಕಗಳ ಫೋಟೋ, ಪ್ರತಿ ಅಧ್ಯಾಯದ ‘ಕರ್ನಾಟಕದ ಕೊಂಡಿ’, 440 ನೈಜ UPSC · KPSC · KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
-      "size": "84 MB",
+      "size": "87 MB",
       "date": "2026-12-14",
       "cover": "/assets/covers/md-book.webp",
       "slug": "medieval-india-book",
@@ -28,7 +758,7 @@
           "title_en": "Tripartite Struggle & Rajput Kingdoms",
           "file": "/assets/book-md/ch02.pdf",
           "pages": 22,
-          "size": "11.6 MB",
+          "size": "11.9 MB",
           "cover": "/assets/covers/md-ch02.webp"
         },
         {
@@ -55,7 +785,7 @@
           "title_en": "Hoysalas & the Deccan Kingdoms",
           "file": "/assets/book-md/ch05.pdf",
           "pages": 22,
-          "size": "10.7 MB",
+          "size": "11.0 MB",
           "cover": "/assets/covers/md-ch05.webp"
         },
         {
@@ -82,7 +812,7 @@
           "title_en": "Delhi Sultanate II: Tughlaq, Sayyid & Lodi",
           "file": "/assets/book-md/ch08.pdf",
           "pages": 28,
-          "size": "9.5 MB",
+          "size": "9.9 MB",
           "cover": "/assets/covers/md-ch08.webp"
         },
         {
@@ -118,7 +848,7 @@
           "title_en": "Bhakti Movement",
           "file": "/assets/book-md/ch12.pdf",
           "pages": 26,
-          "size": "8.8 MB",
+          "size": "9.1 MB",
           "cover": "/assets/covers/md-ch12.webp"
         },
         {
@@ -145,7 +875,7 @@
           "title_en": "Akbar",
           "file": "/assets/book-md/ch15.pdf",
           "pages": 24,
-          "size": "8.0 MB",
+          "size": "8.3 MB",
           "cover": "/assets/covers/md-ch15.webp"
         },
         {
@@ -172,7 +902,7 @@
           "title_en": "Mughal Art, Architecture & Literature",
           "file": "/assets/book-md/ch18.pdf",
           "pages": 22,
-          "size": "8.6 MB",
+          "size": "9.0 MB",
           "cover": "/assets/covers/md-ch18.webp"
         },
         {
@@ -200,18 +930,28 @@
       "title_en": "Medieval India – PYQ Analysis (Full Book)",
       "category": "PYQ",
       "description": "144 ಪುಟ, 8 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ ಮಧ್ಯಕಾಲೀನ ಇತಿಹಾಸದ ನೈಜ ಪ್ರಶ್ನೆಗಳು (2011–26). ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು ಎಂಬ ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. ‘ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ’ ಪುಸ್ತಕದ ಜೊತೆ ಓದಿ.",
-      "size": "17 MB",
+      "size": "18 MB",
       "date": "2026-12-14",
       "cover": "/assets/covers/md-pyq-book.webp",
       "slug": "medieval-pyq-book",
       "file": "/assets/pdf/daksha-medieval-india-pyq.pdf"
     },
     {
+      "title": "Medieval India – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 132 pages, 8 chapters: 299 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the Rajputs and Cholas to the Delhi Sultanate, the Bhakti and Sufi movements, the Mughals and the Marathas. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "12 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/med-pyq-book-en.webp",
+      "slug": "medieval-pyq-book-english",
+      "file": "/assets/pdf/daksha-medieval-india-pyq-english.pdf"
+    },
+    {
       "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ (NCERT ಆಧಾರಿತ)",
       "title_en": "Ancient Indian History – NCERT-based (Full Book)",
       "category": "ಇತಿಹಾಸ",
       "description": "469 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಶಿಲಾಯುಗದಿಂದ ಚಾಲುಕ್ಯರವರೆಗೆ 21 ಅಧ್ಯಾಯ. ನಕ್ಷೆ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ಸ್ಮಾರಕಗಳ ಫೋಟೋ, ಪ್ರತಿ ಅಧ್ಯಾಯದ ‘ಕರ್ನಾಟಕದ ಕೊಂಡಿ’, 291 ನೈಜ UPSC · KPSC · KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಪರೀಕ್ಷಾವಾರು ವಿಶ್ಲೇಷಣೆ ಮತ್ತು 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. UPSC · KAS · PSI · FDA · SDA · KEA.",
-      "size": "59 MB",
+      "size": "68 MB",
       "date": "2026-12-13",
       "cover": "/assets/covers/ah-book.webp",
       "slug": "ancient-india-book",
@@ -225,7 +965,7 @@
           "title_en": "Sources of Ancient Indian History",
           "file": "/assets/book-ah/ch01.pdf",
           "pages": 22,
-          "size": "13.5 MB",
+          "size": "14.0 MB",
           "cover": "/assets/covers/ah-ch01.webp"
         },
         {
@@ -234,7 +974,7 @@
           "title_en": "Stone Ages",
           "file": "/assets/book-ah/ch02.pdf",
           "pages": 20,
-          "size": "10.3 MB",
+          "size": "10.8 MB",
           "cover": "/assets/covers/ah-ch02.webp"
         },
         {
@@ -243,7 +983,7 @@
           "title_en": "Chalcolithic, Iron Age & Megaliths",
           "file": "/assets/book-ah/ch03.pdf",
           "pages": 19,
-          "size": "12.0 MB",
+          "size": "12.6 MB",
           "cover": "/assets/covers/ah-ch03.webp"
         },
         {
@@ -252,7 +992,7 @@
           "title_en": "Harappan Civilisation",
           "file": "/assets/book-ah/ch04.pdf",
           "pages": 30,
-          "size": "14.3 MB",
+          "size": "16.3 MB",
           "cover": "/assets/covers/ah-ch04.webp"
         },
         {
@@ -261,7 +1001,7 @@
           "title_en": "Rigvedic Age",
           "file": "/assets/book-ah/ch05.pdf",
           "pages": 27,
-          "size": "14.7 MB",
+          "size": "14.8 MB",
           "cover": "/assets/covers/ah-ch05.webp"
         },
         {
@@ -270,7 +1010,7 @@
           "title_en": "Later Vedic Age, Upanishads & Darshanas",
           "file": "/assets/book-ah/ch06.pdf",
           "pages": 25,
-          "size": "15.5 MB",
+          "size": "15.6 MB",
           "cover": "/assets/covers/ah-ch06.webp"
         },
         {
@@ -279,7 +1019,7 @@
           "title_en": "Mahajanapadas, Magadha, Persians & Alexander",
           "file": "/assets/book-ah/ch07.pdf",
           "pages": 25,
-          "size": "15.9 MB",
+          "size": "16.3 MB",
           "cover": "/assets/covers/ah-ch07.webp"
         },
         {
@@ -288,7 +1028,7 @@
           "title_en": "Buddhism, Jainism & Ajivikas",
           "file": "/assets/book-ah/ch08.pdf",
           "pages": 33,
-          "size": "12.9 MB",
+          "size": "13.5 MB",
           "cover": "/assets/covers/ah-ch08.webp"
         },
         {
@@ -297,7 +1037,7 @@
           "title_en": "The Mauryas",
           "file": "/assets/book-ah/ch09.pdf",
           "pages": 20,
-          "size": "8.5 MB",
+          "size": "9.3 MB",
           "cover": "/assets/covers/ah-ch09.webp"
         },
         {
@@ -306,7 +1046,7 @@
           "title_en": "Post-Mauryan North India & Kushanas",
           "file": "/assets/book-ah/ch10.pdf",
           "pages": 23,
-          "size": "15.3 MB",
+          "size": "15.6 MB",
           "cover": "/assets/covers/ah-ch10.webp"
         },
         {
@@ -315,7 +1055,7 @@
           "title_en": "Satavahanas, Kharavela & the Deccan",
           "file": "/assets/book-ah/ch11.pdf",
           "pages": 22,
-          "size": "15.1 MB",
+          "size": "15.2 MB",
           "cover": "/assets/covers/ah-ch11.webp"
         },
         {
@@ -324,7 +1064,7 @@
           "title_en": "Sangam Age",
           "file": "/assets/book-ah/ch12.pdf",
           "pages": 22,
-          "size": "14.8 MB",
+          "size": "14.9 MB",
           "cover": "/assets/covers/ah-ch12.webp"
         },
         {
@@ -333,7 +1073,7 @@
           "title_en": "The Guptas",
           "file": "/assets/book-ah/ch13.pdf",
           "pages": 25,
-          "size": "15.9 MB",
+          "size": "16.4 MB",
           "cover": "/assets/covers/ah-ch13.webp"
         },
         {
@@ -342,7 +1082,7 @@
           "title_en": "Vakatakas & Harsha",
           "file": "/assets/book-ah/ch14.pdf",
           "pages": 22,
-          "size": "15.1 MB",
+          "size": "15.2 MB",
           "cover": "/assets/covers/ah-ch14.webp"
         },
         {
@@ -351,7 +1091,7 @@
           "title_en": "Kadambas & Western Gangas",
           "file": "/assets/book-ah/ch15.pdf",
           "pages": 19,
-          "size": "14.7 MB",
+          "size": "14.8 MB",
           "cover": "/assets/covers/ah-ch15.webp"
         },
         {
@@ -360,7 +1100,7 @@
           "title_en": "Badami Chalukyas & Pallavas",
           "file": "/assets/book-ah/ch16.pdf",
           "pages": 20,
-          "size": "15.2 MB",
+          "size": "15.3 MB",
           "cover": "/assets/covers/ah-ch16.webp"
         },
         {
@@ -369,7 +1109,7 @@
           "title_en": "Economy & Trade",
           "file": "/assets/book-ah/ch17.pdf",
           "pages": 17,
-          "size": "12.5 MB",
+          "size": "12.8 MB",
           "cover": "/assets/covers/ah-ch17.webp"
         },
         {
@@ -387,7 +1127,7 @@
           "title_en": "Literature",
           "file": "/assets/book-ah/ch19.pdf",
           "pages": 17,
-          "size": "5.6 MB",
+          "size": "5.9 MB",
           "cover": "/assets/covers/ah-ch19.webp"
         },
         {
@@ -411,21 +1151,213 @@
       ]
     },
     {
+      "title": "Ancient Indian History – NCERT-based (English Edition)",
+      "category": "ಇತಿಹಾಸ",
+      "description": "Full book in English. 472 pages, 21 chapters: from the Stone Age to the Chalukyas. Maps, infographics, photos of monuments, a Karnataka link in every chapter, 291 real UPSC, KPSC and KEA questions with explanations, exam-wise analysis and a 30-day study plan. An online test for every chapter. UPSC · KAS · PSI · FDA · SDA · KEA.",
+      "size": "47 MB",
+      "date": "2026-12-17",
+      "cover": "/assets/covers/ah-book-en.webp",
+      "slug": "ancient-india-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-ancient-india-english.pdf",
+      "tests": "#ah",
+      "ch_offset": 1000,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Sources of Ancient Indian History",
+          "file": "/assets/book-ah-en/ch01.pdf",
+          "pages": 22,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ah-en-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "The Stone Ages",
+          "file": "/assets/book-ah-en/ch02.pdf",
+          "pages": 20,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ah-en-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "Copper, Iron and Megaliths",
+          "file": "/assets/book-ah-en/ch03.pdf",
+          "pages": 19,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ah-en-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "The Harappan Civilisation",
+          "file": "/assets/book-ah-en/ch04.pdf",
+          "pages": 30,
+          "size": "5.8 MB",
+          "cover": "/assets/covers/ah-en-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "The Rigvedic Age",
+          "file": "/assets/book-ah-en/ch05.pdf",
+          "pages": 27,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ah-en-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "The Later Vedic Age",
+          "file": "/assets/book-ah-en/ch06.pdf",
+          "pages": 25,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ah-en-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "The Mahajanapadas and the Rise of Magadha",
+          "file": "/assets/book-ah-en/ch07.pdf",
+          "pages": 25,
+          "size": "5.0 MB",
+          "cover": "/assets/covers/ah-en-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "Buddhism, Jainism and Other Sects",
+          "file": "/assets/book-ah-en/ch08.pdf",
+          "pages": 34,
+          "size": "4.5 MB",
+          "cover": "/assets/covers/ah-en-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "The Mauryan Empire and Ashoka",
+          "file": "/assets/book-ah-en/ch09.pdf",
+          "pages": 21,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/ah-en-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "Post-Mauryan North India",
+          "file": "/assets/book-ah-en/ch10.pdf",
+          "pages": 23,
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ah-en-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "The Satavahanas and the Deccan",
+          "file": "/assets/book-ah-en/ch11.pdf",
+          "pages": 22,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ah-en-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "The Sangam Age",
+          "file": "/assets/book-ah-en/ch12.pdf",
+          "pages": 23,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/ah-en-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "The Gupta Empire",
+          "file": "/assets/book-ah-en/ch13.pdf",
+          "pages": 24,
+          "size": "4.5 MB",
+          "cover": "/assets/covers/ah-en-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "Vakatakas and Harshavardhana",
+          "file": "/assets/book-ah-en/ch14.pdf",
+          "pages": 22,
+          "size": "3.7 MB",
+          "cover": "/assets/covers/ah-en-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "Kadambas and Western Gangas",
+          "file": "/assets/book-ah-en/ch15.pdf",
+          "pages": 20,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ah-en-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "Badami Chalukyas and Pallavas",
+          "file": "/assets/book-ah-en/ch16.pdf",
+          "pages": 20,
+          "size": "3.5 MB",
+          "cover": "/assets/covers/ah-en-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "Ancient Economy and Trade",
+          "file": "/assets/book-ah-en/ch17.pdf",
+          "pages": 17,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/ah-en-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "Society, Family and Education",
+          "file": "/assets/book-ah-en/ch18.pdf",
+          "pages": 17,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/ah-en-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "Literature of Ancient India",
+          "file": "/assets/book-ah-en/ch19.pdf",
+          "pages": 16,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/ah-en-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "Science and Technology",
+          "file": "/assets/book-ah-en/ch20.pdf",
+          "pages": 15,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/ah-en-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "India and the Wider World",
+          "file": "/assets/book-ah-en/ch21.pdf",
+          "pages": 15,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/ah-en-ch21.webp"
+        }
+      ]
+    },
+    {
       "title": "ಪ್ರಾಚೀನ ಭಾರತ – PYQ ವಿಶ್ಲೇಷಣೆ",
       "title_en": "Ancient India – PYQ Analysis (Full Book)",
       "category": "PYQ",
       "description": "142 ಪುಟ, 10 ಅಧ್ಯಾಯ: UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI ಮತ್ತು ಪೇದೆ ಪರೀಕ್ಷೆಗಳ 342 ಪ್ರಾಚೀನ ಇತಿಹಾಸ ಪ್ರಶ್ನೆಗಳು (118 ನೈಜ ಪತ್ರಿಕೆ, 2011–26). ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು ಎಂಬ ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ, ನಕ್ಷೆ ಮತ್ತು Traps. ‘ಪ್ರಾಚೀನ ಭಾರತದ ಇತಿಹಾಸ’ ಪುಸ್ತಕದ ಜೊತೆ ಓದಿ.",
-      "size": "12 MB",
+      "size": "13 MB",
       "date": "2026-12-13",
       "cover": "/assets/covers/ah-pyq-book.webp",
       "slug": "ancient-pyq-book",
       "file": "/assets/pdf/daksha-ancient-india-pyq.pdf"
     },
     {
+      "title": "Ancient India – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 139 pages, 10 chapters: 345 real history questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA, PSI and constable exams (2011–26). From the Stone Age, Harappa and the Vedic Age to Buddhism and Jainism, the Mauryas, the Guptas and the Pallavas. Every question has the answer and an explanation; every chapter has a lesson summary, maps and Traps.",
+      "size": "11 MB",
+      "date": "2026-12-16",
+      "cover": "/assets/covers/anc-pyq-book-en.webp",
+      "slug": "ancient-pyq-book-english",
+      "file": "/assets/pdf/daksha-ancient-india-pyq-english.pdf"
+    },
+    {
       "title": "ದಕ್ಷ ಅಟ್ಲಾಸ್: ನಕ್ಷೆಗಳ ಮೂಲಕ ಭೂಗೋಳ",
       "title_en": "Daksha Atlas – Geography through Maps (Full Book)",
       "category": "ಭೂಗೋಳ",
-      "description": "560 ಪುಟಗಳ ಕನ್ನಡ ಅಟ್ಲಾಸ್: ವಿಶ್ವ → ಭಾರತ → ಕರ್ನಾಟಕ. 74 ಅಧ್ಯಾಯ, 6 ಭಾಗ, 80 ನಕ್ಷೆ ಫಲಕಗಳು (ಎರಡು ಪುಟದ ದೊಡ್ಡ ನಕ್ಷೆಗಳು), ಪ್ರತಿ ಅಧ್ಯಾಯದ ನಂತರ UPSC · KPSC · KEA ನಕ್ಷೆ PYQ, 1,100+ ಸ್ಥಳಗಳ ಸೂಚಿ, 10 ಅಭ್ಯಾಸ ಹೊರರೇಖೆ ನಕ್ಷೆ ಮತ್ತು ಪದಕೋಶ. ದೊಡ್ಡ ಫೈಲ್: Wi-Fi ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. UPSC · KAS · PSI · FDA · SDA · ಅರಣ್ಯ ಇಲಾಖೆ.",
+      "description": "560 ಪುಟಗಳ ಕನ್ನಡ ಅಟ್ಲಾಸ್: ವಿಶ್ವ → ಭಾರತ → ಕರ್ನಾಟಕ. 74 ಅಧ್ಯಾಯ, 6 ಭಾಗ, 80 ನಕ್ಷೆ ಫಲಕಗಳು (ಎರಡು ಪುಟದ ದೊಡ್ಡ ನಕ್ಷೆಗಳು), ಪ್ರತಿ ಅಧ್ಯಾಯದ ನಂತರ UPSC · KPSC · KEA ನಕ್ಷೆ PYQ, 1,100+ ಸ್ಥಳಗಳ ಸೂಚಿ, 10 ಅಭ್ಯಾಸ ಹೊರರೇಖೆ ನಕ್ಷೆ ಮತ್ತು ಪದಕೋಶ. ದೊಡ್ಡ ಫೈಲ್: Wi-Fi ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. UPSC · KAS · PSI · FDA · SDA · ಫಾರೆಸ್ಟ್ ಗಾರ್ಡ್.",
       "size": "234 MB",
       "date": "2026-12-11",
       "cover": "/assets/covers/atlas-book.webp",
@@ -449,7 +1381,7 @@
       "title_en": "General Kannada – PYQ Bank, Paper-2 (Full Book)",
       "category": "PYQ",
       "description": "KPSC ಮತ್ತು KEA ಸಂವಹನ ಪತ್ರಿಕೆ (Paper-2) ಸರಣಿ. 362 ಪುಟ, 17 ಅಧ್ಯಾಯ, 1,969 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು: ವ್ಯಾಕರಣ, ಪದಸಂಪತ್ತು, ಗಾದೆ ಮತ್ತು ನುಡಿಗಟ್ಟು, ಸಾಹಿತ್ಯ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ, ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಮೂಲ ಪಾಠ, ಅಧ್ಯಾಯವಾರು ತೂಕ ಮತ್ತು ದಿನವಾರು ಯೋಜನೆ. Group-C · FDA · SDA · VAO · CTI.",
-      "size": "20 MB",
+      "size": "21 MB",
       "date": "2026-12-10",
       "cover": "/assets/covers/comm-a-book.webp",
       "slug": "general-kannada-pyq-book",
@@ -881,7 +1813,7 @@
       "title_en": "Karnataka Panchayat Raj, Rural Development & Cooperative Movement (Full Book)",
       "category": "ಪಂಚಾಯತ್ ರಾಜ್",
       "description": "250 ಪುಟಗಳ ಸಮಗ್ರ ಕನ್ನಡ ಪುಸ್ತಕ: 30 ಅಧ್ಯಾಯ, 5 ಭಾಗ – ಇತಿಹಾಸ, 73ನೇ ತಿದ್ದುಪಡಿ, ಕರ್ನಾಟಕ ಪಂಚಾಯತ್ ರಾಜ್, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು ಮತ್ತು ಸಹಕಾರ ಚಳವಳಿ. ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ರಾಷ್ಟ್ರೀಯ ಒಳನೋಟ, 160+ ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 82 ನೈಜ KPSC/KEA ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, 100 MCQ ಬ್ಯಾಂಕ್ ಮತ್ತು ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಉತ್ತರ ಚೌಕಟ್ಟುಗಳು. KAS · PDO · UPSC · KEA.",
-      "size": "16 MB",
+      "size": "20 MB",
       "date": "2026-12-07",
       "cover": "/assets/covers/pr-book.webp",
       "slug": "panchayat-raj-book",
@@ -931,7 +1863,7 @@
           "title_en": "Early Panchayat Raj Experiments",
           "file": "/assets/book-pr/ch05.pdf",
           "pages": 8,
-          "size": "4.1 MB",
+          "size": "4.6 MB",
           "cover": "/assets/covers/pr-ch05.webp"
         },
         {
@@ -940,7 +1872,7 @@
           "title_en": "73rd Amendment 1992: Part IX",
           "file": "/assets/book-pr/ch06.pdf",
           "pages": 8,
-          "size": "3.9 MB",
+          "size": "4.1 MB",
           "cover": "/assets/covers/pr-ch06.webp"
         },
         {
@@ -985,7 +1917,7 @@
           "title_en": "PESA, 5th Schedule & 74th Amendment",
           "file": "/assets/book-pr/ch11.pdf",
           "pages": 7,
-          "size": "3.9 MB",
+          "size": "4.1 MB",
           "cover": "/assets/covers/pr-ch11.webp"
         },
         {
@@ -1003,7 +1935,7 @@
           "title_en": "Three-tier Structure",
           "file": "/assets/book-pr/ch13.pdf",
           "pages": 9,
-          "size": "4.3 MB",
+          "size": "4.4 MB",
           "cover": "/assets/covers/pr-ch13.webp"
         },
         {
@@ -1021,7 +1953,7 @@
           "title_en": "Taluk & Zilla Panchayat",
           "file": "/assets/book-pr/ch15.pdf",
           "pages": 8,
-          "size": "3.8 MB",
+          "size": "4.1 MB",
           "cover": "/assets/covers/pr-ch15.webp"
         },
         {
@@ -1120,7 +2052,7 @@
           "title_en": "Cooperative Movement in India: History",
           "file": "/assets/book-pr/ch26.pdf",
           "pages": 7,
-          "size": "3.7 MB",
+          "size": "4.0 MB",
           "cover": "/assets/covers/pr-ch26.webp"
         },
         {
@@ -1442,7 +2374,7 @@
       "title_en": "Land Reforms – India and Karnataka (Full Book)",
       "category": "ಭೂ ಸುಧಾರಣೆ",
       "description": "135 ಪುಟಗಳ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ: 4 ಭಾಗಗಳಲ್ಲಿ 21 ಅಧ್ಯಾಯಗಳು – ಭೂ ಕಂದಾಯ ಇತಿಹಾಸ, ರೈತ ಮತ್ತು ಆದಿವಾಸಿ ಹೋರಾಟಗಳು, ಸ್ವತಂತ್ರ ಭಾರತದ ಭೂ ಕಾಯ್ದೆಗಳು, ಕರ್ನಾಟಕದ ಭೂ ಸುಧಾರಣೆ, ಡಿಜಿಟಲ್ ಭೂ ದಾಖಲೆಗಳು. 72 MCQ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್, ಮುಖ್ಯ ಪರೀಕ್ಷೆ ಉತ್ತರ ಚೌಕಟ್ಟುಗಳು, ಪದಕೋಶ ಮತ್ತು ಪ್ರತಿ ಭಾಗಕ್ಕೆ ಉಚಿತ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್.",
-      "size": "13 MB",
+      "size": "19 MB",
       "date": "2026-12-03",
       "cover": "/assets/covers/lr-book.webp",
       "slug": "land-reforms-book",
@@ -1475,7 +2407,7 @@
           "title_en": "Colonial Land Revenue Systems",
           "file": "/assets/book-lr/ch03.pdf",
           "pages": 6,
-          "size": "3.4 MB",
+          "size": "3.6 MB",
           "cover": "/assets/covers/lr-ch03.webp",
           "test": 201
         },
@@ -1485,7 +2417,7 @@
           "title_en": "Land Struggles 1: Tribal Revolts",
           "file": "/assets/book-lr/ch04.pdf",
           "pages": 6,
-          "size": "3.9 MB",
+          "size": "4.0 MB",
           "cover": "/assets/covers/lr-ch04.webp",
           "test": 201
         },
@@ -1495,7 +2427,7 @@
           "title_en": "Land Struggles 2: Peasant Movements",
           "file": "/assets/book-lr/ch05.pdf",
           "pages": 7,
-          "size": "4.7 MB",
+          "size": "5.2 MB",
           "cover": "/assets/covers/lr-ch05.webp",
           "test": 201
         },
@@ -1505,7 +2437,7 @@
           "title_en": "Land Struggles 3: Karnataka and Independent India",
           "file": "/assets/book-lr/ch06.pdf",
           "pages": 5,
-          "size": "3.8 MB",
+          "size": "4.0 MB",
           "cover": "/assets/covers/lr-ch06.webp",
           "test": 201
         },
@@ -1545,7 +2477,7 @@
           "title_en": "Bhoodan, Gramdan and Consolidation of Holdings",
           "file": "/assets/book-lr/ch10.pdf",
           "pages": 6,
-          "size": "4.6 MB",
+          "size": "4.8 MB",
           "cover": "/assets/covers/lr-ch10.webp",
           "test": 202
         },
@@ -1565,7 +2497,7 @@
           "title_en": "Tribal and Forest Land",
           "file": "/assets/book-lr/ch12.pdf",
           "pages": 5,
-          "size": "3.4 MB",
+          "size": "3.6 MB",
           "cover": "/assets/covers/lr-ch12.webp",
           "test": 202
         },
@@ -1575,7 +2507,7 @@
           "title_en": "Women, Dalits and Land",
           "file": "/assets/book-lr/ch13.pdf",
           "pages": 6,
-          "size": "4.6 MB",
+          "size": "4.7 MB",
           "cover": "/assets/covers/lr-ch13.webp",
           "test": 202
         },
@@ -1585,7 +2517,7 @@
           "title_en": "Pre-unification Tenures and Inam Abolition",
           "file": "/assets/book-lr/ch14.pdf",
           "pages": 5,
-          "size": "3.9 MB",
+          "size": "4.0 MB",
           "cover": "/assets/covers/lr-ch14.webp",
           "test": 203
         },
@@ -1605,7 +2537,7 @@
           "title_en": "Land Ceiling and the 2020 Amendment",
           "file": "/assets/book-lr/ch16.pdf",
           "pages": 6,
-          "size": "3.5 MB",
+          "size": "3.9 MB",
           "cover": "/assets/covers/lr-ch16.webp",
           "test": 203
         },
@@ -1635,7 +2567,7 @@
           "title_en": "Best Models in India",
           "file": "/assets/book-lr/ch19.pdf",
           "pages": 6,
-          "size": "4.6 MB",
+          "size": "4.8 MB",
           "cover": "/assets/covers/lr-ch19.webp",
           "test": 204
         },

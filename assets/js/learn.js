@@ -41,7 +41,108 @@
     }
     return B.length ? p[0] + A.join(" ") + " ‖ " + h + B.join(" ") : s;
   }
+  /* Question-paper layout for a question's text: list items written on one line ("a. Canada b. Japan …", "1. … 2. …",
+     "(a) … (d) … (i) … (iv)") are shown one under the other, two lists side by side as List I / List II, and the closing
+     "Which of the above …?" on its own line. Display only: the stored text (the key for saved mistakes / English) is unchanged. */
+  var ROM = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 }, KV = "ಅಆಇಈಉಊ", KC = "ಕಖಗಘ";
+  var MK = /(^|[\s:;?,.—–‖|\/])(\((?:[a-hA-H]|[1-9]\d?|(?:i|I){1,3}|iv|IV|vi{0,3}|VI{0,3}|ix|IX|x|X|[ಅಆಇಈಉಊಕಖಗಘ])\)|(?:[a-hA-H]|[1-9]\d?|(?:i|I){1,3}|iv|IV|vi{0,3}|VI{0,3}|ix|IX|x|X|[ಅಆಇಈಉಊಕಖಗಘ])[.)])(?=\s)/g;
+  var TAIL = /^(?:ಇವುಗಳಲ್ಲಿ|ಇವುಗಳ ಪೈಕಿ|ಈ ಮೇಲಿನ|ಮೇಲಿನ|ಮೇಲ್ಕಂಡ|ಮೇಲೆ ನೀಡ|ಮೇಲೆ ಕೊಟ್ಟ|ಕೆಳಗೆ ನೀಡ|ಕೆಳಗಿನ ಸಂಕೇತ|ಕೆಳಗೆ ಕೊಟ್ಟ|ಸಂಕೇತ|ಸರಿಯಾದ (?:ಉತ್ತರ|ಸಂಕೇತ|ಜೋಡಿ|ಹೇಳಿಕೆ)|ಯಾವ|ಎಷ್ಟು|Which|How many|Select|Choose|Of the above|Codes?\b|Pick|Identify the|In the above)/;
+  function mark(m) {
+    var t = m.replace(/[().]/g, ""), br = m.charAt(0) === "(" ? "p" : m.slice(-1) === ")" ? "c" : "d";
+    if (/^\d+$/.test(t)) return { f: "n" + br, k: +t - 1 };
+    if (ROM[t]) return { f: "r" + br, k: ROM[t] - 1 };
+    if (ROM[t.toLowerCase()]) return { f: "R" + br, k: ROM[t.toLowerCase()] - 1 };
+    if (/^[a-h]$/.test(t)) return { f: "a" + br, k: t.charCodeAt(0) - 97 };
+    if (/^[A-H]$/.test(t)) return { f: "A" + br, k: t.charCodeAt(0) - 65 };
+    if (KV.indexOf(t) >= 0) return { f: "v" + br, k: KV.indexOf(t) };
+    return { f: "c" + br, k: KC.indexOf(t) };
+  }
+  function tail(t) {                                   // split the closing question off the last item
+    var r = /[.?!:]\s+(?=\S)/g, m;
+    while ((m = r.exec(t))) { var x = t.slice(m.index + m[0].length); if (/\?\s*$/.test(x) || TAIL.test(x)) return [t.slice(0, m.index + 1), x]; }
+    r = /\s(?=\S)/g;
+    while ((m = r.exec(t))) { x = t.slice(m.index + 1); if (TAIL.test(x) && (/[?:]\s*$/.test(x) || /^[A-Z]/.test(x)) && x.length < t.length - 2) return [t.slice(0, m.index), x]; }
+    return [t, ""];
+  }
+  function paper(q, s, H) {
+    if (!s || /[⟦⟪\n]|<br|&lt;br/.test(s) || (q && q.m)) return null;
+    /* error spotting: "part (1) / part (2) / … No error (4)" → one part per line */
+    if (/\((?:1|a|A)\)\s*\/[\s\S]*\((?:2|b|B)\)/.test(s)) {
+      var ps = s.replace(/(\((?:\d|[a-eA-E])\))\s*\/\s*/g, "$1\u0001").split("\u0001"), ld = "";
+      if (ps.length < 3) return null;
+      ps[0] = ps[0].replace(/^([^:]{4,140}:)\s+/, function (_, x) { ld = x; return ""; });
+      return (ld ? '<span class="qp-lead">' + H(ld) + "</span>" : "") + ps.map(function (p) { return '<span class="qp-e">' + H(p) + "</span>"; }).join("");
+    }
+    var C = [], m;
+    MK.lastIndex = 0;
+    while ((m = MK.exec(s))) {
+      var at = m.index + m[1].length, e = at + m[2].length;
+      if (/^\s*[A-Za-z]\.\s*[A-Za-z]?\.?\s/.test(s.slice(e, e + 6)) && /[A-Z]/.test(m[2])) continue;   // name initials "A. P. J."
+      var c = mark(m[2]); c.at = at; c.e = e; c.m = m[2]; C.push(c);
+      MK.lastIndex = e;
+    }
+    var S = [];                                         // runs of markers in order: a b c …, 1 2 3 …
+    C.forEach(function (c, i) {
+      if (c.k !== 0) return;
+      var run = [c];
+      for (var j = i + 1; j < C.length; j++) if (C[j].f === c.f && C[j].k === run[run.length - 1].k + 1) run.push(C[j]);
+      if (run.length >= 2) S.push(run);
+    });
+    if (!S.length) return null;
+    S.sort(function (x, y) { return y.length - x.length || x[0].at - y[0].at; });
+    var pick = [S[0]];
+    for (var i = 1; i < S.length && pick.length < 2; i++) {
+      var a = S[i], ok2 = pick.every(function (b) { return a[0].at > b[b.length - 1].at || b[0].at > a[a.length - 1].at; });
+      if (ok2) pick.push(a);
+    }
+    pick.sort(function (x, y) { return x[0].at - y[0].at; });
+    var lead = s.slice(0, pick[0][0].at), cols = [], hd = [], end = "", trail = 0;
+    pick.forEach(function (run, r) {
+      var stop = r + 1 < pick.length ? pick[r + 1][0].at : s.length, items = [];
+      run.forEach(function (c, k) { items.push([c.m, s.slice(c.e, k + 1 < run.length ? run[k + 1].at : stop)]); });
+      var last = items[items.length - 1];
+      var nx = run.length, f = run[0].f.charAt(0), RL = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi"];
+      nx = f === "a" ? String.fromCharCode(97 + nx) : f === "A" ? String.fromCharCode(65 + nx) : f === "n" ? String(nx + 1) : f === "r" ? RL[nx] : f === "R" ? RL[nx].toUpperCase() : "";
+      if (nx && new RegExp("\\s\\(?" + nx + "[.)]['\"‘’“”.)\\s]*$").test(last[1])) trail = 1;   // "The bad (A) habits (B) … (D)." labels after words
+      if (r + 1 < pick.length) {                          // "… (d) X — List-II:" → item X, header of the next list
+        var sp = last[1].match(/^([\s\S]*?)\s*(?:[—‖|]\s*|\s(?=(?:List|ಪಟ್ಟಿ)))([^—‖|]*)$/);
+        if (sp) { last[1] = sp[1]; hd[r + 1] = sp[2].trim(); }
+        if (!hd[r + 1]) {                                 // "… Achievement. ಲೇಖಕರು:" / "… ರೋಸ್; ವಶಪಡಿಸಿಕೊಂಡ ಸ್ಥಳ"
+          sp = last[1].match(/^([\s\S]*?)[.;]\s+([^.;:—‖|()]{1,30}:)\s*$/) || last[1].match(/^([\s\S]*?);\s+([^.;:—‖|()]{1,30}?)\s*$/);
+          if (sp) { last[1] = sp[1]; hd[r + 1] = sp[2].trim(); }
+        }
+      } else { var tl = tail(last[1]); last[1] = tl[0]; end = tl[1]; }
+      cols.push(items);
+    });
+    if (trail) return null;
+    if (pick.length === 2) {                            // header of list I: "List-I:" at the end of the lead
+      var lh = lead.match(/(?:^|[\s.:;?])((?:List|ಪಟ್ಟಿ)\s*[-–]?\s*(?:I|1|೧)(?![I\w])\s*(?:\([^()]{1,25}\))?\s*:?)\s*$/) ||
+        (hd[1] ? lead.match(/[.:?]\s+([^.:?()—–]{1,30}?:?)\s*[—–]?\s*$/) : null);
+      if (lh) { lead = lead.slice(0, lead.lastIndexOf(lh[1])); hd[0] = lh[1].trim(); }
+      else if (!hd[1]) {                                 // "ಲೇಖಕ : ಕೃತಿ —" / "Site : feature —" → the two column heads
+        var ab = lead.match(/^(?:([\s\S]*?)\s*[–—-]\s+)?([^:–—()\s][^:–—()]{0,29}?)\s*:\s*([^:–—()\s][^:–—()]{0,29}?)\s*[—–]?\s*$/);
+        if (ab) { lead = ab[1] || ""; hd[0] = ab[2]; hd[1] = ab[3]; }
+      }
+      lead = lead.replace(/\s*[—–:]\s*$/, function (x) { return /:/.test(x) ? ":" : ""; });
+    }
+    function it(x) { return '<span class="qp-i"><b>' + H(x[0]) + "</b><span>" + H(x[1].replace(/[\s;,—–‖|\/]+$/, "").trim()) + "</span></span>"; }
+    var out = lead.trim() ? '<span class="qp-lead">' + H(lead.trim()) + "</span>" : "";
+    if (pick.length === 1) out += '<span class="qp-l">' + cols[0].map(it).join("") + "</span>";
+    else {
+      var n = Math.max(cols[0].length, cols[1].length), g = "";
+      if (hd[0] || hd[1]) g += '<span class="qp-h">' + H((hd[0] || "").replace(/:$/, "")) + '</span><span class="qp-h">' + H((hd[1] || "").replace(/:$/, "")) + "</span>";
+      for (var k = 0; k < n; k++) g += (cols[0][k] ? it(cols[0][k]) : "<span></span>") + (cols[1][k] ? it(cols[1][k]) : "<span></span>");
+      out += '<span class="qp-m">' + g + "</span>";
+    }
+    return out + (end.trim() ? '<span class="qp-t">' + H(end.trim()) + "</span>" : "");
+  }
   function rich(q, s) {
+    if (q && s != null && (s === q.q || s === q.q_en || s === q.q_kn)) {
+      try { var p = paper(q, flat(s), function (t) { return rich0(q, t); }); if (p) return p; } catch (e) {}
+    }
+    return rich0(q, s);
+  }
+  function rich0(q, s) {
     s = flat(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
     if (/[⟦⟪]/.test(s)) s = s.replace(/([⟦⟪])([^⟧⟫]*)[⟧⟫]/g, function (_, k, t) {     // ⟦1 2; 3 4⟧ matrix, ⟪1 2; 3 4⟫ determinant
       var rows = t.split(";").map(function (r) { return r.trim().split(/\s+/); });
@@ -152,7 +253,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, flat: flat, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, flat: flat, paper: paper, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

@@ -39,7 +39,7 @@
       var k = +c.test || off + c.n;                              // a chapter may point at its part's test (c.test)
       return '<div class="chap"><img src="' + safe(c.cover || "") + '" alt="" loading="lazy" width="46" height="62"><div><b>' + pad(c.n) + " · " + esc(c.title) + "</b>" +
         '<span class="m">' + (c.title_en ? esc(c.title_en) + " · " : "") + (c.pages ? c.pages + " ಪುಟ" : "") + (c.size ? " · " + esc(c.size) : "") + "</span>" +
-        '<div class="l"><a href="' + safe(encodeURI(c.file || "")) + '" data-chprev="' + k + '" data-chn="' + c.n + '">' + (T ? '① ಓದಿ</a><a class="t" href="/tests#ch-' + k + '">② ಟೆಸ್ಟ್</a>' : "ಓದಿ</a>") + "</div></div></div>";
+        '<div class="l"><a href="' + safe(encodeURI(c.file || "")) + '" data-chprev="' + k + '" data-chn="' + c.n + '">' + (T && !c.no_test ? '① ಓದಿ</a><a class="t" href="/tests#ch-' + k + '">② ಟೆಸ್ಟ್</a>' : "ಓದಿ</a>") + "</div></div></div>";
     }).join("");
     return '<article class="feature-book rv" id="' + esc(s) + '">' +
       '<div class="cv"><img src="' + safe(x.cover || "/assets/covers/book.webp") + '" alt="' + esc(x.title) + ' ಪುಸ್ತಕದ ಮುಖಪುಟ" width="600" height="850" loading="lazy"></div><div>' +

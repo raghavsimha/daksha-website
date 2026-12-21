@@ -24,6 +24,8 @@
     { "id": "general-kannada", "shelf": "paper2", "kn": "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "en": "General Kannada", "tone": "rose", "dark": "#5E1424", "pyq": "general-kannada-pyq-book", "tl": "kn", "noen": true },
     { "id": "general-english", "shelf": "paper2", "kn": "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "en": "General English", "tone": "sky", "dark": "#15296B", "pyq": "general-english-pyq-book", "both": ["pyq"], "tl": "en" },
     { "id": "computer-knowledge", "shelf": "paper2", "kn": "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "en": "Computer Knowledge", "tone": "mint", "dark": "#0C4434", "pyq": "computer-knowledge-pyq-book" },
+    { "id": "indian-polity", "shelf": "gov", "kn": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ", "en": "Indian Polity", "tone": "sky", "dark": "#173F7A", "study": "polity-book", "pyq": "polity-pyq-book", "q": 950,
+      "blurb_kn": "696 ಪುಟ, 33 ಅಧ್ಯಾಯ ಮತ್ತು ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಟೆಸ್ಟ್: ಸಂವಿಧಾನದ ರಚನೆಯಿಂದ ಇಂದಿನ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳವರೆಗೆ.", "blurb_en": "696 pages, 33 chapters and a test for every chapter, from the making of the Constitution to today's current affairs." },
     { "id": "panchayat-raj", "shelf": "gov", "kn": "ಪಂಚಾಯತ್ ರಾಜ್", "en": "Panchayat Raj", "tone": "peach", "dark": "#0C4434", "study": "panchayat-raj-book", "q": 423 },
     { "id": "land-reforms", "shelf": "gov", "kn": "ಭೂ ಸುಧಾರಣೆಗಳು", "en": "Land Reforms", "tone": "mint", "dark": "#3F2A17", "study": "land-reforms-book", "q": 72 }
   ],

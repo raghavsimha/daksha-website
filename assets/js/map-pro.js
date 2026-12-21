@@ -89,9 +89,17 @@
   }
 
   /* ---------- drawing: markers and labels keep one size on screen; a label is skipped when it would cover another ---------- */
-  function site(p) { return topic && topic.pl && topic.pl.indexOf(p.key) >= 0; }
-  function shown() { return MP.places(cur).filter(function (p) { return p === sel || site(p) || p.layers.some(function (l) { return on[l]; }); }); }
-  function colour(p) { if (site(p)) return "#7B1E1E"; var l = MP.LAYERS[cur].filter(function (x) { return on[x[0]] && p.layers.indexOf(x[0]) >= 0; })[0] || MP.layer(cur, p.layers[0]); return l[4]; }
+  /* book history maps (map-pro-hbook-*.js): the topic carries its own places [kind, kn, en, lat, lon, note] */
+  var KC = { cap: "#7B1E1E", city: "#6B4A2B", site: "#B0592E", site2: "#6F7F2E", site3: "#C48A2A", port: "#26457A", temple: "#8A2148", cave: "#6B5A43", stupa: "#C48A2A", edict: "#8A2148", insc: "#6F7F2E",
+    battle: "#C0392B", uni: "#26457A", jain: "#B0592E", dot: "#6B5A43", meg: "#7B4B2A", prov: "#26457A", mre: "#8A2148", mn: "#C0392B", pil: "#26457A", oth: "#C48A2A" };
+  window.MAP_PRO_KC = KC;
+  function bsites() {
+    if (!topic || !topic.sites || topic.map !== cur) return [];
+    return topic._p || (topic._p = topic.sites.map(function (s, i) { return { key: topic.id + ":" + i, kn: s[1], en: s[2] || s[1], lat: s[3], lon: s[4], tk: s[0], note: s[5], bs: topic, layers: [], facts: [] }; }));
+  }
+  function site(p) { return p.bs ? true : topic && topic.pl && topic.pl.indexOf(p.key) >= 0; }
+  function shown() { return MP.places(cur).filter(function (p) { return p === sel || site(p) || p.layers.some(function (l) { return on[l]; }); }).concat(bsites().filter(function (p) { return p !== sel; }), sel && sel.bs ? [sel] : []); }
+  function colour(p) { if (p.bs) return KC[p.tk] || "#7B1E1E"; if (site(p)) return "#7B1E1E"; var l = MP.LAYERS[cur].filter(function (x) { return on[x[0]] && p.layers.indexOf(x[0]) >= 0; })[0] || MP.layer(cur, p.layers[0]); return l[4]; }
   function draw() {
     var u = vb.w / box.w, used = [], dots = "", labs = "", zoom = M.W / vb.w;
     function free(x, y, w, h) {                                             /* screen px */
@@ -132,6 +140,10 @@
       else if (free(x - w / 2, y + g, w, h)) label(t, x, y + g + px, px, "mp-t", "middle");
     });
     zoneNames();
+    if (topic && topic.tx && topic.map === cur) topic.tx.forEach(function (r) {           /* the book map's own region and kingdom names */
+      var px = (r[3] ? 14 : 12.5) * LS, w = textW(r[0], px, true), s = scr(XY(r[1], r[2]));
+      if (free(s[0] - w / 2, s[1] - px * .8, w, px * 1.5)) label(r[0], s[0], s[1] + px * .36, px, "mp-t realm" + (r[3] ? "" : " htx"), "middle", true);
+    });
     if (topic && topic.hist && X.hl && X.hl[topic.id]) { var hp = X.hl[topic.id], hs = scr(hp), ht = nm(topic), hx = 16 * LS, hw = textW(ht, hx, true); if (free(hs[0] - hw / 2, hs[1] - hx, hw, hx * 1.6)) label(ht, hs[0], hs[1] + 4, hx, "mp-t realm", "middle", true); }
     if (on.riv) M.rivers.forEach(function (r) {
       if (r.w < 2 && zoom < (cur === "ka" ? 1.2 : 1.9) && sel !== r) return;
@@ -197,7 +209,14 @@
     if (t.v) return t.v[r.en] == null ? null : t.cls.filter(function (c) { return t.v[r.en] >= c.min; })[0];
     return t.cls.filter(function (c) { return c.r && c.r.indexOf(r.en) >= 0; })[0] || null;
   }
-  function shapes(t) { if (!t) return null; if (!t.hist) return zones[cur + "-" + t.id]; var z = hist && hist[cur] && hist[cur][t.id]; return z && [["_", hist[cur]._]].concat(z); }
+  var hb = {};                                                              /* book history shapes, by book key */
+  function shapes(t) {
+    if (!t) return null; if (!t.hist) return zones[cur + "-" + t.id];
+    var H = t.hf ? hb[t.hf] : hist, z = H && H[cur] && H[cur][t.id];
+    return z && (H[cur]._ ? [["_", H[cur]._]] : []).concat(z);
+  }
+  function hgroup(t) { return t && t.grp ? t.grp[0] : ""; }
+  function hlist(t) { return (TP[cur] || []).filter(function (x) { return x.hist && hgroup(x) === hgroup(t); }); }
   function clsAt(r, q) {                                                    /* class at the tapped point (zones) or of the region */
     var c = clsOf(topic, r), hit = null, pt, z = shapes(topic);
     if (c || !z) return c;
@@ -206,16 +225,23 @@
     return topic.cls.filter(function (k) { return k.k === hit; })[0] || null;
   }
   function paint() {
-    var z = shapes(topic), col = { _: "var(--land)" }, hs = (TP[cur] || []).filter(function (t) { return t.hist; }), hi = hs.indexOf(topic);
-    function opt(t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + esc(nm(t)) + (t.when ? " · " + esc(L(t.when[0], t.when[1])) : "") + "</option>"; }
+    var z = shapes(topic), col = { _: "var(--land)" }, ln = {}, hs = (TP[cur] || []).filter(function (t) { return t.hist; }), gs = [];
+    hs.forEach(function (t) { if (gs.indexOf(hgroup(t)) < 0) gs.push(hgroup(t)); });
+    function opt(t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + (t.ch ? L("ಅ. ", "Ch ") + t.ch + " · " + esc(nm(t)) : esc(nm(t)) + (t.when ? " · " + esc(L(t.when[0], t.when[1])) : "")) + "</option>"; }
     svg.classList.toggle("topic", !!topic);
-    if (topic) topic.cls.forEach(function (c) { col[c.k] = c.c; });
-    svg.querySelector(".mp-zone").innerHTML = z ? z.map(function (x) { return '<path data-k="' + x[0] + '" fill="' + col[x[0]] + '" stroke="' + col[x[0]] + '" d="' + x[1] + '"/>'; }).join("") : "";
+    if (topic) topic.cls.forEach(function (c) { col[c.k] = c.c; if (c.line) ln[c.k] = 1; });
+    svg.querySelector(".mp-zone").innerHTML = z ? z.map(function (x) {
+      return ln[x[0]] ? '<path class="ln" data-k="' + x[0] + '" fill="none" stroke="' + col[x[0]] + '" d="' + x[1] + '"/>'
+        : '<path data-k="' + x[0] + '" fill="' + col[x[0]] + '" stroke="' + col[x[0]] + '"' + (topic.hf && x[0] !== "_" ? ' class="bk"' : "") + ' d="' + x[1] + '"/>';
+    }).join("") : "";
     svg.querySelectorAll(".mp-reg path").forEach(function (e, i) { var c = topic && !z && clsOf(topic, M.regions[i]); e.style.fill = c ? c.c : topic && topic.pol ? POL[(X.pol || {})[M.regions[i].en] || 0] : topic && !z ? "var(--none)" : ""; });
     dim();
     svg.classList.toggle("zoned", !!z);
     legend();
-    tsel.innerHTML = '<option value="">🎨 ' + esc(L("ವಿಷಯ ನಕ್ಷೆ ಆರಿಸಿ", "Choose a topic map")) + "</option>" + '<optgroup label="' + esc(L("ಭೂಗೋಳ", "Geography")) + '">' + (TP[cur] || []).filter(function (t) { return !t.hist; }).map(opt).join("") + '</optgroup><optgroup label="' + esc(L("ಇತಿಹಾಸ", "History")) + '">' + hs.map(opt).join("") + "</optgroup>";
+    tsel.innerHTML = '<option value="">🎨 ' + esc(L("ವಿಷಯ ನಕ್ಷೆ ಆರಿಸಿ", "Choose a topic map")) + "</option>" + '<optgroup label="' + esc(L("ಭೂಗೋಳ", "Geography")) + '">' + (TP[cur] || []).filter(function (t) { return !t.hist; }).map(opt).join("") + "</optgroup>" + gs.map(function (g) {
+      var a = hs.filter(function (t) { return hgroup(t) === g; }), t0 = a[0];
+      return '<optgroup label="' + esc(t0.grp ? L(t0.grp[0], t0.grp[1]) : L("ಇತಿಹಾಸ", "History")) + '">' + a.map(opt).join("") + "</optgroup>";
+    }).join("");
     tsel.parentNode.hidden = !(TP[cur] || []).length;
     if (UX.paint) UX.paint(topic, leg);
   }
@@ -225,7 +251,7 @@
     svg.querySelectorAll(".mp-reg path").forEach(function (e, i) { var c = iso && topic && !shapes(topic) && clsOf(topic, M.regions[i]); e.classList.toggle("off", !!iso && !shapes(topic) && !(c && c.k === iso)); });
   }
   function legend() {                                                       /* explanation panel: overview + zone cards, exam points, ranking */
-    var t = topic, open = leg.querySelector("details"), hs = (TP[cur] || []).filter(function (x) { return x.hist; }), hi = hs.indexOf(t); open = !open || open.open;
+    var t = topic, open = leg.querySelector("details"), hs = hlist(t), hi = hs.indexOf(t); open = !open || open.open;
     function step(x, a, b) { return x ? '<button type="button" data-t="' + x.id + '">' + a + esc(nm(x)) + b + "</button>" : "<span></span>"; }
     leg.hidden = !t; if (!t) { leg.innerHTML = ""; return; }
     var tabs = [["exp", L("ವಿವರಣೆ", "Explanation")]].concat(t.pts ? [["pts", L("ಪರೀಕ್ಷೆಗೆ", "Exam points")]] : [], t.v ? [["rank", L("ಸ್ಥಾನ ಪಟ್ಟಿ", "Ranking")]] : []), h = "";
@@ -238,10 +264,14 @@
       }).join("") + "</ol>" + (t.wb ? '<p class="mp-iso">' + esc(L("ದತ್ತಾಂಶ ಲಭ್ಯವಿರುವ ದೇಶ ಮತ್ತು ಪ್ರದೇಶಗಳಲ್ಲಿ ಮಾತ್ರ ಸ್ಥಾನ; ಅಧಿಕೃತ ಶ್ರೇಯಾಂಕವಲ್ಲ.", "Order among the countries and territories with data here; not an official rank.")) + "</p>" : "");
     } else {
       h = (t.when ? "<b>" + esc(L(t.when[0], t.when[1])) + "</b>" : "") + (t.ov ? '<p class="mp-ov">' + esc(L(t.ov[0], t.ov[1])) + "</p>" : "") + (t.note ? "<p>" + esc(L(t.note[0], t.note[1])) + "</p>" : "") +
-        (t.cls.length > 1 ? '<p class="mp-iso">' + esc(L("ಒಂದನ್ನು ತಟ್ಟಿ: ನಕ್ಷೆಯಲ್ಲಿ ಅದು ಮಾತ್ರ ಕಾಣುತ್ತದೆ", "Tap one to show only that on the map")) + "</p>" : "") +
-        '<ul class="mp-cls">' + t.cls.map(function (c) { return '<li><button type="button" data-k="' + c.k + '" aria-pressed="' + (iso === c.k) + '"><i style="background:' + c.c + '"></i><span><b>' + esc(nm(c)) + "</b>" + (c.f ? "<small>" + esc(L(c.f[0], c.f[1])) + "</small>" : "") + "</span></button></li>"; }).join("") + "</ul>" +
+        (t.cls.filter(function (c) { return !c.hide; }).length > 1 ? '<p class="mp-iso">' + esc(L("ಒಂದನ್ನು ತಟ್ಟಿ: ನಕ್ಷೆಯಲ್ಲಿ ಅದು ಮಾತ್ರ ಕಾಣುತ್ತದೆ", "Tap one to show only that on the map")) + "</p>" : "") +
+        '<ul class="mp-cls">' + t.cls.filter(function (c) { return !c.hide; }).map(function (c) { return '<li><button type="button" data-k="' + c.k + '" aria-pressed="' + (iso === c.k) + '"><i style="background:' + c.c + '"></i><span><b>' + esc(nm(c)) + "</b>" + (c.f ? "<small>" + esc(L(c.f[0], c.f[1])) + "</small>" : "") + "</span></button></li>"; }).join("") + "</ul>" +
         (t.info || []).map(function (r) { return "<p><b>" + esc(L(r[0], r[1])) + ":</b> " + esc(L(r[2], r[3])) + "</p>"; }).join("") +
-        (t.hist ? '<a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + t.play + '">▶ ' + esc(L("ಆಟ: " + MP.layer(cur, t.play)[1], "Play: " + MP.layer(cur, t.play)[2])) + '</a><div class="mp-step">' + step(hs[hi - 1], "◀ ", "") + step(hs[hi + 1], "", " ▶") + "</div>" : "");
+        (t.kinds ? '<p class="mp-iso">' + esc(L("ನಕ್ಷೆಯ ಸೂಚಿ: ಸ್ಥಳ ತಟ್ಟಿದರೆ ಅದರ ಹೆಸರು ಮತ್ತು ಬಗೆ", "Key: tap a place for its name and type")) + '</p><ul class="mp-kinds">' + Object.keys(t.kinds).map(function (k) {
+          var n = t.sites.filter(function (s) { return s[0] === k; }).length; return '<li><i style="background:' + (KC[k] || "#7B1E1E") + '"></i>' + esc(L(t.kinds[k][0], t.kinds[k][1])) + " <small>" + n + "</small></li>"; }).join("") + "</ul>" : "") +
+        (t.hist ? (t.read || t.test ? '<div class="mp-act">' + (t.read ? '<a class="btn btn-gold btn-sm" href="' + esc(t.read) + '" target="_blank" rel="noopener">📖 ' + esc(L("ಅಧ್ಯಾಯ " + t.ch + " ಓದಿ", "Read chapter " + t.ch)) + "</a>" : "") +
+          (t.test ? '<a class="btn btn-line btn-sm" href="/tests#ch-' + t.test + '">📝 ' + esc(L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Chapter test")) + "</a>" : "") + "</div>" : "") +
+          (t.play ? '<a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + t.play + '">▶ ' + esc(L("ಆಟ: " + MP.layer(cur, t.play)[1], "Play: " + MP.layer(cur, t.play)[2])) + "</a>" : "") + '<div class="mp-step">' + step(hs[hi - 1], "◀ ", "") + step(hs[hi + 1], "", " ▶") + "</div>" : "");
     }
     leg.innerHTML = "<details" + (open ? " open" : "") + "><summary>" + t.ic + " " + esc(nm(t)) + "</summary>" + (tabs.length > 1 ? '<div class="mp-lt" role="group">' + tabs.map(function (b) { return '<button type="button" data-lt="' + b[0] + '" aria-pressed="' + (b[0] === legTab) + '">' + esc(b[1]) + "</button>"; }).join("") + "</div>" : "") + h + '<small class="mp-sr">' + esc(L(t.src[0], t.src[1])) + "</small></details>";
   }
@@ -249,14 +279,14 @@
     var t = (TP[cur] || []).filter(function (x) { return x.id === id; })[0] || null, k = cur;
     topic = t;
     iso = ""; legTab = "exp";
-    if (!t || t.pol || t.v || t.cls[0].r || shapes(t)) { paint(); return Promise.resolve(); }
-    return fetch(t.hist ? "/data/mappro-history.json?v=2" : "/data/mappro/" + k + "-" + t.id + ".json?v=1").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { if (t.hist) hist = d; else zones[k + "-" + t.id] = d; if (topic === t && cur === k) { paint(); draw(); } })
+    if (!t || t.pol || t.v || t.cls[0] && t.cls[0].r || shapes(t) || t.hf && hb[t.hf]) { paint(); return Promise.resolve(); }
+    return fetch(t.hf ? "/data/mappro-hist-" + t.hf + ".json?v=1" : t.hist ? "/data/mappro-history.json?v=2" : "/data/mappro/" + k + "-" + t.id + ".json?v=1").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { if (t.hf) hb[t.hf] = d; else if (t.hist) hist = d; else zones[k + "-" + t.id] = d; if (topic === t && cur === k) { paint(); draw(); } })
       .catch(function () { if (topic === t) { topic = null; paint(); hash(); } D.toast(L("ವಿಷಯ ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.", "The topic map did not load. Check your internet.")); });
   }
   function fit() {                                                          /* history maps: zoom to the kingdom and its sites */
     var x = [], y = [];
     svg.querySelectorAll('.mp-zone path:not([data-k="_"])').forEach(function (e) { var b = e.getBBox(); x.push(b.x, b.x + b.width); y.push(b.y, b.y + b.height); });
-    MP.places(cur).filter(site).forEach(function (p) { var m = XY(p.lat, p.lon); x.push(m[0]); y.push(m[1]); });
+    MP.places(cur).filter(site).concat(bsites()).forEach(function (p) { var m = XY(p.lat, p.lon); x.push(m[0]); y.push(m[1]); });
     if (!x.length) return;
     var fp = pads(), x0 = Math.min.apply(0, x), x1 = Math.max.apply(0, x), y0 = Math.min.apply(0, y), y1 = Math.max.apply(0, y);
     vb.w = maxW(); focus([(x0 + x1) / 2, (y0 + y1) / 2], Math.max((x1 - x0) / (box.w - fp[1] - fp[3]), (y1 - y0) / (box.h - fp[0] - fp[2])) * box.w * 1.12); draw();
@@ -395,7 +425,13 @@
     } else {
       var kind = o.layers ? "" : o.f ? "🌊 " + L("ನದಿ", "River") : o.ut ? L("ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶ", "Union Territory") : L(REGN[cur][0], REGN[cur][1]);
       h = '<div class="mp-ch"><div><h2>' + esc(nm(o)) + "</h2>" + (o.kn !== o.en ? "<small>" + esc(L(o.en, o.kn)) + "</small>" : "") + '</div><button type="button" class="icon-btn" data-x aria-label="' + esc(L("ಮುಚ್ಚಿ", "Close")) + '">' + D.icon("x") + "</button></div>";
-      if (o.layers) {
+      if (o.bs) {                                                         /* a place from a book history map */
+        var bt = o.bs, kd = bt.kinds[o.tk] || ["", ""];
+        h += '<div class="mp-tags"><span style="--c:' + (KC[o.tk] || "#7B1E1E") + '">' + esc(L(kd[0], kd[1])) + "</span></div><dl>" + (o.note ? "<dt>📘 " + esc(L("ವಿವರಣೆ", "Explanation")) + "</dt><dd>" + esc(o.note) + "</dd>" : "") +
+          "<dt>" + bt.ic + " " + esc(L("ಪುಸ್ತಕದ ನಕ್ಷೆ", "Book map")) + "</dt><dd>" + esc(nm(bt)) + "<br><small>" + esc(L(bt.when[0], bt.when[1])) + "</small></dd></dl>" +
+          '<div class="mp-act">' + (bt.read ? '<a class="btn btn-gold btn-sm" href="' + esc(bt.read) + '" target="_blank" rel="noopener">📖 ' + esc(L("ಅಧ್ಯಾಯ ಓದಿ", "Read the chapter")) + "</a>" : "") +
+          '<button type="button" class="btn btn-line btn-sm" data-share>' + D.icon("share") + esc(L("ಹಂಚಿಕೊಳ್ಳಿ", "Share")) + "</button></div>";
+      } else if (o.layers) {
         h += '<div class="mp-tags">' + o.layers.map(function (l) { var y = MP.layer(cur, l); return '<span style="--c:' + y[4] + '">' + y[3] + " " + esc(L(y[1], y[2])) + "</span>"; }).join("") + "</div><dl>" + o.facts.map(fact).join("") + "</dl>" +
           '<div class="mp-act"><a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + o.layers[0] + '">▶ ' + esc(L("ಈ ಪದರದ ಆಟ", "Play this layer")) + '</a><button type="button" class="btn btn-line btn-sm" data-share>' + D.icon("share") + esc(L("ಹಂಚಿಕೊಳ್ಳಿ", "Share")) + "</button></div>";
       } else {

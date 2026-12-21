@@ -83,9 +83,14 @@
     if (tab === "lay") return;
     var hist = tab === "hist", list = S.topics.filter(function (t) { return !!t.hist === hist; });
     function one(t) {
-      return '<button type="button" data-th="' + t.id + '" aria-pressed="' + (S.topic === t) + '"><span class="sw">' + (t.pol ? window.MAP_PRO_POL.map(function (c) { return { c: c }; }) : t.cls.slice(0, 8)).map(function (c) { return '<i style="background:' + c.c + '"></i>'; }).join("") + "</span><span><b>" + esc(L(t.kn, t.en)) + "</b><small>" + (t.when ? esc(L(t.when[0], t.when[1])) : t.pol ? L("ಗಡಿಗಳು ಮತ್ತು ಹೆಸರು", "Borders and names") : t.cls.length + " " + L("ವರ್ಗಗಳು", "classes")) + "</small></span></button>";
+      return '<button type="button" data-th="' + t.id + '" aria-pressed="' + (S.topic === t) + '"><span class="sw">' + (t.pol ? window.MAP_PRO_POL.map(function (c) { return { c: c }; }) : !t.cls.length && t.kinds ? Object.keys(t.kinds).map(function (k) { return { c: (window.MAP_PRO_KC || {})[k] || "#7B1E1E" }; }).slice(0, 8) : t.cls.slice(0, 8)).map(function (c) { return '<i style="background:' + c.c + '"></i>'; }).join("") + "</span><span><b>" + esc(L(t.kn, t.en)) + "</b><small>" + (t.when ? esc(L(t.when[0], t.when[1])) : t.pol ? L("ಗಡಿಗಳು ಮತ್ತು ಹೆಸರು", "Borders and names") : t.cls.length + " " + L("ವರ್ಗಗಳು", "classes")) + "</small></span></button>";
     }
-    themes.innerHTML = list.length ? hist ? '<div class="vm-line">' + list.map(one).join("") + "</div>" : window.MAP_PRO_GROUPS.map(function (g) {
+    var hg = [];                                                            /* history: one block per source (dynasty maps, then each book) */
+    if (hist) list.forEach(function (t) { var g = t.grp ? t.grp[0] : ""; if (hg.indexOf(g) < 0) hg.push(g); });
+    themes.innerHTML = list.length ? hist ? hg.map(function (g) {
+      var a = list.filter(function (t) { return (t.grp ? t.grp[0] : "") === g; });
+      return (hg.length > 1 ? '<h3 class="vm-gh">' + esc(a[0].grp ? L(a[0].grp[0], a[0].grp[1]) : L("ರಾಜವಂಶಗಳು ಮತ್ತು ನಾಗರಿಕತೆ", "Dynasties and civilisation")) + "</h3>" : "") + '<div class="vm-line">' + a.map(one).join("") + "</div>";
+    }).join("") :window.MAP_PRO_GROUPS.map(function (g) {
       var a = list.filter(function (t) { return t.g === g[0]; }); return a.length ? '<h3 class="vm-gh">' + L(g[1], g[2]) + '</h3><div class="vm-cards">' + a.map(one).join("") + "</div>" : "";
     }).join("") : '<p class="v-empty">' + L("ವಿಶ್ವ ನಕ್ಷೆಗೆ ಇವು ಇನ್ನೂ ಇಲ್ಲ. ಕರ್ನಾಟಕ ಅಥವಾ ಭಾರತ ಆರಿಸಿ.", "None for the world map yet. Choose Karnataka or India.") + "</p>";
   }

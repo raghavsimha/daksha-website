@@ -93,3 +93,18 @@ html.app { --sr-stick: var(--abar); }
   .sr-tabs button { flex: none; padding: 8px 18px; } .sr-side .fin { justify-self: start; } .sr-later { text-align: left; }
   .sr-main .qbox { display: grid; grid-template-columns: repeat(2, minmax(0, 560px)); gap: 0 14px; } .sr-main .qbox > * { grid-column: 1 / -1; } .sr-main .qbox > .opt { grid-column: auto; }
 }
+
+/* KEA IEO Paper-2 units (/series/#kea-ieo): polity, management, entrepreneurship, communication, business plan, MSME, acts */
+:root { --s-po: var(--s-pe); --s-mg: var(--s-kn); --s-ep: var(--s-en); --s-cm: var(--s-cs); --s-bp: var(--s-sc); --s-ms: #6D28D9; --s-ac: #4D7C0F; }
+html[data-theme="dark"] { --s-ms: #C4B5FD; --s-ac: #BEF264; }
+.dot.po, .sr-key .po, .sr-bar.po i { background: var(--s-po); } .sr-chart .l.po { stroke: var(--s-po); } .sr-chart .p.po { fill: var(--s-po); }
+.dot.mg, .sr-key .mg, .sr-bar.mg i { background: var(--s-mg); } .sr-chart .l.mg { stroke: var(--s-mg); } .sr-chart .p.mg { fill: var(--s-mg); }
+.dot.ep, .sr-key .ep, .sr-bar.ep i { background: var(--s-ep); } .sr-chart .l.ep { stroke: var(--s-ep); } .sr-chart .p.ep { fill: var(--s-ep); }
+.dot.cm, .sr-key .cm, .sr-bar.cm i { background: var(--s-cm); } .sr-chart .l.cm { stroke: var(--s-cm); } .sr-chart .p.cm { fill: var(--s-cm); }
+.dot.bp, .sr-key .bp, .sr-bar.bp i { background: var(--s-bp); } .sr-chart .l.bp { stroke: var(--s-bp); } .sr-chart .p.bp { fill: var(--s-bp); }
+.dot.ms, .sr-key .ms, .sr-bar.ms i { background: var(--s-ms); } .sr-chart .l.ms { stroke: var(--s-ms); } .sr-chart .p.ms { fill: var(--s-ms); }
+.dot.ac, .sr-key .ac, .sr-bar.ac i { background: var(--s-ac); } .sr-chart .l.ac { stroke: var(--s-ac); } .sr-chart .p.ac { fill: var(--s-ac); }
+@media (max-width: 560px) {
+  .sr-tabs:has(button:nth-child(6)) { flex-wrap: wrap; } .sr-tabs:has(button:nth-child(6)) button { flex: 1 1 calc(25% - 6px); font-size: .74rem; padding: 7px 2px; }
+  .sr-tabs button.t-po { border-top-color: var(--s-po); } .sr-tabs button.t-mg { border-top-color: var(--s-mg); } .sr-tabs button.t-ep { border-top-color: var(--s-ep); } .sr-tabs button.t-cm { border-top-color: var(--s-cm); } .sr-tabs button.t-bp { border-top-color: var(--s-bp); } .sr-tabs button.t-ms { border-top-color: var(--s-ms); } .sr-tabs button.t-ac { border-top-color: var(--s-ac); }
+}

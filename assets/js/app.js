@@ -63,7 +63,7 @@
       });
     });
   }
-  function chName(id) { if (id > 300 && id < 400) return "UPSC " + (2000 + id % 100) + " · GS I"; var f = L.seriesNames[id]; if (f) return Tp("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ", "Beat Forester · ") + Tp(f[0], f[1]); var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
+  function chName(id) { if (id > 300 && id < 400) return "UPSC " + (2000 + id % 100) + " · GS I"; var f = L.seriesNames[id]; if (f) return (id > 3600 ? "IEO · " : Tp("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ", "Beat Forester · ")) + Tp(f[0], f[1]); var c = CHN[id]; return c ? Tp(c.kn, c.en || c.kn) : Tp("ಅಧ್ಯಾಯ ", "Chapter ") + id; }
 
   /* ---------- router ---------- */
   var VIEWS = { home: home, study: study, revise: revise, profile: profile, search: search, downloads: downloads, welcome: welcome, stats: perf, saved: saved, notices: noticesView };
@@ -120,7 +120,7 @@
     }
 
     /* exam-wise test series (/series/) */
-    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>KEA</small><b>' + T("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ", "Beat Forester · Group-C Communication") +
+    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>KEA</small><b>' + T("IEO ಪತ್ರಿಕೆ-2 · ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ", "IEO Paper-2 · Beat Forester · Group-C Communication") +
       "</b><span>" + Tp("ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್ ಸಹಿತ", "With strength and weakness graphs") + '</span></div><div class="cr"><span class="btn btn-gold btn-sm">' + Tp("ತೆರೆಯಿರಿ", "Open") + " →</span></div></a>";
 
     /* Mind Gym: a short memory game on exam facts (/mind/, assets/js/mind.js) */
@@ -462,8 +462,8 @@
       (wk && pw ? " · " + (wk >= pw ? "▲ " : "▼ ") + Math.abs(Math.round(100 * (wk - pw) / pw)) + "%" : "") + "</p></div>";
 
     /* by book */
-    var BKS = [["ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ", "Karnataka geography"], ["in", "ಭಾರತದ ಭೂಗೋಳ", "Indian geography"], ["sc", "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "Science & Technology"], ["pr", "ಪಂಚಾಯತ್ ರಾಜ್", "Panchayat Raj"], ["ah", "ಪ್ರಾಚೀನ ಭಾರತ", "Ancient India"], ["md", "ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "Medieval India"], ["mo", "ಆಧುನಿಕ ಭಾರತ", "Modern India"], ["kh", "ಕರ್ನಾಟಕ ಇತಿಹಾಸ", "Karnataka History"], ["kn", "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "General Kannada"], ["en", "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "General English"], ["cs", "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "Computer knowledge"], ["lr", "ಭೂ ಸುಧಾರಣೆ", "Land reforms"], ["bf", "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಸರಣಿ", "Beat Forester series"], ["up", "UPSC ಪ್ರಿಲಿಮ್ಸ್", "UPSC Prelims papers"], ["x", "ಇತರ ಟೆಸ್ಟ್‌ಗಳು", "Other tests"]];
-    var bb = {}; Object.keys(S.byCh).forEach(function (c) { var n = +c, k = !n ? "x" : n > 3000 ? "bf" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka", b = S.byCh[c]; bb[k] = bb[k] || { c: 0, n: 0 }; bb[k].c += b.c; bb[k].n += b.c + b.w; });
+    var BKS = [["ka", "ಕರ್ನಾಟಕ ಭೂಗೋಳ", "Karnataka geography"], ["in", "ಭಾರತದ ಭೂಗೋಳ", "Indian geography"], ["sc", "ವಿಜ್ಞಾನ-ತಂತ್ರಜ್ಞಾನ", "Science & Technology"], ["pr", "ಪಂಚಾಯತ್ ರಾಜ್", "Panchayat Raj"], ["ah", "ಪ್ರಾಚೀನ ಭಾರತ", "Ancient India"], ["md", "ಮಧ್ಯಕಾಲೀನ ಭಾರತ", "Medieval India"], ["mo", "ಆಧುನಿಕ ಭಾರತ", "Modern India"], ["kh", "ಕರ್ನಾಟಕ ಇತಿಹಾಸ", "Karnataka History"], ["kn", "ಸಾಮಾನ್ಯ ಕನ್ನಡ", "General Kannada"], ["en", "ಸಾಮಾನ್ಯ ಇಂಗ್ಲಿಷ್", "General English"], ["cs", "ಕಂಪ್ಯೂಟರ್ ಜ್ಞಾನ", "Computer knowledge"], ["lr", "ಭೂ ಸುಧಾರಣೆ", "Land reforms"], ["bf", "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಸರಣಿ", "Beat Forester series"], ["ie", "IEO ಪತ್ರಿಕೆ-2 ಸರಣಿ", "IEO Paper-2 series"], ["up", "UPSC ಪ್ರಿಲಿಮ್ಸ್", "UPSC Prelims papers"], ["x", "ಇತರ ಟೆಸ್ಟ್‌ಗಳು", "Other tests"]];
+    var bb = {}; Object.keys(S.byCh).forEach(function (c) { var n = +c, k = !n ? "x" : n > 3600 ? "ie" : n > 3000 ? "bf" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka", b = S.byCh[c]; bb[k] = bb[k] || { c: 0, n: 0 }; bb[k].c += b.c; bb[k].n += b.c + b.w; });
     html += sec("ಪುಸ್ತಕವಾರು", "By book") + '<div class="acard">' + BKS.filter(function (b) { return bb[b[0]] && bb[b[0]].n; }).map(function (b) {
       return hbar(T(b[1], b[2]), bb[b[0]].n + " " + Tp("ಉತ್ತರ", "answers"), bb[b[0]].c, bb[b[0]].n);
     }).join("") + "</div>";
@@ -505,6 +505,7 @@
     var m;
     if ((m = /^ch-(\d+)(?:-(\d+))?$/.exec(id))) return chName(+m[1]) + (m[2] ? Tp(" · ಸೆಟ್ ", " · Set ") + m[2] : "");
     if ((m = /^s-kea-gc-comm-(\d+)-(\w+)$/.exec(id))) return Tp("KEA ಸಂವಹನ · ಟೆಸ್ಟ್ ", "KEA Communication · Test ") + m[1] + ({ kn: Tp(" · ಕನ್ನಡ", " · Kannada"), en: Tp(" · ಇಂಗ್ಲಿಷ್", " · English"), cs: Tp(" · ಕಂಪ್ಯೂಟರ್", " · Computer") }[m[2]] || "");
+    if ((m = /^s-kea-ieo-(\d+)-(\w+)$/.exec(id))) return Tp("IEO ಪತ್ರಿಕೆ-2 · ಟೆಸ್ಟ್ ", "IEO Paper-2 · Test ") + m[1] + ({ po: Tp(" · ಸಂವಿಧಾನ", " · Polity"), mg: Tp(" · ನಿರ್ವಹಣೆ", " · Management"), ep: Tp(" · ಉದ್ಯಮಶೀಲತೆ", " · Entrepreneurship"), cm: Tp(" · ಸಂವಹನ", " · Communication"), bp: Tp(" · ವ್ಯವಹಾರ ಯೋಜನೆ", " · Business plan"), ms: Tp(" · MSME", " · MSME"), ac: Tp(" · ಕಾಯಿದೆಗಳು", " · Acts") }[m[2]] || "");
     if ((m = /^s-kea-beat-forester-(\d+)-(\w+)$/.exec(id))) return Tp("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ಟೆಸ್ಟ್ ", "Beat Forester · Test ") + m[1] + ({ ma: Tp(" · ಗಣಿತ", " · Maths"), hi: Tp(" · ಇತಿಹಾಸ", " · History"), gs: Tp(" · ಭೂಗೋಳ", " · Geography"), pe: Tp(" · ಸಂವಿಧಾನ", " · Polity"), sc: Tp(" · ವಿಜ್ಞಾನ", " · Science") }[m[2]] || "");
     return { "mix": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕರ್ನಾಟಕ", "Mock · Karnataka"), "mix-in": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭಾರತ", "Mock · India"), "mix-lr": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಭೂ ಸುಧಾರಣೆ", "Mock · Land reforms"), "mix-sc": Tp("ಮಿಶ್ರ ಮಾಕ್ · ವಿಜ್ಞಾನ", "Mock · Science"), "mix-kn": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕನ್ನಡ", "Mock · General Kannada"), "mix-en": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಇಂಗ್ಲಿಷ್", "Mock · General English"), "mix-cs": Tp("ಮಿಶ್ರ ಮಾಕ್ · ಕಂಪ್ಯೂಟರ್", "Mock · Computer"), pyq: Tp("PYQ ಅಭ್ಯಾಸ", "PYQ practice") }[id] || id;
   }

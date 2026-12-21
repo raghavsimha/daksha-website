@@ -230,7 +230,7 @@
     var here = secOf(cur.E, cur.i);
     return '<div class="sr-tabs" role="group" aria-label="' + L("ವಿಭಾಗಗಳು", "Sections") + '">' + cur.E.secs.map(function (s) {
       var d = cur.a.slice(s.from, s.from + s.n).filter(function (x) { return x !== "-"; }).length;
-      return '<button type="button" data-go="' + s.from + '"' + (s === here ? ' aria-current="true"' : "") + '><i class="dot ' + s.k + '"></i>' + sh(s) + "<small>" + d + "/" + s.n + "</small></button>";
+      return '<button type="button" class="t-' + s.k + '" data-go="' + s.from + '"' + (s === here ? ' aria-current="true"' : "") + '><i class="dot ' + s.k + '"></i>' + sh(s) + "<small>" + d + "/" + s.n + "</small></button>";
     }).join("") + "</div>";
   }
   function ask() {

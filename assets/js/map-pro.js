@@ -95,7 +95,16 @@
   window.MAP_PRO_KC = KC;
   function bsites() {
     if (!topic || !topic.sites || topic.map !== cur) return [];
-    return topic._p || (topic._p = topic.sites.map(function (s, i) { return { key: topic.id + ":" + i, kn: s[1], en: s[2] || s[1], lat: s[3], lon: s[4], tk: s[0], note: s[5], bs: topic, layers: [], facts: [] }; }));
+    return topic._p || (topic._p = topic.sites.map(function (s, i) { return { key: topic.id + ":" + i, kn: s[1], en: s[2] || s[1], lat: s[3], lon: s[4], tk: s[0], note: s[5], note_en: s[6] || s[5], pq: s[7] || [], npq: s[8] || 0, bs: topic, layers: [], facts: [] }; }));
+  }
+  /* real past questions (from our live chapter tests) that name this book-map place; texts come with the map's shape file */
+  function pyqs(o) {
+    var all = (hb[o.bs.hf] || {}).pq, L2 = all && all[o.bs.id];
+    if (!o.npq || !L2) return "";
+    var ch = {};
+    return "<dt>📝 " + esc(L("ಈ ಸ್ಥಳದ ಬಗ್ಗೆ PYQ", "PYQs on this place")) + " <small>(" + o.npq + ")</small></dt><dd><ul class=\"mp-pyq\">" +
+      o.pq.map(function (i) { var q = L2[i]; if (!q) return ""; ch[q[0]] = 1; return "<li><small>" + esc(q[1]) + "</small>" + esc(L(q[2], q[3] || q[2])) + "</li>"; }).join("") + "</ul>" +
+      Object.keys(ch).map(function (c) { return '<a class="mp-pyq-go" href="/tests#ch-' + c + '">📝 ' + esc(L("ಅಧ್ಯಾಯ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಅಭ್ಯಾಸ ಮಾಡಿ", "Practise in the chapter test")) + (Object.keys(ch).length > 1 ? " " + c : "") + "</a>"; }).join(" ") + "</dd>";
   }
   function site(p) { return p.bs ? true : topic && topic.pl && topic.pl.indexOf(p.key) >= 0; }
   function shown() { return MP.places(cur).filter(function (p) { return p === sel || site(p) || p.layers.some(function (l) { return on[l]; }); }).concat(bsites().filter(function (p) { return p !== sel; }), sel && sel.bs ? [sel] : []); }
@@ -131,6 +140,7 @@
     ps.slice().reverse().forEach(function (o) {
       var s = o.p === sel;
       dots += (s ? '<circle class="mp-halo" cx="' + o.m[0] + '" cy="' + o.m[1] + '" r="' + 15 * u + '"/>' : "") +
+        (o.p.npq ? '<circle class="mp-pqr" cx="' + o.m[0] + '" cy="' + o.m[1] + '" r="' + (s ? 11 : 8.6) * u + '" stroke-width="' + 1.6 * u + '"/>' : "") +   /* gold ring: asked in a PYQ */
         '<circle class="mp-dot" cx="' + o.m[0] + '" cy="' + o.m[1] + '" r="' + (s ? 8 : 5.5) * u + '" stroke-width="' + 1.8 * u + '" fill="' + colour(o.p) + '"/>';
     });
     ps.forEach(function (o) {
@@ -142,8 +152,8 @@
     });
     zoneNames();
     if (topic && topic.tx && topic.map === cur) topic.tx.forEach(function (r) {           /* the book map's own region and kingdom names */
-      var px = (r[3] ? 14 : 12.5) * LS, w = textW(r[0], px, true), s = scr(XY(r[1], r[2]));
-      if (free(s[0] - w / 2, s[1] - px * .8, w, px * 1.5)) label(r[0], s[0], s[1] + px * .36, px, "mp-t realm" + (r[3] ? "" : " htx"), "middle", true);
+      var t = L(r[0], r[4] || r[0]), px = (r[3] ? 14 : 12.5) * LS, w = textW(t, px, true), s = scr(XY(r[1], r[2]));
+      if (free(s[0] - w / 2, s[1] - px * .8, w, px * 1.5)) label(t, s[0], s[1] + px * .36, px, "mp-t realm" + (r[3] ? "" : " htx"), "middle", true);
     });
     if (topic && topic.hist && X.hl && X.hl[topic.id]) { var hp = X.hl[topic.id], hs = scr(hp), ht = nm(topic), hx = 16 * LS, hw = textW(ht, hx, true); if (free(hs[0] - hw / 2, hs[1] - hx, hw, hx * 1.6)) label(ht, hs[0], hs[1] + 4, hx, "mp-t realm", "middle", true); }
     if (on.riv) M.rivers.forEach(function (r) {
@@ -269,9 +279,11 @@
         '<ul class="mp-cls">' + t.cls.filter(function (c) { return !c.hide; }).map(function (c) { return '<li><button type="button" data-k="' + c.k + '" aria-pressed="' + (iso === c.k) + '"><i style="background:' + c.c + '"></i><span><b>' + esc(nm(c)) + "</b>" + (c.f ? "<small>" + esc(L(c.f[0], c.f[1])) + "</small>" : "") + "</span></button></li>"; }).join("") + "</ul>" +
         (t.info || []).map(function (r) { return "<p><b>" + esc(L(r[0], r[1])) + ":</b> " + esc(L(r[2], r[3])) + "</p>"; }).join("") +
         (t.kinds ? '<p class="mp-iso">' + esc(L("ನಕ್ಷೆಯ ಸೂಚಿ: ಸ್ಥಳ ತಟ್ಟಿದರೆ ಅದರ ಹೆಸರು ಮತ್ತು ಬಗೆ", "Key: tap a place for its name and type")) + '</p><ul class="mp-kinds">' + Object.keys(t.kinds).map(function (k) {
-          var n = t.sites.filter(function (s) { return s[0] === k; }).length; return '<li><i style="background:' + kcol(t, k) + '"></i>' + esc(L(t.kinds[k][0], t.kinds[k][1])) + " <small>" + n + "</small></li>"; }).join("") + "</ul>" : "") +
+          var n = t.sites.filter(function (s) { return s[0] === k; }).length; return '<li><i style="background:' + kcol(t, k) + '"></i>' + esc(L(t.kinds[k][0], t.kinds[k][1])) + " <small>" + n + "</small></li>"; }).join("") +
+          (function () { var p = t.sites.filter(function (s) { return s[8]; }).length; return p ? '<li class="pq"><i></i>' + esc(L("ಚಿನ್ನದ ಉಂಗುರ: PYQನಲ್ಲಿ ಕೇಳಿದ ಸ್ಥಳ", "Gold ring: asked in a PYQ")) + " <small>" + p + "</small></li>" : ""; })() + "</ul>" : "") +
         (t.hist ? (t.read || t.test ? '<div class="mp-act">' + (t.read ? '<a class="btn btn-gold btn-sm" href="' + esc(t.read) + '" target="_blank" rel="noopener">📖 ' + esc(t.readl ? L(t.readl[0], t.readl[1]) : L("ಅಧ್ಯಾಯ " + t.ch + " ಓದಿ", "Read chapter " + t.ch)) + "</a>" : "") +
-          (t.test ? '<a class="btn btn-line btn-sm" href="/tests#ch-' + t.test + '">📝 ' + esc(L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Chapter test")) + "</a>" : "") + "</div>" : "") +
+          (t.test ? '<a class="btn btn-line btn-sm" href="/tests#ch-' + t.test + '">📝 ' + esc(L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Chapter test")) + "</a>" : "") +
+          (t.hf && t.sites.length >= 4 ? '<a class="btn btn-line btn-sm" href="/mind/#bk-' + t.id + '">📍 ' + esc(L("ಪಿನ್ ಡ್ರಾಪ್ ಆಡಿ", "Play Pin Drop")) + "</a>" : "") + "</div>" : "") +
           (t.play ? '<a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + t.play + '">▶ ' + esc(L("ಆಟ: " + MP.layer(cur, t.play)[1], "Play: " + MP.layer(cur, t.play)[2])) + "</a>" : "") + '<div class="mp-step">' + step(hs[hi - 1], "◀ ", "") + step(hs[hi + 1], "", " ▶") + "</div>" : "");
     }
     leg.innerHTML = "<details" + (open ? " open" : "") + "><summary>" + t.ic + " " + esc(nm(t)) + "</summary>" + (tabs.length > 1 ? '<div class="mp-lt" role="group">' + tabs.map(function (b) { return '<button type="button" data-lt="' + b[0] + '" aria-pressed="' + (b[0] === legTab) + '">' + esc(b[1]) + "</button>"; }).join("") + "</div>" : "") + h + '<small class="mp-sr">' + esc(L(t.src[0], t.src[1])) + "</small></details>";
@@ -281,7 +293,7 @@
     topic = t;
     iso = ""; legTab = "exp";
     if (!t || t.pol || t.v || t.cls[0] && t.cls[0].r || shapes(t) || t.hf && hb[t.hf]) { paint(); return Promise.resolve(); }
-    return fetch(t.hf ? "/data/mappro-hist-" + t.hf + ".json?v=1" : t.hist ? "/data/mappro-history.json?v=2" : "/data/mappro/" + k + "-" + t.id + ".json?v=1").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { if (t.hf) hb[t.hf] = d; else if (t.hist) hist = d; else zones[k + "-" + t.id] = d; if (topic === t && cur === k) { paint(); draw(); } })
+    return fetch(t.hf ? "/data/mappro-hist-" + t.hf + ".json?v=2" : t.hist ? "/data/mappro-history.json?v=2" : "/data/mappro/" + k + "-" + t.id + ".json?v=1").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { if (t.hf) hb[t.hf] = d; else if (t.hist) hist = d; else zones[k + "-" + t.id] = d; if (topic === t && cur === k) { paint(); draw(); } })
       .catch(function () { if (topic === t) { topic = null; paint(); hash(); } D.toast(L("ವಿಷಯ ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.", "The topic map did not load. Check your internet.")); });
   }
   function fit() {                                                          /* history maps: zoom to the kingdom and its sites */
@@ -428,8 +440,8 @@
       h = '<div class="mp-ch"><div><h2>' + esc(nm(o)) + "</h2>" + (o.kn !== o.en ? "<small>" + esc(L(o.en, o.kn)) + "</small>" : "") + '</div><button type="button" class="icon-btn" data-x aria-label="' + esc(L("ಮುಚ್ಚಿ", "Close")) + '">' + D.icon("x") + "</button></div>";
       if (o.bs) {                                                         /* a place from a book history map */
         var bt = o.bs, kd = bt.kinds[o.tk] || ["", ""];
-        h += '<div class="mp-tags"><span style="--c:' + kcol(bt, o.tk) + '">' + esc(L(kd[0], kd[1])) + "</span></div><dl>" + (o.note ? "<dt>📘 " + esc(L("ವಿವರಣೆ", "Explanation")) + "</dt><dd>" + esc(o.note) + "</dd>" : "") +
-          "<dt>" + bt.ic + " " + esc(L("ಪುಸ್ತಕದ ನಕ್ಷೆ", "Book map")) + "</dt><dd>" + esc(nm(bt)) + "<br><small>" + esc(L(bt.when[0], bt.when[1])) + "</small></dd></dl>" +
+        h += '<div class="mp-tags"><span style="--c:' + kcol(bt, o.tk) + '">' + esc(L(kd[0], kd[1])) + "</span></div><dl>" + (o.note ? "<dt>📘 " + esc(L("ವಿವರಣೆ", "Explanation")) + "</dt><dd>" + esc(L(o.note, o.note_en)) + "</dd>" : "") +
+          "<dt>" + bt.ic + " " + esc(L("ಪುಸ್ತಕದ ನಕ್ಷೆ", "Book map")) + "</dt><dd>" + esc(nm(bt)) + "<br><small>" + esc(L(bt.when[0], bt.when[1])) + "</small></dd>" + pyqs(o) + "</dl>" +
           '<div class="mp-act">' + (bt.read ? '<a class="btn btn-gold btn-sm" href="' + esc(bt.read) + '" target="_blank" rel="noopener">📖 ' + esc(bt.readl ? L(bt.readl[0], bt.readl[1]) : L("ಅಧ್ಯಾಯ ಓದಿ", "Read the chapter")) + "</a>" : "") +
           '<button type="button" class="btn btn-line btn-sm" data-share>' + D.icon("share") + esc(L("ಹಂಚಿಕೊಳ್ಳಿ", "Share")) + "</button></div>";
       } else if (o.layers) {

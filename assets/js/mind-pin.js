@@ -190,15 +190,28 @@
   /* ---------- play: a level (#P<n>) or a random challenge (#pinmix / #pinnews: 6 places, the map changes per place) ---------- */
   /* Daksha Map Pro layer: "lyr-in-dams" -> ["in", "dams"]; its data file loads only when such a link is opened */
   function lyr(n) { var m = String(n).match(/^lyr-(ka|in|w)-([a-z]+)$/); return m && [m[1], m[2]]; }
+  /* A book history map in Map Pro: "bk-md-m4_empire" -> its places (map-pro-hbook-md.js, loaded only when such a link is opened) */
+  function bk(n) { var m = String(n).match(/^bk-(ah|md|mo|kh|at)-[a-z0-9_]+$/); return m && [m[1], String(n).slice(3)]; }
+  function bkTopic(n) {
+    var x = bk(n), T = window.MAP_PRO_TOPICS || {};
+    if (!x) return null;
+    for (var k in T) for (var i = 0; i < T[k].length; i++) if (T[k][i].id === x[1] && T[k][i].sites) return T[k][i];
+    return null;
+  }
   function layer(root, h) {
-    function go() { if (location.hash !== "#" + h) return; var x = lyr(h); if (window.MAP_PRO && window.MAP_PRO.layer(x[0], x[1])) play(root, h); else hub(root); }
-    if (window.MAP_PRO) return go();
+    var b = bk(h);
+    function go() { if (location.hash !== "#" + h) return; var x = lyr(h); if (b ? bkTopic(h) : window.MAP_PRO && window.MAP_PRO.layer(x[0], x[1])) play(root, h); else hub(root); }
+    if (b ? bkTopic(h) : window.MAP_PRO) return go();
     root.innerHTML = A().tabs("pin") + '<div class="skel" style="height:360px"></div>';
-    var s = document.createElement("script"); s.src = "/assets/js/map-pro-data.js" + (VER ? "?" + VER : ""); s.onload = s.onerror = go; document.head.appendChild(s);
+    var s = document.createElement("script");
+    s.src = (b ? "/assets/js/map-pro-hbook-" + b[0] + ".js" : "/assets/js/map-pro-data.js") + (VER ? "?" + VER : ""); s.onload = s.onerror = go; document.head.appendChild(s);
   }
   function deckFor(n) {
     if (typeof n === "number") { var lv = LV[n - 1]; return shuffleCopy(lv[3]).map(function (p) { return { k: lv[0], p: p }; }); }
     if (lyr(n)) return shuffleCopy(window.MAP_PRO.deck(lyr(n)[0], lyr(n)[1])).slice(0, 6).map(function (p) { return { k: lyr(n)[0], p: p }; });
+    var bt = bkTopic(n), seenB = {};
+    if (bt) return shuffleCopy(bt.sites.filter(function (s) { if (seenB[s[1]]) return false; seenB[s[1]] = 1; return true; })).slice(0, 6)
+      .map(function (s) { return { k: bt.map, p: [s[1], s[2] || s[1], s[3], s[4], s[5] || "", s[6] || s[5] || ""] }; });
     var pool = [];
     LV.forEach(function (lv) { if (n === "pinnews" && !lv[4]) return; lv[3].forEach(function (p) { pool.push({ k: lv[0], p: p }); }); });
     pool = shuffleCopy(pool);
@@ -212,9 +225,10 @@
   function play(root, n) {
     var isLv = typeof n === "number", lv = isLv ? LV[n - 1] : null, deck = deckFor(n), N = deck.length, here = isLv ? "#P" + n : "#" + n;
     var o0 = store(), best = isLv ? o0.P[n] || 0 : (o0.PR || {})[n] || 0, dif = isLv ? DIFF[diffOf(n)] : null;
-    var ml = lyr(n), mp = ml && window.MAP_PRO.layer(ml[0], ml[1]);
-    var title = mp ? mp[3] + " " + L(REG[ml[0]][0] + " · " + mp[1], REG[ml[0]][1] + " · " + mp[2]) : isLv ? L(lv[1], lv[2]) : n === "pinnews" ? L("📰 ಸುದ್ದಿ ಸವಾಲು", "📰 News challenge") : L("🎲 ಮಿಶ್ರ ನಕ್ಷೆ ಸವಾಲು", "🎲 Mixed-map challenge");
+    var ml = lyr(n), mp = ml && window.MAP_PRO.layer(ml[0], ml[1]), bt = !isLv && bkTopic(n);
+    var title = bt ? bt.ic + " " + L(bt.kn, bt.en) : mp ? mp[3] + " " + L(REG[ml[0]][0] + " · " + mp[1], REG[ml[0]][1] + " · " + mp[2]) : isLv ? L(lv[1], lv[2]) : n === "pinnews" ? L("📰 ಸುದ್ದಿ ಸವಾಲು", "📰 News challenge") : L("🎲 ಮಿಶ್ರ ನಕ್ಷೆ ಸವಾಲು", "🎲 Mixed-map challenge");
     var sub = isLv ? esc(L("ಪಿನ್ ಡ್ರಾಪ್ · ಹಂತ ", "Pin Drop · Level ")) + n + " / " + LV.length + " · " + dif[2] + " " + esc(L(dif[0], dif[1])) + (best ? " · " + A().starsTxt(best) : "")
+      : bt ? esc(L("ಪುಸ್ತಕದ ನಕ್ಷೆ · ", "Book map · ")) + N + " " + esc(L("ಯಾದೃಚ್ಛಿಕ ಸ್ಥಳಗಳು", "random places")) + (best ? " · " + esc(L("ಉತ್ತಮ ", "best ")) + best : "")
       : mp ? esc(L("ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ ಪದರ · ", "Daksha Map Pro layer · ")) + N + " " + esc(L("ಯಾದೃಚ್ಛಿಕ ಸ್ಥಳಗಳು", "random places")) + (best ? " · " + esc(L("ಉತ್ತಮ ", "best ")) + best : "")
       : esc(L("6 ಯಾದೃಚ್ಛಿಕ ಸ್ಥಳಗಳು · ಪ್ರತಿ ಸ್ಥಳಕ್ಕೆ ನಕ್ಷೆ ಬದಲಾಗಬಹುದು", "6 random places · the map can change each time")) + (best ? " · " + esc(L("ಉತ್ತಮ ", "best ")) + best : "");
     var head = A().tabs("pin") + '<div class="lv-head"><a href="#pin" class="lv-back">← ' + esc(L("ಎಲ್ಲ ಹಂತಗಳು", "All levels")) + "</a><span>" + sub + "</span><b>" + esc(title) + "</b></div>";
@@ -284,7 +298,7 @@
             return "<li><b>" + esc(L(r.p[0], r.p[1])) + '</b><span class="pd-d">' + fmtKm(r.d) + " km · +" + r.pts + "</span>" + explain(r.p[4], r.p[5], "pd-ex sm") + "</li>";
           }).join("") + "</ul>" +
           '<div class="mm-act">' + (nx ? '<a class="btn btn-gold" href="#P' + nx + '">' + esc(L("ಮುಂದಿನ ಹಂತ", "Next level")) + " " + nx + " →</a>" : "") +
-          '<button type="button" class="btn ' + (isLv ? "btn-line" : "btn-gold") + '" data-act="again">' + esc(isLv ? L("ಮತ್ತೆ ಆಡಿ", "Replay") : N < 6 ? L("ಮತ್ತೆ ಆಡಿ", "Replay") : L("ಹೊಸ 6 ಸ್ಥಳಗಳು", "New 6 places")) + '</button>' + (mp ? '<a class="btn btn-line" href="/maps/pro/#' + ml[0] + "/" + ml[1] + ',nm">🗺 ' + esc(L("ನಕ್ಷೆಯಲ್ಲಿ ಓದಿ", "Study on the map")) + "</a>" : "") + '<a class="btn btn-line" href="#pin">' + esc(L("ಎಲ್ಲ ಹಂತಗಳು", "All levels")) + "</a></div>" +
+          '<button type="button" class="btn ' + (isLv ? "btn-line" : "btn-gold") + '" data-act="again">' + esc(isLv ? L("ಮತ್ತೆ ಆಡಿ", "Replay") : N < 6 ? L("ಮತ್ತೆ ಆಡಿ", "Replay") : L("ಹೊಸ 6 ಸ್ಥಳಗಳು", "New 6 places")) + '</button>' + (bt ? '<a class="btn btn-line" href="/maps/pro/#' + bt.map + "/t-" + bt.id + '">🗺 ' + esc(L("ನಕ್ಷೆಯಲ್ಲಿ ಓದಿ", "Study on the map")) + "</a>" : "") + (mp ? '<a class="btn btn-line" href="/maps/pro/#' + ml[0] + "/" + ml[1] + ',nm">🗺 ' + esc(L("ನಕ್ಷೆಯಲ್ಲಿ ಓದಿ", "Study on the map")) + "</a>" : "") + '<a class="btn btn-line" href="#pin">' + esc(L("ಎಲ್ಲ ಹಂತಗಳು", "All levels")) + "</a></div>" +
           (st ? A().share("📍 " + L("ದಕ್ಷ ಮೈಂಡ್ ಜಿಮ್ · ಪಿನ್ ಡ್ರಾಪ್", "Daksha Mind Gym · Pin Drop") + " – " + title + ": " + total + "/" + N * 100 + " " + "★".repeat(st) + "\n" + L("ನಕ್ಷೆಯಲ್ಲಿ ನೀವು ಎಷ್ಟು ಹತ್ತಿರ ಪಿನ್ ಇಡಬಲ್ಲಿರಿ?", "How close can you drop the pin?"), here) : "") + "</div>";
         window.scrollTo(0, 0);
       }

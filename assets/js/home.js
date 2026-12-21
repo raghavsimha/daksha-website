@@ -12,9 +12,10 @@
   var M = window.MD_N || { q: 0, p: 0 };    // Medieval India bank (tests-md.js not loaded here either)
   var O = window.MO_N || { q: 0, p: 0 };    // Modern India bank (tests-mo.js not loaded here either)
   var KH = window.KH_N || { q: 0, p: 0 };   // Karnataka History bank (tests-kh.js not loaded here either)
+  var PO = window.PO_N || { q: 0, p: 0 };   // Indian Polity bank (tests-po.js not loaded here either)
   var Z = window.COMM_N || { q: 0, p: 0 };  // Paper-2 PYQ books (tests-comm-*.js)
-  set("st-q", all.length + X.q + Y.q + Z.q + W.q + M.q + O.q + KH.q);
-  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p + Z.p + W.p + M.p + O.p + KH.p);
+  set("st-q", all.length + X.q + Y.q + Z.q + W.q + M.q + O.q + KH.q + PO.q);
+  set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p + Z.p + W.p + M.p + O.p + KH.p + PO.p);
 
   /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */
   var qb = document.getElementById("qotd"), DY = window.DAILY;

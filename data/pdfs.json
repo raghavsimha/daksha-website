@@ -1,15 +1,347 @@
 {
   "items": [
     {
+      "title": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ",
+      "title_en": "Indian Polity (Full Book)",
+      "category": "ರಾಜ್ಯಶಾಸ್ತ್ರ",
+      "description": "696 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ರಾಜ್ಯವ್ಯವಸ್ಥೆ 33 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಮೂಲ ಪರಿಕಲ್ಪನೆಗಳು, ಸಂವಿಧಾನದ ರಚನೆ, ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರ, ಸಂಸತ್ತು, ನ್ಯಾಯಾಂಗ, ಸ್ಥಳೀಯ ಸರ್ಕಾರ, ಚುನಾವಣೆ, ಸಾಂವಿಧಾನಿಕ ಸಂಸ್ಥೆಗಳು, ಪ್ರಮುಖ ತೀರ್ಪುಗಳು ಮತ್ತು 2025–26ರ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳು. ಕರ್ನಾಟಕದ ಉದಾಹರಣೆಗಳು, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, 872 ನೈಜ UPSC · KPSC · KEA · ಪೊಲೀಸ್ ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ ಮತ್ತು 8 ಅನುಬಂಧಗಳು. 21 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KAS · PSI · FDA · SDA · KEA · UPSC.",
+      "size": "51 MB",
+      "date": "2026-12-21",
+      "cover": "/assets/covers/po-book.webp",
+      "slug": "polity-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-indian-polity.pdf",
+      "tests": "#po",
+      "ch_offset": 1400,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಮೂಲ ಪರಿಕಲ್ಪನೆಗಳು",
+          "title_en": "Basic Concepts",
+          "file": "/assets/book-po/ch01.pdf",
+          "pages": 16,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಐತಿಹಾಸಿಕ ಹಿನ್ನೆಲೆ",
+          "title_en": "Historical Background",
+          "file": "/assets/book-po/ch02.pdf",
+          "pages": 21,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಸಂವಿಧಾನದ ರಚನೆ",
+          "title_en": "Making of the Constitution",
+          "file": "/assets/book-po/ch03.pdf",
+          "pages": 23,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/po-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಸಂವಿಧಾನದ ಲಕ್ಷಣಗಳು ಮತ್ತು ಪ್ರಸ್ತಾವನೆ",
+          "title_en": "Salient Features and the Preamble",
+          "file": "/assets/book-po/ch04.pdf",
+          "pages": 23,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/po-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಒಕ್ಕೂಟ ಮತ್ತು ಅದರ ರಾಜ್ಯಕ್ಷೇತ್ರ",
+          "title_en": "The Union and its Territory",
+          "file": "/assets/book-po/ch05.pdf",
+          "pages": 20,
+          "size": "7.5 MB",
+          "cover": "/assets/covers/po-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಪೌರತ್ವ",
+          "title_en": "Citizenship",
+          "file": "/assets/book-po/ch06.pdf",
+          "pages": 19,
+          "size": "6.3 MB",
+          "cover": "/assets/covers/po-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು – 1",
+          "title_en": "Fundamental Rights I",
+          "file": "/assets/book-po/ch07.pdf",
+          "pages": 22,
+          "size": "5.5 MB",
+          "cover": "/assets/covers/po-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು – 2",
+          "title_en": "Fundamental Rights II",
+          "file": "/assets/book-po/ch08.pdf",
+          "pages": 19,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/po-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ನಿರ್ದೇಶಕ ತತ್ವಗಳು ಮತ್ತು ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು",
+          "title_en": "Directive Principles and Fundamental Duties",
+          "file": "/assets/book-po/ch09.pdf",
+          "pages": 23,
+          "size": "5.5 MB",
+          "cover": "/assets/covers/po-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಸಂವಿಧಾನದ ತಿದ್ದುಪಡಿ ಮತ್ತು ಮೂಲ ರಚನೆ",
+          "title_en": "Amendment and Basic Structure",
+          "file": "/assets/book-po/ch10.pdf",
+          "pages": 19,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/po-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಸಂಸದೀಯ ಪದ್ಧತಿ ಮತ್ತು ಒಕ್ಕೂಟ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Parliamentary System and Federalism",
+          "file": "/assets/book-po/ch11.pdf",
+          "pages": 19,
+          "size": "6.5 MB",
+          "cover": "/assets/covers/po-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಕೇಂದ್ರ–ರಾಜ್ಯ ಮತ್ತು ಅಂತರರಾಜ್ಯ ಸಂಬಂಧಗಳು",
+          "title_en": "Centre–State and Inter-State Relations",
+          "file": "/assets/book-po/ch12.pdf",
+          "pages": 23,
+          "size": "9.1 MB",
+          "cover": "/assets/covers/po-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ತುರ್ತು ಪರಿಸ್ಥಿತಿಯ ಉಪಬಂಧಗಳು ಮತ್ತು ರಾಷ್ಟ್ರಪತಿ ಆಳ್ವಿಕೆ",
+          "title_en": "Emergency Provisions and President's Rule",
+          "file": "/assets/book-po/ch13.pdf",
+          "pages": 20,
+          "size": "5.7 MB",
+          "cover": "/assets/covers/po-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ರಾಷ್ಟ್ರಪತಿ ಮತ್ತು ಉಪರಾಷ್ಟ್ರಪತಿ",
+          "title_en": "The President and the Vice-President",
+          "file": "/assets/book-po/ch14.pdf",
+          "pages": 23,
+          "size": "5.8 MB",
+          "cover": "/assets/covers/po-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಪ್ರಧಾನಮಂತ್ರಿ ಮತ್ತು ಮಂತ್ರಿಮಂಡಲ",
+          "title_en": "Prime Minister and Council of Ministers",
+          "file": "/assets/book-po/ch15.pdf",
+          "pages": 21,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/po-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಸಂಸತ್ತು – 1: ರಚನೆ, ಅಧಿವೇಶನ ಮತ್ತು ಪೀಠಾಸೀನರು",
+          "title_en": "Parliament I: Structure, Sessions, Presiding Officers",
+          "file": "/assets/book-po/ch16.pdf",
+          "pages": 21,
+          "size": "6.4 MB",
+          "cover": "/assets/covers/po-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಸಂಸತ್ತು – 2: ಕಾನೂನು, ಹಣ ಮತ್ತು ಮೇಲ್ವಿಚಾರಣೆ",
+          "title_en": "Parliament II: Law-making, Budget, Oversight",
+          "file": "/assets/book-po/ch17.pdf",
+          "pages": 28,
+          "size": "5.5 MB",
+          "cover": "/assets/covers/po-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ರಾಜ್ಯ ಕಾರ್ಯಾಂಗ: ರಾಜ್ಯಪಾಲರು, ಮುಖ್ಯಮಂತ್ರಿ ಮತ್ತು ಮಂತ್ರಿಮಂಡಲ",
+          "title_en": "The State Executive",
+          "file": "/assets/book-po/ch18.pdf",
+          "pages": 23,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ರಾಜ್ಯ ವಿಧಾನಮಂಡಲ",
+          "title_en": "State Legislature",
+          "file": "/assets/book-po/ch19.pdf",
+          "pages": 18,
+          "size": "7.0 MB",
+          "cover": "/assets/covers/po-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ವಿಶೇಷ ಉಪಬಂಧಗಳು ಮತ್ತು ವಿಶೇಷ ಪ್ರದೇಶಗಳು",
+          "title_en": "Special Provisions and Special Areas",
+          "file": "/assets/book-po/ch20.pdf",
+          "pages": 22,
+          "size": "9.7 MB",
+          "cover": "/assets/covers/po-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಸರ್ವೋಚ್ಚ ನ್ಯಾಯಾಲಯ",
+          "title_en": "The Supreme Court",
+          "file": "/assets/book-po/ch21.pdf",
+          "pages": 21,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/po-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "ಉಚ್ಚ ನ್ಯಾಯಾಲಯಗಳು ಮತ್ತು ಅಧೀನ ನ್ಯಾಯಾಲಯಗಳು",
+          "title_en": "High Courts and Subordinate Courts",
+          "file": "/assets/book-po/ch22.pdf",
+          "pages": 18,
+          "size": "7.3 MB",
+          "cover": "/assets/covers/po-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "ಸ್ಥಳೀಯ ಸರ್ಕಾರ ಮತ್ತು ಸಹಕಾರ ಸಂಘಗಳು",
+          "title_en": "Local Government and Co-operatives",
+          "file": "/assets/book-po/ch23.pdf",
+          "pages": 25,
+          "size": "6.8 MB",
+          "cover": "/assets/covers/po-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "ಚುನಾವಣೆಗಳು",
+          "title_en": "Elections",
+          "file": "/assets/book-po/ch24.pdf",
+          "pages": 23,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/po-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "ಸಾಂವಿಧಾನಿಕ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Constitutional Bodies",
+          "file": "/assets/book-po/ch25.pdf",
+          "pages": 21,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/po-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "ಹಕ್ಕುಗಳ ಮತ್ತು ಕಾವಲು ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Rights and Watchdog Bodies",
+          "file": "/assets/book-po/ch26.pdf",
+          "pages": 16,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/po-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಯೋಜನೆ, ಸಲಹಾ ಮತ್ತು ಇತರ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Planning, Advisory and Other Bodies",
+          "file": "/assets/book-po/ch27.pdf",
+          "pages": 17,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/po-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "ರಾಜಕೀಯ ಚಲನಶೀಲತೆ",
+          "title_en": "Political Dynamics",
+          "file": "/assets/book-po/ch28.pdf",
+          "pages": 16,
+          "size": "6.0 MB",
+          "cover": "/assets/covers/po-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "ರಾಜಭಾಷೆ",
+          "title_en": "Official Language",
+          "file": "/assets/book-po/ch29.pdf",
+          "pages": 16,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/po-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು ಮತ್ತು ವಿಶೇಷ ಉಪಬಂಧಗಳು",
+          "title_en": "Public Services and Special Provisions",
+          "file": "/assets/book-po/ch30.pdf",
+          "pages": 16,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/po-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "ಆಡಳಿತ ಮತ್ತು ಹಕ್ಕು ಆಧಾರಿತ ಕಾನೂನುಗಳು",
+          "title_en": "Governance and Rights-based Laws",
+          "file": "/assets/book-po/ch31.pdf",
+          "pages": 18,
+          "size": "5.3 MB",
+          "cover": "/assets/covers/po-ch31.webp"
+        },
+        {
+          "n": 32,
+          "title": "ಮೈಲಿಗಲ್ಲು ತೀರ್ಪುಗಳು ಮತ್ತು ಸಾಂವಿಧಾನಿಕ ಸಿದ್ಧಾಂತಗಳು",
+          "title_en": "Landmark Judgments and Constitutional Doctrines",
+          "file": "/assets/book-po/ch32.pdf",
+          "pages": 14,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/po-ch32.webp"
+        },
+        {
+          "n": 33,
+          "title": "ರಾಜ್ಯಶಾಸ್ತ್ರ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನಗಳು 2025–26",
+          "title_en": "Polity Current Affairs 2025–26",
+          "file": "/assets/book-po/ch33.pdf",
+          "pages": 14,
+          "size": "4.3 MB",
+          "cover": "/assets/covers/po-ch33.webp"
+        },
+        {
+          "n": 34,
+          "title": "ಅನುಬಂಧಗಳು",
+          "title_en": "Appendices: Parts & Schedules, Key Articles, Amendments, Judgments, Glossary",
+          "file": "/assets/book-po/ch34.pdf",
+          "pages": 22,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/po-ch34.webp",
+          "no_test": true
+        }
+      ]
+    },
+    {
       "title": "ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ರಾಜ್ಯವ್ಯವಸ್ಥೆ – PYQ ವಿಶ್ಲೇಷಣೆ",
       "title_en": "Indian Polity – PYQ Analysis (Full Book)",
       "category": "PYQ",
-      "description": "401 ಪುಟ, 14 ಅಧ್ಯಾಯ: UPSC, KPSC, KAS, KEA ಮತ್ತು ಪೊಲೀಸ್ ಪರೀಕ್ಷೆಗಳ ಭಾರತೀಯ ರಾಜ್ಯವ್ಯವಸ್ಥೆಯ 874 ನೈಜ ಪ್ರಶ್ನೆಗಳು. ಸಂವಿಧಾನದ ರಚನೆ, ಪೀಠಿಕೆ, ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ನಿರ್ದೇಶಕ ತತ್ವಗಳು, ತಿದ್ದುಪಡಿ, ಒಕ್ಕೂಟ ವ್ಯವಸ್ಥೆ, ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರ, ಸಂಸತ್ತು, ನ್ಯಾಯಾಂಗ, ಸ್ಥಳೀಯ ಸರ್ಕಾರ, ಚುನಾವಣೆ, ಸಾಂವಿಧಾನಿಕ ಮತ್ತು ಶಾಸನಬದ್ಧ ಸಂಸ್ಥೆಗಳು ಹಾಗೂ ಅನುಸೂಚಿಗಳವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ ಮತ್ತು Traps.",
+      "description": "405 ಪುಟ, 14 ಅಧ್ಯಾಯ: UPSC, KPSC, KAS, KEA ಮತ್ತು ಪೊಲೀಸ್ ಪರೀಕ್ಷೆಗಳ ಭಾರತೀಯ ರಾಜ್ಯವ್ಯವಸ್ಥೆಯ 872 ನೈಜ ಪ್ರಶ್ನೆಗಳು. ಸಂವಿಧಾನದ ರಚನೆ, ಪೀಠಿಕೆ, ಮೂಲಭೂತ ಹಕ್ಕುಗಳು, ನಿರ್ದೇಶಕ ತತ್ವಗಳು, ತಿದ್ದುಪಡಿ, ಒಕ್ಕೂಟ ವ್ಯವಸ್ಥೆ, ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರ, ಸಂಸತ್ತು, ನ್ಯಾಯಾಂಗ, ಸ್ಥಳೀಯ ಸರ್ಕಾರ, ಚುನಾವಣೆ, ಸಾಂವಿಧಾನಿಕ ಮತ್ತು ಶಾಸನಬದ್ಧ ಸಂಸ್ಥೆಗಳು ಹಾಗೂ ಅನುಸೂಚಿಗಳವರೆಗೆ. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ ಮತ್ತು Traps.",
       "size": "24 MB",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "cover": "/assets/covers/pol-pyq-book.webp",
       "slug": "polity-pyq-book",
       "file": "/assets/pdf/daksha-indian-polity-pyq.pdf"
+    },
+    {
+      "title": "Indian Polity – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 356 pages, 14 chapters: 872 real polity questions from UPSC CSE, CDS, NDA, CAPF, KAS, KPSC, KEA and Karnataka Police exams. From the making of the Constitution, the Preamble, Fundamental Rights, Directive Principles and amendments to federalism, the Union and State governments, Parliament, the judiciary, local government, elections, constitutional and statutory bodies and the Schedules. Every question has the answer and an explanation; every chapter has a lesson summary and Traps.",
+      "size": "16 MB",
+      "date": "2026-12-21",
+      "cover": "/assets/covers/pol-pyq-book-en.webp",
+      "slug": "polity-pyq-book-english",
+      "file": "/assets/pdf/daksha-indian-polity-pyq-english.pdf"
     },
     {
       "title": "ಕರ್ನಾಟಕದ ಇತಿಹಾಸ",

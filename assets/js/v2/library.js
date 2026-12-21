@@ -59,7 +59,7 @@
     sets.forEach(function (s) {                                   /* tests and chapters belong to the first book that has them */
       s.parts.forEach(function (p) {
         var b = p.kn || p.en; if (s.tb || b.no_tests || !(b.tests || b.chapters)) return;
-        s.tb = b; s.tn = {}; (b.chapters || []).forEach(function (c) { s.tn[testId(b, c)] = 1; }); s.tn = Object.keys(s.tn).length;
+        s.tb = b; s.tn = {}; (b.chapters || []).forEach(function (c) { if (!c.no_test) s.tn[testId(b, c)] = 1; }); s.tn = Object.keys(s.tn).length;
         s.turl = "/tests" + (b.tests || (+b.ch_offset ? "#in" : ""));
       });
     });
@@ -171,7 +171,7 @@
     return '<section class="chs" id="vs-ch"><h3>' + L("ಅಧ್ಯಾಯಗಳು", "Chapters") + "<small>" + L(ch.length + " ರಲ್ಲಿ " + readOf(b) + " ಓದಿದ್ದೀರಿ", readOf(b) + " of " + ch.length + " read") + "</small></h3>" + first.map(function (c) {
       var id = testId(b, c), done = r[id];
       return '<div class="c' + (done ? " done" : "") + '" data-n="' + c.n + '"><span class="n">' + (done ? ic("check") : c.n) + '</span><span class="m"><b>' + c.n + ". " + esc(L(c.title, c.title_en || c.title)) + "</b><small>" + [c.size && esc(c.size), p.both ? L("ದ್ವಿಭಾಷೆ", "Bilingual") : tag].filter(Boolean).join(" · ") + '</small></span><span class="a">' +
-        (c.file ? chLink(s, b, c, "", L("ಓದಿ", "Read")) : "") + (b.no_tests ? "" : '<a class="t" href="/tests#ch-' + id + '">' + L("ಟೆಸ್ಟ್", "Test") + "</a>") + "</span></div>";
+        (c.file ? chLink(s, b, c, "", L("ಓದಿ", "Read")) : "") + (b.no_tests || c.no_test ? "" : '<a class="t" href="/tests#ch-' + id + '">' + L("ಟೆಸ್ಟ್", "Test") + "</a>") + "</span></div>";
     }).join("") + (first.length < ch.length ? '<button type="button" class="more" data-all>' + L("ಎಲ್ಲ " + ch.length + " ಅಧ್ಯಾಯ ತೋರಿಸಿ", "Show all " + ch.length + " chapters") + "</button>" : "") + "</section>";
   }
   function side(s) {

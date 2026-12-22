@@ -273,7 +273,7 @@ collections:
           - { name: ship_days, label: "Delivery days: fastest, slowest (used for the date shown to students)", widget: list, field: { name: d, label: "Days", widget: number, value_type: int, min: 1 } }
           - { name: support_whatsapp, label: "WhatsApp number for the Help button (91 + 10 digits, e.g. 919876543210)", widget: string, required: false, pattern: ['^(91[6-9]\d{9})?$', '91 followed by the 10-digit mobile number'] }
           - { name: order_whatsapp, label: "WhatsApp number that takes orders for books set to 'WhatsApp' (empty = cart + online payment only)", widget: string, required: false, pattern: ['^(91[6-9]\d{9})?$', '91 followed by the 10-digit mobile number'] }
-          - { name: feature, label: "Featured book on top of the store (Book ID; empty = normal store page)", widget: string, required: false }
+          - { name: feature, label: "Books in the offer banner on top of the store (Book IDs; empty = no banner)", widget: list, required: false, field: { name: id, label: "Book ID", widget: string } }
           - name: seller
             label: "Seller details (shown on receipts)"
             widget: object
@@ -351,6 +351,8 @@ collections:
               - { name: look, label: "Look-inside pages (number; Claude makes these)", widget: number, value_type: int, required: false }
               - { name: order, label: "How to order (WhatsApp = 'Order on WhatsApp' button instead of the cart)", widget: select, required: false, options: [{ label: "Cart + online payment", value: "" }, { label: "WhatsApp", value: "whatsapp" }] }
               - { name: external, label: "Not a Daksha book (hides the Free PDF comparison)", widget: boolean, required: false, default: false }
+              - { name: by, label: "Author / publisher line (English, shown on the card)", widget: string, required: false }
+              - { name: by_kn, label: "Author / publisher line (Kannada)", widget: string, required: false }
               - { name: short, label: "Short name (English, for the banner)", widget: string, required: false }
               - { name: short_kn, label: "Short name (Kannada)", widget: string, required: false }
               - { name: edition, label: "Edition line (English; empty = store edition)", widget: string, required: false }

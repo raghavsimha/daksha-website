@@ -266,6 +266,7 @@ collections:
         fields:
           - { name: _help, widget: hidden }
           - { name: open, label: "Store open for orders (OFF = shows 'Orders open soon', nobody can pay)", widget: boolean, default: false }
+          - { name: show_prices, label: "Show prices (OFF = every book shows 'Price announced soon' and nobody can order)", widget: boolean, default: false, required: false }
           - { name: edition, label: "Edition name (e.g. Print Edition 2027)", widget: string }
           - { name: delivery, label: "Delivery charge in ₹ (0 = free delivery)", widget: number, value_type: int, min: 0, default: 0 }
           - { name: ships, label: "Delivery time text (English, e.g. 7–10 days)", widget: string }

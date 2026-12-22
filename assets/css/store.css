@@ -77,6 +77,8 @@ main { flex: 1; padding-bottom: 40px; }
 .card h3 { font-size: .8rem; line-height: 1.35; margin: 0 0 8px; font-weight: 700; color: var(--s-ink); flex: 1; }
 .card .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .price { color: #F4E6B8; font-weight: 800; font-size: 1rem; }
+.psoon { color: #F4E6B8; font-weight: 700; font-size: .78rem; letter-spacing: .01em; }
+.bk .pr .psoon { font-size: 1.05rem; }
 .mrp { color: var(--s-ink3); text-decoration: line-through; font-size: .74rem; margin-left: 3px; font-weight: 500; }
 .badge { font-size: .58rem; font-weight: 800; letter-spacing: .06em; border-radius: 99px; padding: 3px 8px; text-transform: uppercase; }
 .badge.pre { background: #2E2350; color: #CFC8FF; }

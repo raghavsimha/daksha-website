@@ -47,7 +47,9 @@
   /* ---------- catalogue ---------- */
   function item(id) { return CAT && (CAT.items || []).filter(function (i) { return i.id === id && i.status !== "hidden"; })[0]; }
   function open() { return CAT && (CAT.open || PAY.pay === "demo"); }
-  function buyable(i) { return i && open() && i.status === "available"; }
+  function priced(i) { return !!(CAT && CAT.show_prices !== false && i && i.price > 0); }
+  function buyable(i) { return i && open() && i.status === "available" && priced(i); }
+  var SOONP = function () { return L("ಬೆಲೆ ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಕಟ", "Price announced soon"); };
   function cover(i, cls) {
     if (i.includes && i.cover2) return '<span class="pc two ' + (cls || "") + '">' + cv(i.cover) + cv(i.cover2) + "</span>";
     return cv(i.cover, cls);
@@ -114,7 +116,7 @@
     var b = buyable(i);
     return '<a class="card" href="#b/' + esc(i.id) + '"><div class="pcw">' + cover(i) + "</div>" +
       '<div class="tag">' + esc(tag(i.tag)) + "</div><h3>" + esc(T(i, "title")) + "</h3>" +
-      '<div class="row"><span><span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + "</span>" : "") + "</span>" +
+      '<div class="row"><span>' + (priced(i) ? '<span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + "</span>" : "") : '<span class="psoon">' + SOONP() + "</span>") + "</span>" +
       (b ? '<button type="button" class="mini' + (inCart(i.id) ? " in" : "") + '" data-add="' + esc(i.id) + '">' + (inCart(i.id) ? L("✓ ಕಾರ್ಟ್‌ನಲ್ಲಿದೆ", "✓ In cart") : L("ಸೇರಿಸಿ", "Add")) + "</button>" : statusBadge(i)) +
       "</div></a>";
   }
@@ -149,7 +151,7 @@
       '<div class="eyebrow">' + esc(CAT.edition) + " · " + esc(tag(i.tag)) + "</div>" +
       "<h1>" + esc(T(i, "title")) + "</h1>" +
       '<p class="spec">' + esc(T(i, "spec")) + "</p>" +
-      '<div class="pr"><span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + '</span><span class="save">' + L(rs(i.mrp - i.price) + " ಉಳಿತಾಯ", "You save " + rs(i.mrp - i.price)) + "</span>" : "") + statusBadge(i) + "</div>" +
+      '<div class="pr">' + (priced(i) ? '<span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + '</span><span class="save">' + L(rs(i.mrp - i.price) + " ಉಳಿತಾಯ", "You save " + rs(i.mrp - i.price)) + "</span>" : "") : '<span class="psoon">' + SOONP() + "</span>") + statusBadge(i) + "</div>" +
       '<p class="about">' + esc(T(i, "about")) + "</p>" +
       (inc.length ? '<p class="about">' + L("ಇದರಲ್ಲಿ: ", "Includes: ") + inc.map(function (x) { return '<a href="#b/' + esc(x.id) + '">' + esc(T(x, "title")) + "</a>"; }).join(" + ") + "</p>" : "") +
       (b ? '<div class="buy"><button type="button" class="gbtn" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + " · " + rs(i.price) + '</button><button type="button" class="obtn" data-add="' + esc(i.id) + '">' + (inCart(i.id) ? L("✓ ಕಾರ್ಟ್‌ನಲ್ಲಿದೆ", "✓ In cart") : L("ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", "Add to cart")) + "</button></div>"
@@ -165,7 +167,7 @@
       cmp.map(function (r) {
         if (Array.isArray(r)) r = { row: r[0], pdf: r[1], print: r[2], row_kn: r[3], pdf_kn: r[4], print_kn: r[5] };
         var pr = T(r, "print");
-        return '<div role="row"><span>' + esc(T(r, "row")) + "</span><span>" + esc(T(r, "pdf")) + '</span><span class="g">' + esc(pr === "@price" ? rs(i.price) : pr) + "</span></div>";
+        return '<div role="row"><span>' + esc(T(r, "row")) + "</span><span>" + esc(T(r, "pdf")) + '</span><span class="g">' + esc(pr === "@price" ? (priced(i) ? rs(i.price) : SOONP()) : pr) + "</span></div>";
       }).join("") + "</div>" +
       '<p class="freenote">' + L('ಓದಲು ಮಾತ್ರ ಬೇಕೇ? ಉಚಿತ PDF <a href="' + lib + '">ಗ್ರಂಥಾಲಯದಲ್ಲಿ</a> ಇದೆ.', 'Just want to read? The free PDF is in the <a href="' + lib + '">Library</a>.') + "</p>" +
       "</div></div></div>";

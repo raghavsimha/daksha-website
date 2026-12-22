@@ -1175,6 +1175,27 @@
       ]
     },
     {
+      "title": "ದಕ್ಷ ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ",
+      "title_en": "Daksha Mental Ability (Full Book)",
+      "category": "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ",
+      "description": "1013 ಪುಟಗಳ ಕನ್ನಡ ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ ಪುಸ್ತಕ: ಸಂಖ್ಯಾತ್ಮಕ ಸಾಮರ್ಥ್ಯ (Quantitative Aptitude) ಮತ್ತು ತಾರ್ಕಿಕ ಸಾಮರ್ಥ್ಯ (Reasoning), 8 ಭಾಗಗಳ 46 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಮೂಲ ಪರಿಕಲ್ಪನೆ, ಹಂತ ಹಂತದ ವಿಧಾನ, ಹಂತ 1-2-3 ಉದಾಹರಣೆಗಳು, ಸರಿಯಾದ Shortcutಗಳು, Traps ಮತ್ತು ಪರೀಕ್ಷಾ ವಿಶ್ಲೇಷಣೆ. 188 ಪತ್ರಿಕೆಗಳಿಂದ 3,023 ನೈಜ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು ಹಂತ ಹಂತದ ಪರಿಹಾರ ಸಹಿತ: KEA, KPSC, KAS ಪತ್ರಿಕೆ-2, ಪೊಲೀಸ್, UPSC CSAT, CAPF ಮತ್ತು CDS. ಕೊನೆಯಲ್ಲಿ ಸೂತ್ರಗಳ ಪುಸ್ತಕ. KEA · KPSC · PSI · PC · CSAT.",
+      "size": "68 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/mental-ability.webp",
+      "slug": "mental-ability-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-mental-ability.pdf"
+    },
+    {
+      "title": "Daksha Mental Ability (English Edition)",
+      "category": "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ",
+      "description": "A 1032-page Mental Ability book in simple English: Quantitative Aptitude and Reasoning in 46 chapters across 8 parts. Every chapter has the basics, a step-wise method, Level 1-2-3 worked examples, valid shortcuts with the reason, Traps and an exam analysis. 3,023 real previous-year questions from 188 papers with step-wise solutions: KEA, KPSC, KAS Paper-2, Police, UPSC CSAT, CAPF and CDS. A formula book at the end. KEA · KPSC · PSI · PC · CSAT.",
+      "size": "61 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/mental-ability-en.webp",
+      "slug": "mental-ability-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-mental-ability-english.pdf"
+    },
+    {
       "title": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ",
       "title_en": "Indian Polity (Full Book)",
       "category": "ರಾಜ್ಯಶಾಸ್ತ್ರ",

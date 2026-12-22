@@ -59,7 +59,7 @@
     sets.forEach(function (s) {                                   /* tests and chapters belong to the first book that has them */
       s.parts.forEach(function (p) {
         var b = p.kn || p.en; if (s.tb || b.no_tests || !(b.tests || b.chapters)) return;
-        s.tb = b; s.tn = {}; (b.chapters || []).forEach(function (c) { if (!c.no_test) s.tn[testId(b, c)] = 1; }); s.tn = Object.keys(s.tn).length;
+        s.tb = b; s.tn = {}; (b.chapters || []).forEach(function (c) { if (!c.no_test) s.tn[testId(b, c)] = 1; }); s.tn = Object.keys(s.tn).length || +b.ntests || 0;   /* ntests: a book with tests but no chapter PDFs */
         s.turl = "/tests" + (b.tests || (+b.ch_offset ? "#in" : ""));
       });
     });

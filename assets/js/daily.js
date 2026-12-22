@@ -46,7 +46,7 @@
   function pool(filter) {
     var out = [], seen = {};                    // a few questions sit in two chapters; keep the first copy only
     (window.TESTS || []).forEach(function (t) { t.qs.forEach(function (q) {
-      if (!filter(t, q) || seen[q.q] || isCA(q)) return;
+      if (!filter(t, q) || seen[q.q] || isCA(q) || q.img) return;      // figure questions need their picture
       seen[q.q] = 1; out.push(Object.assign({ ch: t.ch }, q));
     }); });
     return out;

@@ -8,7 +8,9 @@
       "date": "2026-12-23",
       "cover": "/assets/covers/gensci-pyq-vol1-en.webp",
       "slug": "gensci-pyq-vol1-english",
-      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol1-english.pdf"
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol1-english.pdf",
+      "tests": "#gs",
+      "ntests": 19
     },
     {
       "title": "General Science & Technology – PYQ Analysis, Vol 2: Chemistry & Chemical Technology (English Edition)",
@@ -18,7 +20,9 @@
       "date": "2026-12-23",
       "cover": "/assets/covers/gensci-pyq-vol2-en.webp",
       "slug": "gensci-pyq-vol2-english",
-      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol2-english.pdf"
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol2-english.pdf",
+      "tests": "#gs",
+      "ntests": 16
     },
     {
       "title": "General Science & Technology – PYQ Analysis, Vol 3: Biology & Life-Science Technology (English Edition)",
@@ -28,7 +32,9 @@
       "date": "2026-12-23",
       "cover": "/assets/covers/gensci-pyq-vol3-en.webp",
       "slug": "gensci-pyq-vol3-english",
-      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol3-english.pdf"
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol3-english.pdf",
+      "tests": "#gs",
+      "ntests": 19
     },
     {
       "title": "Daksha General Knowledge (English Edition)",

@@ -129,7 +129,7 @@
     var s = spot(u), p = s[0], h = s[1], m;
     if (p === "/tests" && h) {
       if ((m = /^(?:ch|rev)-(\d+)-\d+$/.exec(h))) return "/tests#ch-" + m[1];
-      if ((m = /^(?:ch|rev)-(\d+)$/.exec(h))) return "/tests#" + (["", "in", "lr", "up", "sc", "pr", "kn", "en", "cs", "", "ah", "md", "mo", "kh", "po", "gk", "gk"][Math.floor(m[1] / 100)] || "");
+      if ((m = /^(?:ch|rev)-(\d+)$/.exec(h))) return "/tests#" + (["", "in", "lr", "up", "sc", "pr", "kn", "en", "cs", "", "ah", "md", "mo", "kh", "po", "gk", "gk", "", "gs"][Math.floor(m[1] / 100)] || "");
       return "/tests#";
     }
     if (p === "/mind" && h) return /^(P|pin|lyr)/.test(h) ? "/mind/#pin" : "/mind/#levels";

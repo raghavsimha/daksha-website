@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "title": "Daksha General Knowledge (English Edition)",
+      "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+      "description": "A General Knowledge book of 857 pages in simple English: every subject in one book, in 123 chapters across 10 parts. History and culture, geography, the Constitution, economy, government schemes, science and technology, environment, static GK, 2026 current affairs and 3 practice tests. Taught in the order the papers ask: KEA → KPSC → Police → UPSC. 1613 real previous-year questions with explanations, infographics and an A–Z index. Facts up to 2026. An online test for every chapter. KAS · PSI · FDA · SDA · KEA · UPSC.",
+      "size": "84 MB",
+      "date": "2026-12-22",
+      "cover": "/assets/covers/gk-book-en.webp",
+      "slug": "gk-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gk-book-english.pdf",
+      "tests": "#gk",
+      "ch_offset": 1500
+    },
+    {
       "title": "ದಕ್ಷ ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
       "title_en": "Daksha General Knowledge (Full Book)",
       "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",

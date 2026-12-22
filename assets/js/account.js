@@ -101,7 +101,7 @@
       apply(cloud.data); return done(cloud.rev, true);
     } else {
       body = merge(local, cloud.data || {});
-      apply(body);
+      apply(body); body = Object.assign(body, collect());      // as stored: LEARN.put moves old question ids
     }
     return api("account/data", { method: "PUT", body: { base: cloud.rev || 0, data: body } }).then(function (r) {
       if (r._s === 409 && tries < 2) return step(r, tries + 1);

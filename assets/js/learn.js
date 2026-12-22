@@ -1,5 +1,5 @@
 /* Daksha learner data (device-only, localStorage). Shared by the website and the app.
-   - Stable question id: qid(q) = hash of the question text (survives reordering / new questions; an edited wording = new id).
+   - Stable question id: qid(q) = hash of the question text, plus the options where several questions share one text (survives reordering / new questions; an edited wording = new id).
    - daksha-qlog  { qid: { ch, c: right, w: wrong, s: skipped, t: seconds, at } }           every answered question
    - daksha-srs   { qid: { ch, st: 1..6, base: "YYYY-MM-DD", due: "YYYY-MM-DD", first, miss, ok, done } }
        Smart Revision: a wrong answer schedules the question R1..R6 = 1, 3, 7, 15, 30, 60 days after the mistake (base).
@@ -12,19 +12,37 @@
 (function () {
   var DAYS = [0, 1, 3, 7, 15, 30, 60];
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? (d === undefined ? {} : d) : v; } catch (e) { return d === undefined ? {} : d; } }
-  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function put(k, v) { v = move(k, v); try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function today() {
     try { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); }
     catch (e) { return new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); }
   }
   function addDays(date, k) { var p = date.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + k * 864e5).toISOString().slice(0, 10); }
   function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function hash(s) { for (var i = 0, h = 5381; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length.toString(36); }
+  /* Questions with the same text but different options ("the correct pair:" in many chapters): their id also has the options hash.
+     SAME = { id from the text: { chapter: options hash, 0: the first question's } }, written by tools/website/qid_same.js (run it when tests are added). */
+  var SAME = {"q10s470xr":{"0":"78mcgay","10":"78mcgay","110":"mj98u915"},"q1gjbmlkl":{"0":"1y3x307j","11":"1y3x307j","111":"1wge2aml"},"qgfhz9cc":{"0":"10lnp6q1y","13":"10lnp6q1y","14":"wau3rs21","15":"zppiz227","16":"1v8g58v29","17":"j9gi2n2f","18":"1ga98ll1p","19":"1nph00q24","20":"1ld6wwh1u","21":"9eanaf1u","22":"rpc8v62w","23":"85j42x1m","24":"1ib5yqw31","25":"1oh8drt2h","26":"1xvp08h21","27":"xxhnor2q","28":"1hgnwwa2s","29":"n39lhs2z"},"qn0ntsew":{"0":"1b9an3ex","22":"1b9an3ex","117":"rfhkpct"},"qphv22et":{"0":"1p8lyo4w","114":"1p8lyo4w","402":"1gy395xx"},"qij0w1kt":{"0":"19vys9fw","115":"19vys9fw","428":"nvjkqy10"},"q12dqt60p":{"0":"b55vfj","118":"b55vfj","202":"gxu6qtj"},"q1exmmg32f":{"0":"fxt3p527","326":"fxt3p527","1008":"1wijwa021"},"q11i3sp53c":{"0":"1u01ql648","325":"1u01ql648","1216":"1fln89i45"},"qn06v0vx":{"0":"mcn5224y","325":"mcn5224y","1117":"7ao3pm4n"},"q1cru19g2g":{"0":"1ig8u1e1j","324":"1ig8u1e1j","1111":"f8ki501j","1307":"f8ki501j"},"q1wb3hvgv":{"0":"ta4tb11r","401":"ta4tb11r","418":"jrz0ao1o"},"q1atwq6xt":{"0":"ysfuq2l","501":"ysfuq2l","511":"1nso12lm"},"q1h3uvz8r":{"0":"8wriih13","501":"8wriih13","531":"12gwx6116"},"qlzs92o1e":{"0":"12fjrcnv","506":"12fjrcnv","515":"1iwonen1b"},"q1t9a53j13":{"0":"1xgxey1u","506":"1xgxey1u","513":"uoij7or"},"q10knnl919":{"0":"1kg1p8j1v","1004":"1kg1p8j1v","1019":"1yblg8g37"},"q11xhvmpz":{"0":"vycbqz1f","1110":"vycbqz1f","1308":"125ev161h"},"qnjipmzx":{"0":"77v1he36","1111":"77v1he36","1307":"5okczu36"},"q1383ge0x":{"0":"1krx2rh1b","1114":"1krx2rh1b","1118":"5om39y1m"}};
   function qid(q) {
     if (q && q.qid) return q.qid;                      // Paper-2 PYQs carry their own id (many share one stem: "Choose the synonym")
-    var s = norm(q && (q.q_kn || q.q || q.q_en)), h = 5381;   // q_kn: the Kannada text when English mode shows q_en
-    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-    return "q" + (h >>> 0).toString(36) + s.length.toString(36);
+    var id = "q" + hash(norm(q && (q.q_kn || q.q || q.q_en)));   // q_kn: the Kannada text when English mode shows q_en
+    return SAME[id] ? id + "." + hash((q.o_kn || q.o || []).map(norm).sort().join("|")) : id;
   }
+  /* Data saved before these ids existed (also from another phone or a backup): its chapter tells which question it was */
+  function move(k, v) {
+    if (!/^daksha-(srs|bm|qlog)$/.test(k) || !v || typeof v !== "object") return v;
+    Object.keys(SAME).forEach(function (id) {
+      var a = v[id], m = SAME[id]; if (!a) return;
+      var to = id + "." + (m[a.ch] || m[0]), b = v[to];
+      function n(x) { return k === "daksha-srs" ? (x.miss || 0) + (x.ok || 0) : x.at || 0; }      // both there: keep the longer history / the newer one
+      if (!b || n(a) > n(b)) v[to] = a;
+      delete v[id];
+    });
+    return v;
+  }
+  ["daksha-srs", "daksha-bm", "daksha-qlog"].forEach(function (k) {
+    var v = get(k); if (Object.keys(SAME).some(function (id) { return v[id]; })) put(k, v);
+  });
 
   function ok(q, a) { return a != null && (a === q.a || !!(q.also && q.also.indexOf(a) >= 0)); }   // also = other options that are right too
   /* escaped text; only questions marked m keep their underline / line breaks */

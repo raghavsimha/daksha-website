@@ -1,6 +1,6 @@
 {
   "_help": "Daksha Print Edition catalogue, edited in /admin (Print Edition store). Prices in whole rupees; the server charges from this file. status: available | soon | hidden. open: false keeps the store closed. *_kn = Kannada text. look = number of Look-inside pages in /assets/store/look/<id>/. reviews: only real reviews students sent, with their OK. support_whatsapp: 91XXXXXXXXXX. order_whatsapp: while online payment is off, books with order: whatsapp show an 'Order on WhatsApp' button to this number; leave it empty to go back to cart + Razorpay. feature: id of the book shown as the big banner at the top of /store/. external: true = not a Daksha book (no free-PDF comparison).",
-  "open": false,
+  "open": true,
   "show_prices": true,
   "edition": "Print Edition 2027",
   "delivery": 0,
@@ -88,7 +88,7 @@
       "price": 345,
       "mrp": 495,
       "status": "available",
-      "order": "whatsapp",
+      "order": "",
       "external": true,
       "edition": "3rd revised edition · 2026",
       "edition_kn": "3ನೇ ಪರಿಷ್ಕೃತ ಮುದ್ರಣ · 2026",
@@ -313,6 +313,6 @@
       "reviews": []
     }
   ],
-  "order_whatsapp": "919663500310",
+  "order_whatsapp": "",
   "feature": "gandhadagudi"
 }

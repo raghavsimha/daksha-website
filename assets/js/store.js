@@ -287,7 +287,7 @@
     app.innerHTML = '<div class="wrap"><h1 class="h1">' + L("ಆರ್ಡರ್ ಮಾಡಿ", "Checkout") + '</h1><div class="co"><div>' +
       '<div class="box"><h2>' + L("ನಿಮ್ಮ ಪುಸ್ತಕಗಳು", "Your books") + "</h2>" + c.map(function (l) {
         var i = item(l.id);
-        return '<div class="li">' + cv(i.cover) + '<div class="t">' + esc(T(i, "title")) + "<small>" + rs(i.price) + "</small></div>" +
+        return '<div class="li">' + cv(i.cover, "", i.external) + '<div class="t">' + esc(T(i, "title")) + "<small>" + rs(i.price) + "</small></div>" +
           '<div class="qty"><button type="button" data-q="' + esc(i.id) + '" data-d="-1" aria-label="' + L("ಒಂದು ಕಡಿಮೆ", "One less") + '">−</button><span>' + l.qty + '</span><button type="button" data-q="' + esc(i.id) + '" data-d="1" aria-label="' + L("ಒಂದು ಹೆಚ್ಚು", "One more") + '">+</button></div></div>';
       }).join("") + "</div>" +
       '<form class="box" id="ship" style="margin-top:16px" novalidate><h2>' + L("ತಲುಪಿಸುವ ವಿಳಾಸ", "Delivery address") + "</h2>" +

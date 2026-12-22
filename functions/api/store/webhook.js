@@ -3,8 +3,9 @@
 //   Secret = RAZORPAY_WEBHOOK_SECRET, events: payment.captured, order.paid
 // Marks the matching order paid even if the student closed the page before the browser could tell us.
 import { json, odb, hmacHex, safeEq, markPaid } from "./_store.js";
+import { waConfirm } from "./_wa.js";
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.RAZORPAY_WEBHOOK_SECRET || !env.DB) return json({ error: "off" }, 404);
   const body = await request.text();
   const want = await hmacHex(env.RAZORPAY_WEBHOOK_SECRET, body);
@@ -24,6 +25,6 @@ export async function onRequestPost({ request, env }) {
       .bind("Paid amount " + p.amount / 100 + " does not match order total " + row.amount, Date.now(), row.n).run();
     return json({ ok: true, mismatch: true });
   }
-  await markPaid(D, row, p.id, p.method);
+  if (await markPaid(D, row, p.id, p.method)) waitUntil(waConfirm(env, row));
   return json({ ok: true });
 }

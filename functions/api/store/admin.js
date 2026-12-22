@@ -2,6 +2,7 @@
 // GET  ?status=paid|sent|shipped|delivered|problem|unpaid|all&q=text → { orders, counts, stats }
 // POST { codes: [...], status, courier?, awb?, track_url?, note? } → updates those orders
 import { json, sameOrigin, odb, isAdmin } from "./_store.js";
+import { waOn, waShipped } from "./_wa.js";
 
 const STATUSES = ["paid", "sent", "shipped", "delivered", "problem", "cancelled", "refunded"];
 const STAMP = { paid: "paid_at", sent: "sent_at", shipped: "shipped_at", delivered: "delivered_at" };
@@ -53,7 +54,7 @@ export async function onRequestGet({ request, env }) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return json({ error: "off" }, 404);
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
   if (!isAdmin(request, env)) return json({ error: "unauthorised" }, 401);
@@ -77,7 +78,21 @@ export async function onRequestPost({ request, env }) {
     if (t && !/^https:\/\/[^\s"<>]+$/.test(t)) return json({ error: "Tracking link must start with https://" }, 400);
     add("track_url", t || null);
   }
+  // orders moving into "shipped" now get the automatic WhatsApp (only once: not if they were shipped already)
+  let toShip = [];
+  if (b.status === "shipped" && waOn(env)) {
+    const ph = codes.map((_, i) => "?" + (i + 1)).join(",");
+    const before = await D.prepare(`SELECT code FROM orders WHERE code IN (${ph}) AND status NOT IN ('created','failed','shipped')`).bind(...codes).all();
+    toShip = before.results.map((r) => r.code);
+  }
   const stmts = codes.map((c) => D.prepare(`UPDATE orders SET ${sets.join(", ")} WHERE code = ?${args.length + 1} AND status NOT IN ('created','failed')`).bind(...args, c));
   const res = await D.batch(stmts);
-  return json({ ok: true, changed: res.reduce((s, r) => s + (r.meta.changes || 0), 0) });
+  let wa = 0;
+  if (toShip.length) {
+    const ph = toShip.map((_, i) => "?" + (i + 1)).join(",");
+    const rows = await D.prepare(`SELECT * FROM orders WHERE code IN (${ph}) AND status = 'shipped'`).bind(...toShip).all();
+    wa = rows.results.length;
+    waitUntil(Promise.all(rows.results.map((o) => waShipped(env, o))));
+  }
+  return json({ ok: true, changed: res.reduce((s, r) => s + (r.meta.changes || 0), 0), whatsapp: wa });
 }

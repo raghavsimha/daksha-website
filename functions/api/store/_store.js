@@ -87,9 +87,9 @@ export async function rzp(env, path, body) {
 export async function markPaid(D, row, paymentId, method) {
   if (row.status !== "created") return false;
   const now = Date.now();
-  await D.prepare("UPDATE orders SET status = 'paid', rzp_payment = ?1, method = ?2, paid_at = ?3, updated = ?3 WHERE n = ?4 AND status = 'created'")
+  const r = await D.prepare("UPDATE orders SET status = 'paid', rzp_payment = ?1, method = ?2, paid_at = ?3, updated = ?3 WHERE n = ?4 AND status = 'created'")
     .bind(paymentId || null, method || null, now, row.n).run();
-  return true;
+  return (r.meta && r.meta.changes) > 0;   // true only for the call that really marked it (verify and webhook can race)
 }
 
 /* What the student may see about an order: no full address, no payment ids. */

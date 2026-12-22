@@ -3,8 +3,9 @@
 // (HMAC-SHA256 of "order_id|payment_id" with the key secret) before marking the order paid.
 // The webhook does the same from Razorpay's side, so a closed browser still ends as a paid order.
 import { json, sameOrigin, payMode, odb, hmacHex, safeEq, markPaid, rzp } from "./_store.js";
+import { waConfirm } from "./_wa.js";
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "bad request" }, 400); }
@@ -27,6 +28,6 @@ export async function onRequestPost({ request, env }) {
 
   let method = null;
   try { const p = await rzp(env, "payments/" + encodeURIComponent(pid)); method = p.method || null; } catch (e) { /* method is only for display */ }
-  await markPaid(D, row, pid, method);
+  if (await markPaid(D, row, pid, method)) waitUntil(waConfirm(env, row));
   return json({ ok: true, status: "paid" });
 }

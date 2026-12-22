@@ -71,6 +71,8 @@
     if (APP) return { hdr: v1.hdr.replace(/<img [^>]*>/, '<img src="/assets/img/v2/daksha-logo.svg" alt="" width="55" height="34">'), bnav: v1.bnav, ftr: v1.ftr };   /* the app keeps its own bars, restyled */
     var hdr = '<a class="skip" href="#main">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a><header class="v-hdr"><a class="v-brand" href="/" aria-label="Daksha Civils Prep ಮುಖಪುಟ"><img src="/assets/img/v2/daksha-logo.svg" alt="" width="68" height="42"><span><b>ದಕ್ಷ</b><small>Civils Prep</small></span></a>' +
       '<nav class="v-nav" aria-label="ಮುಖ್ಯ ಮೆನು">' + NAV.map(function (n) { return '<a href="' + n[1] + '"' + cur(n[0]) + ">" + ic(n[4]) + "<span>" + n[2] + "</span></a>"; }).join("") + "</nav>" +
+      /* Daksha Print Edition: its own gold button, apart from the study menu (website only) */
+      '<a class="v-shop" href="/store/"' + cur("store") + ' data-noi18n title="' + L("ಪುಸ್ತಕ ಮಳಿಗೆ", "Bookstore") + '">' + ic("bag") + "<span>" + L("ಪುಸ್ತಕ ಮಳಿಗೆ", "Bookstore") + "</span></a>" +
       '<div class="v-hact"><a class="v-ib" href="/progress/" aria-label="ನನ್ನ ಪ್ರಗತಿ" title="ನನ್ನ ಪ್ರಗತಿ"' + cur("progress") + ">" + ic("chart") + '</a><button class="v-ib" type="button" id="v-menu" aria-label="ಇನ್ನಷ್ಟು ವಿಭಾಗಗಳು" aria-expanded="false" aria-controls="more-sheet">' + ic("menu") + "</button></div></header>";
     var bnav = '<nav class="v-tabs" aria-label="ಕೆಳಗಿನ ಮೆನು">' + [NAV[0], NAV[2], NAV[1], NAV[3], NAV[4]].map(function (n) {
       return '<a href="' + n[1] + '"' + cur(n[0]) + "><i>" + ic(n[4]) + "</i><span>" + (n[0] === "maps" ? "ನಕ್ಷೆ" : n[2]) + "</span></a>";

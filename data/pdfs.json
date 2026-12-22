@@ -1,6 +1,36 @@
 {
   "items": [
     {
+      "title": "General Science & Technology – PYQ Analysis, Vol 1: Physics & Physical Technology (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 797 pages, 19 chapters: 3,380 real previous-year questions from 321 papers, printed on 2,374 cards. KEA, KPSC, KAS (Paper 1 and 2), UPSC CSE, CDS, NDA, CAPF, EPFO and Karnataka Police, with other state PSCs where they add a concept. Part A Physics (units, motion, laws of motion, work and energy, gravitation, matter, heat, waves and sound, electricity, magnetism, light, modern physics, semiconductors) and Part B Physical Technology (space and ISRO, defence, nuclear and power, ICT and emerging technology, physicists and S&T institutions). Built on NCERT and Karnataka PU textbooks: notes written backwards from the questions, every answer explained with why each wrong option fails, exam lens, repeat map, Traps and an index. Facts as of 2026.",
+      "size": "56 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/gensci-pyq-vol1-en.webp",
+      "slug": "gensci-pyq-vol1-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol1-english.pdf"
+    },
+    {
+      "title": "General Science & Technology – PYQ Analysis, Vol 2: Chemistry & Chemical Technology (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 594 pages, 16 chapters: 2,133 real previous-year questions from 303 papers, printed on 1,512 cards. KEA, KPSC, KAS (Paper 1 and 2), UPSC CSE, CDS, NDA, CAPF, EPFO and Karnataka Police, with other state PSCs where they add a concept. Part A Chemistry (matter, atomic structure and the periodic table, bonding, mole concept and reactions, acids, bases and salts, electrochemistry, metals and metallurgy, carbon compounds, biomolecules, polymers and daily-life chemistry, environmental chemistry) and Part B Chemical Technology (fuels and batteries, new materials and nanotechnology, explosives, chemists and industries). Built on NCERT and Karnataka PU textbooks: notes written backwards from the questions, every answer explained with why each wrong option fails, exam lens, repeat map, Traps and an index. Facts as of 2026.",
+      "size": "41 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/gensci-pyq-vol2-en.webp",
+      "slug": "gensci-pyq-vol2-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol2-english.pdf"
+    },
+    {
+      "title": "General Science & Technology – PYQ Analysis, Vol 3: Biology & Life-Science Technology (English Edition)",
+      "category": "PYQ",
+      "description": "Full book in English. 652 pages, 19 chapters: 2,460 real previous-year questions from 310 papers, printed on 1,738 cards. KEA, KPSC, KAS (Paper 1 and 2), UPSC CSE, CDS, NDA, CAPF, EPFO and Karnataka Police, with other state PSCs where they add a concept. Part A Biology (classification, plant and animal kingdoms, cell, biomolecules, plant physiology, human nutrition and body systems, reproduction, genetics, evolution, health and disease, microbes and food production, ecology and biodiversity) and Part B Life-Science Technology (biotechnology, health technology, biologists and institutions). Built on NCERT and Karnataka PU textbooks: notes written backwards from the questions, every answer explained with why each wrong option fails, exam lens, repeat map, Traps and an index. Facts as of 2026.",
+      "size": "45 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/gensci-pyq-vol3-en.webp",
+      "slug": "gensci-pyq-vol3-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol3-english.pdf"
+    },
+    {
       "title": "Daksha General Knowledge (English Edition)",
       "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
       "description": "A General Knowledge book of 857 pages in simple English: every subject in one book, in 123 chapters across 10 parts. History and culture, geography, the Constitution, economy, government schemes, science and technology, environment, static GK, 2026 current affairs and 3 practice tests. Taught in the order the papers ask: KEA → KPSC → Police → UPSC. 1613 real previous-year questions with explanations, infographics and an A–Z index. Facts up to 2026. An online test for every chapter. KAS · PSI · FDA · SDA · KEA · UPSC.",

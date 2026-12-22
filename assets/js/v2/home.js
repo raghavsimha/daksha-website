@@ -54,8 +54,8 @@
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
     '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ ಪತ್ರಿಕೆ-2, ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ · ತಲಾ 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
     /* Daksha Print Edition: one quiet card; the study above stays free */
-    '<a class="print-link" data-noi18n href="/store/"><span class="pe-mk">PRINT<br>EDITION</span><span><b>' + L("ದಕ್ಷ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Daksha Print Edition") + "</b><small>" +
-    L("ಹೊಸದಾಗಿ ನವೀಕರಿಸಿದ ಪ್ರೀಮಿಯಂ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು, ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ. PDFಗಳು ಎಂದಿನಂತೆ ಉಚಿತ.", "Updated, premium printed books delivered to your home. The PDFs stay free.") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em></a>" +
+    '<a class="print-link gg" data-noi18n href="/store/"><span class="pe-mk">' + L("ಹೊಸ<br>ಪುಸ್ತಕ", "NEW<br>BOOK") + "</span><span><b>" + L("ಗಂಧದಗುಡಿ – ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ ಪರೀಕ್ಷೆಗೆ", "Gandhada Gudi – for the Beat Forester exam") + "</b><small>" +
+    L("8 ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ ಪ್ರಶ್ನೋತ್ತರ, ಗಣಿತ, ಅರಣ್ಯ ಮತ್ತು ಪರಿಸರ ಅಧ್ಯಯನ · 30% ರಿಯಾಯಿತಿ · ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ", "Solved papers of 8 recruitment exams, maths, forest and environment studies · 30% off · delivered home") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em></a>" +
     '<div class="vh-two"><section id="qotd-sec" class="vh-q" aria-labelledby="qotd-h"></section><div class="vh-side">' + progress() + cont() + "</div></div>" +
     '<section class="vh-sec"><div class="v-ch"><h2>ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +
     '<div class="vh-two b"><section class="v-card"><div class="v-ch"><h2>ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</h2><a href="/maps/pro/">ನಕ್ಷೆ ತೆರೆಯಿರಿ</a></div><div class="v-list">' +

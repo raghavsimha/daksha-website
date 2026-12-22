@@ -286,3 +286,28 @@ main { padding-bottom: 80px; }
   .rc-bar { display: none; }
   .rc-doc { border-radius: 0; padding: 0; max-width: none; }
 }
+
+/* featured book (store.json feature) + WhatsApp ordering (order_whatsapp) */
+.feat { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center; margin: 18px 0 8px; border-radius: 22px; overflow: hidden; border: 1px solid #2F4A39;
+  background: radial-gradient(120% 100% at 100% 0%, #2E5A3E 0%, #15261C 55%, #101A14 100%); padding: 26px 24px; }
+.feat h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; margin: 8px 0 4px; color: #fff; font-weight: 800; }
+.feat .sub { color: #CFE6D6; font-size: 1rem; font-weight: 600; margin: 0 0 14px; }
+.feat .claim { display: flex; align-items: center; gap: 12px; background: rgba(232, 203, 117, .1); border: 1px solid rgba(232, 203, 117, .35); border-radius: 14px; padding: 10px 14px; margin: 0 0 16px; color: #F4E6B8; font-size: .86rem; line-height: 1.45; }
+.feat .claim b { font-size: 1.9rem; color: var(--s-gold2); line-height: 1; flex: none; }
+.feat .pr { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; flex-wrap: wrap; }
+.feat .pr .price { font-size: 2rem; }
+.feat .pr .mrp { font-size: .95rem; }
+.off { background: #E8CB75; color: #1A1406; font-weight: 800; font-size: .74rem; border-radius: 99px; padding: 3px 10px; align-self: center; }
+.feat .spec { color: #A9C2B1; font-size: .76rem; margin: 12px 0 0; line-height: 1.5; }
+.feat-l { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.feat-l .obtn { text-decoration: none; }
+.feat-i img { width: 100%; max-height: 460px; object-fit: cover; border-radius: 16px; display: block; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.wabtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #06210F; font-weight: 800; font-size: .95rem; border-radius: 13px; padding: 14px 20px; text-decoration: none; box-shadow: 0 8px 22px rgba(37, 211, 102, .25); }
+.wabtn:hover { background: #2EE877; }
+.wabtn.wide { width: 100%; }
+.wasteps { margin: 12px 0 4px; padding-left: 20px; color: var(--s-ink2); font-size: .8rem; line-height: 1.55; }
+.wasteps li { margin: 3px 0; }
+.how .wasteps { font-size: .86rem; color: var(--s-ink); }
+.feat-end { margin: 22px 0 6px; }
+.more-h { font-size: .95rem; color: #fff; margin: 28px 0 10px; }
+@media (max-width: 760px) { .feat { grid-template-columns: 1fr; padding: 20px 16px; } .feat-i { order: -1; } .feat-i img { max-height: 340px; } }

@@ -1084,6 +1084,8 @@ html[data-theme="dark"] .mo-it.no { background: #3A1E1E; }
 .print-link > span:nth-child(2) { flex: 1; }
 .print-link b { display: block; color: #fff; } .print-link small { display: block; color: #C9C3E0; font-size: .84rem; line-height: 1.5; }
 .print-link em { font-style: normal; font-weight: 800; white-space: nowrap; color: #E3C66E; }
+.print-link.gg { background: linear-gradient(110deg, #13261A, #24503A); border-color: #2F5A41; }
+.print-link.gg small { color: #CFE6D6; }
 .series-link b { display: block; color: var(--tx-navy); } .series-link small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; } .series-link em { font-style: normal; font-weight: 700; white-space: nowrap; color: var(--tx-navy); }
 
 /* ---------- Mind Gym level journey (mind.js: .jr-*) ---------- */

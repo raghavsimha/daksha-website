@@ -24,6 +24,14 @@
     if (KN) document.querySelectorAll("[data-kn]").forEach(function (e) { e.textContent = e.getAttribute("data-kn"); });
     var b = $("#lang");
     if (b) { b.textContent = KN ? "EN" : "ಕನ್ನಡ"; b.setAttribute("aria-label", KN ? "Switch to English" : "ಕನ್ನಡಕ್ಕೆ ಬದಲಿಸಿ"); b.onclick = function () { try { localStorage.setItem("daksha-lang", KN ? "en" : "kn"); } catch (e) {} location.reload(); }; }
+    /* WhatsApp ordering on: the footer safety line must name that number instead of "we never take money on WhatsApp" */
+    var ow = CAT && CAT.order_whatsapp, sf = document.querySelector(".s-ftr .safe"), pay = sf && sf.nextElementSibling;
+    if (ow && sf) {
+      var num = "+" + ow.slice(0, 2) + " " + ow.slice(2, 7) + " " + ow.slice(7);
+      sf.textContent = L("🛡 ಆರ್ಡರ್ ಮತ್ತು ಪಾವತಿ ವಿವರಗಳು ಈ ಪುಟದಲ್ಲಿರುವ WhatsApp ಸಂಖ್ಯೆಯಿಂದ (" + num + ") ಮಾತ್ರ ಬರುತ್ತವೆ. ಬೇರೆ ಯಾವುದೇ ಸಂಖ್ಯೆಯಿಂದ ಹಣ ಕೇಳಿದರೆ ಪಾವತಿಸಬೇಡಿ.",
+        "🛡 Orders and payment details come only from the WhatsApp number on this page, " + num + ". Do not pay anyone who asks from any other number.");
+      if (pay) pay.textContent = L("ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ · ಮುದ್ರಿತ ಆವೃತ್ತಿ.", "Daksha Civils Prep · Print Edition.");
+    }
     var h = $("#help"), wa = CAT && CAT.support_whatsapp;
     if (h && wa) { h.href = "https://wa.me/" + encodeURIComponent(wa) + "?text=" + encodeURIComponent(L("ನಮಸ್ಕಾರ, ದಕ್ಷ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳ ಬಗ್ಗೆ ಒಂದು ಪ್ರಶ್ನೆ ಇದೆ.", "Hello, I have a question about the Daksha Print Edition.")); }
   }
@@ -50,11 +58,28 @@
   function priced(i) { return !!(CAT && CAT.show_prices !== false && i && i.price > 0); }
   function buyable(i) { return i && open() && i.status === "available" && priced(i); }
   var SOONP = function () { return L("ಬೆಲೆ ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಕಟ", "Price announced soon"); };
+  /* WhatsApp ordering: while online payment is off, a book with order:"whatsapp" is ordered by a pre-filled WhatsApp message */
+  function waBook(i) { return !!(i && CAT.order_whatsapp && i.order === "whatsapp" && i.status === "available" && priced(i)); }
+  function waLink(i) {
+    var t = L("ನಮಸ್ಕಾರ, ನನಗೆ '" + (i.short_kn || i.title_kn || i.title) + "' ಪುಸ್ತಕ (" + rs(i.price) + ") ಬೇಕು.\nಹೆಸರು:\nಪೂರ್ಣ ವಿಳಾಸ:\nಪಿನ್ ಕೋಡ್:\nಫೋನ್ ಸಂಖ್ಯೆ:\nಪ್ರತಿಗಳ ಸಂಖ್ಯೆ: 1",
+      "Hello, I want the book '" + (i.short || i.title) + "' (" + rs(i.price) + ").\nName:\nFull address:\nPIN code:\nPhone:\nCopies: 1");
+    return "https://wa.me/" + encodeURIComponent(CAT.order_whatsapp) + "?text=" + encodeURIComponent(t);
+  }
+  var WA_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  function waBtn(i, cls) {
+    return '<a class="wabtn ' + (cls || "") + '" href="' + waLink(i) + '" target="_blank" rel="noopener" data-wa="' + esc(i.id) + '">' + WA_ICON + L("WhatsApp ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ", "Order on WhatsApp") + " · " + rs(i.price) + "</a>";
+  }
+  function waSteps() {
+    return '<ol class="wasteps"><li>' + L("ಮೇಲಿನ ಬಟನ್ ಒತ್ತಿ. ಸಂದೇಶ ಸಿದ್ಧವಾಗಿರುತ್ತದೆ; ನಿಮ್ಮ ಹೆಸರು, ವಿಳಾಸ ಮತ್ತು ಪಿನ್ ಕೋಡ್ ಬರೆದು ಕಳುಹಿಸಿ.", "Tap the button. The message is ready; add your name, address and PIN code and send it.") + "</li><li>" +
+      L("ಅದೇ WhatsApp ಸಂಖ್ಯೆಯಿಂದ ನಿಮಗೆ UPI ಪಾವತಿ ವಿವರ ಬರುತ್ತದೆ.", "You get the UPI payment details from the same WhatsApp number.") + "</li><li>" +
+      L("ಪಾವತಿಯಾದ ಮೇಲೆ ಪುಸ್ತಕ " + days() + " ನಿಮ್ಮ ಮನೆಗೆ ತಲುಪುತ್ತದೆ.", "After payment the book reaches your home " + days() + ".") + "</li></ol>";
+  }
+  function pct(i) { return i.mrp > i.price ? Math.round(100 * (i.mrp - i.price) / i.mrp) : 0; }
   function cover(i, cls) {
     if (i.includes && i.cover2) return '<span class="pc two ' + (cls || "") + '">' + cv(i.cover) + cv(i.cover2) + "</span>";
-    return cv(i.cover, cls);
+    return cv(i.cover, cls, i.external);
   }
-  function cv(src, cls) { return '<span class="pc ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy"><span>Print · 2027</span></span>'; }
+  function cv(src, cls, plain) { return '<span class="pc ' + (cls || "") + '"><img src="' + esc(src) + '" alt="" loading="lazy">' + (plain ? "" : "<span>Print · 2027</span>") + "</span>"; }
   function statusBadge(i) { return i.status === "soon" ? '<span class="badge soon">' + L("ಶೀಘ್ರದಲ್ಲೇ", "Coming soon") + "</span>" : ""; }
 
   /* ---------- toast ---------- */
@@ -89,6 +114,8 @@
     var shown = items.filter(function (i) { return filter === "All" || i.tag === filter; });
     var fan = items.filter(function (i) { return !i.includes; }).slice(0, 3), n = CAT.note;
     var lib = '<a href="/library/">' + L("ಗ್ರಂಥಾಲಯದಲ್ಲಿ", "Library") + "</a>";
+    var f = CAT.feature && item(CAT.feature);
+    if (f) { viewFeature(f, items.filter(function (i) { return i !== f; })); return; }
     app.innerHTML =
       '<div class="wrap">' +
       '<section class="s-hero"><div class="eyebrow">' + L("2027ರ ಮುದ್ರಿತ ಆವೃತ್ತಿ", "The 2027 Print Edition") + "</div>" +
@@ -110,6 +137,30 @@
       '<div class="grid">' + shown.map(card).join("") + "</div>" +
       (n ? '<figure class="note"><img src="' + esc(n.photo) + '" alt="" loading="lazy" width="64" height="64"><div><div class="eyebrow">' + L("ಮುದ್ರಿತ ಆವೃತ್ತಿ ಏಕೆ?", "Why a print edition?") + "</div>" +
         "<blockquote>" + esc(KN ? n.kn : n.en) + "</blockquote><figcaption>— " + esc(KN ? n.by_kn : n.by_en) + "</figcaption></div></figure>" : "") +
+      "</div>";
+  }
+  /* one featured book: big banner with the photo, the highlight line, price and the order button */
+  function viewFeature(i, rest) {
+    document.title = T(i, "short") + " – " + L("ದಕ್ಷ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Daksha Print Edition");
+    var off = pct(i), ins = (KN && i.inside_kn) || i.inside || [], pages = looks(i);
+    app.innerHTML = '<div class="wrap">' +
+      '<section class="feat"><div class="feat-t">' +
+      '<div class="eyebrow">' + L("ಹೊಸ ಪುಸ್ತಕ", "New book") + " · " + esc(T(i, "edition") || CAT.edition) + "</div>" +
+      "<h1>" + esc(T(i, "short") || T(i, "title")) + "</h1>" +
+      '<p class="sub">' + esc(T(i, "title").replace(/^[^–]*–\s*/, "")) + "</p>" +
+      (T(i, "claim") ? '<p class="claim">' + ((i.claim || "").match(/\d+\+?/) ? "<b>" + esc(i.claim.match(/\d+\+?/)[0]) + "</b>" : "") + "<span>" + esc(T(i, "claim")) + "</span></p>" : "") +
+      '<div class="pr">' + (priced(i) ? '<span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + "</span>" : "") + (off ? '<span class="off">' + off + "% " + L("ರಿಯಾಯಿತಿ", "off") + "</span>" : "") : '<span class="psoon">' + SOONP() + "</span>") + "</div>" +
+      (waBook(i) ? waBtn(i, "wide") : buyable(i) ? '<button type="button" class="gbtn wide" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + " · " + rs(i.price) + "</button>" : "") +
+      '<div class="feat-l"><a class="obtn" href="#b/' + esc(i.id) + '">' + L("ಪುಸ್ತಕದ ವಿವರ", "Book details") + "</a>" +
+      (pages.length ? '<button type="button" class="obtn" data-look="0" data-book="' + esc(i.id) + '">📖 ' + L("ಒಳಗಿನ ಪುಟಗಳು", "Look inside") + "</button>" : "") + "</div>" +
+      '<p class="spec">' + esc(T(i, "spec")) + " · " + (CAT.delivery ? L("ವಿತರಣೆ ", "delivery ") + rs(CAT.delivery) : L("ಉಚಿತ ಮನೆ ವಿತರಣೆ", "free home delivery")) + "</p>" +
+      '</div><div class="feat-i"><img src="' + esc(i.hero || i.cover) + '" alt="' + esc(T(i, "title")) + '"></div></section>' +
+      (waBook(i) ? '<section class="inside how"><h2>' + L("ಆರ್ಡರ್ ಮಾಡುವುದು ಹೇಗೆ", "How to order") + "</h2>" + waSteps() + "</section>" : "") +
+      (ins.length ? '<section class="inside"><h2>' + L("ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ", "What's inside") + "</h2><ul>" + ins.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>" : "") +
+      (pages.length ? '<section class="look"><h2>' + L("ಪುಸ್ತಕದ ಒಳಗೆ ನೋಡಿ", "Look inside") + "<small>" + L(pages.length + " ಮಾದರಿ ಪುಟಗಳು · ತೆರೆಯಲು ಒತ್ತಿ", pages.length + " sample pages · tap to open") + '</small></h2><div class="lk-strip">' +
+        pages.map(function (p, k) { return '<button type="button" data-look="' + k + '" data-book="' + esc(i.id) + '" aria-label="' + L("ಪುಟ ", "Page ") + (k + 1) + '"><img src="' + p + '" alt="" loading="lazy"></button>'; }).join("") + "</div></section>" : "") +
+      (waBook(i) ? '<div class="feat-end">' + waBtn(i, "wide") + "</div>" : "") +
+      (rest.length ? '<h2 class="more-h">' + L("ಇನ್ನಷ್ಟು ಪುಸ್ತಕಗಳು", "More books") + '</h2><div class="grid">' + rest.map(card).join("") + "</div>" : "") +
       "</div>";
   }
   function card(i) {
@@ -145,24 +196,25 @@
     var b = buyable(i), lib = i.pdf ? "/library/#" + i.pdf : "/library/";
     var inc = i.includes ? i.includes.map(item).filter(Boolean) : [];
     var pages = looks(i), ins = (KN && i.inside_kn) || i.inside || [], rv = i.reviews || [], cmp = CAT.compare || [];
-    app.innerHTML = '<div class="wrap"><a class="s-back" href="#" style="margin-top:14px;display:inline-flex">' + L("← ಎಲ್ಲ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "← All Print Edition books") + "</a>" +
+    var wa = waBook(i), ext = !!i.external, off = pct(i);
+    app.innerHTML = '<div class="wrap"><a class="s-back" href="#" style="margin-top:14px;display:inline-flex">' + (CAT.feature ? L("← ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "← Print Edition store") : L("← ಎಲ್ಲ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "← All Print Edition books")) + "</a>" +
       '<div class="bk"><div class="pcw">' + cover(i) +
       (pages.length ? '<button type="button" class="lk-open" data-look="0">' + L("📖 ಪುಸ್ತಕದ ಒಳಗೆ ನೋಡಿ", "📖 Look inside") + "</button>" : "") + "</div><div>" +
-      '<div class="eyebrow">' + esc(CAT.edition) + " · " + esc(tag(i.tag)) + "</div>" +
+      '<div class="eyebrow">' + esc(T(i, "edition") || CAT.edition) + " · " + esc(tag(i.tag)) + "</div>" +
       "<h1>" + esc(T(i, "title")) + "</h1>" +
       '<p class="spec">' + esc(T(i, "spec")) + "</p>" +
-      '<div class="pr">' + (priced(i) ? '<span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + '</span><span class="save">' + L(rs(i.mrp - i.price) + " ಉಳಿತಾಯ", "You save " + rs(i.mrp - i.price)) + "</span>" : "") : '<span class="psoon">' + SOONP() + "</span>") + statusBadge(i) + "</div>" +
+      '<div class="pr">' + (priced(i) ? '<span class="price">' + rs(i.price) + "</span>" + (i.mrp > i.price ? '<span class="mrp">' + rs(i.mrp) + '</span><span class="save">' + L(rs(i.mrp - i.price) + " ಉಳಿತಾಯ", "You save " + rs(i.mrp - i.price)) + "</span>" + (ext && off ? '<span class="off">' + off + "% " + L("ರಿಯಾಯಿತಿ", "off") + "</span>" : "") : "") : '<span class="psoon">' + SOONP() + "</span>") + statusBadge(i) + "</div>" +
       '<p class="about">' + esc(T(i, "about")) + "</p>" +
       (inc.length ? '<p class="about">' + L("ಇದರಲ್ಲಿ: ", "Includes: ") + inc.map(function (x) { return '<a href="#b/' + esc(x.id) + '">' + esc(T(x, "title")) + "</a>"; }).join(" + ") + "</p>" : "") +
-      (b ? '<div class="buy"><button type="button" class="gbtn" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + " · " + rs(i.price) + '</button><button type="button" class="obtn" data-add="' + esc(i.id) + '">' + (inCart(i.id) ? L("✓ ಕಾರ್ಟ್‌ನಲ್ಲಿದೆ", "✓ In cart") : L("ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", "Add to cart")) + "</button></div>"
+      (wa ? waBtn(i, "wide") + waSteps() : b ? '<div class="buy"><button type="button" class="gbtn" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + " · " + rs(i.price) + '</button><button type="button" class="obtn" data-add="' + esc(i.id) + '">' + (inCart(i.id) ? L("✓ ಕಾರ್ಟ್‌ನಲ್ಲಿದೆ", "✓ In cart") : L("ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", "Add to cart")) + "</button></div>"
          : '<button type="button" class="gbtn wide" disabled>' + (open() ? L("ಶೀಘ್ರದಲ್ಲೇ", "Coming soon") : L("ಆರ್ಡರ್‌ಗಳು ಶೀಘ್ರದಲ್ಲೇ", "Orders open soon")) + "</button>") +
       '<form class="pin" id="pinf" novalidate><label for="pin-in">' + L("ನಿಮ್ಮ ಊರಿಗೆ ಎಷ್ಟು ದಿನದಲ್ಲಿ ತಲುಪುತ್ತದೆ?", "When will it reach you?") + "</label>" +
       '<div><input id="pin-in" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="' + L("ಪಿನ್ ಕೋಡ್", "PIN code") + '" value="' + esc(load("daksha-pin", "")) + '"><button class="obtn">' + L("ನೋಡಿ", "Check") + '</button></div><p id="pin-out">' + shipLine() + "</p></form>" +
-      (ins.length ? '<section class="inside"><h2>' + L("ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ", "What's inside") + "</h2><ul>" + ins.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + contents(i) + "</section>" : "") +
+      (ins.length ? '<section class="inside"><h2>' + L("ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ", "What's inside") + "</h2><ul>" + ins.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + (ext ? "" : contents(i)) + "</section>" : "") +
       (pages.length ? '<section class="look"><h2>' + L("ಪುಸ್ತಕದ ಒಳಗೆ ನೋಡಿ", "Look inside") + "<small>" + L(pages.length + " ಮಾದರಿ ಪುಟಗಳು · ತೆರೆಯಲು ಒತ್ತಿ", pages.length + " sample pages · tap to open") + '</small></h2><div class="lk-strip">' +
         pages.map(function (p, k) { return '<button type="button" data-look="' + k + '" aria-label="' + L("ಪುಟ ", "Page ") + (k + 1) + '"><img src="' + p + '" alt="" loading="lazy"></button>'; }).join("") + "</div></section>" : "") +
       (rv.length ? '<section class="rv"><h2>' + L("ವಿದ್ಯಾರ್ಥಿಗಳ ಮಾತು", "What students say") + "</h2>" + rv.map(function (r) { return "<blockquote>" + esc(r.text) + "<cite>— " + esc(r.name) + (r.town ? ", " + esc(r.town) : "") + "</cite></blockquote>"; }).join("") + "</section>" : "") +
-      '<div class="cmp" role="table" aria-label="' + L("ಉಚಿತ PDF ಮತ್ತು ಮುದ್ರಿತ ಆವೃತ್ತಿ ಹೋಲಿಕೆ", "Free PDF compared with Print Edition") + '">' +
+      (ext ? (wa ? '<div class="feat-end">' + waBtn(i, "wide") + "</div>" : "") + "</div></div></div>" : '<div class="cmp" role="table" aria-label="' + L("ಉಚಿತ PDF ಮತ್ತು ಮುದ್ರಿತ ಆವೃತ್ತಿ ಹೋಲಿಕೆ", "Free PDF compared with Print Edition") + '">' +
       '<div role="row"><span></span><span>' + L("ಉಚಿತ PDF", "Free PDF") + '</span><span class="g">' + L("ಮುದ್ರಿತ ಆವೃತ್ತಿ", "Print Edition") + "</span></div>" +
       cmp.map(function (r) {
         if (Array.isArray(r)) r = { row: r[0], pdf: r[1], print: r[2], row_kn: r[3], pdf_kn: r[4], print_kn: r[5] };
@@ -170,7 +222,7 @@
         return '<div role="row"><span>' + esc(T(r, "row")) + "</span><span>" + esc(T(r, "pdf")) + '</span><span class="g">' + esc(pr === "@price" ? (priced(i) ? rs(i.price) : SOONP()) : pr) + "</span></div>";
       }).join("") + "</div>" +
       '<p class="freenote">' + L('ಓದಲು ಮಾತ್ರ ಬೇಕೇ? ಉಚಿತ PDF <a href="' + lib + '">ಗ್ರಂಥಾಲಯದಲ್ಲಿ</a> ಇದೆ.', 'Just want to read? The free PDF is in the <a href="' + lib + '">Library</a>.') + "</p>" +
-      "</div></div></div>";
+      "</div></div></div>");
     window.scrollTo(0, 0);
     $("#pinf").onsubmit = function (e) {
       e.preventDefault();
@@ -188,7 +240,7 @@
     d.innerHTML = '<div class="lk-bar"><b id="lk-n"></b><button type="button" id="lk-z">' + L("ದೊಡ್ಡದು", "Zoom") + '</button><button type="button" id="lk-x" aria-label="' + L("ಮುಚ್ಚಿ", "Close") + '">✕</button></div>' +
       '<div class="lk-pg" id="lk-pg"><img id="lk-img" alt=""></div>' +
       '<button type="button" class="lk-nav prev" id="lk-p" aria-label="' + L("ಹಿಂದಿನ ಪುಟ", "Previous page") + '">‹</button><button type="button" class="lk-nav next" id="lk-f" aria-label="' + L("ಮುಂದಿನ ಪುಟ", "Next page") + '">›</button>' +
-      '<p class="lk-cap">' + L("ಮಾದರಿ ಪುಟಗಳು ಉಚಿತ PDFನಿಂದ. ಮುದ್ರಿತ ಆವೃತ್ತಿಯಲ್ಲಿ 2027ರ ನವೀಕರಣಗಳಿರುತ್ತವೆ.", "Sample pages from the free PDF. The printed edition adds the 2027 updates.") + "</p>";
+      '<p class="lk-cap">' + (i.external ? L("ಪುಸ್ತಕದ ಕೆಲವು ಮಾದರಿ ಪುಟಗಳು.", "A few sample pages from the book.") : L("ಮಾದರಿ ಪುಟಗಳು ಉಚಿತ PDFನಿಂದ. ಮುದ್ರಿತ ಆವೃತ್ತಿಯಲ್ಲಿ 2027ರ ನವೀಕರಣಗಳಿರುತ್ತವೆ.", "Sample pages from the free PDF. The printed edition adds the 2027 updates.")) + "</p>";
     document.body.appendChild(d); document.body.style.overflow = "hidden";
     function show() {
       $("#lk-img").src = pages[k]; $("#lk-n").textContent = L("ಪುಟ ", "Page ") + (k + 1) + " / " + pages.length;
@@ -382,7 +434,9 @@
     var a = e.target.closest("[data-add]");
     if (a) { e.preventDefault(); if (!inCart(a.getAttribute("data-add"))) addToCart(a.getAttribute("data-add")); route(); return; }
     var lk = e.target.closest("[data-look]");
-    if (lk) { e.preventDefault(); var bi = item(location.hash.replace(/^#b\//, "")); if (bi) viewer(bi, +lk.getAttribute("data-look")); return; }
+    if (lk) { e.preventDefault(); var bi = item(lk.getAttribute("data-book") || location.hash.replace(/^#b\//, "")); if (bi) viewer(bi, +lk.getAttribute("data-look")); return; }
+    var w = e.target.closest("[data-wa]");
+    if (w) { track("store-wa-" + w.getAttribute("data-wa")); return; }
     var t = e.target.closest("[data-tag]");
     if (t) { filter = t.getAttribute("data-tag"); viewList(); return; }
     var q = e.target.closest("[data-q]");

@@ -1189,7 +1189,241 @@
       "date": "2026-12-23",
       "cover": "/assets/covers/mental-ability.webp",
       "slug": "mental-ability-book",
-      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-mental-ability.pdf"
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-mental-ability.pdf",
+      "tests": "#ma",
+      "ch_offset": 1700,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಸಂಖ್ಯಾ ಪದ್ಧತಿ",
+          "title_en": "Number System"
+        },
+        {
+          "n": 2,
+          "title": "ಮ.ಸಾ.ಅ. ಮತ್ತು ಲ.ಸಾ.ಅ.",
+          "title_en": "HCF and LCM"
+        },
+        {
+          "n": 3,
+          "title": "ಸರಳೀಕರಣ ಮತ್ತು ಅಂದಾಜು",
+          "title_en": "Simplification & Approximation"
+        },
+        {
+          "n": 4,
+          "title": "ಘಾತ, ಮೂಲ ಮತ್ತು ಕರಣಿ",
+          "title_en": "Indices, Roots & Surds"
+        },
+        {
+          "n": 5,
+          "title": "ಭಿನ್ನರಾಶಿ ಮತ್ತು ದಶಮಾಂಶ",
+          "title_en": "Fractions & Decimals"
+        },
+        {
+          "n": 6,
+          "title": "ಸರಾಸರಿ",
+          "title_en": "Average"
+        },
+        {
+          "n": 7,
+          "title": "ಶೇಕಡಾವಾರು",
+          "title_en": "Percentage"
+        },
+        {
+          "n": 8,
+          "title": "ಅನುಪಾತ, ಸಮಾನುಪಾತ ಮತ್ತು ಪಾಲುದಾರಿಕೆ",
+          "title_en": "Ratio, Proportion & Partnership"
+        },
+        {
+          "n": 9,
+          "title": "ಮಿಶ್ರಣ ಮತ್ತು ಆಲಿಗೇಶನ್",
+          "title_en": "Mixture & Alligation"
+        },
+        {
+          "n": 10,
+          "title": "ವಯಸ್ಸಿನ ಸಮಸ್ಯೆಗಳು",
+          "title_en": "Problems on Ages"
+        },
+        {
+          "n": 11,
+          "title": "ಲಾಭ, ನಷ್ಟ ಮತ್ತು ರಿಯಾಯಿತಿ",
+          "title_en": "Profit, Loss & Discount"
+        },
+        {
+          "n": 12,
+          "title": "ಸರಳ ಮತ್ತು ಚಕ್ರಬಡ್ಡಿ",
+          "title_en": "Simple & Compound Interest"
+        },
+        {
+          "n": 13,
+          "title": "ಕಾಲ ಮತ್ತು ಕೆಲಸ, ನಳ-ತೊಟ್ಟಿ",
+          "title_en": "Time & Work, Pipes & Cisterns"
+        },
+        {
+          "n": 14,
+          "title": "ಕಾಲ, ವೇಗ, ದೂರ; ರೈಲು ಮತ್ತು ದೋಣಿ",
+          "title_en": "Time, Speed & Distance; Trains, Boats, Races"
+        },
+        {
+          "n": 15,
+          "title": "ಸಮತಲ ಆಕೃತಿಗಳ ಅಳತೆ",
+          "title_en": "Mensuration 2D: Plane Figures"
+        },
+        {
+          "n": 16,
+          "title": "ಘನ ಆಕೃತಿಗಳ ಅಳತೆ",
+          "title_en": "Mensuration 3D: Volume and Surface Area"
+        },
+        {
+          "n": 17,
+          "title": "ರೇಖಾಗಣಿತ ಮೂಲಗಳು",
+          "title_en": "Basic Geometry"
+        },
+        {
+          "n": 18,
+          "title": "ಬೀಜಗಣಿತ ಮೂಲಗಳು",
+          "title_en": "Basic Algebra"
+        },
+        {
+          "n": 19,
+          "title": "ಶ್ರೇಢಿಗಳು (AP, GP)",
+          "title_en": "Progressions (AP, GP)"
+        },
+        {
+          "n": 20,
+          "title": "ಕ್ರಮಯೋಜನೆ, ಸಂಯೋಜನೆ, ಎಣಿಕೆ",
+          "title_en": "Permutation, Combination and Counting"
+        },
+        {
+          "n": 21,
+          "title": "ಸಂಭವನೀಯತೆ",
+          "title_en": "Probability"
+        },
+        {
+          "n": 22,
+          "title": "ದತ್ತಾಂಶ ವಿವರಣೆ (ಕೋಷ್ಟಕ, ಸ್ತಂಭ, ವೃತ್ತ ನಕ್ಷೆ)",
+          "title_en": "Data Interpretation (Tables, Bar Graphs, Pie Charts)"
+        },
+        {
+          "n": 23,
+          "title": "ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಮತ್ತು ದತ್ತಾಂಶ ಸಮರ್ಪಕತೆ",
+          "title_en": "Statistics and Data Sufficiency"
+        },
+        {
+          "n": 24,
+          "title": "ಸಂಖ್ಯಾ ಮತ್ತು ಅಕ್ಷರ ಸರಣಿ",
+          "title_en": "Number & Letter Series"
+        },
+        {
+          "n": 25,
+          "title": "ಸಾದೃಶ್ಯತೆ",
+          "title_en": "Analogy"
+        },
+        {
+          "n": 26,
+          "title": "ವರ್ಗೀಕರಣ (ಬೇರೆಯದು)",
+          "title_en": "Classification (Odd One Out)"
+        },
+        {
+          "n": 27,
+          "title": "ಸಂಕೇತ ಮತ್ತು ಸಂಕೇತ ಬಿಡಿಸುವಿಕೆ",
+          "title_en": "Coding-Decoding"
+        },
+        {
+          "n": 28,
+          "title": "ರಕ್ತ ಸಂಬಂಧಗಳು",
+          "title_en": "Blood Relations"
+        },
+        {
+          "n": 29,
+          "title": "ದಿಕ್ಕು ಪ್ರಜ್ಞೆ",
+          "title_en": "Direction Sense"
+        },
+        {
+          "n": 30,
+          "title": "ಕ್ರಮ ಮತ್ತು ಶ್ರೇಣಿ",
+          "title_en": "Order & Ranking"
+        },
+        {
+          "n": 31,
+          "title": "ಆಸನ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Seating Arrangement"
+        },
+        {
+          "n": 32,
+          "title": "ಒಗಟುಗಳು (ಪಜಲ್)",
+          "title_en": "Puzzles"
+        },
+        {
+          "n": 33,
+          "title": "ಗಡಿಯಾರಗಳು",
+          "title_en": "Clocks"
+        },
+        {
+          "n": 34,
+          "title": "ಕ್ಯಾಲೆಂಡರ್",
+          "title_en": "Calendars"
+        },
+        {
+          "n": 35,
+          "title": "ಗಣಿತ ಕ್ರಿಯೆಗಳು ಮತ್ತು ಅಸಮಾನತೆ",
+          "title_en": "Mathematical Operations and Inequalities"
+        },
+        {
+          "n": 36,
+          "title": "ಅಕ್ಷರಮಾಲೆ ಮತ್ತು ಪದ ರಚನೆ",
+          "title_en": "Alphabet and Word Test"
+        },
+        {
+          "n": 37,
+          "title": "ವೆನ್ ಚಿತ್ರಗಳು",
+          "title_en": "Venn Diagrams"
+        },
+        {
+          "n": 38,
+          "title": "ನ್ಯಾಯವಾಕ್ಯ (ಸಿಲಾಜಿಸಂ)",
+          "title_en": "Syllogism"
+        },
+        {
+          "n": 39,
+          "title": "ಹೇಳಿಕೆ - ತೀರ್ಮಾನ, ಊಹೆ, ವಾದ, ಕ್ರಮ",
+          "title_en": "Statement & Conclusion, Assumption, Argument, Action"
+        },
+        {
+          "n": 40,
+          "title": "ಕಾರಣ-ಪರಿಣಾಮ ಮತ್ತು ಪ್ರತಿಪಾದನೆ-ಕಾರಣ",
+          "title_en": "Cause & Effect, Assertion & Reason"
+        },
+        {
+          "n": 41,
+          "title": "ಆಕೃತಿ ಸರಣಿ, ಸಾದೃಶ್ಯ, ಕನ್ನಡಿ ಬಿಂಬ",
+          "title_en": "Figure series, analogy, mirror and water images"
+        },
+        {
+          "n": 42,
+          "title": "ಆಕೃತಿ ಎಣಿಕೆ, ಕಾಗದ ಮಡಿಕೆ-ಕತ್ತರಿಸುವಿಕೆ",
+          "title_en": "Counting figures, paper folding and cutting"
+        },
+        {
+          "n": 43,
+          "title": "ಘನ ಮತ್ತು ದಾಳ",
+          "title_en": "Cubes and dice"
+        },
+        {
+          "n": 44,
+          "title": "ಓದು ಗ್ರಹಿಕೆ (ಗದ್ಯಭಾಗ)",
+          "title_en": "Reading comprehension"
+        },
+        {
+          "n": 45,
+          "title": "ತೀರ್ಮಾನ ಕೈಗೊಳ್ಳುವಿಕೆ ಮತ್ತು ಸಮಸ್ಯೆ ಪರಿಹಾರ",
+          "title_en": "Decision Making & Problem Solving"
+        },
+        {
+          "n": 46,
+          "title": "ಮೂಲ ಸಂಖ್ಯಾಜ್ಞಾನ: ಗರಿಷ್ಠ-ಕನಿಷ್ಠ ಮತ್ತು ಸಂಖ್ಯಾ ಒಗಟು",
+          "title_en": "Max-Min & Number Puzzles"
+        }
+      ]
     },
     {
       "title": "Daksha Mental Ability (English Edition)",
@@ -1199,7 +1433,9 @@
       "date": "2026-12-23",
       "cover": "/assets/covers/mental-ability-en.webp",
       "slug": "mental-ability-book-english",
-      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-mental-ability-english.pdf"
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-mental-ability-english.pdf",
+      "tests": "#ma",
+      "ch_offset": 1700
     },
     {
       "title": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ",

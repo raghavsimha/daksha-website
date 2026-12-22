@@ -110,6 +110,7 @@
       q.q_kn = q.q; q.q = q.q_en;
       if (q.o_en && q.o && q.o_en.length === q.o.length) { q.o_kn = q.o; q.o = q.o_en; }
     }
+    if (q.pas_en && q.pas_kn == null) { q.pas_kn = q.pas; q.pas = q.pas_en; }
     if (q.x && q.x_kn == null) {
       if (q.x_en) { q.x_kn = q.x; q.x = q.x_en; }
       else { var p = String(q.x).split(" · "), t = p[p.length - 1]; if (p.length > 1 && !KN.test(t) && t.length > 20) { q.x_kn = q.x; q.x = t; } }

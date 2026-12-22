@@ -1,6 +1,1138 @@
 {
   "items": [
     {
+      "title": "ದಕ್ಷ ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+      "title_en": "Daksha General Knowledge (Full Book)",
+      "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+      "description": "857 ಪುಟಗಳ ಕನ್ನಡ ಸಾಮಾನ್ಯ ಜ್ಞಾನ ಪುಸ್ತಕ: ಎಲ್ಲ ವಿಷಯ ಒಂದೇ ಪುಸ್ತಕದಲ್ಲಿ, 10 ಭಾಗಗಳ 123 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಇತಿಹಾಸ ಮತ್ತು ಸಂಸ್ಕೃತಿ, ಭೂಗೋಳ, ಸಂವಿಧಾನ, ಆರ್ಥಿಕತೆ, ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು, ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ, ಪರಿಸರ, ಸ್ಥಿರ ಸಾಮಾನ್ಯ ಜ್ಞಾನ, 2026ರ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮತ್ತು 3 ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆಗಳು. KEA ಪತ್ರಿಕೆಗಳು ಏನು ಕೇಳುತ್ತವೆಯೋ ಅದನ್ನೇ ಮೊದಲು ಕಲಿಸುವ ಕ್ರಮ: KEA → KPSC → ಪೊಲೀಸ್ → UPSC. 1613 ನೈಜ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು ವಿವರಣೆ ಸಹಿತ, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್ ಮತ್ತು A–Z ವಿಷಯ ಸೂಚಿ. 2026ರವರೆಗಿನ ಮಾಹಿತಿ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KAS · PSI · FDA · SDA · KEA · UPSC.",
+      "size": "122 MB",
+      "date": "2026-12-22",
+      "cover": "/assets/covers/gk-book.webp",
+      "slug": "gk-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gk-book.pdf",
+      "tests": "#gk",
+      "ch_offset": 1500,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಇತಿಹಾಸದ ಆಕರಗಳು, ಶಿಲಾಯುಗಗಳು ಮತ್ತು ತಾಮ್ರಶಿಲಾಯುಗ",
+          "title_en": "Sources of History, Stone Ages and Chalcolithic",
+          "file": "/assets/book-gk/ch001.pdf",
+          "pages": 4,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch001.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಹರಪ್ಪಾ (ಸಿಂಧೂ–ಸರಸ್ವತಿ) ನಾಗರಿಕತೆ",
+          "title_en": "Harappan (Indus–Sarasvati) Civilisation",
+          "file": "/assets/book-gk/ch002.pdf",
+          "pages": 4,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/gk-ch002.webp"
+        },
+        {
+          "n": 3,
+          "title": "ವೈದಿಕ ಯುಗ",
+          "title_en": "The Vedic Age",
+          "file": "/assets/book-gk/ch003.pdf",
+          "pages": 5,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/gk-ch003.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಬೌದ್ಧ, ಜೈನ ಮತ್ತು ಇತರ ಪಂಥಗಳು",
+          "title_en": "Buddhism, Jainism and Other Sects",
+          "file": "/assets/book-gk/ch004.pdf",
+          "pages": 5,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/gk-ch004.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಮಹಾಜನಪದಗಳು, ಮಗಧ ಮತ್ತು ಮೌರ್ಯರು",
+          "title_en": "Mahajanapadas, Magadha, Mauryas",
+          "file": "/assets/book-gk/ch005.pdf",
+          "pages": 6,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/gk-ch005.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಮೌರ್ಯೋತ್ತರ ರಾಜ್ಯಗಳು ಮತ್ತು ಸಂಗಮ ಯುಗ",
+          "title_en": "Post-Mauryan kingdoms and the Sangam age",
+          "file": "/assets/book-gk/ch006.pdf",
+          "pages": 6,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/gk-ch006.webp"
+        },
+        {
+          "n": 7,
+          "title": "ಗುಪ್ತರು, ವಾಕಾಟಕರು ಮತ್ತು ಹರ್ಷ",
+          "title_en": "Guptas, Vakatakas and Harsha",
+          "file": "/assets/book-gk/ch007.pdf",
+          "pages": 4,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch007.webp"
+        },
+        {
+          "n": 8,
+          "title": "ಪ್ರಾಚೀನ ಭಾರತದ ಸಮಾಜ, ವಿಜ್ಞಾನ ಮತ್ತು ಸಾಹಿತ್ಯ",
+          "title_en": "Society, science and literature of ancient India",
+          "file": "/assets/book-gk/ch008.pdf",
+          "pages": 4,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/gk-ch008.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಆರಂಭಿಕ ಮಧ್ಯಕಾಲ: ರಜಪೂತರು, ಪಾಲರು ಮತ್ತು ಚೋಳರು",
+          "title_en": "Early medieval India: Rajputs, Palas and Cholas",
+          "file": "/assets/book-gk/ch009.pdf",
+          "pages": 5,
+          "size": "4.1 MB",
+          "cover": "/assets/covers/gk-ch009.webp"
+        },
+        {
+          "n": 10,
+          "title": "ದೆಹಲಿ ಸುಲ್ತಾನರು",
+          "title_en": "Delhi Sultanate",
+          "file": "/assets/book-gk/ch010.pdf",
+          "pages": 6,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/gk-ch010.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಭಕ್ತಿ, ಸೂಫಿ ಮತ್ತು ಸಿಖ್ ಗುರುಗಳು",
+          "title_en": "Bhakti, Sufi and the Sikh Gurus",
+          "file": "/assets/book-gk/ch011.pdf",
+          "pages": 5,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch011.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಮೊಘಲರು ಮತ್ತು ಸೂರ್ ವಂಶ",
+          "title_en": "Mughals and the Sur dynasty",
+          "file": "/assets/book-gk/ch012.pdf",
+          "pages": 7,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch012.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಮರಾಠರು ಮತ್ತು ನಂತರದ ಮೊಘಲರು",
+          "title_en": "Marathas and the later Mughals",
+          "file": "/assets/book-gk/ch013.pdf",
+          "pages": 4,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch013.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಯುರೋಪಿಯನ್ನರ ಆಗಮನ",
+          "title_en": "Coming of the Europeans",
+          "file": "/assets/book-gk/ch014.pdf",
+          "pages": 5,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/gk-ch014.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಬ್ರಿಟಿಷ್ ವಿಸ್ತರಣೆ ಮತ್ತು ಗವರ್ನರ್ ಜನರಲ್‌ಗಳು",
+          "title_en": "British expansion and Governors-General",
+          "file": "/assets/book-gk/ch015.pdf",
+          "pages": 7,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/gk-ch015.webp"
+        },
+        {
+          "n": 16,
+          "title": "1857ರ ದಂಗೆ",
+          "title_en": "The Revolt of 1857",
+          "file": "/assets/book-gk/ch016.pdf",
+          "pages": 5,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/gk-ch016.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಸಾಮಾಜಿಕ–ಧಾರ್ಮಿಕ ಸುಧಾರಣಾ ಚಳವಳಿಗಳು",
+          "title_en": "Socio-religious reform movements",
+          "file": "/assets/book-gk/ch017.pdf",
+          "pages": 5,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch017.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಭಾರತೀಯ ರಾಷ್ಟ್ರೀಯ ಕಾಂಗ್ರೆಸ್, ಮಂದಗಾಮಿಗಳು, ತೀವ್ರಗಾಮಿಗಳು ಮತ್ತು ಸ್ವದೇಶಿ",
+          "title_en": "Indian National Congress, Moderates, Extremists and Swadeshi",
+          "file": "/assets/book-gk/ch018.pdf",
+          "pages": 6,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/gk-ch018.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಗಾಂಧಿ ಯುಗ, 1915–1947",
+          "title_en": "The Gandhian era, 1915–1947",
+          "file": "/assets/book-gk/ch019.pdf",
+          "pages": 9,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/gk-ch019.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಕ್ರಾಂತಿಕಾರಿಗಳು, ರೈತ ಮತ್ತು ಆದಿವಾಸಿ ಚಳವಳಿಗಳು",
+          "title_en": "Revolutionaries, peasant and tribal movements",
+          "file": "/assets/book-gk/ch020.pdf",
+          "pages": 4,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/gk-ch020.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಸಾಂವಿಧಾನಿಕ ಬೆಳವಣಿಗೆ, 1773–1947",
+          "title_en": "Constitutional development, 1773–1947",
+          "file": "/assets/book-gk/ch021.pdf",
+          "pages": 6,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/gk-ch021.webp"
+        },
+        {
+          "n": 22,
+          "title": "ಸ್ವಾತಂತ್ರ್ಯ, ವಿಭಜನೆ ಮತ್ತು ಸಂಸ್ಥಾನಗಳ ವಿಲೀನ",
+          "title_en": "Independence, Partition and integration of states",
+          "file": "/assets/book-gk/ch022.pdf",
+          "pages": 3,
+          "size": "2.5 MB",
+          "cover": "/assets/covers/gk-ch022.webp"
+        },
+        {
+          "n": 23,
+          "title": "ಆರಂಭಿಕ ಕರ್ನಾಟಕ: ಇತಿಹಾಸ ಪೂರ್ವ ಕಾಲ, ಅಶೋಕ, ಶಾತವಾಹನರು, ಕದಂಬರು, ಗಂಗರು",
+          "title_en": "Early Karnataka: prehistory, Ashoka, Satavahanas, Kadambas, Gangas",
+          "file": "/assets/book-gk/ch023.pdf",
+          "pages": 6,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch023.webp"
+        },
+        {
+          "n": 24,
+          "title": "ಬಾದಾಮಿಯ ಚಾಲುಕ್ಯರು ಮತ್ತು ರಾಷ್ಟ್ರಕೂಟರು",
+          "title_en": "Badami Chalukyas and Rashtrakutas",
+          "file": "/assets/book-gk/ch024.pdf",
+          "pages": 5,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/gk-ch024.webp"
+        },
+        {
+          "n": 25,
+          "title": "ಕಲ್ಯಾಣ ಚಾಲುಕ್ಯರು, ಹೊಯ್ಸಳರು, ಸೇವುಣರು ಮತ್ತು ವಚನ ಚಳವಳಿ",
+          "title_en": "Kalyana Chalukyas, Hoysalas and Sevunas",
+          "file": "/assets/book-gk/ch025.pdf",
+          "pages": 6,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch025.webp"
+        },
+        {
+          "n": 26,
+          "title": "ವಿಜಯನಗರ, ಬಹಮನಿ, ಆದಿಲ್ ಶಾಹಿಗಳು ಮತ್ತು ಕೆಳದಿ",
+          "title_en": "Vijayanagara, Bahmani, Adil Shahis and Keladi",
+          "file": "/assets/book-gk/ch026.pdf",
+          "pages": 9,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/gk-ch026.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಮೈಸೂರು ಒಡೆಯರು, ಹೈದರ್ ಅಲಿ, ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಮತ್ತು ಆಂಗ್ಲೋ–ಮೈಸೂರು ಯುದ್ಧಗಳು",
+          "title_en": "Mysore Wodeyars, Hyder Ali, Tipu Sultan and the Anglo-Mysore wars",
+          "file": "/assets/book-gk/ch027.pdf",
+          "pages": 8,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch027.webp"
+        },
+        {
+          "n": 28,
+          "title": "ಕರ್ನಾಟಕದಲ್ಲಿ ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ ಮತ್ತು ಏಕೀಕರಣ",
+          "title_en": "Freedom struggle in Karnataka and Unification",
+          "file": "/assets/book-gk/ch028.pdf",
+          "pages": 7,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/gk-ch028.webp"
+        },
+        {
+          "n": 29,
+          "title": "ವಾಸ್ತುಶಿಲ್ಪ, ಶಿಲ್ಪಕಲೆ ಮತ್ತು ಯುನೆಸ್ಕೋ ತಾಣಗಳು",
+          "title_en": "Architecture, sculpture and UNESCO sites",
+          "file": "/assets/book-gk/ch029.pdf",
+          "pages": 5,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/gk-ch029.webp"
+        },
+        {
+          "n": 30,
+          "title": "ಚಿತ್ರಕಲೆ, ಸಂಗೀತ, ನೃತ್ಯ ಮತ್ತು ರಂಗಭೂಮಿ",
+          "title_en": "Painting, music, dance and theatre",
+          "file": "/assets/book-gk/ch030.pdf",
+          "pages": 5,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/gk-ch030.webp"
+        },
+        {
+          "n": 31,
+          "title": "ಸಾಹಿತ್ಯ, ಭಾಷೆಗಳು, ಧರ್ಮಗಳು ಮತ್ತು ತತ್ತ್ವಶಾಸ್ತ್ರ",
+          "title_en": "Literature, languages, religions and philosophy",
+          "file": "/assets/book-gk/ch031.pdf",
+          "pages": 8,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch031.webp"
+        },
+        {
+          "n": 32,
+          "title": "ಬ್ರಹ್ಮಾಂಡ ಮತ್ತು ಸೌರಮಂಡಲ",
+          "title_en": "Universe and the solar system",
+          "file": "/assets/book-gk/ch032.pdf",
+          "pages": 4,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch032.webp"
+        },
+        {
+          "n": 33,
+          "title": "ಭೂಮಿ: ಚಲನೆಗಳು, ಅಕ್ಷಾಂಶ, ರೇಖಾಂಶ ಮತ್ತು ಸಮಯ",
+          "title_en": "The Earth: motions, latitude, longitude and time",
+          "file": "/assets/book-gk/ch033.pdf",
+          "pages": 4,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/gk-ch033.webp"
+        },
+        {
+          "n": 34,
+          "title": "ಭೂಮಿಯ ಒಳರಚನೆ, ಶಿಲೆಗಳು, ಭೂರೂಪಗಳು, ಜ್ವಾಲಾಮುಖಿ ಮತ್ತು ಭೂಕಂಪ",
+          "title_en": "Interior of the Earth, rocks, landforms, volcanoes and earthquakes",
+          "file": "/assets/book-gk/ch034.pdf",
+          "pages": 5,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/gk-ch034.webp"
+        },
+        {
+          "n": 35,
+          "title": "ವಾಯುಮಂಡಲ, ಮಾರುತಗಳು, ಚಂಡಮಾರುತಗಳು, ಹವಾಮಾನ ವಿಧಗಳು",
+          "title_en": "Atmosphere, winds, cyclones, climate types",
+          "file": "/assets/book-gk/ch035.pdf",
+          "pages": 8,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch035.webp"
+        },
+        {
+          "n": 36,
+          "title": "ಸಾಗರಗಳು, ಸಾಗರ ಪ್ರವಾಹಗಳು ಮತ್ತು ಉಬ್ಬರವಿಳಿತ",
+          "title_en": "Oceans, Ocean Currents and Tides",
+          "file": "/assets/book-gk/ch036.pdf",
+          "pages": 5,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch036.webp"
+        },
+        {
+          "n": 37,
+          "title": "ವಿಶ್ವ ಭೂಗೋಳ: ದೇಶಗಳು, ಜಲಸಂಧಿ, ನದಿ, ಮರುಭೂಮಿ",
+          "title_en": "World Geography: Countries, Straits, Rivers, Deserts",
+          "file": "/assets/book-gk/ch037.pdf",
+          "pages": 10,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/gk-ch037.webp"
+        },
+        {
+          "n": 38,
+          "title": "ಭಾರತ: ಸ್ಥಾನ ಮತ್ತು ಭೌತಿಕ ಲಕ್ಷಣಗಳು",
+          "title_en": "India: Location and Physiography",
+          "file": "/assets/book-gk/ch038.pdf",
+          "pages": 8,
+          "size": "7.8 MB",
+          "cover": "/assets/covers/gk-ch038.webp"
+        },
+        {
+          "n": 39,
+          "title": "ಭಾರತ: ನದಿಗಳು ಮತ್ತು ಸರೋವರಗಳು",
+          "title_en": "India: Rivers and Lakes",
+          "file": "/assets/book-gk/ch039.pdf",
+          "pages": 7,
+          "size": "5.4 MB",
+          "cover": "/assets/covers/gk-ch039.webp"
+        },
+        {
+          "n": 40,
+          "title": "ಭಾರತ: ಹವಾಮಾನ, ಮಾನ್ಸೂನ್, ಮಣ್ಣು ಮತ್ತು ಸ್ವಾಭಾವಿಕ ಸಸ್ಯವರ್ಗ",
+          "title_en": "India: climate, monsoon, soils and natural vegetation",
+          "file": "/assets/book-gk/ch040.pdf",
+          "pages": 6,
+          "size": "4.0 MB",
+          "cover": "/assets/covers/gk-ch040.webp"
+        },
+        {
+          "n": 41,
+          "title": "ಭಾರತ: ಕೃಷಿ, ಬೆಳೆಗಳು ಮತ್ತು ನೀರಾವರಿ",
+          "title_en": "India: agriculture, crops and irrigation",
+          "file": "/assets/book-gk/ch041.pdf",
+          "pages": 7,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch041.webp"
+        },
+        {
+          "n": 42,
+          "title": "ಭಾರತ: ಖನಿಜಗಳು, ಶಕ್ತಿ ಮತ್ತು ಕೈಗಾರಿಕೆಗಳು",
+          "title_en": "India: minerals, energy and industries",
+          "file": "/assets/book-gk/ch042.pdf",
+          "pages": 10,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/gk-ch042.webp"
+        },
+        {
+          "n": 43,
+          "title": "ಭಾರತ: ಸಾರಿಗೆ, ಜನಸಂಖ್ಯೆ, ಬುಡಕಟ್ಟು ಮತ್ತು ಸಮಾಜ",
+          "title_en": "India: transport, population, tribes and society",
+          "file": "/assets/book-gk/ch043.pdf",
+          "pages": 9,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/gk-ch043.webp"
+        },
+        {
+          "n": 44,
+          "title": "ಕರ್ನಾಟಕದ ಭೂಗೋಳ",
+          "title_en": "Karnataka geography",
+          "file": "/assets/book-gk/ch044.pdf",
+          "pages": 20,
+          "size": "8.5 MB",
+          "cover": "/assets/covers/gk-ch044.webp"
+        },
+        {
+          "n": 45,
+          "title": "ಸಂವಿಧಾನದ ರಚನೆ, ಮೂಲಗಳು, ಪ್ರಸ್ತಾವನೆ, ಲಕ್ಷಣಗಳು ಮತ್ತು ಅನುಸೂಚಿಗಳು",
+          "title_en": "Making of the Constitution, sources, Preamble, features and Schedules",
+          "file": "/assets/book-gk/ch045.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch045.webp"
+        },
+        {
+          "n": 46,
+          "title": "ಒಕ್ಕೂಟ ಮತ್ತು ಅದರ ರಾಜ್ಯಕ್ಷೇತ್ರ; ಪೌರತ್ವ",
+          "title_en": "The Union and its territory; Citizenship",
+          "file": "/assets/book-gk/ch046.pdf",
+          "pages": 4,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch046.webp"
+        },
+        {
+          "n": 47,
+          "title": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು",
+          "title_en": "Fundamental Rights",
+          "file": "/assets/book-gk/ch047.pdf",
+          "pages": 7,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch047.webp"
+        },
+        {
+          "n": 48,
+          "title": "ರಾಜ್ಯನೀತಿಯ ನಿರ್ದೇಶಕ ತತ್ವಗಳು ಮತ್ತು ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು",
+          "title_en": "Directive Principles and Fundamental Duties",
+          "file": "/assets/book-gk/ch048.pdf",
+          "pages": 6,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch048.webp"
+        },
+        {
+          "n": 49,
+          "title": "ಒಕ್ಕೂಟದ ಕಾರ್ಯಾಂಗ: ರಾಷ್ಟ್ರಪತಿ, ಉಪರಾಷ್ಟ್ರಪತಿ, ಪ್ರಧಾನ ಮಂತ್ರಿ, ಮಂತ್ರಿಮಂಡಲ",
+          "title_en": "Union Executive: President, Vice-President, PM, Council of Ministers",
+          "file": "/assets/book-gk/ch049.pdf",
+          "pages": 7,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch049.webp"
+        },
+        {
+          "n": 50,
+          "title": "ಸಂಸತ್ತು: ಲೋಕಸಭೆ ಮತ್ತು ರಾಜ್ಯಸಭೆ",
+          "title_en": "Parliament",
+          "file": "/assets/book-gk/ch050.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch050.webp"
+        },
+        {
+          "n": 51,
+          "title": "ನ್ಯಾಯಾಂಗ",
+          "title_en": "Judiciary",
+          "file": "/assets/book-gk/ch051.pdf",
+          "pages": 8,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch051.webp"
+        },
+        {
+          "n": 52,
+          "title": "ರಾಜ್ಯ ಸರ್ಕಾರ: ರಾಜ್ಯಪಾಲರು, ಮುಖ್ಯಮಂತ್ರಿ ಮತ್ತು ವಿಧಾನಮಂಡಲ",
+          "title_en": "State government",
+          "file": "/assets/book-gk/ch052.pdf",
+          "pages": 7,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch052.webp"
+        },
+        {
+          "n": 53,
+          "title": "ಪಂಚಾಯತ್ ರಾಜ್ ಮತ್ತು ನಗರ ಸ್ಥಳೀಯ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Panchayat Raj and urban local bodies",
+          "file": "/assets/book-gk/ch053.pdf",
+          "pages": 10,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch053.webp"
+        },
+        {
+          "n": 54,
+          "title": "ಕೇಂದ್ರ–ರಾಜ್ಯ ಸಂಬಂಧ, ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಮತ್ತು ತಿದ್ದುಪಡಿ",
+          "title_en": "Centre–state relations, emergency and amendment",
+          "file": "/assets/book-gk/ch054.pdf",
+          "pages": 8,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch054.webp"
+        },
+        {
+          "n": 55,
+          "title": "ಸಾಂವಿಧಾನಿಕ ಮತ್ತು ಶಾಸನಬದ್ಧ ಸಂಸ್ಥೆಗಳು, ಚುನಾವಣೆ",
+          "title_en": "Constitutional and statutory bodies, elections",
+          "file": "/assets/book-gk/ch055.pdf",
+          "pages": 17,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/gk-ch055.webp"
+        },
+        {
+          "n": 56,
+          "title": "ನೈತಿಕತೆ, ಸುಶಾಸನ ಮತ್ತು ಸಿದ್ಧ ಪಟ್ಟಿ",
+          "title_en": "Ethics, good governance and ready reckoner",
+          "file": "/assets/book-gk/ch056.pdf",
+          "pages": 6,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/gk-ch056.webp"
+        },
+        {
+          "n": 57,
+          "title": "ಆರ್ಥಿಕತೆ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಆದಾಯ",
+          "title_en": "Economy and national income",
+          "file": "/assets/book-gk/ch057.pdf",
+          "pages": 5,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch057.webp"
+        },
+        {
+          "n": 58,
+          "title": "ಯೋಜನೆ, ನೀತಿ ಆಯೋಗ, ಅಭಿವೃದ್ಧಿ",
+          "title_en": "Planning, NITI Aayog, development",
+          "file": "/assets/book-gk/ch058.pdf",
+          "pages": 4,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch058.webp"
+        },
+        {
+          "n": 59,
+          "title": "ಹಣ, ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ಭಾರತೀಯ ರಿಸರ್ವ್ ಬ್ಯಾಂಕ್",
+          "title_en": "Money, banking and the Reserve Bank of India",
+          "file": "/assets/book-gk/ch059.pdf",
+          "pages": 9,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/gk-ch059.webp"
+        },
+        {
+          "n": 60,
+          "title": "ಹಣದುಬ್ಬರ, ಬಜೆಟ್, ತೆರಿಗೆ ಮತ್ತು GST",
+          "title_en": "Inflation, budget, taxation and GST",
+          "file": "/assets/book-gk/ch060.pdf",
+          "pages": 8,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch060.webp"
+        },
+        {
+          "n": 61,
+          "title": "ಕೃಷಿ ಮತ್ತು ಆಹಾರ ಭದ್ರತೆ",
+          "title_en": "Agriculture and food security",
+          "file": "/assets/book-gk/ch061.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch061.webp"
+        },
+        {
+          "n": 62,
+          "title": "ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಭೂಸುಧಾರಣೆ",
+          "title_en": "Land reforms in India and Karnataka",
+          "file": "/assets/book-gk/ch062.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch062.webp"
+        },
+        {
+          "n": 63,
+          "title": "ಕೈಗಾರಿಕೆ, ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಸೇವಾ ವಲಯ",
+          "title_en": "Industry, infrastructure and services",
+          "file": "/assets/book-gk/ch063.pdf",
+          "pages": 8,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch063.webp"
+        },
+        {
+          "n": 64,
+          "title": "ಬಾಹ್ಯ ವಲಯ ಮತ್ತು ಅಂತರರಾಷ್ಟ್ರೀಯ ಆರ್ಥಿಕ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "External sector and international economic organisations",
+          "file": "/assets/book-gk/ch064.pdf",
+          "pages": 7,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/gk-ch064.webp"
+        },
+        {
+          "n": 65,
+          "title": "ಬಡತನ, ನಿರುದ್ಯೋಗ ಮತ್ತು ಮಾನವ ಅಭಿವೃದ್ಧಿ",
+          "title_en": "Poverty, unemployment and human development",
+          "file": "/assets/book-gk/ch065.pdf",
+          "pages": 6,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch065.webp"
+        },
+        {
+          "n": 66,
+          "title": "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸಹಕಾರ",
+          "title_en": "Rural development and co-operation",
+          "file": "/assets/book-gk/ch066.pdf",
+          "pages": 6,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch066.webp"
+        },
+        {
+          "n": 67,
+          "title": "ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ: GSDP, ಬಜೆಟ್, ವಲಯಗಳು ಮತ್ತು ಜಿಲ್ಲೆಗಳು",
+          "title_en": "Karnataka economy: GSDP, budget, sectors and districts",
+          "file": "/assets/book-gk/ch067.pdf",
+          "pages": 11,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/gk-ch067.webp"
+        },
+        {
+          "n": 68,
+          "title": "ಯೋಜನೆಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ",
+          "title_en": "How schemes work",
+          "file": "/assets/book-gk/ch068.pdf",
+          "pages": 3,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch068.webp"
+        },
+        {
+          "n": 69,
+          "title": "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ, ವಸತಿ, ಕುಡಿಯುವ ನೀರು ಮತ್ತು ನೈರ್ಮಲ್ಯ",
+          "title_en": "Rural development, housing, drinking water and sanitation",
+          "file": "/assets/book-gk/ch069.pdf",
+          "pages": 6,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch069.webp"
+        },
+        {
+          "n": 70,
+          "title": "ಕೃಷಿ ಮತ್ತು ರೈತರ ಯೋಜನೆಗಳು",
+          "title_en": "Agriculture and farmers (schemes)",
+          "file": "/assets/book-gk/ch070.pdf",
+          "pages": 5,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch070.webp"
+        },
+        {
+          "n": 71,
+          "title": "ಎಲ್ಲರಿಗೂ ಬ್ಯಾಂಕಿಂಗ್, ವಿಮೆ, ಪಿಂಚಣಿ ಮತ್ತು ಸಣ್ಣ ಉದ್ಯಮ",
+          "title_en": "Banking for all, insurance, pensions and small business",
+          "file": "/assets/book-gk/ch071.pdf",
+          "pages": 5,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch071.webp"
+        },
+        {
+          "n": 72,
+          "title": "ಆರೋಗ್ಯ, ಪೋಷಣೆ, ಮಹಿಳೆ ಮತ್ತು ಮಕ್ಕಳ ಯೋಜನೆಗಳು",
+          "title_en": "Health, nutrition, women and children schemes",
+          "file": "/assets/book-gk/ch072.pdf",
+          "pages": 6,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch072.webp"
+        },
+        {
+          "n": 73,
+          "title": "ಶಿಕ್ಷಣ, ಕೌಶಲ, ಯುವಜನ ಮತ್ತು ಕ್ರೀಡೆ",
+          "title_en": "Education, skills, youth and sports",
+          "file": "/assets/book-gk/ch073.pdf",
+          "pages": 4,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch073.webp"
+        },
+        {
+          "n": 74,
+          "title": "ಕೈಗಾರಿಕೆ, ಡಿಜಿಟಲ್, ಇಂಧನ, ನಗರ ಮತ್ತು ಸಾರಿಗೆ ಮಿಷನ್‌ಗಳು",
+          "title_en": "Industry, digital, energy, cities and transport missions",
+          "file": "/assets/book-gk/ch074.pdf",
+          "pages": 6,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch074.webp"
+        },
+        {
+          "n": 75,
+          "title": "ಕರ್ನಾಟಕದ ಐದು ಗ್ಯಾರಂಟಿ ಯೋಜನೆಗಳು",
+          "title_en": "Karnataka's five guarantee schemes",
+          "file": "/assets/book-gk/ch075.pdf",
+          "pages": 4,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch075.webp"
+        },
+        {
+          "n": 76,
+          "title": "ಮಹಿಳೆ, ಮಕ್ಕಳು, ಹಿರಿಯರು, SC/ST, ಹಿಂದುಳಿದ ವರ್ಗ ಮತ್ತು ಅಲ್ಪಸಂಖ್ಯಾತರ ಕಲ್ಯಾಣ",
+          "title_en": "Welfare of women, children, the elderly, SC/ST, backward classes and minorities",
+          "file": "/assets/book-gk/ch076.pdf",
+          "pages": 5,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/gk-ch076.webp"
+        },
+        {
+          "n": 77,
+          "title": "ಕರ್ನಾಟಕ: ರೈತ, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ, ವಸತಿ, ಶಿಕ್ಷಣ ಮತ್ತು ಆರೋಗ್ಯ ಯೋಜನೆಗಳು",
+          "title_en": "Karnataka: farmers, rural development, housing, education and health schemes",
+          "file": "/assets/book-gk/ch077.pdf",
+          "pages": 7,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch077.webp"
+        },
+        {
+          "n": 78,
+          "title": "ಇ-ಆಡಳಿತ ಮತ್ತು ನಾಗರಿಕ ಸೇವೆಗಳು",
+          "title_en": "e-governance and citizen services",
+          "file": "/assets/book-gk/ch078.pdf",
+          "pages": 4,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/gk-ch078.webp"
+        },
+        {
+          "n": 79,
+          "title": "ಸಿದ್ಧ ಪಟ್ಟಿ: ಭಾಗ E ಯೋಜನೆಗಳು ಒಂದೇ ನೋಟದಲ್ಲಿ",
+          "title_en": "Ready reckoner: all Part E schemes",
+          "file": "/assets/book-gk/ch079.pdf",
+          "pages": 5,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/gk-ch079.webp"
+        },
+        {
+          "n": 80,
+          "title": "ಭೌತಶಾಸ್ತ್ರ 1: ಅಳತೆ, ಘಟಕಗಳು, ಚಲನೆ, ಬಲ ಮತ್ತು ಗುರುತ್ವ",
+          "title_en": "Physics 1: measurement, units, motion, force and gravitation",
+          "file": "/assets/book-gk/ch080.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch080.webp"
+        },
+        {
+          "n": 81,
+          "title": "ಭೌತಶಾಸ್ತ್ರ 2: ಕೆಲಸ, ಶಕ್ತಿ, ಉಷ್ಣ ಮತ್ತು ಶಬ್ದ",
+          "title_en": "Physics 2: work, energy, heat and sound",
+          "file": "/assets/book-gk/ch081.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch081.webp"
+        },
+        {
+          "n": 82,
+          "title": "ಭೌತಶಾಸ್ತ್ರ 3: ಬೆಳಕು",
+          "title_en": "Physics 3: light",
+          "file": "/assets/book-gk/ch082.pdf",
+          "pages": 7,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch082.webp"
+        },
+        {
+          "n": 83,
+          "title": "ವಿದ್ಯುತ್ ಮತ್ತು ಕಾಂತತ್ವ",
+          "title_en": "Physics 4: electricity and magnetism",
+          "file": "/assets/book-gk/ch083.pdf",
+          "pages": 7,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch083.webp"
+        },
+        {
+          "n": 84,
+          "title": "ಭೌತಶಾಸ್ತ್ರ 5: ಆಧುನಿಕ ಭೌತಶಾಸ್ತ್ರ ಮತ್ತು ಅಣುಶಕ್ತಿ",
+          "title_en": "Physics 5: modern physics and nuclear energy",
+          "file": "/assets/book-gk/ch084.pdf",
+          "pages": 3,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch084.webp"
+        },
+        {
+          "n": 85,
+          "title": "ದ್ರವ್ಯ, ಪರಮಾಣು ಮತ್ತು ಆವರ್ತಕ ಕೋಷ್ಟಕ",
+          "title_en": "Chemistry 1: matter, atoms and the periodic table",
+          "file": "/assets/book-gk/ch085.pdf",
+          "pages": 6,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch085.webp"
+        },
+        {
+          "n": 86,
+          "title": "ರಸಾಯನಶಾಸ್ತ್ರ 2: ಆಮ್ಲ, ಪ್ರತ್ಯಾಮ್ಲ, ಲವಣ ಮತ್ತು ರಾಸಾಯನಿಕ ಕ್ರಿಯೆಗಳು",
+          "title_en": "Chemistry 2: acids, bases, salts and chemical reactions",
+          "file": "/assets/book-gk/ch086.pdf",
+          "pages": 8,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch086.webp"
+        },
+        {
+          "n": 87,
+          "title": "ರಸಾಯನಶಾಸ್ತ್ರ 3: ಲೋಹಗಳು, ಅಲೋಹಗಳು ಮತ್ತು ಮಿಶ್ರಲೋಹಗಳು",
+          "title_en": "Chemistry 3: metals, non-metals and alloys",
+          "file": "/assets/book-gk/ch087.pdf",
+          "pages": 5,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch087.webp"
+        },
+        {
+          "n": 88,
+          "title": "ರಸಾಯನಶಾಸ್ತ್ರ 4: ಇಂಗಾಲ ಮತ್ತು ದೈನಂದಿನ ರಸಾಯನ",
+          "title_en": "Chemistry 4: carbon and everyday chemistry",
+          "file": "/assets/book-gk/ch088.pdf",
+          "pages": 9,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/gk-ch088.webp"
+        },
+        {
+          "n": 89,
+          "title": "ಜೀವಶಾಸ್ತ್ರ 1: ಜೀವಕೋಶ ಮತ್ತು ಜೀವಿಗಳ ವರ್ಗೀಕರಣ",
+          "title_en": "Biology 1: Cells and classification of living things",
+          "file": "/assets/book-gk/ch089.pdf",
+          "pages": 5,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch089.webp"
+        },
+        {
+          "n": 90,
+          "title": "ಜೀವಶಾಸ್ತ್ರ 2: ಸಸ್ಯ ಪ್ರಪಂಚ",
+          "title_en": "Biology 2: The plant world",
+          "file": "/assets/book-gk/ch090.pdf",
+          "pages": 8,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch090.webp"
+        },
+        {
+          "n": 91,
+          "title": "ಜೀವಶಾಸ್ತ್ರ 3: ಪ್ರಾಣಿ ಜಗತ್ತು",
+          "title_en": "Biology 3: The animal world",
+          "file": "/assets/book-gk/ch091.pdf",
+          "pages": 5,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch091.webp"
+        },
+        {
+          "n": 92,
+          "title": "ಜೀವಶಾಸ್ತ್ರ 4: ಮಾನವ ದೇಹದ ವ್ಯವಸ್ಥೆಗಳು",
+          "title_en": "Biology 4: Human body systems",
+          "file": "/assets/book-gk/ch092.pdf",
+          "pages": 9,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch092.webp"
+        },
+        {
+          "n": 93,
+          "title": "ಜೀವಶಾಸ್ತ್ರ 5: ಪೋಷಣೆ, ವಿಟಮಿನ್‌ಗಳು, ರೋಗಗಳು ಮತ್ತು ಆರೋಗ್ಯ",
+          "title_en": "Biology 5: nutrition, vitamins, diseases and health",
+          "file": "/assets/book-gk/ch093.pdf",
+          "pages": 10,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/gk-ch093.webp"
+        },
+        {
+          "n": 94,
+          "title": "ಜೀವಶಾಸ್ತ್ರ 6: ಆನುವಂಶಿಕ ಶಾಸ್ತ್ರ ಮತ್ತು ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Biology 6: genetics and biotechnology",
+          "file": "/assets/book-gk/ch094.pdf",
+          "pages": 6,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch094.webp"
+        },
+        {
+          "n": 95,
+          "title": "ಬಾಹ್ಯಾಕಾಶ, ರಕ್ಷಣೆ ಮತ್ತು ಅಣು ಕಾರ್ಯಕ್ರಮಗಳು",
+          "title_en": "Space, defence and nuclear programmes",
+          "file": "/assets/book-gk/ch095.pdf",
+          "pages": 10,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch095.webp"
+        },
+        {
+          "n": 96,
+          "title": "ಕಂಪ್ಯೂಟರ್ ಮತ್ತು ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನದ ಮೂಲಗಳು",
+          "title_en": "Computers and IT basics",
+          "file": "/assets/book-gk/ch096.pdf",
+          "pages": 10,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/gk-ch096.webp"
+        },
+        {
+          "n": 97,
+          "title": "ಪರಿಸರ ವಿಜ್ಞಾನ ಮತ್ತು ಪರಿಸರ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Ecology and ecosystems",
+          "file": "/assets/book-gk/ch097.pdf",
+          "pages": 5,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch097.webp"
+        },
+        {
+          "n": 98,
+          "title": "ಜೀವವೈವಿಧ್ಯ ಮತ್ತು ಸಂರಕ್ಷಿತ ಪ್ರದೇಶಗಳು (ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ)",
+          "title_en": "Biodiversity and protected areas (India and Karnataka)",
+          "file": "/assets/book-gk/ch098.pdf",
+          "pages": 8,
+          "size": "3.0 MB",
+          "cover": "/assets/covers/gk-ch098.webp"
+        },
+        {
+          "n": 99,
+          "title": "ಕರ್ನಾಟಕದ ಅರಣ್ಯ ಮತ್ತು ವನ್ಯಜೀವಿ, ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು",
+          "title_en": "Forests and wildlife of Karnataka, Western Ghats",
+          "file": "/assets/book-gk/ch099.pdf",
+          "pages": 8,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/gk-ch099.webp"
+        },
+        {
+          "n": 100,
+          "title": "ಮಾಲಿನ್ಯ, ಹವಾಮಾನ ಬದಲಾವಣೆ ಮತ್ತು ಅಂತರರಾಷ್ಟ್ರೀಯ ಒಪ್ಪಂದಗಳು",
+          "title_en": "Pollution, climate change and international conventions",
+          "file": "/assets/book-gk/ch100.pdf",
+          "pages": 12,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/gk-ch100.webp"
+        },
+        {
+          "n": 101,
+          "title": "ಪರಿಸರ ಕಾನೂನುಗಳು, ಸಂಸ್ಥೆಗಳು ಮತ್ತು ವಿಪತ್ತು ನಿರ್ವಹಣೆ",
+          "title_en": "Environmental laws, bodies and disaster management",
+          "file": "/assets/book-gk/ch101.pdf",
+          "pages": 6,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch101.webp"
+        },
+        {
+          "n": 102,
+          "title": "ಭಾರತ ಒಂದು ನೋಟದಲ್ಲಿ",
+          "title_en": "India at a glance",
+          "file": "/assets/book-gk/ch102.pdf",
+          "pages": 4,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/gk-ch102.webp"
+        },
+        {
+          "n": 103,
+          "title": "ರಾಷ್ಟ್ರೀಯ ಚಿಹ್ನೆಗಳು ಮತ್ತು ಕರ್ನಾಟಕದ ಚಿಹ್ನೆಗಳು",
+          "title_en": "National and Karnataka symbols",
+          "file": "/assets/book-gk/ch103.pdf",
+          "pages": 3,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/gk-ch103.webp"
+        },
+        {
+          "n": 104,
+          "title": "ಮೊದಲಿಗರು: ಭಾರತ, ಜಗತ್ತು, ಮಹಿಳೆಯರು, ಕರ್ನಾಟಕ",
+          "title_en": "Firsts: India, World, Women, Karnataka",
+          "file": "/assets/book-gk/ch104.pdf",
+          "pages": 5,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch104.webp"
+        },
+        {
+          "n": 105,
+          "title": "ಅತಿ ದೊಡ್ಡ, ಅತಿ ಉದ್ದ, ಅತಿ ಎತ್ತರ: ಭಾರತ, ಜಗತ್ತು, ಕರ್ನಾಟಕ",
+          "title_en": "Biggest, Longest, Highest: India, World, Karnataka",
+          "file": "/assets/book-gk/ch105.pdf",
+          "pages": 5,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch105.webp"
+        },
+        {
+          "n": 106,
+          "title": "ಸ್ಥಳಗಳ ಉಪನಾಮಗಳು ಮತ್ತು ಪ್ರಸಿದ್ಧ ತಾಣಗಳು",
+          "title_en": "Nicknames of places and famous sites",
+          "file": "/assets/book-gk/ch106.pdf",
+          "pages": 3,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/gk-ch106.webp"
+        },
+        {
+          "n": 107,
+          "title": "ಪುಸ್ತಕಗಳು ಮತ್ತು ಲೇಖಕರು",
+          "title_en": "Books and Authors",
+          "file": "/assets/book-gk/ch107.pdf",
+          "pages": 6,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch107.webp"
+        },
+        {
+          "n": 108,
+          "title": "ಪ್ರಶಸ್ತಿಗಳು ಮತ್ತು ಗೌರವಗಳು",
+          "title_en": "Awards and Honours",
+          "file": "/assets/book-gk/ch108.pdf",
+          "pages": 11,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/gk-ch108.webp"
+        },
+        {
+          "n": 109,
+          "title": "ಕ್ರೀಡೆ: ಟ್ರೋಫಿಗಳು, ಪದಗಳು, ಕ್ರೀಡಾಂಗಣಗಳು ಮತ್ತು ಸಾಧಕರು",
+          "title_en": "Sports: trophies, terms, stadiums and achievers",
+          "file": "/assets/book-gk/ch109.pdf",
+          "pages": 12,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/gk-ch109.webp"
+        },
+        {
+          "n": 110,
+          "title": "ಪ್ರಮುಖ ದಿನಗಳು, ಸಪ್ತಾಹಗಳು ಮತ್ತು ವರ್ಷಗಳು",
+          "title_en": "Important days, weeks and years",
+          "file": "/assets/book-gk/ch110.pdf",
+          "pages": 5,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/gk-ch110.webp"
+        },
+        {
+          "n": 111,
+          "title": "ಅಂತರರಾಷ್ಟ್ರೀಯ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಅವುಗಳ ಕೇಂದ್ರ ಕಚೇರಿಗಳು",
+          "title_en": "International organisations and their headquarters",
+          "file": "/assets/book-gk/ch111.pdf",
+          "pages": 8,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/gk-ch111.webp"
+        },
+        {
+          "n": 112,
+          "title": "ಆವಿಷ್ಕಾರಗಳು, ಸಂಶೋಧನೆಗಳು, ಅಳತೆಗಳು ಮತ್ತು ಸಂಕ್ಷಿಪ್ತ ರೂಪಗಳು",
+          "title_en": "Inventions, discoveries, measures and abbreviations",
+          "file": "/assets/book-gk/ch112.pdf",
+          "pages": 8,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch112.webp"
+        },
+        {
+          "n": 113,
+          "title": "ನೃತ್ಯಗಳು, ಹಬ್ಬಗಳು ಮತ್ತು ಜಾತ್ರೆಗಳು: ರಾಜ್ಯವಾರು",
+          "title_en": "Dances, Festivals and Fairs: State by State",
+          "file": "/assets/book-gk/ch113.pdf",
+          "pages": 5,
+          "size": "2.8 MB",
+          "cover": "/assets/covers/gk-ch113.webp"
+        },
+        {
+          "n": 114,
+          "title": "ಪ್ರಸಿದ್ಧ ವ್ಯಕ್ತಿಗಳು, ಸಮಾಧಿಗಳು, ಘೋಷಣೆಗಳು ಮತ್ತು ಬಿರುದುಗಳು",
+          "title_en": "Famous People, Samadhis, Slogans and Titles",
+          "file": "/assets/book-gk/ch114.pdf",
+          "pages": 6,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch114.webp"
+        },
+        {
+          "n": 115,
+          "title": "ರಕ್ಷಣೆ: ಪಡೆಗಳು, ಶ್ರೇಣಿಗಳು, ಕಮಾಂಡ್‌ಗಳು ಮತ್ತು ಸಮರಾಭ್ಯಾಸಗಳು",
+          "title_en": "Defence: Forces, Ranks, Commands and Exercises",
+          "file": "/assets/book-gk/ch115.pdf",
+          "pages": 6,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch115.webp"
+        },
+        {
+          "n": 116,
+          "title": "ಕರ್ನಾಟಕ ಒಂದು ನೋಟ: ಜಿಲ್ಲೆಗಳು, ಸಂಸ್ಥೆಗಳು, ಸಾಧಕರು",
+          "title_en": "Karnataka at a Glance: Districts, Institutions, Achievers",
+          "file": "/assets/book-gk/ch116.pdf",
+          "pages": 10,
+          "size": "2.9 MB",
+          "cover": "/assets/covers/gk-ch116.webp"
+        },
+        {
+          "n": 117,
+          "title": "2026: ರಾಜಕೀಯ, ಆಡಳಿತ, ನೇಮಕ, ಚುನಾವಣೆ",
+          "title_en": "2026: Polity, posts, polls",
+          "file": "/assets/book-gk/ch117.pdf",
+          "pages": 6,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/gk-ch117.webp"
+        },
+        {
+          "n": 118,
+          "title": "2026: ಆರ್ಥಿಕತೆ, ಬಜೆಟ್, ವರದಿಗಳು ಮತ್ತು ಸೂಚ್ಯಂಕಗಳು",
+          "title_en": "2026: Economy, budget, reports and indices",
+          "file": "/assets/book-gk/ch118.pdf",
+          "pages": 6,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/gk-ch118.webp"
+        },
+        {
+          "n": 119,
+          "title": "2026: ವಿಶ್ವ, ಪರಿಸರ, ವಿಜ್ಞಾನ, ಬಾಹ್ಯಾಕಾಶ ಮತ್ತು ರಕ್ಷಣೆ",
+          "title_en": "2026: World, environment, science, space and defence",
+          "file": "/assets/book-gk/ch119.pdf",
+          "pages": 6,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/gk-ch119.webp"
+        },
+        {
+          "n": 120,
+          "title": "2026 ತಿಂಗಳುವಾರು, ಸುದ್ದಿಯ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಸ್ಥಳಗಳು, ಮುಂದಿನ 2027",
+          "title_en": "2026 month by month, people and places, 2027 ahead",
+          "file": "/assets/book-gk/ch120.pdf",
+          "pages": 7,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/gk-ch120.webp"
+        },
+        {
+          "n": 121,
+          "title": "ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ 1",
+          "title_en": "Mock Test 1",
+          "file": "/assets/book-gk/ch121.pdf",
+          "pages": 8,
+          "size": "1.1 MB",
+          "cover": "/assets/covers/gk-ch121.webp"
+        },
+        {
+          "n": 122,
+          "title": "ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ 2",
+          "title_en": "Mock Test 2",
+          "file": "/assets/book-gk/ch122.pdf",
+          "pages": 8,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/gk-ch122.webp"
+        },
+        {
+          "n": 123,
+          "title": "ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆ 3",
+          "title_en": "Mock Test 3",
+          "file": "/assets/book-gk/ch123.pdf",
+          "pages": 8,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/gk-ch123.webp"
+        },
+        {
+          "n": 124,
+          "title": "ಸೂಚಿ ಮತ್ತು ಕೊನೆಯ ಪುಟಗಳು",
+          "title_en": "Index and end pages",
+          "file": "/assets/book-gk/ch124.pdf",
+          "pages": 18,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/gk-ch124.webp",
+          "no_test": true
+        }
+      ]
+    },
+    {
       "title": "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ",
       "title_en": "Indian Polity (Full Book)",
       "category": "ರಾಜ್ಯಶಾಸ್ತ್ರ",

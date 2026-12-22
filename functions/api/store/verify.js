@@ -4,6 +4,7 @@
 // The webhook does the same from Razorpay's side, so a closed browser still ends as a paid order.
 import { json, sameOrigin, payMode, odb, hmacHex, safeEq, markPaid, rzp } from "./_store.js";
 import { waConfirm } from "./_wa.js";
+import { alertPaid } from "./_notify.js";
 
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!sameOrigin(request)) return json({ error: "origin" }, 403);
@@ -16,7 +17,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const pay = payMode(env);
   if (pay === "demo" && row.mode === "demo") {
-    await markPaid(D, row, "demo_pay_" + row.code, "demo");
+    if (await markPaid(D, row, "demo_pay_" + row.code, "demo")) waitUntil(alertPaid(env, row, "verify", "demo"));
     return json({ ok: true, status: "paid" });
   }
   if (pay !== "live" && pay !== "test") return json({ error: "Payments are not switched on." }, 503);
@@ -28,6 +29,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   let method = null;
   try { const p = await rzp(env, "payments/" + encodeURIComponent(pid)); method = p.method || null; } catch (e) { /* method is only for display */ }
-  if (await markPaid(D, row, pid, method)) waitUntil(waConfirm(env, row));
+  if (await markPaid(D, row, pid, method)) waitUntil(Promise.all([waConfirm(env, row), alertPaid(env, row, "verify", method)]));
   return json({ ok: true, status: "paid" });
 }

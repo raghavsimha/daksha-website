@@ -4,6 +4,7 @@
 // Marks the matching order paid even if the student closed the page before the browser could tell us.
 import { json, odb, hmacHex, safeEq, markPaid } from "./_store.js";
 import { waConfirm } from "./_wa.js";
+import { alertPaid, alertProblem } from "./_notify.js";
 
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.RAZORPAY_WEBHOOK_SECRET || !env.DB) return json({ error: "off" }, 404);
@@ -21,10 +22,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const row = await D.prepare("SELECT * FROM orders WHERE rzp_order = ?1").bind(p.order_id).first();
   if (!row) return json({ ok: true, ignored: "unknown order" });
   if (Number(p.amount) !== row.amount * 100) {
-    await D.prepare("UPDATE orders SET status = 'problem', note = ?1, updated = ?2 WHERE n = ?3")
-      .bind("Paid amount " + p.amount / 100 + " does not match order total " + row.amount, Date.now(), row.n).run();
+    if (row.status === "problem") return json({ ok: true, mismatch: true });   // payment.captured + order.paid both arrive
+    const why = "Paid amount " + p.amount / 100 + " does not match order total " + row.amount;
+    await D.prepare("UPDATE orders SET status = 'problem', note = ?1, updated = ?2 WHERE n = ?3").bind(why, Date.now(), row.n).run();
+    waitUntil(alertProblem(env, row, why));
     return json({ ok: true, mismatch: true });
   }
-  if (await markPaid(D, row, p.id, p.method)) waitUntil(waConfirm(env, row));
+  if (await markPaid(D, row, p.id, p.method)) waitUntil(Promise.all([waConfirm(env, row), alertPaid(env, row, "webhook", p.method)]));
   return json({ ok: true });
 }

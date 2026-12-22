@@ -1,8 +1,57 @@
 // Owner only (Authorization: Bearer STORE_ADMIN_TOKEN). Used by /admin/orders/.
 // GET  ?status=paid|sent|shipped|delivered|problem|unpaid|all&q=text → { orders, counts, stats }
 // POST { codes: [...], status, courier?, awb?, track_url?, note? } → updates those orders
-import { json, sameOrigin, odb, isAdmin } from "./_store.js";
-import { waOn, waShipped } from "./_wa.js";
+import { json, sameOrigin, odb, isAdmin, payMode, rzp, markPaid } from "./_store.js";
+import { waOn, waShipped, waConfirm } from "./_wa.js";
+import { alertPaid, alertProblem } from "./_notify.js";
+
+/* "Check with Razorpay": asks Razorpay about unpaid orders. If a payment was captured but neither the
+   browser nor the webhook told us (phone closed at the wrong moment, webhook missed), the order becomes paid.
+   POST { action: "check", codes?: [...] }  (no codes = every unpaid order of the last 14 days, newest 40) */
+async function checkRazorpay(env, D, codes, waitUntil) {
+  const pay = payMode(env);
+  if (pay === "off") return json({ error: "Payments are off." }, 503);
+  let rows;
+  if (codes.length) {
+    const ph = codes.map((_, i) => "?" + (i + 1)).join(",");
+    rows = (await D.prepare(`SELECT * FROM orders WHERE code IN (${ph}) AND status = 'created'`).bind(...codes).all()).results;
+  } else {
+    rows = (await D.prepare("SELECT * FROM orders WHERE status = 'created' AND created >= ?1 ORDER BY created DESC LIMIT 40")
+      .bind(Date.now() - 14 * 86400e3).all()).results;
+  }
+  const out = [];
+  for (const row of rows) {
+    const r = { code: row.code };
+    out.push(r);
+    if (!row.rzp_order || row.rzp_order.startsWith("demo_") || row.mode !== pay) { r.result = "skipped"; continue; }
+    let items;
+    try { items = (await rzp(env, "orders/" + encodeURIComponent(row.rzp_order) + "/payments")).items || []; }
+    catch (e) { r.result = "error"; r.error = e.message; continue; }
+    const cap = items.find((p) => p.status === "captured");
+    const auth = items.find((p) => p.status === "authorized");
+    const now = Date.now(), stamp = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+    if (cap) {
+      if (Number(cap.amount) !== row.amount * 100) {
+        const why = "Paid amount " + cap.amount / 100 + " does not match order total " + row.amount + " (" + cap.id + ")";
+        await D.prepare("UPDATE orders SET status = 'problem', rzp_payment = ?1, note = ?2, updated = ?3 WHERE n = ?4 AND status = 'created'").bind(cap.id, why, now, row.n).run();
+        waitUntil(alertProblem(env, row, why));
+        r.result = "problem";
+      } else if (await markPaid(D, row, cap.id, cap.method)) {
+        waitUntil(Promise.all([waConfirm(env, row), alertPaid(env, row, "check", cap.method)]));
+        r.result = "paid";
+      } else r.result = "already";
+    } else if (auth) {
+      await D.prepare("UPDATE orders SET note = ?1, updated = ?2 WHERE n = ?3").bind("Checked " + stamp + ": payment " + auth.id + " is AUTHORISED but not captured. Capture it in Razorpay, then press Check again.", now, row.n).run();
+      r.result = "authorised";
+    } else {
+      const failed = items.filter((p) => p.status === "failed").length;
+      await D.prepare("UPDATE orders SET note = ?1, updated = ?2 WHERE n = ?3").bind("Checked " + stamp + ": no payment" + (failed ? " (" + failed + " failed attempt" + (failed > 1 ? "s" : "") + ")" : "") + ".", now, row.n).run();
+      r.result = "none";
+      r.failed = failed;
+    }
+  }
+  return json({ ok: true, checked: out.length, paid: out.filter((x) => x.result === "paid").length, results: out });
+}
 
 const STATUSES = ["paid", "sent", "shipped", "delivered", "problem", "cancelled", "refunded"];
 const STAMP = { paid: "paid_at", sent: "sent_at", shipped: "shipped_at", delivered: "delivered_at" };
@@ -61,6 +110,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "bad request" }, 400); }
   const codes = Array.isArray(b.codes) ? b.codes.map(String).slice(0, 300) : [];
+  if (b.action === "check") return checkRazorpay(env, await odb(env), codes.slice(0, 40), waitUntil);
   if (!codes.length) return json({ error: "no orders chosen" }, 400);
   if (b.status && !STATUSES.includes(b.status)) return json({ error: "bad status" }, 400);
 

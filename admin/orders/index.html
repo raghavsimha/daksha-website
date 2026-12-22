@@ -128,6 +128,7 @@ td > b { white-space: nowrap; }
       shipped: "Namaskara " + first + ", your order " + o.code + " is shipped" + (o.courier ? " by " + o.courier : "") + (o.awb ? ", tracking number " + o.awb : "") + ". Track: " + link,
       delivered: "Namaskara " + first + ", your order " + o.code + " is delivered. Thank you for choosing Daksha Print Edition! All the best for your exam. If the book helps you, please reply with 2-3 lines about it and your town; with your OK we may show it on our store.",
       problem: "Namaskara " + first + ", about your Daksha order " + o.code + ": ",
+      created: "Namaskara " + first + ", you started an order for " + books(o).replace(/ ×1\b/g, "") + " (" + rs(o.amount) + ") on the Daksha store, but the payment did not finish. If any money was cut from your account, please tell us here. To order again: " + location.origin + "/store/",
     }[o.status] || "Namaskara " + first + ", about your Daksha order " + o.code + ": ";
     return "https://wa.me/91" + o.phone + "?text=" + encodeURIComponent(t);
   }
@@ -147,7 +148,9 @@ td > b { white-space: nowrap; }
         return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + (n !== "" ? " (" + n + ")" : "") + "</button>";
       }).join("") + "</div>" +
       '<input class="q" id="q" placeholder="Search order no., name, phone, PIN, city or AWB" value="' + esc(S.q) + '"><button class="btn g" id="rf">Refresh</button>' +
-      '<button class="btn o" id="xall">Excel: this list</button></div>' +
+      '<button class="btn o" id="xall">Excel: this list</button>' +
+      (S.tab === "unpaid" ? '<button class="btn" id="chk" title="Asks Razorpay whether any unpaid order was really paid">Check with Razorpay</button>' : "") + "</div>" +
+      (S.tab === "unpaid" ? '<p style="margin:-4px 0 12px;font-size:.8rem;opacity:.8">Unpaid = the student opened payment but we got no success. Press <b>Check with Razorpay</b> to find any order that was really paid (it moves to <b>New</b>). The green WhatsApp button sends a polite reminder.</p>' : "") +
       (S.orders.length ? table() : '<div class="empty">' + (S.tab === "paid" ? "No new orders. 🎉" : "Nothing here.") + "</div>") +
       '<div class="selbar" id="selbar" hidden></div>' +
       '<div class="panel"><div class="card"><h3>Paste tracking numbers from the printing partner</h3><p>One order per line: <b>order no, courier, tracking number</b>. Example: <code>DK-1042, DTDC, D41827736</code>. Each order becomes "Shipped".</p>' +
@@ -207,6 +210,15 @@ td > b { white-space: nowrap; }
     var qt; $("#q").oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { S.q = v.trim(); load().then(function () { var q = $("#q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 400); };
     $("#rf").onclick = load;
     $("#xall").onclick = function () { excel(S.orders, "daksha-orders-" + S.tab); };
+    if ($("#chk")) $("#chk").onclick = function () {
+      var b = this, p = picked().filter(function (o) { return o.status === "created"; });
+      b.disabled = true; b.textContent = "Checking…";
+      api("POST", { action: "check", codes: p.map(function (o) { return o.code; }) }).then(function (r) {
+        var bad = r.results.filter(function (x) { return x.result === "problem" || x.result === "authorised" || x.result === "error"; }).length;
+        toast(r.checked + " checked · " + r.paid + " found paid" + (bad ? " · " + bad + " need a look (see notes)" : ""));
+        return load();
+      }, function (e) { toast("Failed: " + e.message); b.disabled = false; b.textContent = "Check with Razorpay"; });
+    };
     var all = $("#all");
     if (all) all.onchange = function () { var on = this.checked; S.orders.forEach(function (o) { S.sel[o.code] = on; }); root.querySelectorAll(".pick").forEach(function (c) { c.checked = on; c.closest("tr").classList.toggle("sel", on); }); bar(); };
     root.querySelectorAll(".pick").forEach(function (c) {

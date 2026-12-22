@@ -311,3 +311,13 @@ main { padding-bottom: 80px; }
 .feat-end { margin: 22px 0 6px; }
 .more-h { font-size: .95rem; color: #fff; margin: 28px 0 10px; }
 @media (max-width: 760px) { .feat { grid-template-columns: 1fr; padding: 20px 16px; } .feat-i { order: -1; } .feat-i img { max-height: 340px; } }
+/* coming-soon book under the featured one */
+.soonp { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; margin: 28px 0 8px; padding: 20px; border-radius: 20px; border: 1px dashed #3F6B50; background: linear-gradient(120deg, #14221A, #101814); }
+.soonp-c { display: block; text-decoration: none; }
+.soonp h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); color: #fff; margin: 6px 0 2px; }
+.soonp .sub { color: #CFE6D6; font-weight: 600; font-size: .9rem; margin: 0 0 8px; }
+.soonp .about { color: var(--s-ink2); font-size: .84rem; line-height: 1.6; margin: 0 0 8px; }
+.soonp-l { margin: 0 0 4px; padding-left: 18px; color: var(--s-ink); font-size: .8rem; line-height: 1.55; }
+.soonp .feat-l { align-items: center; }
+.soonp .badge.soon { font-size: .74rem; }
+@media (max-width: 640px) { .soonp { grid-template-columns: 1fr; } .soonp-c { width: 52%; margin: 0 auto; } }

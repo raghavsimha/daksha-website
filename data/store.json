@@ -115,6 +115,43 @@
       "reviews": []
     },
     {
+      "id": "gandhadagudi-maths",
+      "title": "Ganita Kaipidi (Maths Handbook) – for the Beat Forester recruitment exam",
+      "title_kn": "ಗಣಿತ ಕೈಪಿಡಿ – ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ ಹುದ್ದೆಯ ನೇಮಕಾತಿಗಾಗಿ",
+      "short": "Gandhada Gudi Maths Handbook",
+      "short_kn": "ಗಂಧದಗುಡಿ ಗಣಿತ ಕೈಪಿಡಿ",
+      "tag": "Beat Forester",
+      "cover": "/assets/store/gandhadagudi-maths/cover.webp",
+      "look": 11,
+      "price": 345,
+      "mrp": 495,
+      "status": "soon",
+      "external": true,
+      "edition": "1st edition · 2027",
+      "edition_kn": "ಮೊದಲನೇ ಆವೃತ್ತಿ · 2027",
+      "spec": "About 405 pages · Kannada · Gandhadagudi Competitive Exam Academy · Mentor: Kotresh Dhanammanavar",
+      "spec_kn": "ಸುಮಾರು 405 ಪುಟಗಳು · ಕನ್ನಡ · ಗಂಧದಗುಡಿ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷಾ ಅಕಾಡೆಮಿ · ಮಾರ್ಗದರ್ಶಕರು: ಕೊಟ್ರೇಶ್ ದಾನಮ್ಮನವರ",
+      "about": "A maths handbook built on the 40-mark maths syllabus of the Beat Forester exam, written especially for Arts and Commerce students. The aim: 40 out of 40.",
+      "about_kn": "ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ ಹುದ್ದೆಯ 40 ಅಂಕಗಳ ಗಣಿತ ಪಠ್ಯಕ್ರಮವನ್ನು ಆಧರಿಸಿದ ಕೈಪಿಡಿ. ವಿಶೇಷವಾಗಿ ಕಲಾ ಮತ್ತು ವಾಣಿಜ್ಯ ವಿಭಾಗದ ಅಭ್ಯರ್ಥಿಗಳನ್ನು ಗಮನದಲ್ಲಿಟ್ಟುಕೊಂಡು ಬರೆಯಲಾಗಿದೆ. ಗುರಿ: 40ಕ್ಕೆ 40 ಅಂಕಗಳು.",
+      "inside": [
+        "47 chapters in 5 parts: First PUC maths, Second PUC maths, Arithmetic, Additional topics and Applied Mathematics",
+        "All 319 maths questions of the 8 Beat Forester papers from 2010 to 2025, solved chapter by chapter",
+        "404 maths questions from 28 recent KEA papers (2024–2026), each in its own chapter",
+        "Formulas, tricks, shortcuts and traps in every chapter",
+        "Model questions for the new Applied Mathematics trend in KEA papers",
+        "A 5-page formula book at the end"
+      ],
+      "inside_kn": [
+        "5 ಭಾಗಗಳಲ್ಲಿ 47 ಅಧ್ಯಾಯಗಳಿವೆ: ಪ್ರಥಮ ಪಿಯುಸಿ ಗಣಿತ, ದ್ವಿತೀಯ ಪಿಯುಸಿ ಗಣಿತ, ಅಂಕಗಣಿತ, ಹೆಚ್ಚುವರಿ ವಿಷಯಗಳು ಮತ್ತು ಅನ್ವಯಿಕ ಗಣಿತ.",
+        "2010ರಿಂದ 2025ರವರೆಗಿನ 8 ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ ಪತ್ರಿಕೆಗಳ ಎಲ್ಲ 319 ಗಣಿತ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಧ್ಯಾಯವಾರು ಬಿಡಿಸಲಾಗಿದೆ.",
+        "ಇತ್ತೀಚಿನ 28 KEA ಪತ್ರಿಕೆಗಳ (2024–2026) 404 ಗಣಿತ ಪ್ರಶ್ನೆಗಳು ಆಯಾ ಅಧ್ಯಾಯದಲ್ಲೇ ಇವೆ.",
+        "ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲೂ ಸೂತ್ರಗಳು, ಟ್ರಿಕ್‌ಗಳು, ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಮತ್ತು Trap ಅಂಶಗಳನ್ನು ನೀಡಲಾಗಿದೆ.",
+        "KEA ಕೇಳುತ್ತಿರುವ ಹೊಸ ಟ್ರೆಂಡ್‌ಗೆ (Applied Mathematics) ತಕ್ಕ ಮಾದರಿ ಪ್ರಶ್ನೆಗಳಿವೆ.",
+        "ಪುಸ್ತಕದ ಕೊನೆಯಲ್ಲಿ 5 ಪುಟಗಳ ಸೂತ್ರ ಪುಸ್ತಿಕೆ ಇದೆ."
+      ],
+      "reviews": []
+    },
+    {
       "id": "medieval-india",
       "title": "Medieval Indian History",
       "title_kn": "ಮಧ್ಯಕಾಲೀನ ಭಾರತದ ಇತಿಹಾಸ",

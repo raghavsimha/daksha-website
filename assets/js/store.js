@@ -55,7 +55,7 @@
   /* ---------- catalogue ---------- */
   function item(id) { return CAT && (CAT.items || []).filter(function (i) { return i.id === id && i.status !== "hidden"; })[0]; }
   function open() { return CAT && (CAT.open || PAY.pay === "demo"); }
-  function priced(i) { return !!(CAT && CAT.show_prices !== false && i && i.price > 0); }
+  function priced(i) { return !!(CAT && CAT.show_prices !== false && i && i.price > 0 && i.status !== "soon"); }   /* a coming-soon book never shows a price */
   function buyable(i) { return i && open() && i.status === "available" && priced(i); }
   var SOONP = function () { return L("ಬೆಲೆ ಶೀಘ್ರದಲ್ಲೇ ಪ್ರಕಟ", "Price announced soon"); };
   /* WhatsApp ordering: while online payment is off, a book with order:"whatsapp" is ordered by a pre-filled WhatsApp message */
@@ -160,8 +160,23 @@
       (pages.length ? '<section class="look"><h2>' + L("ಪುಸ್ತಕದ ಒಳಗೆ ನೋಡಿ", "Look inside") + "<small>" + L(pages.length + " ಮಾದರಿ ಪುಟಗಳು · ತೆರೆಯಲು ಒತ್ತಿ", pages.length + " sample pages · tap to open") + '</small></h2><div class="lk-strip">' +
         pages.map(function (p, k) { return '<button type="button" data-look="' + k + '" data-book="' + esc(i.id) + '" aria-label="' + L("ಪುಟ ", "Page ") + (k + 1) + '"><img src="' + p + '" alt="" loading="lazy"></button>'; }).join("") + "</div></section>" : "") +
       (waBook(i) ? '<div class="feat-end">' + waBtn(i, "wide") + "</div>" : "") +
-      (rest.length ? '<h2 class="more-h">' + L("ಇನ್ನಷ್ಟು ಪುಸ್ತಕಗಳು", "More books") + '</h2><div class="grid">' + rest.map(card).join("") + "</div>" : "") +
+      rest.filter(function (x) { return x.status === "soon"; }).map(soonPanel).join("") +
+      (rest.some(function (x) { return x.status !== "soon"; }) ? '<h2 class="more-h">' + L("ಇನ್ನಷ್ಟು ಪುಸ್ತಕಗಳು", "More books") + '</h2><div class="grid">' + rest.filter(function (x) { return x.status !== "soon"; }).map(card).join("") + "</div>" : "") +
       "</div>";
+  }
+  /* a coming-soon book under the featured one: wide panel with cover, what it is, its highlights and Look inside */
+  function soonPanel(i) {
+    var ins = ((KN && i.inside_kn) || i.inside || []).slice(0, 4), pages = looks(i);
+    return '<section class="soonp"><a class="soonp-c" href="#b/' + esc(i.id) + '">' + cover(i) + "</a><div>" +
+      '<div class="eyebrow">' + L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ", "Coming soon") + " · " + esc(T(i, "edition") || CAT.edition) + "</div>" +
+      "<h2>" + esc(T(i, "short") || T(i, "title")) + "</h2>" +
+      '<p class="sub">' + esc(T(i, "title").replace(/^[^–]*–\s*/, "")) + "</p>" +
+      '<p class="about">' + esc(T(i, "about")) + "</p>" +
+      (ins.length ? '<ul class="soonp-l">' + ins.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+      '<div class="feat-l"><span class="badge soon">' + L("ಶೀಘ್ರದಲ್ಲೇ ಮಾರಾಟಕ್ಕೆ", "On sale soon") + "</span>" +
+      '<a class="obtn" href="#b/' + esc(i.id) + '">' + L("ಪುಸ್ತಕದ ವಿವರ", "Book details") + "</a>" +
+      (pages.length ? '<button type="button" class="obtn" data-look="0" data-book="' + esc(i.id) + '">📖 ' + L(pages.length + " ಮಾದರಿ ಪುಟಗಳು", pages.length + " sample pages") + "</button>" : "") +
+      "</div></div></section>";
   }
   function card(i) {
     var b = buyable(i);
@@ -208,7 +223,8 @@
       (inc.length ? '<p class="about">' + L("ಇದರಲ್ಲಿ: ", "Includes: ") + inc.map(function (x) { return '<a href="#b/' + esc(x.id) + '">' + esc(T(x, "title")) + "</a>"; }).join(" + ") + "</p>" : "") +
       (wa ? waBtn(i, "wide") + waSteps() : b ? '<div class="buy"><button type="button" class="gbtn" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + " · " + rs(i.price) + '</button><button type="button" class="obtn" data-add="' + esc(i.id) + '">' + (inCart(i.id) ? L("✓ ಕಾರ್ಟ್‌ನಲ್ಲಿದೆ", "✓ In cart") : L("ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", "Add to cart")) + "</button></div>"
          : '<button type="button" class="gbtn wide" disabled>' + (open() ? L("ಶೀಘ್ರದಲ್ಲೇ", "Coming soon") : L("ಆರ್ಡರ್‌ಗಳು ಶೀಘ್ರದಲ್ಲೇ", "Orders open soon")) + "</button>") +
-      '<form class="pin" id="pinf" novalidate><label for="pin-in">' + L("ನಿಮ್ಮ ಊರಿಗೆ ಎಷ್ಟು ದಿನದಲ್ಲಿ ತಲುಪುತ್ತದೆ?", "When will it reach you?") + "</label>" +
+      (i.status === "soon" ? '<p class="spec" style="margin-top:10px">' + L("ಈ ಪುಸ್ತಕ ಶೀಘ್ರದಲ್ಲೇ ಮಾರಾಟಕ್ಕೆ ಬರಲಿದೆ. ಅಲ್ಲಿಯವರೆಗೆ ಒಳಗಿನ ಮಾದರಿ ಪುಟಗಳನ್ನು ನೋಡಿ.", "This book goes on sale soon. Meanwhile, look at the sample pages inside.") + "</p>" : "") +
+      '<form class="pin" id="pinf" novalidate' + (i.status === "soon" ? " hidden" : "") + '><label for="pin-in">' + L("ನಿಮ್ಮ ಊರಿಗೆ ಎಷ್ಟು ದಿನದಲ್ಲಿ ತಲುಪುತ್ತದೆ?", "When will it reach you?") + "</label>" +
       '<div><input id="pin-in" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="' + L("ಪಿನ್ ಕೋಡ್", "PIN code") + '" value="' + esc(load("daksha-pin", "")) + '"><button class="obtn">' + L("ನೋಡಿ", "Check") + '</button></div><p id="pin-out">' + shipLine() + "</p></form>" +
       (ins.length ? '<section class="inside"><h2>' + L("ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ", "What's inside") + "</h2><ul>" + ins.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + (ext ? "" : contents(i)) + "</section>" : "") +
       (pages.length ? '<section class="look"><h2>' + L("ಪುಸ್ತಕದ ಒಳಗೆ ನೋಡಿ", "Look inside") + "<small>" + L(pages.length + " ಮಾದರಿ ಪುಟಗಳು · ತೆರೆಯಲು ಒತ್ತಿ", pages.length + " sample pages · tap to open") + '</small></h2><div class="lk-strip">' +

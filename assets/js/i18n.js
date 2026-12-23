@@ -86,11 +86,10 @@
   /* questions: show the English version the test files already carry (q_en, o_en; Science explanations "ಕನ್ನಡ · English").
      The Kannada stays in q_kn / o_kn / x_kn (ids, the "In Kannada" fold-out). Questions without q_en stay Kannada. */
   /* Kannada-only questions: English in window.QEN (key = LEARN.qid of the Kannada question; questions with the same text but
-     different options: that key + "." + okey). It must be there before the questions. The PYQ bank gets all of it (tests-en.js), the home
-     page its three books; every other page loads only what it opens: DQ_ENP(file) before a question file, q/en/<ch>.js in banks.js.
+     different options: that key + "." + okey). It must be there before the questions. The home page gets its three books; every other page loads only what it opens: DQ_ENP(file) before a question file, q/en/<ch>.js in banks.js.
      The parts are made by tools/website/tests_split.js. */
   var me = document.currentScript, vt = me && me.src.match(/\?v=[\w-]+/);
-  if (document.readyState === "loading") (/^\/pyq\//.test(location.pathname) ? ["tests-en"] : /^\/(index\.html)?$/.test(location.pathname) ? ["en/tests", "en/tests-india", "en/tests-lr"] : []).forEach(function (f) {
+  if (document.readyState === "loading") (/^\/(index\.html)?$/.test(location.pathname) ? ["en/tests", "en/tests-india", "en/tests-lr"] : []).forEach(function (f) {
     document.write('<script src="/assets/js/' + f + ".js" + (vt ? vt[0] : "") + '"><\/script>');
   });
   var ENP = {};

@@ -38,7 +38,9 @@
   }
   window.BANKS = {
     put: function (ch, qs, gr) { if (got[ch]) got[ch](qs, gr); },
-    want: function (list) {
+    js: js,
+    /* few = true: chapter by chapter even for many chapters (one page of the PYQ bank) */
+    want: function (list, few) {
       var J = {}, by = {};
       list.forEach(function (x) {
         var sec = CM && (CM.secs.indexOf(x) >= 0 ? x : typeof x === "number" ? CM.secOf(x) : "");
@@ -48,10 +50,11 @@
       });
       Object.keys(by).forEach(function (bk) {
         if (J["b:" + bk]) return; var c = Object.keys(by[bk]);
-        if (c.length > 8 || c.length > N[bk] / 2) J["b:" + bk] = 1; else c.forEach(function (n) { J["q:" + n] = 1; });       /* many chapters: the whole file is quicker */
+        if (c.length > (few ? 15 : 8) || c.length > N[bk] / 2) J["b:" + bk] = 1; else c.forEach(function (n) { J["q:" + n] = 1; });       /* many chapters: the whole file is quicker */
       });
       return Object.keys(J);
     },
+    chapter: function (ch) { return S[ch]; },
     /* the subject a job belongs to (heading while it loads) */
     of: function (job) { var x = job.slice(2); return job.charAt(0) === "q" ? S[x].bk : x; },
     load: function (job) {

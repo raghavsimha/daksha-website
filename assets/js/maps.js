@@ -133,9 +133,10 @@
   var testsP = null;
   function loadTests() {
     if (window.TESTS && window.TESTS.some(function (t) { return t.book === "in"; })) return Promise.resolve();
-    if (!testsP) testsP = new Promise(function (ok, no) {
+    if (!testsP) testsP = (window.DQ_ENP ? DQ_ENP("tests-india") : Promise.resolve()).then(function () { return new Promise(function (ok, no) {
       var s = document.createElement("script"); s.src = "/assets/js/tests-india.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s);
-    });
+    }); });
+    testsP.catch(function () { testsP = null; });
     return testsP;
   }
   function pyqHtml(m) {

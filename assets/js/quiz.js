@@ -97,7 +97,7 @@
   function chap(n) { return T.find(function (x) { return x.ch === n; }); }
   function pyq(q) { return q.pyq ? [q.pyq].concat(q.rep || []).map(function (p) { return ' <span class="tag pyq">PYQ · ' + esc(p) + "</span>"; }).join("") : ""; }
   var CM = window.COMM, ok = window.LEARN.ok, rich = window.LEARN.rich;
-  function cnt(t) { return t.n || t.qs.length; }                            // Paper-2 chapters know their size before the questions load
+  function cnt(t) { return t.n || t.qs.length; }                            // chapters know their size before the questions load (tests-idx.js, tests-comm.js)
   function nset(t) { return t.cut ? t.cut.length : 1; }
   /* one set of a long chapter as a test of its own: id ch-607-3, same chapter number */
   function setOf(t, k) { return { ch: t.ch, title: t.title, en: t.en, set: k, qs: t.qs.slice(t.cut[k - 1], t.cut[k]) }; }
@@ -125,17 +125,22 @@
   function stopTick() { if (tick) { clearInterval(tick); tick = null; } }
 
   /* ---------- routing ---------- */
-  /* Paper-2 question files this address needs (nothing for the other books) */
+  /* questions this address needs: jobs for banks.js (a chapter, a subject or a Paper-2 book); the lists need none */
   function need(h) {
-    var m, s = {}; if (!CM) return [];
-    if ((m = h.match(/^(?:ch|rev|srs)-(\d+)/))) { if (+m[1] < 3000) s[CM.secOf(+m[1])] = 1; }
-    else if (MIXB[h]) s[MIXB[h]] = 1;
-    else if (/^pyq\?/.test(h)) { m = new URLSearchParams(h.slice(4)); s[m.get("bk") || CM.secOf(+m.get("ch"))] = 1; }
-    else if (h === "srs" || h === "bm") {
-      var R = LN.revision();
-      (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due).map(function (x) { return x.id; })).forEach(function (id) { var b = id.split("-")[0]; if (CM.secs.indexOf(b) >= 0) s[b] = 1; });
+    var m, L = [];
+    if ((m = h.match(/^(?:ch|rev|srs)-(\d+)/))) { if (+m[1] < 3000) L.push(+m[1]); }
+    else if (MIXB[h]) L.push(MIXB[h]);
+    else if (h === "daily") L.push("ka", "in");
+    else if (h === "resume") { m = LN.inprog(); if (m && m.qs) L = [+m.ch || 0].concat(m.qs.filter(function (q) { return q.h; }).map(function (q) { return +q.ch || 0; })); }
+    else if (/^pyq(\?|$)/.test(h)) {
+      m = new URLSearchParams(h.slice(4)); var sec = m.get("bk") || CM.secOf(+m.get("ch"));
+      L = sec ? [sec] : m.get("ch") ? [+m.get("ch")] : BANKS.pyqChs(m.get("ex"), m.get("yr"));
     }
-    return CM.secs.filter(function (k) { return s[k] && !CM.done[k]; });
+    else if (h === "srs" || h === "bm") {
+      var R = LN.revision(), B = LN.get("daksha-bm");
+      (h === "bm" ? Object.keys(B).map(function (id) { return { id: id, ch: B[id].ch }; }) : R.overdue.concat(R.due)).forEach(function (x) { var b = x.id.split("-")[0]; L.push(CM.secs.indexOf(b) >= 0 ? b : +x.ch || 0); });
+    }
+    return BANKS.want(L);
   }
   /* Beat Forester series questions (ids bf…) for Smart Revision and saved questions: fetched from the series files */
   var SQ = {};
@@ -150,9 +155,9 @@
     var h = location.hash.replace("#", ""), m, my = ++turn, nd = need(h), sq = needSeries(h);
     if (/^(ch|rev)-3\d{3}$/.test(h)) { location.replace("/series/#" + (+h.slice(-4) > 3600 ? "kea-ieo" : "kea-beat-forester")); return; }      // topics of the test series have no chapter test
     if (nd.length || sq.length) {
-      cur = null; title.textContent = nd.length ? BK[nd[0]].name : "ಟೆಸ್ಟ್ ಸರಣಿ"; sub.textContent = "ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…";
+      cur = null; title.textContent = nd.length ? BK[BANKS.of(nd[0])].name : "ಟೆಸ್ಟ್ ಸರಣಿ"; sub.textContent = "ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…";
       app.innerHTML = '<div class="skel" style="height:260px"></div>';
-      Promise.all(nd.map(CM.load).concat(sq.length ? LN.seriesQs(sq).then(function (Q) { sq.forEach(function (id) { SQ[id] = Q[id] || null; }); }) : [])).then(function () { if (my === turn) route(); }, function () {
+      Promise.all(nd.map(BANKS.load).concat(sq.length ? LN.seriesQs(sq).then(function (Q) { sq.forEach(function (id) { SQ[id] = Q[id] || null; }); }) : [])).then(function () { if (my === turn) route(); }, function () {
         if (my !== turn) return;
         sub.textContent = "";
         app.innerHTML = '<div class="player"><div class="empty">ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.<br><small>The questions did not load.</small><br><br><button type="button" class="btn btn-navy" id="again">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button></div></div>';
@@ -207,7 +212,7 @@
     var UW = UB(bk), isUp = bk === "up";
     var done = TT.filter(function (t) { return revOf(t.ch); }).length;
     var total = TT.reduce(function (s, t) { return s + cnt(t); }, 0);
-    var npyq = TT.reduce(function (s, t) { return s + (t.sec ? t.n : 0) + t.qs.filter(function (q) { return q.pyq; }).length; }, 0);
+    var npyq = TT.reduce(function (s, t) { return s + (t.sec ? t.n : t.np); }, 0);
     var bm = bestOf(B.mix), p = pref();
 
     var html = resumeCard() + seriesCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
@@ -238,7 +243,7 @@
       var n = t.ch, id = "ch-" + n, r = readOf(n), l = lastOf(id), b = bestOf(id), v = revOf(n), bk = BOOK[n] || {};
       var part = l && nset(t) > 1 && l.sets < nset(t);      // some sets still to write
       var next = !r ? 1 : !l || part ? 2 : !v ? 3 : 0;
-      var np = t.sec ? 0 : t.qs.filter(function (q) { return q.pyq; }).length;
+      var np = t.sec ? 0 : t.np;
       html += '<div class="chc' + (next === 0 ? " done" : "") + '">' +
         '<div class="chc-h"><span class="ch-n">' + (bookOf(n) === "lr" || bookOf(n) === "gs" || n === 2799 ? num(n) : (dn(n) < 10 ? "0" : "") + dn(n)) + "</span><div><h3>" + esc(t.title) + "</h3>" +
         (t.en ? '<span class="en">' + esc(t.en) + "</span>" : "") + "</div>" +
@@ -362,7 +367,7 @@
   }
 
   function wrongCount(t, l) {
-    return l.w != null ? l.w : t.qs.filter(function (q, j) { return !ok(q, l.ans[j]); }).length;
+    return l.w != null ? l.w : t.qs.length ? t.qs.filter(function (q, j) { return !ok(q, l.ans[j]); }).length : Math.round(cnt(t) * (100 - l.pct) / 100);      // very old results, questions not loaded
   }
 
   /* ---------- test player ---------- */

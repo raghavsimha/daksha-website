@@ -357,7 +357,7 @@
     if (testsP) return testsP;
     var v = (document.querySelector('script[src*="app.js"]').src.split("?v=")[1] || "");
     return (testsP = ["tests.js", "tests-india.js", "tests-lr.js", "tests-upsc.js", "tests-sci.js", "tests-pr.js", "tests-ah.js", "tests-md.js", "tests-mo.js", "tests-kh.js", "tests-po.js", "tests-gk.js", "tests-ma.js", "tests-gs.js", "tests-comm.js", "tests-mx.js"].reduce(function (pr, f) {
-      return pr.then(function () { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = "/assets/js/" + f + "?v=" + v; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); });
+      return pr.then(function () { return window.DQ_ENP && !/^tests-(comm|mx)\./.test(f) ? DQ_ENP(f.slice(0, -3)) : 0; }).then(function () { return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = "/assets/js/" + f + "?v=" + v; s.onload = ok; s.onerror = bad; document.body.appendChild(s); }); });
     }, Promise.resolve()).catch(function (e) { testsP = null; throw e; }));
   }
   function loadQuestions() {

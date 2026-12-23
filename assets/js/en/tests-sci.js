@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"qphv22et":["The district with the Hatti gold mine:",["Kolar","Raichur","Ballari","Chitradurga"]],"qij0w1kt":["The district with the Pavagada solar park:",["Chitradurga","Kolar","Tumakuru","Raichur"]]});

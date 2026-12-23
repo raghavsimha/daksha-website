@@ -6,7 +6,7 @@
   function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function script(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/assets/js/" + f + ".js" + UI.tag; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function have(n) { return (window.TESTS || []).some(function (t) { return t.ch === n; }); }
-  function banks() { return (have(1) ? Promise.resolve() : script("tests")).then(function () { return have(101) ? 0 : script("tests-india"); }); }
+  function banks() { function en(f) { return (window.DQ_ENP ? DQ_ENP(f) : Promise.resolve()).then(function () { return script(f); }); } return (have(1) ? Promise.resolve() : en("tests")).then(function () { return have(101) ? 0 : en("tests-india"); }); }
 
   UI.demo = function (on) {
     if (UI.live) return;

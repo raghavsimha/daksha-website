@@ -52,10 +52,10 @@
     return file(c > 1800 && c < 1900 ? "tests-gs" : c > 1700 && c < 1800 ? "tests-ma" : c > 1500 && c < 3000 ? "tests-gk" : c > 1400 ? "tests-po" : c > 1300 ? "tests-kh" : c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests");
   }
   function file(f) {
-    return files[f] = files[f] || new Promise(function (ok, no) {
+    return files[f] = files[f] || (window.DQ_ENP && !/^tests-(comm|mx)$/.test(f) ? DQ_ENP(f) : Promise.resolve()).then(function () { return new Promise(function (ok, no) {
       var old = window.TESTS || [], s = document.createElement("script"); window.TESTS = []; s.src = "/assets/js/" + f + ".js" + UI.tag;
-      s.onload = function () { var t = window.TESTS; window.TESTS = old.concat(t); ok(t); }; s.onerror = function () { window.TESTS = old; delete files[f]; no(); }; document.body.appendChild(s);
-    });
+      s.onload = function () { var t = window.TESTS; window.TESTS = old.concat(t); ok(t); }; s.onerror = function () { window.TESTS = old; no(); }; document.body.appendChild(s);
+    }); }).catch(function (e) { delete files[f]; throw e; });
   }
   var line = Promise.resolve();                                  /* one file at a time: the files share window.TESTS */
   function questions(d) {

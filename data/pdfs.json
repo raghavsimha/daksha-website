@@ -1,6 +1,26 @@
 {
   "items": [
     {
+      "title": "GPSTR Paper 1 – General Paper (English Edition)",
+      "category": "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ",
+      "description": "Full book in English. 418 pages, 51 chapters, 1,827 MCQs with answers and 3 full mock tests for the Graduate Primary School Teacher (Classes 6 to 8) examination of 2026-27. Covers General Knowledge, Current Affairs, General Kannada (written in Kannada), General English, Educational Psychology, Computer Literacy, Value Education and Health Education. Every chapter has short notes, diagrams, Traps and a one-minute revision; revision sheets at the end. Follows the department's syllabus and the official 2026 model paper. Real questions carry their exam name and year. Facts as of December 2026.",
+      "size": "39 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/gpstr-paper-1-en.webp",
+      "slug": "gpstr-paper-1-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gpstr-paper-1.pdf"
+    },
+    {
+      "title": "GPSTR Paper 2 – Mathematics & Science (English Edition)",
+      "category": "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ",
+      "description": "Full book in English. 405 pages, 35 chapters, 1,805 MCQs with answers and 3 full mock tests for the Graduate Primary School Teacher (Classes 6 to 8) examination of 2026-27. Covers Mathematics, Mathematics Pedagogy, Physics and Science Pedagogy, with solved examples and shortcuts. Every chapter has short notes, diagrams, Traps and a one-minute revision; formula sheets at the end. Follows the department's syllabus and the official 2026 model paper. Real questions carry their exam name and year. Facts as of December 2026.",
+      "size": "36 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/gpstr-paper-2-en.webp",
+      "slug": "gpstr-paper-2-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gpstr-paper-2.pdf"
+    },
+    {
       "title": "General Science & Technology – PYQ Analysis, Vol 1: Physics & Physical Technology (English Edition)",
       "category": "PYQ",
       "description": "Full book in English. 797 pages, 19 chapters: 3,380 real previous-year questions from 321 papers, printed on 2,374 cards. KEA, KPSC, KAS (Paper 1 and 2), UPSC CSE, CDS, NDA, CAPF, EPFO and Karnataka Police, with other state PSCs where they add a concept. Part A Physics (units, motion, laws of motion, work and energy, gravitation, matter, heat, waves and sound, electricity, magnetism, light, modern physics, semiconductors) and Part B Physical Technology (space and ISRO, defence, nuclear and power, ICT and emerging technology, physicists and S&T institutions). Built on NCERT and Karnataka PU textbooks: notes written backwards from the questions, every answer explained with why each wrong option fails, exam lens, repeat map, Traps and an index. Facts as of 2026.",

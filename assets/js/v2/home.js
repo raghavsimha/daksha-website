@@ -52,7 +52,7 @@
     '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
     '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
-    '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ ಪತ್ರಿಕೆ-2, ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ · ತಲಾ 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
+    '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>ಹೊಸದು: ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ GPSTR 50 ಪೂರ್ಣ ಟೆಸ್ಟ್ · KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ, ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ ತಲಾ 20 ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
     /* Daksha Print Edition: one quiet card; the study above stays free */
     '<a class="print-link gg" data-noi18n href="/store/"><span class="pe-mk">' + L("ಹೊಸ<br>ಪುಸ್ತಕ", "NEW<br>BOOK") + "</span><span><b>" + L("ಗಂಧದಗುಡಿ – ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ ಪರೀಕ್ಷೆಗೆ", "Gandhada Gudi – for the Beat Forester exam") + "</b><small>" +
     L("8 ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ ಪ್ರಶ್ನೋತ್ತರ, ಗಣಿತ, ಅರಣ್ಯ ಮತ್ತು ಪರಿಸರ ಅಧ್ಯಯನ · 30% ರಿಯಾಯಿತಿ · ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ", "Solved papers of 8 recruitment exams, maths, forest and environment studies · 30% off · delivered home") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em></a>" +

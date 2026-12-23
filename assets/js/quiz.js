@@ -57,7 +57,7 @@
      Land Reforms (ch 201–204 = Parts ಎ–ಡಿ; one test per part, read PDF = that part) */
   /* + UPSC CSE Prelims year papers (ch 300 + yy, from tests-upsc.js; "read" = that year in the PYQ bank) */
   /* + Paper-2 PYQ books: General Kannada 601+, General English 701+, Computer 801+ (tests-comm.js: index; questions load on demand, long chapters in sets) */
-  function bookOf(n) { return n > 3600 ? "ie" : n > 3000 ? "bf" : n > 2700 && n < 2800 ? "mx" : n > 1800 && n < 1900 ? "gs" : n > 1700 && n < 1800 ? "ma" : n > 1500 ? "gk" : n > 1400 ? "po" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  function bookOf(n) { return n > 3700 ? "gp" : n > 3600 ? "ie" : n > 3000 ? "bf" : n > 2700 && n < 2800 ? "mx" : n > 1800 && n < 1900 ? "gs" : n > 1700 && n < 1800 ? "ma" : n > 1500 ? "gk" : n > 1400 ? "po" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
   function isIn(n) { return bookOf(n) === "in"; }
   function dn(n) { return n > 2700 && n < 2800 ? n - 2700 : n > 1800 && n < 1900 ? (n - 1800) % 30 : n > 1700 && n < 1800 ? n - 1700 : n > 1500 && n < 3000 ? n - 1500 : n % 100; }
   var PL = ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"];
@@ -65,7 +65,7 @@
   function UB(bk) { return UWD[bk] || "ಅಧ್ಯಾಯ"; }                          // unit word of a book
   function U(n) { return UB(bookOf(n)); }                                   // unit word: chapter / part / paper
   function num(n) { var b = bookOf(n); return n === 2799 ? "★" : b === "lr" ? PL[dn(n)] : b === "gs" ? "PCB".charAt(Math.floor((n - 1800) / 30)) + dn(n) : b === "up" ? String(2000 + dn(n)) : String(dn(n)); }
-  function lbl(n) { return n > 3000 ? (n > 3600 ? "IEO · " : "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ") + (LN && LN.seriesNames[n] || [n])[0] : bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · ", pr: "ಪಂಚಾಯತ್ ರಾಜ್ · ", ah: "ಪ್ರಾಚೀನ ಭಾರತ · ", md: "ಮಧ್ಯಕಾಲೀನ ಭಾರತ · ", mo: "ಆಧುನಿಕ ಭಾರತ · ", kh: "ಕರ್ನಾಟಕ ಇತಿಹಾಸ · ", po: "ರಾಜ್ಯವ್ಯವಸ್ಥೆ · ", gk: "ಸಾಮಾನ್ಯ ಜ್ಞಾನ · ", ma: "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ · ", mx: "CDS / CSAT · ", gs: "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ · ", kn: "ಕನ್ನಡ · ", en: "English · ", cs: "ಕಂಪ್ಯೂಟರ್ · " }[bookOf(n)] + (n === 531 ? "ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್" : n === 2799 ? "ಮಿಶ್ರ ಅಭ್ಯಾಸ" : U(n) + " " + num(n)); }
+  function lbl(n) { return n > 3000 ? (n > 3700 ? "GPSTR · " : n > 3600 ? "IEO · " : "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ") + (LN && LN.seriesNames[n] || [n])[0] : bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · ", pr: "ಪಂಚಾಯತ್ ರಾಜ್ · ", ah: "ಪ್ರಾಚೀನ ಭಾರತ · ", md: "ಮಧ್ಯಕಾಲೀನ ಭಾರತ · ", mo: "ಆಧುನಿಕ ಭಾರತ · ", kh: "ಕರ್ನಾಟಕ ಇತಿಹಾಸ · ", po: "ರಾಜ್ಯವ್ಯವಸ್ಥೆ · ", gk: "ಸಾಮಾನ್ಯ ಜ್ಞಾನ · ", ma: "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ · ", mx: "CDS / CSAT · ", gs: "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ · ", kn: "ಕನ್ನಡ · ", en: "English · ", cs: "ಕಂಪ್ಯೂಟರ್ · " }[bookOf(n)] + (n === 531 ? "ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್" : n === 2799 ? "ಮಿಶ್ರ ಅಭ್ಯಾಸ" : U(n) + " " + num(n)); }
   function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
   function pdf(n) {
     if (bookOf(n) === "up") return "/pyq/#ex=" + encodeURIComponent("UPSC CSE Prelims") + "&yr=" + num(n);
@@ -147,13 +147,13 @@
   function needSeries(h) {
     if (!LN || !/^(srs(-\d+)?|bm)$/.test(h)) return [];
     var R = LN.revision();
-    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^(bf|ie)\d/.test(id) && !(id in SQ); });
+    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^(bf|ie|ga|gb)\d/.test(id) && !(id in SQ); });
   }
   var turn = 0;
   function route() {
     stopTick();
     var h = location.hash.replace("#", ""), m, my = ++turn, nd = need(h), sq = needSeries(h);
-    if (/^(ch|rev)-3\d{3}$/.test(h)) { location.replace("/series/#" + (+h.slice(-4) > 3600 ? "kea-ieo" : "kea-beat-forester")); return; }      // topics of the test series have no chapter test
+    if (/^(ch|rev)-3\d{3}$/.test(h)) { location.replace("/series/#" + (+h.slice(-4) > 3800 ? "gpstr-2" : +h.slice(-4) > 3700 ? "gpstr-1" : +h.slice(-4) > 3600 ? "kea-ieo" : "kea-beat-forester")); return; }      // topics of the test series have no chapter test
     if (nd.length || sq.length) {
       cur = null; title.textContent = nd.length ? BK[BANKS.of(nd[0])].name : "ಟೆಸ್ಟ್ ಸರಣಿ"; sub.textContent = "ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…";
       app.innerHTML = '<div class="skel" style="height:260px"></div>';

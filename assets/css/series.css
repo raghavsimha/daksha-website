@@ -108,3 +108,17 @@ html[data-theme="dark"] { --s-ms: #C4B5FD; --s-ac: #BEF264; }
   .sr-tabs:has(button:nth-child(6)) { flex-wrap: wrap; } .sr-tabs:has(button:nth-child(6)) button { flex: 1 1 calc(25% - 6px); font-size: .74rem; padding: 7px 2px; }
   .sr-tabs button.t-po { border-top-color: var(--s-po); } .sr-tabs button.t-mg { border-top-color: var(--s-mg); } .sr-tabs button.t-ep { border-top-color: var(--s-ep); } .sr-tabs button.t-cm { border-top-color: var(--s-cm); } .sr-tabs button.t-bp { border-top-color: var(--s-bp); } .sr-tabs button.t-ms { border-top-color: var(--s-ms); } .sr-tabs button.t-ac { border-top-color: var(--s-ac); }
 }
+
+/* GPSTR (/series/#gpstr): Paper 1 general knowledge, current affairs, psychology, values, health; Paper 2 maths pedagogy, physics, science pedagogy */
+:root { --s-gk: var(--s-gs); --s-ca: var(--s-pe); --s-py: #6D28D9; --s-va: #4D7C0F; --s-he: var(--s-sc); --s-mp: var(--s-pe); --s-ph: var(--s-cs); --s-sp: #4D7C0F; }
+html[data-theme="dark"] { --s-py: #C4B5FD; --s-va: #BEF264; --s-sp: #BEF264; }
+.dot.gk, .sr-key .gk, .sr-bar.gk i { background: var(--s-gk); } .sr-chart .l.gk { stroke: var(--s-gk); } .sr-chart .p.gk { fill: var(--s-gk); }
+.dot.ca, .sr-key .ca, .sr-bar.ca i { background: var(--s-ca); } .sr-chart .l.ca { stroke: var(--s-ca); } .sr-chart .p.ca { fill: var(--s-ca); }
+.dot.py, .sr-key .py, .sr-bar.py i { background: var(--s-py); } .sr-chart .l.py { stroke: var(--s-py); } .sr-chart .p.py { fill: var(--s-py); }
+.dot.va, .sr-key .va, .sr-bar.va i { background: var(--s-va); } .sr-chart .l.va { stroke: var(--s-va); } .sr-chart .p.va { fill: var(--s-va); }
+.dot.he, .sr-key .he, .sr-bar.he i { background: var(--s-he); } .sr-chart .l.he { stroke: var(--s-he); } .sr-chart .p.he { fill: var(--s-he); }
+.dot.mp, .sr-key .mp, .sr-bar.mp i { background: var(--s-mp); } .sr-chart .l.mp { stroke: var(--s-mp); } .sr-chart .p.mp { fill: var(--s-mp); }
+.dot.ph, .sr-key .ph, .sr-bar.ph i { background: var(--s-ph); } .sr-chart .l.ph { stroke: var(--s-ph); } .sr-chart .p.ph { fill: var(--s-ph); }
+.dot.sp, .sr-key .sp, .sr-bar.sp i { background: var(--s-sp); } .sr-chart .l.sp { stroke: var(--s-sp); } .sr-chart .p.sp { fill: var(--s-sp); }
+.sr-tabs:has(button:nth-child(8)) { flex-wrap: wrap; } .sr-tabs:has(button:nth-child(8)) button { flex: 1 1 calc(25% - 8px); }
+@media (max-width: 640px) { .sr-tabs button.t-kn { border-top-color: var(--s-kn); } .sr-tabs button.t-en { border-top-color: var(--s-en); } .sr-tabs button.t-cs { border-top-color: var(--s-cs); } .sr-tabs button.t-gk { border-top-color: var(--s-gk); } .sr-tabs button.t-ca { border-top-color: var(--s-ca); } .sr-tabs button.t-py { border-top-color: var(--s-py); } .sr-tabs button.t-va { border-top-color: var(--s-va); } .sr-tabs button.t-he { border-top-color: var(--s-he); } .sr-tabs button.t-ma { border-top-color: var(--s-ma); } .sr-tabs button.t-mp { border-top-color: var(--s-mp); } .sr-tabs button.t-ph { border-top-color: var(--s-ph); } .sr-tabs button.t-sp { border-top-color: var(--s-sp); } }

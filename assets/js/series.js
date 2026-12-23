@@ -12,8 +12,8 @@
   function L(kn, en) { return (window.DUI && DUI.L) ? DUI.L(kn, en) : APP ? en : kn; }   // visitor's language (boot.js): website Kannada by default, app English
   function nm(o) { return L(o.kn, o.en); }
   function sh(s) { return s.s ? L(s.s[0], s.s[1]) : nm(s); }           // short section name for tabs and test cards
-  var SK = { 6: "kn", 7: "en", 8: "cs", 30: "ma", 31: "hi", 32: "gs", 33: "pe", 34: "sc" };      // hundreds of a topic id → section
-  function skOf(ch) { return SK[Math.floor(ch / 100)]; }
+  var SK = {}; S.exams.forEach(function (E) { E.tests.forEach(function (t) { E.secs.forEach(function (s) { for (var i = s.from; i < s.from + s.n; i++) SK[t[i]] = s.k; }); }); });      // topic id → section
+  function skOf(ch) { return SK[ch]; }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
   function num(x) { return String(Math.round(x * 100) / 100).replace("-", "−"); }
   function mmss(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
@@ -133,13 +133,15 @@
   var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (redraw) redraw(); }, 150); });
 
   /* ---------- exams ---------- */
-  function hub() {
-    head(L("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series"), L("ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಆರಿಸಿ. ನೈಜ ಮಾದರಿಯಲ್ಲಿ ಬರೆಯಿರಿ, ನಿಮ್ಮ ಬಲ ಮತ್ತು ದೌರ್ಬಲ್ಯವನ್ನು ಗ್ರಾಫ್‌ನಲ್ಲಿ ನೋಡಿ.", "Choose your exam, write in the real pattern and see your strengths and weaknesses in graphs."));
-    app.innerHTML = resumeCard() + '<div class="sr-exams">' + S.exams.map(function (E) {
+  function hub(grp) {
+    var X = S.exams.filter(function (E) { return !grp || E.grp === grp; });
+    if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 50 ಟೆಸ್ಟ್", "GPSTR free test series · 50 tests"), L("ಪತ್ರಿಕೆ 1 ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1 and Paper 2 (Maths & Science): 25 full tests each. Choose your paper."));
+    else head(L("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series"), L("ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಆರಿಸಿ. ನೈಜ ಮಾದರಿಯಲ್ಲಿ ಬರೆಯಿರಿ, ನಿಮ್ಮ ಬಲ ಮತ್ತು ದೌರ್ಬಲ್ಯವನ್ನು ಗ್ರಾಫ್‌ನಲ್ಲಿ ನೋಡಿ.", "Choose your exam, write in the real pattern and see your strengths and weaknesses in graphs."));
+    app.innerHTML = resumeCard() + '<div class="sr-exams">' + X.map(function (E) {
       var done = E.tests.filter(function (_, i) { return attempts(E, i + 1).length; }).length;
       return '<a class="sr-exam" href="#' + E.id + '"><span class="bd">' + E.body + "</span><h2>" + nm(E) + "</h2><p>" + E.secs.map(function (s) { return nm(s) + " " + s.n; }).join(" · ") + "</p>" +
         '<div class="ft"><span>' + E.tests.length + L(" ಟೆಸ್ಟ್ · ", " tests · ") + E.tests.length * 100 + (E.mixed ? L(" ಪ್ರಶ್ನೆ · ಉಚಿತ", " questions · free") : L(" ನೈಜ PYQ · ಉಚಿತ", " real PYQs · free")) + "</span><b>" + (done ? done + "/" + E.tests.length + L(" ಬರೆದಿದ್ದೀರಿ →", " written →") : L("ಆರಂಭಿಸಿ →", "Start →")) + "</b></div></a>";
-    }).join("") + '</div><p class="note">' + L("ಇತರ ಪರೀಕ್ಷೆಗಳ ಸರಣಿಗಳು ಸಿದ್ಧವಾದಂತೆ ಇಲ್ಲಿ ಸೇರುತ್ತವೆ. ಅಧ್ಯಾಯವಾರು ಅಭ್ಯಾಸಕ್ಕೆ ", "Series for other exams will be added here as they are ready. For chapter practice, see ") + '<a href="/tests">' + L("ಅಧ್ಯಾಯ ಟೆಸ್ಟ್ ನೋಡಿ →", "chapter tests →") + "</a></p>";
+    }).join("") + '</div><p class="note">' + L("ಇತರ ಪರೀಕ್ಷೆಗಳ ಸರಣಿಗಳು ಸಿದ್ಧವಾದಂತೆ ಇಲ್ಲಿ ಸೇರುತ್ತವೆ. ಅಧ್ಯಾಯವಾರು ಅಭ್ಯಾಸಕ್ಕೆ ", "Series for other exams will be added here as they are ready. For chapter practice, see ") + '<a href="/tests">' + L("ಅಧ್ಯಾಯ ಟೆಸ್ಟ್ ನೋಡಿ →", "chapter tests →") + "</a></p>" + (grp ? '<p class="note"><a href="#">← ' + L("ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳು", "All exams") + "</a></p>" : "");
     wireResume();
   }
   function resumeCard() {
@@ -154,7 +156,7 @@
 
   /* ---------- tests of one exam ---------- */
   function tests(E) {
-    head(nm(E), L("20 ಟೆಸ್ಟ್ · ಪ್ರತಿ ಟೆಸ್ಟ್ 100 ಪ್ರಶ್ನೆ · 120 ನಿಮಿಷ. ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಥವಾ ಒಂದೇ ವಿಭಾಗ ಬರೆಯಬಹುದು.", "20 tests · 100 questions each · 120 minutes. Write the full test or one section at a time."));
+    head(nm(E), L(E.tests.length + " ಟೆಸ್ಟ್ · ಪ್ರತಿ ಟೆಸ್ಟ್ 100 ಪ್ರಶ್ನೆ · 120 ನಿಮಿಷ. ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಥವಾ ಒಂದೇ ವಿಭಾಗ ಬರೆಯಬಹುದು.", E.tests.length + " tests · 100 questions each · 120 minutes. Write the full test or one section at a time."));
     var next = 0, any = false, h = "";
     E.tests.forEach(function (_, i) {
       var n = i + 1, A = attempts(E, n), r = firstResults(E, n), f = firstOf(E, n, "all"); if (A.length) any = true; else if (!next) next = n;
@@ -178,11 +180,11 @@
       var f = firstOf(E, n, p[0]);
       return '<button type="button" data-m="' + p[0] + '" class="' + (p[0] === "all" ? "full" : "") + '"><i class="dot ' + p[0] + '"></i><span><b>' + nm(p[1]) + "</b><small>" + p[1].n + L(" ಪ್ರಶ್ನೆ · ", " questions · ") + limit(E, p[1].n) / 60 + L(" ನಿಮಿಷ", " minutes") + (f ? L(" · ಮೊದಲ ಅಂಕ ", " · first score ") + num(net(E, tally(f.r))) : "") + "</small></span><em>" + (f ? L("ಮತ್ತೆ", "Again") : L("ಆರಂಭಿಸಿ", "Start")) + " →</em></button>";
     }).join("") + "</div>") +
-      card(L("ಅಂಕ ನೀಡುವ ವಿಧಾನ", "How marks are given"), L("KEA SDA ಪತ್ರಿಕೆ (25-01-2026) ಸೂಚನೆಗಳಂತೆ. ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಅಧಿಸೂಚನೆಯ ನಿಯಮವನ್ನೂ ಪರಿಶೀಲಿಸಿ.", "As printed on the KEA SDA paper of 25-01-2026. Check the rule in your own exam's notification too."),
-        '<ul class="sr-rules"><li><b>+1</b>' + L("ಸರಿ ಉತ್ತರ", "Right answer") + "</li><li><b>−¼</b>" + L("ತಪ್ಪು ಉತ್ತರ", "Wrong answer") + "</li><li><b>0</b>" + L("5ನೇ ವೃತ್ತ “ಉತ್ತರ ಗೊತ್ತಿಲ್ಲ”", "5th circle, “I don't know”") + "</li><li><b>−¼</b>" + L("ಯಾವ ವೃತ್ತವನ್ನೂ ಗುರುತಿಸದಿದ್ದರೆ", "No circle marked at all") + "</li></ul>") +
+      card(L("ಅಂಕ ನೀಡುವ ವಿಧಾನ", "How marks are given"), !E.neg ? L("ಈ ಸರಣಿಯಲ್ಲಿ ಋಣಾತ್ಮಕ ಅಂಕವಿಲ್ಲ. ಇಲಾಖೆಯ ಮಾರ್ಗದರ್ಶಿ ಋಣಾತ್ಮಕ ಅಂಕವನ್ನು ಉಲ್ಲೇಖಿಸಿಲ್ಲ; ನಿಮ್ಮ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಯ ಸೂಚನೆಯನ್ನು ಓದಿ.", "This series has no negative marking. The department's guide does not mention any; read the instructions on your own question paper.") : L("KEA SDA ಪತ್ರಿಕೆ (25-01-2026) ಸೂಚನೆಗಳಂತೆ. ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಅಧಿಸೂಚನೆಯ ನಿಯಮವನ್ನೂ ಪರಿಶೀಲಿಸಿ.", "As printed on the KEA SDA paper of 25-01-2026. Check the rule in your own exam's notification too."),
+        !E.neg ? '<ul class="sr-rules"><li><b>+1</b>' + L("ಸರಿ ಉತ್ತರ", "Right answer") + "</li><li><b>0</b>" + L("ತಪ್ಪು ಅಥವಾ ಖಾಲಿ", "Wrong or blank") + "</li></ul>" : '<ul class="sr-rules"><li><b>+1</b>' + L("ಸರಿ ಉತ್ತರ", "Right answer") + "</li><li><b>−¼</b>" + L("ತಪ್ಪು ಉತ್ತರ", "Wrong answer") + "</li><li><b>0</b>" + L("5ನೇ ವೃತ್ತ “ಉತ್ತರ ಗೊತ್ತಿಲ್ಲ”", "5th circle, “I don't know”") + "</li><li><b>−¼</b>" + L("ಯಾವ ವೃತ್ತವನ್ನೂ ಗುರುತಿಸದಿದ್ದರೆ", "No circle marked at all") + "</li></ul>") +
       (A.length ? card(L("ಹಿಂದಿನ ಪ್ರಯತ್ನಗಳು", "Earlier attempts"), "", '<div class="sr-old">' + A.slice().reverse().map(function (x) {
         return '<a href="#' + E.id + "/t" + n + "/r" + x.at + '"><b>' + nm(part(E, x.m)) + "</b><span>" + new Date(x.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) + "</span><em>" + num(net(E, tally(x.r))) + " / " + x.r.length + " →</em></a>";
-      }).join("") + "</div>") : "") + '<p class="note"><a href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ 20 ಟೆಸ್ಟ್", "All 20 tests") + "</a></p></div>";
+      }).join("") + "</div>") : "") + '<p class="note"><a href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ " + E.tests.length + " ಟೆಸ್ಟ್", "All " + E.tests.length + " tests") + "</a></p></div>";
     wireResume();
     app.querySelectorAll("[data-m]").forEach(function (b) {
       b.onclick = function () {
@@ -240,10 +242,10 @@
     app.innerHTML = '<div class="sr-play"><div class="sr-top"><span>' + L("ಪ್ರಶ್ನೆ ", "Question ") + "<b>" + (c.i + 1) + "</b> / " + n + '</span><span class="sr-tm" role="timer"><small>' + L("ಉಳಿದ ಸಮಯ", "Time left") + '</small> <b id="tmr">' + mmss(left()) + "</b></span></div>" + tabs() +
       '<div class="sr-main"><div class="qbox" id="qb">' + P + "<h2" + (q.q.length > 160 ? ' class="long"' : "") + ">" + LN.rich(q, q.q) + "</h2>" + (q.q_en && !q.q_kn ? '<p class="sr-en">' + LN.rich(q, q.q_en) + "</p>" : "") +
       q.o.map(function (o, k) { return '<button type="button" class="opt' + (a === String(k) ? " sel" : "") + '" data-k="' + k + '" aria-pressed="' + (a === String(k)) + '"><span class="k">' + (k + 1) + "</span><span>" + LN.rich(q, o) + "</span></button>"; }).join("") +
-      '<button type="button" class="opt dk' + (a === "5" ? " sel" : "") + '" data-k="5" aria-pressed="' + (a === "5") + '"><span class="k">5</span><span>' + L("ಉತ್ತರ ಗೊತ್ತಿಲ್ಲ", "I don't know") + " <small>" + L("ಅಂಕ ಕಡಿತವಿಲ್ಲ", "no marks lost") + "</small></span></button>" +
+      (!c.E.neg ? "" : '<button type="button" class="opt dk' + (a === "5" ? " sel" : "") + '" data-k="5" aria-pressed="' + (a === "5") + '"><span class="k">5</span><span>' + L("ಉತ್ತರ ಗೊತ್ತಿಲ್ಲ", "I don't know") + " <small>" + L("ಅಂಕ ಕಡಿತವಿಲ್ಲ", "no marks lost") + "</small></span></button>") +
       '<div class="qtools"><button type="button" class="qtool mk" id="mk" aria-pressed="' + !!c.mk[c.i] + '">⚑ <span>' + L("ಮತ್ತೆ ನೋಡಲು ಗುರುತು", "Mark to review") + "</span></button>" + (a !== "-" ? '<button type="button" class="qtool" id="clr">✕ <span>' + L("ತೆರವುಗೊಳಿಸಿ", "Clear") + "</span></button>" : "") + "</div>" +
       '<div class="p-nav"><button type="button" class="btn btn-line" data-go="' + (c.i - 1) + '"' + (c.i ? "" : " disabled") + ">← " + L("ಹಿಂದೆ", "Back") + "</button>" + (c.i < n - 1 ? '<button type="button" class="btn btn-navy" data-go="' + (c.i + 1) + '">' + L("ಮುಂದೆ", "Next") + " →</button>" : '<button type="button" class="btn btn-gold fin">' + L("ಮುಗಿಸಿ", "Finish") + "</button>") + "</div></div></div>" +
-      '<aside class="sr-side"><div class="dots">' + dots + '</div><div class="sr-dk"><span><i class="a"></i>' + L("ಉತ್ತರಿಸಿದ್ದು", "Answered") + '</span><span><i class="s"></i>' + L("5 · ಗೊತ್ತಿಲ್ಲ", "5 · Don't know") + '</span><span><i class="m"></i>' + L("ಮತ್ತೆ ನೋಡಲು", "To review") + '</span></div><button type="button" class="btn btn-line fin">' + L("ಟೆಸ್ಟ್ ಮುಗಿಸಿ", "Finish test") + '</button><a class="sr-later" href="#' + c.E.id + '">' + L("ಉಳಿಸಿ ಹೊರಬನ್ನಿ", "Save and leave") + "</a></aside></div>";
+      '<aside class="sr-side"><div class="dots">' + dots + '</div><div class="sr-dk"><span><i class="a"></i>' + L("ಉತ್ತರಿಸಿದ್ದು", "Answered") + "</span>" + (c.E.neg ? '<span><i class="s"></i>' + L("5 · ಗೊತ್ತಿಲ್ಲ", "5 · Don't know") + "</span>" : "") + '<span><i class="m"></i>' + L("ಮತ್ತೆ ನೋಡಲು", "To review") + '</span></div><button type="button" class="btn btn-line fin">' + L("ಟೆಸ್ಟ್ ಮುಗಿಸಿ", "Finish test") + '</button><a class="sr-later" href="#' + c.E.id + '">' + L("ಉಳಿಸಿ ಹೊರಬನ್ನಿ", "Save and leave") + "</a></aside></div>";
     var ps = app.querySelector(".pas"); if (ps) ps.addEventListener("toggle", function () { passOpen = ps.open; });
     app.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { go(+b.dataset.go); }; });
     app.querySelectorAll(".opt").forEach(function (b) { b.onclick = function () { c.a[c.i] = b.dataset.k; keep(); ask(); var f = app.querySelector(".opt.sel"); if (f) f.focus({ preventScroll: true }); }; });
@@ -255,16 +257,16 @@
     var c = cur, blank = c.a.filter(function (x) { return x === "-"; }).length, secs = c.m === "all" ? c.E.secs : [{ kn: c.P.kn, en: c.P.en, k: c.m, from: 0, n: c.P.n }];
     var fm = c.a.indexOf("-"), mk = Object.keys(c.mk).map(Number).sort(function (a, b) { return a - b; });
     app.innerHTML = '<div class="sr-narrow sr-fin">' + card(c.over ? L("ಸಮಯ ಮುಗಿದಿದೆ", "Time is up") : L("ಸಲ್ಲಿಸುವ ಮೊದಲು", "Before you submit"), c.over ? L("ನಿಮ್ಮ ಉತ್ತರಗಳು ಉಳಿದಿವೆ.", "Your answers are saved.") : L("ಉಳಿದ ಸಮಯ ", "Time left ") + '<b id="tmr">' + mmss(left()) + "</b>",
-      '<table class="sr-tb"><thead><tr><th>' + L("ವಿಭಾಗ", "Section") + "</th><th>" + L("ಉತ್ತರ", "Answered") + "</th><th>" + L("5 · ಗೊತ್ತಿಲ್ಲ", "5 · Don't know") + "</th><th>" + L("ಖಾಲಿ", "Blank") + "</th></tr></thead><tbody>" + secs.map(function (s) {
+      '<table class="sr-tb"><thead><tr><th>' + L("ವಿಭಾಗ", "Section") + "</th><th>" + L("ಉತ್ತರ", "Answered") + (c.E.neg ? "</th><th>" + L("5 · ಗೊತ್ತಿಲ್ಲ", "5 · Don't know") : "") + "</th><th>" + L("ಖಾಲಿ", "Blank") + "</th></tr></thead><tbody>" + secs.map(function (s) {
         var A = c.a.slice(s.from, s.from + s.n), b = A.filter(function (x) { return x === "-"; }).length, d = A.filter(function (x) { return x === "5"; }).length;
-        return "<tr><td>" + nm(s) + "</td><td>" + (s.n - b - d) + "</td><td>" + d + "</td><td>" + b + "</td></tr>";
+        return "<tr><td>" + nm(s) + "</td><td>" + (s.n - b - d) + (c.E.neg ? "</td><td>" + d : "") + "</td><td>" + b + "</td></tr>";
       }).join("") + "</tbody></table>" +
-      (blank ? '<p class="sr-warn">' + blank + L(" ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ಯಾವ ವೃತ್ತವೂ ಇಲ್ಲ. ಹಾಗೇ ಬಿಟ್ಟರೆ " + num(blank * c.E.neg) + " ಅಂಕ ಕಡಿತ. 5ನೇ ವೃತ್ತ ಗುರುತಿಸಿದರೆ ಕಡಿತವಿಲ್ಲ.", " questions have no circle marked. Left like this they lose " + num(blank * c.E.neg) + " marks. Marking circle 5 loses nothing.") + "</p>" : "") +
-      '<div class="sr-acts">' + (blank ? '<button type="button" class="btn btn-gold" id="five">' + L("ಖಾಲಿ ಇರುವುದಕ್ಕೆ 5 ಗುರುತಿಸಿ ಸಲ್ಲಿಸಿ", "Mark 5 for the blanks and submit") + '</button><button type="button" class="btn btn-line" id="asis">' + L("ಹಾಗೇ ಸಲ್ಲಿಸಿ", "Submit as it is") + "</button>" : '<button type="button" class="btn btn-gold" id="asis">' + L("ಸಲ್ಲಿಸಿ", "Submit") + "</button>") +
+      (blank && !c.E.neg ? '<p class="sr-warn">' + blank + L(" ಪ್ರಶ್ನೆಗಳು ಖಾಲಿ ಇವೆ. ಋಣಾತ್ಮಕ ಅಂಕವಿಲ್ಲ; ಯಾವುದನ್ನೂ ಖಾಲಿ ಬಿಡಬೇಡಿ.", " questions are blank. There is no negative marking, so leave none blank.") + "</p>" : blank ? '<p class="sr-warn">' + blank + L(" ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ಯಾವ ವೃತ್ತವೂ ಇಲ್ಲ. ಹಾಗೇ ಬಿಟ್ಟರೆ " + num(blank * c.E.neg) + " ಅಂಕ ಕಡಿತ. 5ನೇ ವೃತ್ತ ಗುರುತಿಸಿದರೆ ಕಡಿತವಿಲ್ಲ.", " questions have no circle marked. Left like this they lose " + num(blank * c.E.neg) + " marks. Marking circle 5 loses nothing.") + "</p>" : "") +
+      '<div class="sr-acts">' + (blank && c.E.neg ? '<button type="button" class="btn btn-gold" id="five">' + L("ಖಾಲಿ ಇರುವುದಕ್ಕೆ 5 ಗುರುತಿಸಿ ಸಲ್ಲಿಸಿ", "Mark 5 for the blanks and submit") + '</button><button type="button" class="btn btn-line" id="asis">' + L("ಹಾಗೇ ಸಲ್ಲಿಸಿ", "Submit as it is") + "</button>" : '<button type="button" class="btn btn-gold" id="asis">' + L("ಸಲ್ಲಿಸಿ", "Submit") + "</button>") +
       (c.over ? "" : (mk.length ? '<button type="button" class="btn btn-line" data-go="' + mk[0] + '">' + L("ಗುರುತಿಸಿದ ", "Review ") + mk.length + L(" ಪ್ರಶ್ನೆ ನೋಡಿ", " marked") + "</button>" : "") + '<button type="button" class="btn btn-line" data-go="' + (fm >= 0 ? fm : c.i) + '">← ' + L("ಟೆಸ್ಟ್‌ಗೆ ಹಿಂತಿರುಗಿ", "Back to the test") + "</button>") + "</div>") + "</div>";
     app.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { go(+b.dataset.go); }; });
     document.getElementById("asis").onclick = submit;
-    if (blank) document.getElementById("five").onclick = function () { c.a = c.a.map(function (x) { return x === "-" ? "5" : x; }); submit(); };
+    if (blank && c.E.neg) document.getElementById("five").onclick = function () { c.a = c.a.map(function (x) { return x === "-" ? "5" : x; }); submit(); };
   }
   function submit() {
     clock(); clearInterval(tick);
@@ -307,7 +309,7 @@
       card(L("ಎಲ್ಲಾ ವಿಷಯಗಳು", "All topics"), L("ಒಂದು ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಪ್ರತಿ ವಿಷಯಕ್ಕೆ ಕೆಲವೇ ಪ್ರಶ್ನೆಗಳಿರುತ್ತವೆ. ಹೆಚ್ಚು ಟೆಸ್ಟ್ ಬರೆದಂತೆ ಸರಣಿ ವರದಿ ಹೆಚ್ಚು ನಿಖರವಾಗುತ್ತದೆ.", "One test has only a few questions per topic. The series report gets more reliable with every test you write."), topicCards(E, TT)) +
       '<div class="sr-acts"><a class="btn btn-gold" href="#' + E.id + '/report">' + L("ಸರಣಿ ವರದಿ", "Series report") + '</a><a class="btn btn-line" href="#' + E.id + '">' + L("ಎಲ್ಲಾ ಟೆಸ್ಟ್", "All tests") + "</a></div>" +
       D.shareRow(L("ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ:", "Send to friends:"), "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · " + E.kn + " · ಟೆಸ್ಟ್ " + n + "\nನನಗೆ " + num(mk) + "/" + P.n + " ಅಂಕ ಬಂತು. ನೀವೂ ಉಚಿತವಾಗಿ ಬರೆಯಿರಿ 👇", location.origin + "/series/#" + E.id + "/t" + n) +
-      '<section id="rvw"><h2>' + L("ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ", "Answers and explanations") + '</h2><div class="chips" id="flt"></div><div id="rl"><div class="skel" style="height:160px"></div></div></section><div class="sr-acts"><a class="btn btn-navy" href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ 20 ಟೆಸ್ಟ್", "All 20 tests") + "</a></div></div>";
+      '<section id="rvw"><h2>' + L("ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ", "Answers and explanations") + '</h2><div class="chips" id="flt"></div><div id="rl"><div class="skel" style="height:160px"></div></div></section><div class="sr-acts"><a class="btn btn-navy" href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ " + E.tests.length + " ಟೆಸ್ಟ್", "All " + E.tests.length + " tests") + "</a></div></div>";
     var rl = document.getElementById("rl"), fl = document.getElementById("flt"), my = location.hash;
     load(E, n).then(function (all) { if (location.hash === my) review(E, x, all.slice(P.from, P.from + P.n), rl, fl); }, function () { rl.innerHTML = '<div class="empty">' + L("ವಿವರಣೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಈ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.", "The explanations did not load. Open this page again when you are online.") + "</div>"; });
   }
@@ -346,10 +348,10 @@
     app.innerHTML = '<div class="sr-res"><div class="sr-card"><div class="kpis">' + kpi(rows.length + " / " + E.tests.length, L("ಬರೆದ ಟೆಸ್ಟ್", "Tests written")) + kpi(avg == null ? "–" : num(Math.round(avg * 10) / 10), L("ಸರಾಸರಿ ಅಂಕ (ಪೂರ್ಣ ಟೆಸ್ಟ್)", "Average marks (full tests)")) + kpi(tot.R + tot.W ? pct(tot.R, tot.R + tot.W) + "%" : "–", L("ನಿಖರತೆ", "Accuracy")) + kpi(num(E.neg * (tot.W + tot.B)), L("ಕಡಿತವಾದ ಅಂಕ", "Marks lost to penalties")) + "</div>" +
       '<p class="sr-sub">' + L("ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ನಿಮ್ಮ ಮೊದಲ ಉತ್ತರ ಮಾತ್ರ ಲೆಕ್ಕಕ್ಕೆ. ಅದೇ ಟೆಸ್ಟ್ ಮತ್ತೆ ಬರೆದರೆ ಈ ವರದಿ ಬದಲಾಗುವುದಿಲ್ಲ.", "Only your first answer to each question counts. Writing the same test again does not change this report.") + "</p></div>" +
       card(L("ವಿಭಾಗವಾರು ಪ್ರಗತಿ", "Progress by section"), L("ಪ್ರತಿ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಸರಿಯಾದ ಉತ್ತರಗಳ ಶೇಕಡಾವಾರು (%)", "Percentage of right answers in each test"), '<div class="sr-key">' + E.secs.map(function (s) { return '<span><i class="' + s.k + '"></i>' + nm(s) + "</span>"; }).join("") + '</div><div class="sr-chart" id="c1"></div><div class="sr-x">' + L("ಟೆಸ್ಟ್ ಸಂಖ್ಯೆ", "Test number") + "</div>", full.length ? "hf" : "") +
-      (full.length ? card(L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಂಕಗಳು", "Full test marks"), L("100ಕ್ಕೆ, ಕಡಿತದ ನಂತರ", "Out of 100, after penalties"), '<div class="sr-chart" id="c2"></div><div class="sr-x">' + L("ಟೆಸ್ಟ್ ಸಂಖ್ಯೆ", "Test number") + "</div>", "hf") : "") +
+      (full.length ? card(L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಂಕಗಳು", "Full test marks"), (E.neg ? L("100ಕ್ಕೆ, ಕಡಿತದ ನಂತರ", "Out of 100, after penalties") : L("100ಕ್ಕೆ", "Out of 100")), '<div class="sr-chart" id="c2"></div><div class="sr-x">' + L("ಟೆಸ್ಟ್ ಸಂಖ್ಯೆ", "Test number") + "</div>", "hf") : "") +
       swCards(TT) + card(L("ಎಲ್ಲಾ ವಿಷಯಗಳು", "All topics"), L("▲ 75%+ · ● 50–74% · ▼ 50%ಕ್ಕಿಂತ ಕಡಿಮೆ. 3ಕ್ಕಿಂತ ಕಡಿಮೆ ಪ್ರಶ್ನೆ ಬಂದ ವಿಷಯಕ್ಕೆ ತೀರ್ಪು ಇಲ್ಲ.", "▲ 75%+ · ● 50–74% · ▼ below 50%. Topics with fewer than 3 questions are not judged."), topicCards(E, TT)) +
       '<details class="sr-card sr-data"><summary>' + L("ಅಂಕಗಳನ್ನು ಪಟ್ಟಿಯಾಗಿ ನೋಡಿ", "See the scores as a table") + '</summary><table class="sr-tb"><thead><tr><th>' + L("ಟೆಸ್ಟ್", "Test") + "</th>" + E.secs.map(function (s) { return "<th>" + nm(s) + "</th>"; }).join("") + "<th>" + L("ಅಂಕ", "Marks") + "</th></tr></thead><tbody>" + rows.map(function (r) { return '<tr><td><a href="#' + E.id + "/t" + r.n + '">' + r.n + "</a></td>" + E.secs.map(function (s) { return "<td>" + (r[s.k] == null ? "–" : r[s.k] + "%") + "</td>"; }).join("") + "<td>" + (r.net == null ? "–" : num(r.net)) + "</td></tr>"; }).join("") + "</tbody></table></details>" +
-      '<p class="note"><a href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ 20 ಟೆಸ್ಟ್", "All 20 tests") + "</a></p></div>";
+      '<p class="note"><a href="#' + E.id + '">← ' + L("ಎಲ್ಲಾ " + E.tests.length + " ಟೆಸ್ಟ್", "All " + E.tests.length + " tests") + "</a></p></div>";
     redraw = function () { trend(document.getElementById("c1"), E, rows); if (full.length) columns(document.getElementById("c2"), E, full); }; redraw();
   }
 
@@ -358,7 +360,7 @@
     if (cur) keep();
     clearInterval(tick); cur = null; redraw = null; tipEl.hidden = true; document.body.classList.remove("sr-writing");
     var h = location.hash.slice(1).split("/"), E = exam(h[0]), m = /^t(\d+)$/.exec(h[1] || ""), n = m && +m[1];
-    if (!E) hub(); else if (h[1] === "write") write(E); else if (h[1] === "report") report(E);
+    if (!E) hub(S.exams.some(function (e) { return e.grp === h[0]; }) ? h[0] : ""); else if (h[1] === "write") write(E); else if (h[1] === "report") report(E);
     else if (n >= 1 && n <= E.tests.length) { if (/^r\d+$/.test(h[2] || "")) result(E, n, h[2].slice(1)); else intro(E, n); } else tests(E);
     top();
   }

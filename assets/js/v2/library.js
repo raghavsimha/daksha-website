@@ -97,10 +97,10 @@
       return k(b).localeCompare(k(a));
     })[0], n = next(), h = "";
     if (s) {
-      var p = s.parts[0], b = edition(p), two = s.parts[1] && edition(s.parts[1], "en"), N = (b.chapters || []).length;
+      var p = s.parts[0], b = edition(p, lang || str("daksha-lib-ed") || UI.lang), two = s.parts[1] && edition(s.parts[1], "en"), N = (b.chapters || []).length;
       h = '<section class="vs-hero" style="--dk:' + esc(s.dark) + '"><div><span class="nw">' + (fresh(b) ? L("ಹೊಸ ಪುಸ್ತಕ", "New book") : L("ಇತ್ತೀಚಿನ ಪುಸ್ತಕ", "Latest book")) + "</span><h2>" + esc(name(s)) + "</h2><p>" +
-        esc(L(s.blurb_kn, s.blurb_en) || (N ? N + " " + L("ಅಧ್ಯಾಯ · ", "chapters · ") : "") + (b.size || "PDF")) + '</p><div class="bt"><button type="button" class="vs-b w" data-set="' + esc(s.id) + '" data-to="' + (N ? "chapters" : "") + '">' + ic("book") + (p.both ? L("ಓದಿ", "Read") : L((b === p.en ? "English" : "ಕನ್ನಡ") + "ದಲ್ಲಿ ಓದಿ", "Read in " + (b === p.en ? "English" : "ಕನ್ನಡ"))) + "</button>" +
-        '<button type="button" class="vs-b g" data-set="' + esc(s.id) + '">' + L("ಪೂರ್ಣ ಸೆಟ್ ನೋಡಿ", "See the full set") + '</button></div></div><div class="cv" aria-hidden="true">' + (two ? cover(two) : "") + cover(b) + "</div></section>";
+        esc(L(s.blurb_kn, s.blurb_en) || (N ? N + " " + L("ಅಧ್ಯಾಯ · ", "chapters · ") : "") + (b.size || "PDF")) + '</p><div class="bt"><button type="button" class="vs-b w" data-set="' + esc(s.id) + '" data-to="' + (N ? "chapters" : "") + '" data-open="' + (b === p.en ? "en" : "kn") + '">' + ic("book") + (p.both ? L("ಓದಿ", "Read") : L((b === p.en ? "English" : "ಕನ್ನಡ") + "ದಲ್ಲಿ ಓದಿ", "Read in " + (b === p.en ? "English" : "ಕನ್ನಡ"))) + "</button>" +
+        '<button type="button" class="vs-b g" data-set="' + esc(s.id) + '" data-open="' + (b === p.en ? "en" : "kn") + '">' + L("ಪೂರ್ಣ ಸೆಟ್ ನೋಡಿ", "See the full set") + '</button></div></div><div class="cv" aria-hidden="true">' + (two ? cover(two) : "") + cover(b) + "</div></section>";
       if (b === p.en) h = h.replace("Englishದಲ್ಲಿ", "English ನಲ್ಲಿ");
     }
     if (n) {
@@ -195,7 +195,7 @@
   function to(el, hit) { if (!el) return; el.scrollIntoView({ block: hit ? "center" : "start" }); if (hit) el.classList.add("hit"); }
   function open(key, o) {                                         /* key = set id or book slug; o.old: the address already names it (page load, Forward) */
     o = o || {}; var s = sets.filter(function (x) { return x.id === key; })[0], book = !s && setOf(key); if (!s) s = book; if (!s) return;
-    var was = !pan.hidden; cur = s; pick = {}; all = !!(o.ch && o.ch > 6); from = s.id;
+    var was = !pan.hidden; cur = s; pick = {}; if (o.ed && s.parts[0][o.ed]) pick[s.parts[0].kind] = o.ed; all = !!(o.ch && o.ch > 6); from = s.id;
     if (book) s.parts.forEach(function (p) { if (p.en && slug(p.en) === key) pick[p.kind] = "en"; else if (p.kn && slug(p.kn) === key) pick[p.kind] = "kn"; });
     pan.hidden = false; document.body.style.overflow = "hidden"; pan.scrollTop = 0; draw(); body.querySelector(".cl").focus({ preventScroll: true });
     if (!o.old && !was) history.pushState({ book: 1 }, "", "#" + key);   /* so the phone's Back closes the set, not the library */
@@ -248,7 +248,7 @@
     if (t.closest("[data-all]")) { all = true; draw(); return refocus('[data-n="7"] a'); }
     if ((x = t.closest("[data-read]"))) { var b = find(x.dataset.read); LN.recent({ k: "pdf", id: url(b), title: title(b), sub: "", url: url(b) }); D.preview(title(b), url(b), true); if (window.LOOP) LOOP.preview(); return; }
     if ((x = t.closest("[data-share]"))) { var sb = find(x.dataset.share); return D.share(title(sb), "/library/#" + slug(sb)); }
-    if ((x = t.closest("[data-set]"))) return open(x.dataset.set, { ch: +x.dataset.c || 0, to: x.dataset.to });
+    if ((x = t.closest("[data-set]"))) return open(x.dataset.set, { ch: +x.dataset.c || 0, to: x.dataset.to, ed: x.dataset.open });
     if (t.closest("[data-to]")) return to($("vs-ch"));
     if ((x = t.closest("[data-l]"))) { lang = x.dataset.l; keep("daksha-lib-lang", lang); keep("daksha-lib-ed", lang || str("daksha-lib-ed")); filters(); render(); return segs.querySelector('[data-l="' + lang + '"]').focus(); }
     if ((x = t.closest("#vs-cats [data-c]"))) { shelf = x.dataset.c; filters(); render(); x = cats.querySelector('[data-c="' + shelf + '"]'); x.focus(); }

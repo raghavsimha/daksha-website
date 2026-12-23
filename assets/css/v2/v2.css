@@ -32,7 +32,7 @@ html.v2 .skel { background: linear-gradient(90deg, var(--v-track) 0%, var(--v-so
 .v-hact { display: flex; gap: 6px; flex: none; }
 .v-ib { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: var(--r-s); background: none; color: var(--v-ink-2); cursor: pointer; transition: background .15s, color .15s; }
 .v-ib:hover, .v-ib[aria-current], .v-ib[aria-expanded="true"] { background: var(--lav); color: var(--v-ind-t); }
-@media (max-width: 1180px) { .v-nav .vi { display: none; } .v-nav a { padding: 7px 10px; } }
+@media (max-width: 1320px) { .v-nav .vi { display: none; } .v-nav a { padding: 7px 10px; } }
 /* Bookstore button: separate from the study menu, dark + gold like /store/ */
 .v-nav:has(+ .v-shop) { margin: 0 0 0 auto; }
 .v-shop { display: flex; align-items: center; gap: 7px; flex: none; margin-right: auto; padding: 9px 15px; border-radius: var(--r-m); border: 1px solid rgba(227,198,110,.6); background: linear-gradient(135deg, #2B2342, #15111F); color: #F2DB92; font-size: var(--t-sm); font-weight: 700; line-height: 1.5; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 10px rgba(21,17,31,.18); transition: transform .15s, box-shadow .15s; }
@@ -40,7 +40,19 @@ html.v2 .skel { background: linear-gradient(90deg, var(--v-track) 0%, var(--v-so
 .v-shop:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(21,17,31,.28); color: #FFE9A8; }
 .v-shop[aria-current] { outline: 2px solid #E3C66E; outline-offset: 2px; }
 @media (max-width: 960px) { .v-shop { margin: 0 6px 0 auto; padding: 7px 11px; font-size: .78rem; } }
-@media (max-width: 480px) { html.v2:not(.app) .v-hdr { gap: 8px; } .v-shop { width: 40px; height: 40px; padding: 0; justify-content: center; margin-right: 0; } .v-shop .vi { width: 19px; height: 19px; } .v-shop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 560px) { html.v2:not(.app) .v-hdr { gap: 8px; } .v-shop { width: 40px; height: 40px; padding: 0; justify-content: center; margin-right: 0; } .v-shop .vi { width: 19px; height: 19px; } .v-shop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* the whole bar must fit at every width, in Kannada too: check with tools/website/header_check.mjs */
+@media (min-width: 961px) and (max-width: 1130px) {
+  .v-hdr { gap: 10px; padding: 0 14px; } .v-brand img { width: 60px; height: 37px; } .v-nav a { padding: 7px; }
+  .v-shop { width: 40px; height: 40px; padding: 0; justify-content: center; } .v-shop .vi { width: 19px; height: 19px; } .v-shop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (max-width: 420px) { html.v2:not(.app) .v-hdr { gap: 6px; } html.v2:not(.app) .v-hact { gap: 2px; } }
+@media (max-width: 385px) {
+  html.v2:not(.app) .v-hdr { gap: 4px; padding: 0 4px 0 10px; } html.v2:not(.app) .v-hact { gap: 0; }
+  html.v2:not(.app) .v-brand { gap: 6px; } html.v2:not(.app) .v-brand img { width: 50px; height: 31px; } html.v2:not(.app) .lang-sw .ico { display: none; } html.v2:not(.app) .nav-back { width: 40px; margin: 0 -4px 0 -8px; }
+}
+@media (max-width: 345px) { html.v2:not(.app) .v-brand small { display: none; } html.v2:not(.app) .v-hact .v-ib { width: 38px; } }
 
 /* ---------- bottom bar (phones) ---------- */
 .v-tabs { display: none; }

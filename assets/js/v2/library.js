@@ -67,7 +67,7 @@
   }
   function has(p, l) { return p.both || !!p[l]; }                 /* can this book be read in that language? */
   function setHas(s, l) { return !l || s.parts.some(function (p) { return has(p, l); }); }
-  function siteLang() { return UI.lang === "kn" ? "kn" : str("daksha-lang"); }              /* a Kannada address, or the visitor's choice; the site's default says nothing about books */
+  function siteLang() { return UI.site_en ? "en" : UI.lang === "kn" ? "kn" : str("daksha-lang"); }              /* the address decides: / = English edition first, /kn/ = Kannada first */
   function edition(p, l) { l = l || lang || str("daksha-lib-ed") || siteLang() || "kn"; return p[l] || p.kn || p.en; }
   function chBook(s, set) {                                       /* chapters to read: the chosen edition when it has its own, else the first book that has them. Same test ids in both. */
     var b = s.tb, p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0], e = p && edition(p, set && pick[p.kind]);
@@ -117,6 +117,7 @@
   function card(s) {
     var a = edition(s.parts[0]), b = s.parts[1] && edition(s.parts[1], lang || "en");
     if (s.parts.length === 1 && s.parts[0].kn && s.parts[0].en) b = a === s.parts[0].kn ? s.parts[0].en : s.parts[0].kn;
+    if (b && (lang || str("daksha-lib-ed") || siteLang()) === "en" && !s.parts[0].en && !s.parts[0].both && s.parts[1] && b === s.parts[1].en) { var t = a; a = b; b = t; }   /* only its PYQ book is in English: that cover in front */
     return '<button type="button" class="vs-card" data-set="' + esc(s.id) + '"><span class="sg ' + esc(s.tone || "lav") + (b ? " two" : "") + '">' + (s.isnew ? '<em class="nw">' + L("ಹೊಸದು", "New") + "</em>" : "") + cover(a) + (b ? cover(b) : "") +
       '</span><span class="tx"><b>' + esc(name(s)) + "</b><small>" + esc(other(s)) + "</small>" + s.parts.map(function (p) { return row(part(s, p), pills(p)); }).join("") + (s.tb ? row(testName(s), testPills(s)) : "") + "</span></button>";
   }

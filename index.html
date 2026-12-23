@@ -22,6 +22,11 @@
 <meta name="apple-mobile-web-app-title" content="Daksha">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/assets/img/logo.jpg">
+<link rel="preload" as="style" href="/assets/css/v2/tokens.css?v=20261223rvb">
+<link rel="preload" as="style" href="/assets/css/v2/v2.css?v=20261223rvb">
+<link rel="preload" as="script" href="/assets/js/v2/shell.js?v=20261223rvb">
+<link rel="preload" as="script" href="/assets/js/v2/home.js?v=20261223rvb">
+<script>try{if(localStorage.getItem('daksha-lang')!=='kn')document.write('<link rel="preload" as="script" href="/assets/js/i18n-en.js?v=20261223rvb"><link rel="preload" as="script" href="/assets/js/i18n.js?v=20261223rvb">')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,15 +60,16 @@
       </div>
     </div>
     <div class="hero-art fan" aria-hidden="true">
-      <img class="cv cv-in" src="/assets/covers/in-book.webp" alt="" width="600" height="850">
-      <img class="cv cv-lr" src="/assets/covers/lr-book.webp" alt="" width="600" height="850">
-      <img class="cv cv-ka" src="/assets/covers/book.webp" alt="" width="600" height="850">
-      <img class="cv cv-sc" src="/assets/covers/sci-book.webp" alt="" width="600" height="850">
-      <img class="cv cv-pr" src="/assets/covers/pr-book.webp" alt="" width="600" height="850" fetchpriority="high">
+      <img class="cv cv-in" data-src="/assets/covers/in-book.webp" alt="" width="600" height="850">
+      <img class="cv cv-lr" data-src="/assets/covers/lr-book.webp" alt="" width="600" height="850">
+      <img class="cv cv-ka" data-src="/assets/covers/book.webp" alt="" width="600" height="850">
+      <img class="cv cv-sc" data-src="/assets/covers/sci-book.webp" alt="" width="600" height="850">
+      <img class="cv cv-pr" data-src="/assets/covers/pr-book.webp" alt="" width="600" height="850" fetchpriority="high">
       <div class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1E5B3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>8 ಉಚಿತ ಪುಸ್ತಕಗಳು · ಹೊಸತು: Paper-2 PYQ</div>
     </div>
   </div>
 </header>
+<script>if(!DUI.on)document.querySelectorAll(".hero-art img[data-src]").forEach(function(i){i.src=i.dataset.src})</script><!-- 2.0 replaces this block, so its covers are not downloaded there -->
 
 <section class="qotd-sec" id="qotd-sec" aria-labelledby="qotd-h">
   <div class="wrap"><div class="qotd" id="qotd"><div class="skel"></div></div></div>
@@ -159,9 +165,10 @@
 <script src="/assets/js/learn.js?v=20261223rvb"></script>
 <script>DUI.shell()</script>
 <script src="/assets/js/layout.js?v=20261223rvb"></script>
-<script src="/assets/js/tests.js?v=20261223rvb"></script>
-<script src="/assets/js/tests-india.js?v=20261223rvb"></script>
-<script src="/assets/js/tests-lr.js?v=20261223rvb"></script>
+<script src="/assets/js/daily.js?v=20261223rvb"></script>
+<script src="/assets/js/library.js?v=20261223rvb"></script>
+<!-- the page is shown here, before the question files; those come after it (defer) and fill in the question of the day and the counts -->
+<script>DUI.page("home")</script>
 <script src="/assets/js/tests-sci-n.js?v=20261223rvb"></script>
 <script src="/assets/js/tests-pr-n.js?v=20261223rvb"></script>
 <script src="/assets/js/tests-ah-n.js?v=20261223rvb"></script>
@@ -174,9 +181,10 @@
 <script src="/assets/js/tests-mx-n.js?v=20261223rvb"></script>
 <script src="/assets/js/tests-gs-n.js?v=20261223rvb"></script>
 <script src="/assets/js/tests-comm-n.js?v=20261223rvb"></script>
-<script src="/assets/js/daily.js?v=20261223rvb"></script>
-<script src="/assets/js/library.js?v=20261223rvb"></script>
-<script src="/assets/js/home.js?v=20261223rvb"></script>
-<script>DUI.page("home")</script>
+<script>window.DQ_HOME && DQ_HOME()</script>
+<script src="/assets/js/tests.js?v=20261223rvb" defer></script>
+<script src="/assets/js/tests-india.js?v=20261223rvb" defer></script>
+<script src="/assets/js/tests-lr.js?v=20261223rvb" defer></script>
+<script src="/assets/js/home.js?v=20261223rvb" defer></script>
 </body>
 </html>

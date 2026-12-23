@@ -50,20 +50,21 @@
       qb.querySelectorAll(".opt:not([disabled])").forEach(function (b) { b.onclick = function () { DY.answerQotd(+b.dataset.k); if (window.D && D.track) D.track("qotd-answer", "ಇಂದಿನ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದರು"); drawQ(); }; });
     };
     if (Q) drawQ(); else qb.parentNode.parentNode.style.display = "none";
+    document.dispatchEvent(new Event("daksha-qotd"));      /* 2.0 built its page before the questions came: it now checks today's answer */
   }
 
-  D.json("/data/maps.json").then(function (m) { set("st-map", (m.items || []).length); }).catch(function () { set("st-map", "—"); });
+  if (document.getElementById("st-map")) D.json("/data/maps.json").then(function (m) { set("st-map", (m.items || []).length); }).catch(function () { set("st-map", "—"); });
 
   var grid = document.getElementById("home-pdf");
-  LIB.load().then(function (items) {
+  if (grid || document.getElementById("st-pdf")) LIB.load().then(function (items) {
     var n = items.reduce(function (s, x) { return s + 1 + (x.chapters ? x.chapters.length : 0); }, 0);
-    set("st-pdf", n);
+    set("st-pdf", n); if (!grid) return;                   /* not on the 2.0 page */
     grid.innerHTML = items.filter(function (x) { return !x.chapters; }).slice(0, 4).map(LIB.card).join("");
     LIB.bind(grid); D.reveal(grid);
-  }).catch(function () { grid.innerHTML = '<div class="empty err">PDF ಪಟ್ಟಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.</div>'; });
+  }).catch(function () { if (grid) grid.innerHTML = '<div class="empty err">PDF ಪಟ್ಟಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.</div>'; });
 
   var ca = document.getElementById("home-ca");
-  D.json("/data/current-affairs.json").then(function (d) {   /* current affairs = the monthly magazine now */
+  if (ca) D.json("/data/current-affairs.json").then(function (d) {   /* current affairs = the monthly magazine now */
     var s = (d.issues || [])[0];
     ca.innerHTML = s ? '<a class="it rv" href="/current-affairs/"><span class="badge f">ಹೊಸ ಸಂಚಿಕೆ · ಉಚಿತ</span><h3>ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಮಾಸಿಕ · ' + esc(s.issue) + "</h3><p>" + esc(s.news) + ". " + s.pages + " ಪುಟ, " + s.maps + " ನಕ್ಷೆ. ಓದಿ, ನಂತರ " + s.questions + " ಪ್ರಶ್ನೆಗಳ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ →</p></a>" : '<div class="empty">ಶೀಘ್ರದಲ್ಲೇ.</div>';
     D.reveal(ca);

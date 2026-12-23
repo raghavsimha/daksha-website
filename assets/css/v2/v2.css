@@ -6,6 +6,9 @@ html.v2 { scroll-padding-top: 84px; }
 html.v2 body { background: var(--v-bg); color: var(--v-ink); font-family: var(--v-font); line-height: 1.65; -webkit-tap-highlight-color: transparent; }
 html.v2:not(.app) { --bnav: 0px; }
 html.v2.v2-wait main { visibility: hidden; }
+/* nothing jumps while a page loads: the header's place is kept until layout.js puts it in front of main, and the footer starts below the screen */
+html.v2:not(.app) body > main:first-child { border-top: var(--hdr) solid transparent; }
+html.v2:not(.app) body:not(.v-mappage) > main { min-height: calc(100vh - var(--hdr)); }
 html.v2 h1, html.v2 h2, html.v2 h3, html.v2 h4 { font-family: var(--v-font); color: var(--v-ink); line-height: 1.4; }
 html.v2 :focus-visible { outline: 3px solid #A5B4FC; outline-offset: 2px; }
 .vi { width: 20px; height: 20px; flex: none; display: block; }

@@ -1,16 +1,17 @@
 /* Daksha 2.0 home dashboard. Rearranges the V1 home page: the question of the day (home.js + daily.js), library and
-   current-affairs data are the same; this file only builds the new layout around them. */
+   current-affairs data are the same; this file only builds the new layout around them. It runs before the question files (index.html), so the page shows early. */
 (function () {
   var UI = window.DUI, D = window.D, LN = window.LEARN, DY = window.DAILY, ic = UI.icon, esc = D.esc, L = UI.L, main = document.getElementById("main");
   if (D.APP) { UI.ready(); return; }
   var qotd = document.getElementById("qotd"), S = LN.stats(), R = LN.revision(), due = R.due.length + R.overdue.length, MG = D.get("daksha-mind");
   function tx(id) { var e = document.getElementById(id); return e ? e.textContent : "—"; }
-  var counts = { q: tx("st-q"), p: tx("st-pyq"), b: tx("st-pdf"), m: tx("st-map") };      /* home.js may already have filled these */
+  var counts = { q: tx("st-q"), p: tx("st-pyq"), b: tx("st-pdf"), m: tx("st-map") };      /* home.js fills these later, by id */
   var hr = +new Date().toLocaleString("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" });
   var hi = hr < 12 ? "ಶುಭೋದಯ" : hr < 17 ? "ಶುಭ ಮಧ್ಯಾಹ್ನ" : "ಶುಭ ಸಂಜೆ";
 
+  var ready = false;                                            /* before the questions are here, any answer saved today counts as answered */
   function plan() {
-    var a = DY.qotdAnswer(), d = DY.done(), rows = [
+    var a = ready ? DY.qotdAnswer() : (D.get("daksha-qotd")[DY.today()] || null), d = DY.done(), rows = [
       ["#qotd-sec", "ಇಂದಿನ ಪ್ರಶ್ನೆ", a != null ? "ಉತ್ತರಿಸಿದ್ದೀರಿ" : "ಒಂದು PYQ · 1 ನಿಮಿಷ", a != null],
       ["/tests#daily", "ದೈನಂದಿನ ಟೆಸ್ಟ್", d ? "ಅಂಕ " + d.r + "/" + d.n : DY.N + " ಪ್ರಶ್ನೆ · 10 ನಿಮಿಷ", !!d],
       due ? ["/revise/", "ಪುನರಾವರ್ತನೆ", due + " ಪ್ರಶ್ನೆ ಇಂದು ಬಾಕಿ", false] : R.all ? ["/revise/", "ಪುನರಾವರ್ತನೆ", "ಇಂದು ಬಾಕಿ ಇಲ್ಲ", true] : ["/library/", "ಒಂದು ಅಧ್ಯಾಯ ಓದಿ", "ಪುಸ್ತಕ ಆರಿಸಿ", false]];
@@ -30,7 +31,7 @@
   function progress() {
     var st = DY.streak();
     if (!S.answered && !st) return '<section class="v-card vh-prog new"><h2>ನಿಮ್ಮ ಪ್ರಗತಿ</h2><p>ಮೊದಲ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದ ನಂತರ ನಿಖರತೆ, ಸರಣಿ ಮತ್ತು ಪುನರಾವರ್ತನೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>' +
-      '<dl class="v-nums"><div><dt>PDF</dt><dd id="st-pdf">' + counts.b + '</dd></div><div><dt>ಪ್ರಶ್ನೆ</dt><dd>' + counts.q + "</dd></div><div><dt>PYQ</dt><dd>" + counts.p + '</dd></div><div><dt>ನಕ್ಷೆ</dt><dd id="st-map">' + counts.m + '</dd></div></dl><p class="v-free">' + ic("check") + "ಸಂಪೂರ್ಣ ಉಚಿತ · ಜಾಹೀರಾತು ಇಲ್ಲ · ಲಾಗಿನ್ ಬೇಡ</p></section>";
+      '<dl class="v-nums"><div><dt>PDF</dt><dd id="st-pdf">' + counts.b + '</dd></div><div><dt>ಪ್ರಶ್ನೆ</dt><dd id="st-q">' + counts.q + "</dd></div><div><dt>PYQ</dt><dd id=\"st-pyq\">" + counts.p + '</dd></div><div><dt>ನಕ್ಷೆ</dt><dd id="st-map">' + counts.m + '</dd></div></dl><p class="v-free">' + ic("check") + "ಸಂಪೂರ್ಣ ಉಚಿತ · ಜಾಹೀರಾತು ಇಲ್ಲ · ಲಾಗಿನ್ ಬೇಡ</p></section>";
     return '<section class="v-card vh-prog"><div class="v-ch"><h2>ನಿಮ್ಮ ಪ್ರಗತಿ</h2><a href="/progress/">ವಿವರ</a></div><div class="vh-pr">' + UI.ring(S.acc, "ನಿಖರತೆ " + (S.acc || 0) + "%") +
       "<dl><div><dt>ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆ</dt><dd>" + S.answered.toLocaleString("en-IN") + "</dd></div><div><dt>ಮುಗಿಸಿದ ಟೆಸ್ಟ್</dt><dd>" + S.tests + "</dd></div><div><dt>ಕರಗತವಾದವು</dt><dd>" + R.mastered.length + "</dd></div></dl></div>" +
       '<div class="vh-wk"><span class="v-streak">' + ic("flame") + "<b>" + st + "</b> ದಿನಗಳ ಸರಣಿ</span>" + DY.weekHtml() + "</div></section>";
@@ -68,6 +69,7 @@
   qotd.addEventListener("click", function () { setTimeout(function () { document.getElementById("vh-plan").innerHTML = plan(); }, 0); });
   main.querySelector(".vh-dp").addEventListener("click", function () { if (D.track) D.track("home-plan", "Home page: My Day Plan opened"); });
   UI.ready();
+  document.addEventListener("daksha-qotd", function () { ready = true; document.getElementById("vh-plan").innerHTML = plan(); });
 
   LIB.load().then(function (items) {
     document.getElementById("vh-books").innerHTML = items.slice(0, 8).map(function (b) {

@@ -270,6 +270,34 @@
     } catch (e) {}
   })();
 
+  /* ---------- return visits: do students come back? (counts only; nothing about the student is sent) ----------
+     The device remembers its first day (localStorage daksha-seen). Events, <w> = Monday of the week of the first visit:
+     visitor/<w>/new = first visit, /day1 = came back the very next day, /week1 = came back within 7 days, /week2 = came back on day 8-14 (each once).
+     visitor-back = any return on a later day (once a day). visitor-earlier = already studying here before this counter began: never counted as new.
+     Days are Indian days. Read with tools\website\gc_report.py. */
+  (function () {
+    try {
+      var K = "daksha-seen", day = Math.floor((Date.now() + 198e5) / 864e5), o = JSON.parse(localStorage.getItem(K) || "null");
+      var save = function () { localStorage.setItem(K, JSON.stringify(o)); };
+      var ev = function (n) { D.track("visitor/" + new Date((o.f - (o.f + 3) % 7) * 864e5).toISOString().slice(0, 10) + "/" + n, "Students, first visit in that week: " + n); };
+      if (!o || !o.l) {
+        var old = ["read", "last", "best", "rev", "hist", "daily", "qotd", "qlog", "srs", "recent", "bm", "mind", "series", "plan", "pdfpos", "acct", "appbar"].some(function (k) {
+          var v = localStorage.getItem("daksha-" + k); return v && v !== "{}" && v !== "[]" && v !== "null";
+        });
+        o = old ? { f: 0, l: day } : { f: day, l: day }; save();
+        if (old) D.track("visitor-earlier", "Students from before the return counter"); else ev("new");
+        return;
+      }
+      if (day <= o.l) return;
+      var n = day - o.f, w1 = o.f && n <= 7 && !o.w1, w2 = o.f && n >= 8 && n <= 14 && !o.w2;
+      o.l = day; if (w1) o.w1 = 1; if (w2) o.w2 = 1; save();
+      D.track("visitor-back", "Students who came back on a later day");
+      if (o.f && n === 1) ev("day1");
+      if (w1) ev("week1");
+      if (w2) ev("week2");
+    } catch (e) {}
+  })();
+
   /* ---------- book analytics: which book, which edition (Kannada / English), read or download, which chapter ----------
      Events (filter "book/"): book/<slug>/read | download | ch-<n>. English editions have slugs ending in -english.
      Also one roll-up per page: books-english / books-kannada. Runs in the capture phase, before a click can leave the page. */

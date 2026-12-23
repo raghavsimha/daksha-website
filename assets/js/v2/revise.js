@@ -48,7 +48,10 @@
   /* the missed questions with their answers: only the question file of that chapter's book is downloaded */
   var files = {};
   function bank(c) {
-    var f = c > 1800 && c < 1900 ? "tests-gs" : c > 1700 && c < 1800 ? "tests-ma" : c > 1500 && c < 3000 ? "tests-gk" : c > 1400 ? "tests-po" : c > 1300 ? "tests-kh" : c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests";
+    if (c > 2700 && c < 2800) return file("tests-comm").then(function () { return file("tests-mx"); });      // its index joins the Paper-2 loader
+    return file(c > 1800 && c < 1900 ? "tests-gs" : c > 1700 && c < 1800 ? "tests-ma" : c > 1500 && c < 3000 ? "tests-gk" : c > 1400 ? "tests-po" : c > 1300 ? "tests-kh" : c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests");
+  }
+  function file(f) {
     return files[f] = files[f] || new Promise(function (ok, no) {
       var old = window.TESTS || [], s = document.createElement("script"); window.TESTS = []; s.src = "/assets/js/" + f + ".js" + UI.tag;
       s.onload = function () { var t = window.TESTS; window.TESTS = old.concat(t); ok(t); }; s.onerror = function () { window.TESTS = old; delete files[f]; no(); }; document.body.appendChild(s);
@@ -57,10 +60,10 @@
   var line = Promise.resolve();                                  /* one file at a time: the files share window.TESTS */
   function questions(d) {
     var c = +d.dataset.ch, box = d.querySelector(".qs");
-    line = line.then(function () { return c > 3000 ? LN.seriesQs(by[c].ids.map(function (s) { return s.id; })).then(function (m) { return [{ qs: Object.keys(m).map(function (k) { return m[k]; }) }]; }) : bank(c); }).then(function (T) { return c > 600 && c < 1000 ? COMM.load(COMM.secOf(c)).then(function () { return COMM.T; }) : T; }).then(function (T) {
+    line = line.then(function () { return c > 3000 ? LN.seriesQs(by[c].ids.map(function (s) { return s.id; })).then(function (m) { return [{ qs: Object.keys(m).map(function (k) { return m[k]; }) }]; }) : bank(c); }).then(function (T) { return window.COMM && COMM.secOf(c) ? COMM.load(COMM.secOf(c)).then(function () { return COMM.T; }) : T; }).then(function (T) {
       var m = {}; T.forEach(function (t) { t.qs.forEach(function (q) { m[LN.qid(q)] = q; }); });
       box.innerHTML = by[c].ids.slice(0, 8).map(function (s) {
-        var q = m[s.id]; return q ? '<article>' + LN.passage(q, true) + "<p>" + LN.rich(q, q.q) + "</p><b>" + ic("check") + LN.rich(q, q.o[q.a]) + "</b>" + (q.x ? "<small>" + LN.rich(q, q.x) + "</small>" : "") + "</article>" : "";
+        var q = m[s.id]; return q ? '<article>' + LN.passage(q, true) + LN.para(q, q.q) + "<b>" + ic("check") + LN.rich(q, q.o[q.a]) + "</b>" + (q.x ? "<small>" + LN.rich(q, q.x) + "</small>" : "") + "</article>" : "";
       }).join("") + (by[c].n > 8 ? '<p class="more">+' + (by[c].n - 8) + " " + L("ಇನ್ನಷ್ಟು ಪ್ರಶ್ನೆಗಳು ಟೆಸ್ಟ್‌ನಲ್ಲಿ", "more in the test") + "</p>" : "") || '<p class="v-empty">' + L("ಈ ಪ್ರಶ್ನೆಗಳು ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕಾಣುತ್ತವೆ.", "These questions open in the test.") + "</p>";
     }).catch(function () { d._on = 0; box.innerHTML = '<p class="v-empty">' + L("ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.", "The questions did not load. Close and open again.") + "</p>"; });
   }

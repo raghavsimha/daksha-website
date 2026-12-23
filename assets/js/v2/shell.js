@@ -45,6 +45,7 @@
       });
     });
     return function (id) {
+      if (id > 2700 && id < 2800) { var x = m[id - 1000]; return { name: id === 2799 || !x ? L("ಮಿಶ್ರ ಅಭ್ಯಾಸ", "Mixed practice") : L(x.kn, x.en), book: L("ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ · CDS / CSAT ಉನ್ನತ ಹಂತ", "Mental Ability · CDS / CSAT Advanced"), cover: x ? x.book.cover : "" }; }
       var c = m[id]; if (c) return { name: L(c.kn, c.en), book: L(c.book.category || c.book.title, c.book.title_en || ""), cover: c.book.cover };
       var f = (window.LEARN && LEARN.seriesNames || {})[id]; if (f) return { name: L(f[0], f[1]), book: id > 3600 ? L("IEO ಪತ್ರಿಕೆ-2 ಸರಣಿ", "IEO Paper-2 series") : L("ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಸರಣಿ", "Beat Forester series"), cover: "" };
       return { name: id > 300 && id < 400 ? "UPSC Prelims " + (2000 + id % 100) : L("ಅಧ್ಯಾಯ ", "Chapter ") + id, book: "", cover: "" };

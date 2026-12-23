@@ -167,14 +167,15 @@
       var rows = t.split(";").map(function (r) { return r.trim().split(/\s+/); });
       return '<span class="mx' + (k === "⟪" ? " det" : "") + '" style="--c:' + rows[0].length + '">' + rows.map(function (r) { return r.map(function (x) { return "<i>" + x + "</i>"; }).join(""); }).join("") + "</span>";
     });
-    if (!(q && q.qid)) s = s.replace(/&lt;(b|i|u|sub|sup)&gt;(.*?)&lt;\/\1&gt;/g, "<$1>$2</$1>");      // simple bold etc. in the books' explanations (the computer bank, which asks about HTML tags, has qids)
+    if (!(q && q.qid) || q.h) s = s.replace(/&lt;(b|i|u|sub|sup)&gt;(.*?)&lt;\/\1&gt;/g, "<$1>$2</$1>");      // simple bold etc. in the books' explanations (the computer bank, which asks about HTML tags, has qids)
     return q && q.m ? s.replace(/&lt;(\/?)u&gt;/g, "<$1u>").replace(/&lt;br&gt;/g, "<br>") : s;
   }
   /* the other-language question in a fold-out: the English original in Kannada mode, the Kannada in English mode */
+  function para(q, t) { return q.h ? '<div style="white-space:pre-line;margin:8px 0">' + rich(q, t) + "</div>" : "<p>" + rich(q, t) + "</p>"; }      // tables cannot stand in a <p>
   function other(q) {
     var t = q.q_kn != null ? q.q_kn : q.q_en, o = q.q_kn != null ? q.o_kn : q.o_en;
     if (!t || t === q.q) return "";
-    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary><p>" + rich(q, t) + "</p>" +
+    return '<details class="en-q" data-noi18n><summary>' + (q.q_kn != null ? "ಕನ್ನಡದಲ್ಲಿ · In Kannada" : q.h ? "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ · In English" : "English · ಮೂಲ ಪ್ರಶ್ನೆ") + "</summary>" + para(q, t) +
       (o ? '<ol type="a">' + o.map(function (x) { return "<li>" + rich(q, x) + "</li>"; }).join("") + "</ol>" : "") + "</details>";
   }
   function passage(q, shut) {
@@ -272,7 +273,7 @@
   }
   try { if (localStorage.getItem("daksha-acct")) acct().catch(function () {}); } catch (e) {}
 
-  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, flat: flat, paper: paper, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
+  window.LEARN = { seriesNames: SN, seriesQs: seriesQs, acct: acct, qid: qid, ok: ok, rich: rich, para: para, flat: flat, paper: paper, other: other, passage: passage, recordTest: recordTest, examOf: examOf, bm: bm, isBm: isBm, stats: stats, revision: revision, recent: recent, today: today, addDays: addDays,
     get: get, put: put, DAYS: DAYS, KEYS: KEYS,
     prefs: function (p) { var o = get("daksha-prefs"); if (p) { Object.keys(p).forEach(function (k) { o[k] = p[k]; }); put("daksha-prefs", o); } return o; },
     inprog: function (v) { if (v === null) { try { localStorage.removeItem("daksha-inprog"); } catch (e) {} return null; } if (v) put("daksha-inprog", v); return get("daksha-inprog", null); } };

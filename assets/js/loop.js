@@ -14,7 +14,7 @@
     return Object.keys(l).some(function (k) { return re.test(k) && l[k] && l[k].at > o.at; });
   }
   function name(o) { return L(o.t, o.te || o.t); }
-  function many(o) { return o.bk && !/#t-/.test(o.bk); }          /* a book with many chapter tests; a magazine has one test of its own */
+  function many(o) { return o.bk && !/#t-|^\/series/.test(o.bk); }          /* a book with many chapter tests; a magazine has one test of its own */
   function url(o) { return o.bk || "/tests#ch-" + o.ch; }
   function busy(o) { if (o.bk && /^\/(tests|series)/.test(location.pathname)) return true;       /* already looking at the tests */
     return !!document.querySelector("#app .player > .dots") || (location.pathname.indexOf("/tests") === 0 && location.hash.indexOf("#ch-" + o.ch) === 0 && !document.querySelector(".lp-steps")); }   /* a test is on the screen, or this one is loading */
@@ -36,7 +36,7 @@
     css();
     box = document.createElement("div"); box.className = "lp"; box.setAttribute("data-noi18n", ""); box.setAttribute("role", "region"); box.setAttribute("aria-label", L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Chapter test"));
     box.innerHTML = "<div><small>" + (many(o) ? L("ಒಂದು ಅಧ್ಯಾಯ ಓದಿ ಮುಗಿಯಿತೇ? ಈಗ ಅದರ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.", "Finished a chapter? Now take its test.") : L("ಓದಿ ಮುಗಿಯಿತೇ? ಈಗ ಇದರ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.", "Finished reading? Now take its test.")) + "</small><b>" + D.esc(name(o)) + '</b></div><button type="button" class="x" aria-label="' + L("ಮುಚ್ಚಿ", "Close") + '">✕</button>' +
-      '<a class="go" href="' + url(o) + '">' + (many(o) ? L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್ ಆಯ್ಕೆ ಮಾಡಿ", "Choose the chapter test") : L("ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Take the test")) + "</a>";
+      '<a class="go" href="' + url(o) + '">' + (many(o) ? L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್ ಆಯ್ಕೆ ಮಾಡಿ", "Choose the chapter test") : /^\/series/.test(o.bk || "") ? L("ಟೆಸ್ಟ್ ಆಯ್ಕೆ ಮಾಡಿ", "Choose a test") : L("ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Take the test")) + "</a>";
     box.querySelector(".x").onclick = function () { var c = get(); if (c) { c.x = 1; D.put(K, c); } hide(); };
     box.querySelector(".go").onclick = function () { D.track("loop-3-test", "Study loop 3: opened the test after reading"); hide(); };
     document.body.appendChild(box);

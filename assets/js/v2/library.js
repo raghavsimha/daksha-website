@@ -223,6 +223,13 @@
     if (pan.hidden) return; pan.hidden = true; body.innerHTML = ""; cur = null; document.body.style.overflow = ""; drawTop(); render();
     var f = grid.querySelector('[data-set="' + from + '"]'); if (f) f.focus({ preventScroll: true });
   }
+  /* study loop (loop.js): remember the chapter so its test can be offered afterwards. Parts of several chapters (Land Reforms): only after the last one. */
+  function loop(id, h) {
+    var hit = null; if (!window.LOOP) return false;
+    books.forEach(function (b) { (b.chapters || []).forEach(function (c, i) { if (!hit && c.file && encodeURI(c.file) === h) hit = { b: b, c: c, i: i }; }); });
+    if (!hit || hit.b.no_tests || hit.c.no_test || hit.b.chapters.slice(hit.i + 1).some(function (c) { return testId(hit.b, c) === id; })) { LOOP.hide(); return false; }
+    LOOP.read({ ch: id, t: hit.c.n + ". " + hit.c.title, te: hit.c.n + ". " + (hit.c.title_en || hit.c.title), en: /-english$/.test(slug(hit.b)) ? 1 : 0 }); return true;
+  }
   function find(s) { return books.filter(function (b) { return slug(b) === s; })[0]; }
   function title(b) { return L(b.title, b.title_en || b.title); }
 
@@ -238,7 +245,8 @@
     if ((x = t.closest("[data-ch]"))) {                            /* a chapter: remember it, mark it read, open it */
       var h = x.getAttribute("href"), r = D.get("daksha-read"); r[x.dataset.ch] = Date.now(); D.put("daksha-read", r);
       LN.recent({ k: "pdf", id: h, title: x.dataset.t, sub: x.dataset.s, url: h });
-      if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { e.preventDefault(); D.preview(x.dataset.t, h, true); }
+      var lp = loop(+x.dataset.ch, h);
+      if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { e.preventDefault(); D.preview(x.dataset.t, h, true); if (lp) LOOP.preview(); }
       if (cur) draw(); else drawTop(); return;
     }
     if (t.closest("[data-close]")) return close();

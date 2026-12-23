@@ -69,6 +69,8 @@
   function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
   function pdf(n) {
     if (bookOf(n) === "up") return "/pyq/#ex=" + encodeURIComponent("UPSC CSE Prelims") + "&yr=" + num(n);
+    var lp = window.LOOP && LOOP.get();
+    if (lp && lp.en && bookOf(n) === "ah" && bookOf(+lp.ch) === "ah" && BOOK[n]) return BOOK[n].file.replace("/book-ah/", "/book-ah-en/");      // reading the English edition: stay in it
     if (bookOf(n) === "lr" || bookOf(n) === "sc" || bookOf(n) === "pr" || n > 600) return (BOOK[n] || {}).file || "/library/";
     var d = dn(n); return (isIn(n) ? "/assets/book-india/ch" : "/assets/book/ch") + (d < 10 ? "0" : "") + d + ".pdf";
   }
@@ -199,7 +201,7 @@
     app.innerHTML = '<div class="player"><div class="rev-sum"><div><b>' + cnt(t) + " ಪ್ರಶ್ನೆ · " + N + " ಸೆಟ್</b><span>" +
       (done ? done + " / " + N + " ಸೆಟ್ ಬರೆದಿದ್ದೀರಿ" + (c ? " · ಸರಾಸರಿ " + c.pct + "%" : "") : "ಪ್ರತಿ ಸೆಟ್ ಒಂದು ಟೆಸ್ಟ್. ಯಾವುದರಿಂದಲಾದರೂ ಆರಂಭಿಸಿ.") + '</span></div><div class="row"><a class="btn btn-line" id="rd" href="' + pdf(t.ch) + '" target="_blank" rel="noopener">ಅಧ್ಯಾಯ ಓದಿ</a></div></div>' +
       '<div class="sets">' + cells + '</div><div class="p-nav"><a class="btn btn-line" href="' + home(t.ch) + '">← ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು</a><a class="btn btn-line" href="/pyq/#bk=' + t.sec + "&ch=" + t.ch + '">ಉತ್ತರ ಸಹಿತ ನೋಡಿ →</a></div></div>';
-    document.getElementById("rd").addEventListener("click", function () { mark("daksha-read", t.ch, Date.now()); });
+    document.getElementById("rd").addEventListener("click", function () { opened(t.ch); });
   }
 
   /* ---------- chapter list ---------- */
@@ -283,7 +285,7 @@
       a.addEventListener("click", function () {
         var t = chap(+a.dataset.read);
         if (LN && t) LN.recent({ k: "pdf", id: a.getAttribute("href"), title: lbl(t.ch) + " · " + t.title, sub: BK[bookOf(t.ch)].name, url: a.getAttribute("href") });
-        mark("daksha-read", a.dataset.read, Date.now()); setTimeout(function () { list(bk); }, 300);
+        opened(+a.dataset.read); setTimeout(function () { list(bk); }, 300);
       });
     });
     app.querySelectorAll("[data-test]").forEach(function (a) {
@@ -441,6 +443,7 @@
   function go(i) { logTime(); cur.i = i; saveProgress(); ask(); }
 
   function ask() {
+    if (window.LOOP) LOOP.hide();
     var q = cur.qs[cur.i], n = cur.qs.length, a = cur.ans[cur.i], locked = cur.instant && a != null;
     var answered = cur.ans.filter(function (x) { return x != null; }).length;
     var html = '<div class="player"><div class="p-top"><span>ಪ್ರಶ್ನೆ <b>' + (cur.i + 1) + "</b> / " + n + (cur.exam ? '<span class="exam-badge">ಪರೀಕ್ಷೆ' + (cur.neg ? " · " + negLbl(cur.neg).split(" ")[0] : "") + "</span>" : "") + "</span>" +
@@ -498,6 +501,33 @@
     return c && c.t && c.t.set ? "#ch-" + c.t.ch : b === "ka" ? "#" : "#" + b;
   }
 
+  /* ---------- study loop (loop.js): what to do after a chapter test ---------- */
+  function opened(n) {                                            // a chapter PDF opened from this page: read, and offer its test on return
+    mark("daksha-read", n, Date.now());
+    var t = chap(n), lp = window.LOOP && LOOP.get();
+    if (window.LOOP && t && /\.pdf$/.test(pdf(n))) LOOP.read({ ch: n, t: num(n) + ". " + t.title, te: num(n) + ". " + (t.en || t.title), en: lp && lp.en && bookOf(n) === "ah" ? 1 : 0 });
+  }
+  function nextOf(t) { var x = chap(t.ch + 1); return x && bookOf(x.ch) === bookOf(t.ch) && x.ch !== 2799 ? x : null; }
+  function steps(t, miss) {
+    var S = window.LOOP; if (!S) return "";
+    S.css();
+    var L = S.L, N = nextOf(t), a = [], more = t.set && t.set < nset(chap(t.ch));
+    if (miss) a.push(['#rev-' + key(t), "revise", L("ತಪ್ಪಾದ ಅಥವಾ ಬಿಟ್ಟ " + miss + " ಪ್ರಶ್ನೆ ನೋಡಿ", miss === 1 ? "Revise the question you missed" : "Revise the " + miss + " questions you missed"), L("ಸರಿ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯೊಂದಿಗೆ", "With the correct answers and explanations")]);
+    if (more) a.push(["#ch-" + t.ch + "-" + (t.set + 1), "set", L("ಸೆಟ್ " + (t.set + 1) + " ಬರೆಯಿರಿ", "Take set " + (t.set + 1)), L("ಇದೇ ಅಧ್ಯಾಯದ ಮುಂದಿನ ಸೆಟ್", "The next set of this chapter")]);
+    else if (N && bookOf(t.ch) === "up") a.push(["#ch-" + N.ch, "set", "UPSC " + num(N.ch), L("ಮುಂದಿನ ಪತ್ರಿಕೆ ಬರೆಯಿರಿ", "Take the next paper")]);
+    else if (N && /\.pdf$/.test(pdf(N.ch))) a.push([pdf(N.ch), "next", num(N.ch) + ". " + L(N.title, N.en || N.title), bookOf(t.ch) === "lr" ? L("ಮುಂದಿನ ಭಾಗ ಓದಿ", "Read the next part") : L("ಮುಂದಿನ ಅಧ್ಯಾಯ ಓದಿ", "Read the next chapter")]);
+    else if (N) a.push(["#ch-" + N.ch, "set", num(N.ch) + ". " + L(N.title, N.en || N.title), L("ಮುಂದಿನ ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Take the next chapter's test")]);
+    else a.push(["#" + BK[bookOf(t.ch)].mix, "set", L("ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್", "Mixed mock test"), L("ಇಡೀ ಪುಸ್ತಕದಿಂದ ಪ್ರಶ್ನೆಗಳು", "Questions from the whole book")]);
+    return '<div class="lp-steps" data-noi18n>' + a.map(function (x, i) {
+      return '<a' + (i ? "" : ' class="on"') + ' href="' + esc(x[0]) + '" data-step="' + x[1] + '"' + (x[1] === "next" ? ' data-nx="' + N.ch + '" target="_blank" rel="noopener"' : "") + "><span><b>" + esc(x[2]) + "</b><small>" + esc(x[3]) + "</small></span><em aria-hidden=\"true\">→</em></a>";
+    }).join("") + "</div>";
+  }
+  app.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("[data-step]"); if (!s || !window.D || !D.track) return;
+    if (s.dataset.step === "revise") D.track("loop-5-revise", "Study loop 5: opened the mistakes after a test");
+    if (s.dataset.step === "next") { D.track("loop-6-next", "Study loop 6: opened the next chapter after a test"); opened(+s.dataset.nx); }
+  });
+
   /* ---------- result + analytics ---------- */
   function result() {
     stopTick(); logTime();
@@ -518,6 +548,7 @@
     if (isDaily && DY) { first = DY.record(right, n); streakN = DY.streak(); }
     if (isDaily && window.D && D.track) D.track("daily-finish", "ದೈನಂದಿನ ಟೆಸ್ಟ್ ಮುಗಿಸಿದರು");
     else if (window.D && D.track) D.track("test-finish", "Test finished");
+    if (isCh && window.LOOP) LOOP.finished(ch);
     var net = Math.round((right - cur.neg * wrong) * 100) / 100;
     var hx = { id: cur.id, pct: pct, at: Date.now(), secs: secs, n: n, r: right, w: wrong };
     if (cur.exam) { hx.exam = 1; hx.neg = cur.neg; hx.net = net; }
@@ -535,7 +566,7 @@
 
     var msg = pct >= 80 ? "ಅದ್ಭುತ! ತಪ್ಪಾದವನ್ನು ಒಮ್ಮೆ ನೋಡಿ, ನಂತರ ಮುಂದಿನ ಅಧ್ಯಾಯ." : pct >= 50 ? "ಚೆನ್ನಾಗಿದೆ. ತಪ್ಪಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ." : "ಪುನರಾವರ್ತನೆ ಮಾಡಿ, ಅಧ್ಯಾಯ ಮತ್ತೆ ಓದಿ, ನಂತರ ಮರುಪ್ರಯತ್ನಿಸಿ.";
     var html = '<div class="player"><div class="result"><div class="ring" style="--p:' + pct + '"><div>' + pct + "%</div></div>" +
-      "<h2>" + right + " / " + n + " ಸರಿ</h2><p>" + msg + "</p>" +
+      "<h2>" + right + " / " + n + " ಸರಿ</h2><p>" + msg + "</p>" + (isCh ? steps(cur.t, n - right) : "") +
       '<div class="kpis"><div><b style="color:var(--forest)">' + right + "</b><span>ಸರಿ</span></div><div><b style=\"color:var(--red)\">" + wrong + "</b><span>ತಪ್ಪು</span></div>" +
       "<div><b>" + (n - right - wrong) + "</b><span>ಬಿಟ್ಟದ್ದು</span></div><div><b>" + mmss(secs) + "</b><span>ಸಮಯ · ಸರಾಸರಿ " + Math.round(secs / n) + " ಸೆ/ಪ್ರಶ್ನೆ</span></div></div>" +
       (cur.exam && cur.neg ? '<div class="netscore">ಋಣಾತ್ಮಕ ಅಂಕದ ನಂತರ (ಪ್ರತಿ ತಪ್ಪಿಗೆ ' + negLbl(cur.neg).split(" ")[0] + '): <b>' + net + " / " + n + "</b><br><small>" + right + " ಸರಿ − " +
@@ -549,7 +580,7 @@
         '<div class="row" style="justify-content:center"><span class="muted" style="font-size:.85rem;align-self:center">ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:</span>' +
         DY.shareLinks(DY.shareText((DY.done() || {}).r != null ? DY.done().r : right, n, streakN)) + "</div></div>" : "") +
       '<div class="row">' +
-      (isCh ? '<a class="btn btn-gold" href="#rev-' + key(cur.t) + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>' : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
+      (isCh ? (window.LOOP ? "" : '<a class="btn btn-gold" href="#rev-' + key(cur.t) + '">③ ಪುನರಾವರ್ತನೆ ಮಾಡಿ →</a>') : '<button class="btn btn-gold" id="retry">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>') +
       '<a class="btn btn-ghost" href="' + backOf(cur) + '">' + (cur.t && cur.t.set ? "ಎಲ್ಲಾ ಸೆಟ್‌ಗಳು" : "ಎಲ್ಲಾ " + UB(backOf(cur).slice(1) || "ka") + "ಗಳು") + "</a>" +
       "</div>" +
       (isDaily || !(window.D && D.shareRow) ? "" : D.shareRow("ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:",
@@ -578,7 +609,7 @@
     if (t.set && all.cut.every(function (_, i) { return revOf(t.ch + "-" + (i + 1)); })) mark("daksha-rev", t.ch, Date.now());   // chapter done = every set revised
     var miss = [], missAns = [];
     (l.q ? l.q.map(function (id) { return all.qs.find(function (q) { return q.qid === id; }); }) : t.qs).forEach(function (q, j) { if (q && !ok(q, l.ans[j])) { miss.push(q); missAns.push(l.ans[j]); } });
-    var nextCh = chap(t.ch + 1);
+    var nextCh = nextOf(t);
     var html = '<div class="player"><div class="rev-sum"><div><b>ಕೊನೆಯ ಅಂಕ ' + l.pct + "%</b><span>" +
       (miss.length ? miss.length + " ಪ್ರಶ್ನೆಗಳನ್ನು ಸರಿ ಉತ್ತರದೊಂದಿಗೆ ಮತ್ತೆ ಓದಿ." : "ಎಲ್ಲಾ ಉತ್ತರಗಳೂ ಸರಿ! 🎉") + "</span></div>" +
       '<div class="row"><a class="btn btn-line" href="' + pdf(t.ch) + '" target="_blank" rel="noopener">① ' + U(t.ch) + ' ಮತ್ತೆ ಓದಿ</a>' +
@@ -589,7 +620,7 @@
               : '<a class="btn btn-gold" href="#' + BK[bookOf(t.ch)].mix + '">ಅಂತಿಮ ಮಾಕ್ ಟೆಸ್ಟ್ →</a>') + "</div></div>";
     app.innerHTML = html;
     var nr = document.getElementById("nextread");
-    if (nr) nr.addEventListener("click", function () { mark("daksha-read", nextCh.ch, Date.now()); });
+    if (nr) nr.addEventListener("click", function () { opened(nextCh.ch); if (window.D && D.track) D.track("loop-6-next", "Study loop 6: opened the next chapter after a test"); });
     top();
   }
 

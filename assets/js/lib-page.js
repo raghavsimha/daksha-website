@@ -8,7 +8,7 @@
   LIB.load().then(function (all) {
     var books = all.filter(function (x) { return x.chapters && x.chapters.length; });
     items = all.filter(function (x) { return !(x.chapters && x.chapters.length); });
-    feat.innerHTML = books.map(LIB.folder).join("");
+    feat.innerHTML = (window.KNVOTE ? KNVOTE.html("kannada-vote") : "") + books.map(LIB.folder).join("");
     var cats = ["ಎಲ್ಲಾ"];
     items.forEach(function (x) { if (x.category && cats.indexOf(x.category) < 0) cats.push(x.category); });
     chips.innerHTML = cats.map(function (c) { return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
@@ -17,7 +17,7 @@
       chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); render();
     });
     q.addEventListener("input", render); sort.addEventListener("change", render);
-    render(); D.reveal(feat); deep();
+    render(); D.reveal(feat); deep(); if (window.KNVOTE) KNVOTE.jump();
   }).catch(function () {
     grid.innerHTML = '<div class="empty err">PDF ಪಟ್ಟಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.</div>'; feat.innerHTML = "";
   });

@@ -134,7 +134,7 @@
     });
     shelves.forEach(function (sh) {
       var l = list.filter(function (x) { return x.shelf === sh.id; }); if (!l.length) return;
-      h += '<section class="vs-sh n' + Math.min(4, l.length) + '"><h2>' + esc(L(sh.kn, sh.en)) + (sh.note_en ? "<small>" + esc(L(sh.note_kn, sh.note_en)) + "</small>" : "") + '</h2><div class="rw">' + l.map(card).join("") + "</div></section>";
+      h += '<section class="vs-sh n' + Math.min(4, l.length) + '"><h2>' + esc(L(sh.kn, sh.en)) + (sh.note_en ? "<small>" + esc(L(sh.note_kn, sh.note_en)) + "</small>" : "") + '</h2><div class="rw">' + l.map(card).join("") + "</div></section>" + (sh.id === "science" && !s && window.KNVOTE ? KNVOTE.html("kannada-vote") : "");
     });
     if (s) sets.forEach(function (x) {
       if (!x.tb || (shelf && x.shelf !== shelf) || !setHas(x, lang)) return;
@@ -187,7 +187,7 @@
   }
   function draw() {
     var s = cur, y = pan.scrollTop, bits = s.parts.map(function (p) { return part(s, p); }).concat(s.tb ? [testName(s)] : []);
-    body.innerHTML = '<header class="hd" style="--dk:' + esc(s.dark) + '"><div><h2 id="vs-h">' + esc(name(s)) + "</h2><p>" + esc(other(s)) + " · " + bits.join(" · ") + "</p></div>" + headSeg(s) + '<button type="button" class="cl" data-close aria-label="' + L("ಮುಚ್ಚಿ", "Close") + '">' + ic("x") + '</button></header><div class="bks' + (s.parts.length > 1 ? " two" : "") + '">' + s.parts.map(partHTML).join("") + "</div>" +
+    body.innerHTML = '<header class="hd" style="--dk:' + esc(s.dark) + '"><div><h2 id="vs-h">' + esc(name(s)) + "</h2><p>" + esc(other(s)) + " · " + bits.join(" · ") + "</p></div>" + headSeg(s) + '<button type="button" class="cl" data-close aria-label="' + L("ಮುಚ್ಚಿ", "Close") + '">' + ic("x") + '</button></header><div class="bks' + (s.parts.length > 1 ? " two" : "") + '">' + s.parts.map(partHTML).join("") + "</div>" + (/^gensci-/.test(s.id) && window.KNVOTE ? KNVOTE.html() : "") +
       (s.tb ? '<div class="low' + ((s.tb.chapters || []).length ? "" : " one") + '">' + chapters(s) + side(s) + "</div>" : "") + setPrint(s);
     pan.scrollTop = y;
   }
@@ -265,6 +265,6 @@
 
   Promise.all([LIB.load(), D.json("/data/library-sets.json").catch(function () { return { shelves: [{ id: "more", kn: "ಪುಸ್ತಕಗಳು", en: "Books" }] }; })]).then(function (r) {
     books = r[0]; group(r[1]); filters(); drawTop(); render();
-    var h = decodeURIComponent(location.hash.slice(1)); if (h) open(h, { old: 1 });
+    var h = decodeURIComponent(location.hash.slice(1)); if (h) open(h, { old: 1 }); if (window.KNVOTE) KNVOTE.jump();
   }).catch(function () { top.innerHTML = ""; grid.innerHTML = '<p class="v-empty">' + L("ಪುಸ್ತಕಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.", "The books did not load. Check your internet and reload.") + "</p>"; });
 })();

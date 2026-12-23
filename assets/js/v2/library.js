@@ -67,7 +67,7 @@
   }
   function has(p, l) { return p.both || !!p[l]; }                 /* can this book be read in that language? */
   function setHas(s, l) { return !l || s.parts.some(function (p) { return has(p, l); }); }
-  function siteLang() { return str("daksha-lang"); }              /* only when the visitor chose one; the site's default says nothing about books */
+  function siteLang() { return UI.lang === "kn" ? "kn" : str("daksha-lang"); }              /* a Kannada address, or the visitor's choice; the site's default says nothing about books */
   function edition(p, l) { l = l || lang || str("daksha-lib-ed") || siteLang() || "kn"; return p[l] || p.kn || p.en; }
   function chBook(s, set) {                                       /* chapters to read: the chosen edition when it has its own, else the first book that has them. Same test ids in both. */
     var b = s.tb, p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0], e = p && edition(p, set && pick[p.kind]);

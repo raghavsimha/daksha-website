@@ -116,6 +116,7 @@
   function here() { return location.pathname + location.search + location.hash; }
   function spot(u) {                                                   // [path, screen]: filters and tabs of one screen count as the same screen
     var i = u.indexOf("#"), p = (i < 0 ? u : u.slice(0, i)).split("?")[0].replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1"), h = i < 0 ? "" : u.slice(i + 1);
+    p = p.replace(/^\/kn(?=\/|$)/, "") || "/";                            // the Kannada address of a page is the same screen
     if (p === "/tests") h = LISTS.test(h) ? "" : h;
     else if (p === "/mind") h = /^(L\d+|P\d+|match|order|pinmix|pinnews|lyr-.+)$/.test(h) ? h : "";
     else if (p === "/app") { h = h.split("?")[0]; if (h === "home") h = ""; }
@@ -151,7 +152,7 @@
     t.push(u); keepTrail(t); bk.hidden = atHome(u) || page === "reader";   // the PDF reader has its own back button
   }
   bk.addEventListener("click", function () {
-    var t = trail(), to = t.length > 1 ? t[t.length - 2] : above(here()), N = window.navigation, e = N && N.currentEntry && N.entries()[N.currentEntry.index - 1];
+    var t = trail(), to = t.length > 1 ? t[t.length - 2] : DUI.to ? DUI.to(above(here())) : above(here()), N = window.navigation, e = N && N.currentEntry && N.entries()[N.currentEntry.index - 1];
     keepTrail(t.slice(0, -1));                                         // this screen is left behind, so the next Back cannot return to it
     if (e && e.url && same(e.url.replace(location.origin, ""), to)) { history.back(); return; }   // really the page before: the browser also restores the scroll position
     if (location.hash && to.indexOf("#") < 0 && to.split("?")[0] === location.pathname) to += "#";
@@ -183,7 +184,7 @@
     put: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     toast: function (m) { var t = document.querySelector(".toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 2400); },
     share: function (title, url) {
-      url = new URL(url, location.origin).href;
+      url = new URL(url, location.origin).href; if (DUI.to) url = DUI.to(url);
       if (navigator.share) return navigator.share({ title: title, url: url }).catch(function () {});
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { D.toast("ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ · Link copied"); }, function () { prompt("Copy link:", url); });
       else prompt("Copy link:", url);
@@ -336,6 +337,7 @@
   }, true);
   /* D.shareRow(label, text, url): an invite row with WhatsApp, Telegram and (on phones) the system share sheet */
   D.shareRow = function (label, text, url) {
+    if (DUI.to) url = DUI.to(url);                                      // a Kannada student shares the Kannada address
     var e = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
     return '<div class="invite">' + (label ? "<span>" + label + "</span>" : "") +
       '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + "\n" + url) + '">WhatsApp</a>' +
@@ -403,6 +405,7 @@
   D.json("/data/site.json").then(function (s) {
     var c = s && s.analytics && s.analytics.goatcounter;
     if (c && /^[a-z0-9-]+$/.test(c) && location.hostname !== "localhost" && !DUI.preview) {
+      try { var rf = sessionStorage.getItem("daksha-ref"); if (rf) { sessionStorage.removeItem("daksha-ref"); window.goatcounter = Object.assign(window.goatcounter || {}, { referrer: rf }); } } catch (e) {}   // where the student came from, before / sent them to /kn/
       var sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
       sc.onload = function () { gq.splice(0).forEach(gsend); };
       sc.setAttribute("data-goatcounter", "https://" + c + ".goatcounter.com/count"); document.body.appendChild(sc);

@@ -14,7 +14,7 @@
   }
   function name(o) { return L(o.t, o.te || o.t); }
   function url(o) { return "/tests#ch-" + o.ch; }
-  function busy(o) { return !!document.querySelector("#app .player > .dots") || (location.pathname.indexOf("/tests") === 0 && location.hash.indexOf("#ch-" + o.ch) === 0 && !document.querySelector(".lp-steps")); }   /* a test is on the screen, or this one is loading */
+  function busy(o) { return !!document.querySelector("#app .player > .dots") || ((window.DUI && DUI.path || location.pathname).indexOf("/tests") === 0 && location.hash.indexOf("#ch-" + o.ch) === 0 && !document.querySelector(".lp-steps")); }   /* a test is on the screen, or this one is loading */
   function hide() { if (box) { box.remove(); box = null; } }
   function css() {
     if (document.getElementById("lp-css")) return;

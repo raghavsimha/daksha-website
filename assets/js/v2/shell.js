@@ -64,8 +64,8 @@
     if (page === "pyq") document.body.classList.add("v-pyq");
     var bi = document.querySelector(".mp-ban .mp-bi"); if (bi) bi.innerHTML = ic("map");
     /* names in 2.0: the interactive map = Daksha Map Pro, the gallery at /maps/ = Book maps */
-    var cr = document.querySelector('.crumbs a[href="/maps/"]'); if (cr) cr.textContent = "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು";
-    if (/^\/maps\/(index\.html)?$/.test(location.pathname)) {
+    var cr = document.querySelector('.crumbs a[href$="/maps/"]'); if (cr) cr.textContent = "ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು";
+    if (/^\/maps\/(index\.html)?$/.test(UI.path)) {
       var h = document.getElementById("q-title"), was = "ನಕ್ಷೆ ಅಕಾಡೆಮಿ", now = L("ಪುಸ್ತಕದ ನಕ್ಷೆಗಳು", "Book maps");
       if (h) h.textContent = h.textContent.replace(was, now); document.title = document.title.replace(was, now);
     }

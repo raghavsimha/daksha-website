@@ -2,7 +2,7 @@
   var D = window.D, esc = D.esc;
   /* old one-page anchors that were shared before the redesign */
   var OLD = { "#pdfs": "/library/", "#tests": "/tests", "#series": "/videos/", "#about": "/about/" };
-  if (OLD[location.hash]) { location.replace(OLD[location.hash]); return; }
+  if (OLD[location.hash]) { location.replace(DUI.to(OLD[location.hash])); return; }
   function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
   var T = window.TESTS || [];
   var all = [].concat.apply([], T.map(function (t) { return t.qs; }));

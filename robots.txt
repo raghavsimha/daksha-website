@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /progress/
+Disallow: /kn/progress/
 
 Sitemap: https://dakshacivilsprep.com/sitemap.xml

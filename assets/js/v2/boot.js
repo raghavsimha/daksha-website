@@ -18,17 +18,40 @@
 
   var UI = window.DUI = { on: v === "2", live: live, preview: !live, framed: !!once, tag: tag };
 
-  /* Language. Website: English unless the visitor picked Kannada (localStorage "daksha-lang", the header button).
+  /* Language. The address decides: / is English, /kn/ is Kannada (the kn/ folder is made by tools/website/lang_pages.py; window.DLANG is set
+     by the small script it puts in every page, which also takes students who chose Kannada from an old link to /kn/).
+     Pages without a /kn/ address (404) follow the visitor's choice (localStorage "daksha-lang", the header button).
      App: always English, as before (its own screens are English-only). ?lang=en / ?lang=kn also sets it.
      In English, i18n-en.js + i18n.js swap the interface words as the page is built (they are not loaded in Kannada). */
   var APPM = d.classList.contains("app"), lq = location.search.match(/[?&]lang=(en|kn)/), lg = "en";
   try { if (lq) localStorage.setItem("daksha-lang", lq[1]); lg = localStorage.getItem("daksha-lang") || "en"; } catch (e) { if (lq) lg = lq[1]; }
-  UI.lang = APPM ? "en" : lg; UI.en = UI.lang === "en"; UI.site_en = UI.en && !APPM;
+  UI.lang = APPM ? "en" : window.DLANG || lg; UI.en = UI.lang === "en"; UI.site_en = UI.en && !APPM;
   UI.L = function (kn, en) { return UI.en ? en : kn; };
   UI.setLang = function (l) {
     try { localStorage.setItem("daksha-lang", l); localStorage.removeItem("daksha-map-lang"); } catch (e) {}
+    if (window.DLANG && window.DLANG !== l) { location.href = (l === "kn" ? "/kn" : "") + UI.path + location.hash; return; }
     location.href = location.pathname + location.hash; if (location.hash) location.reload();
   };
+  /* UI.path = this page's address without /kn (use it instead of location.pathname to know which page this is).
+     UI.to("/tests#ch-5") = the same address in the visitor's language: in Kannada "/kn/tests#ch-5". Files, /store/ and /app/ stay as they are. */
+  var KN_PAGES = ["/", "/tests", "/library/", "/series/", "/pyq/", "/maps/", "/maps/pro/", "/mind/", "/current-affairs/", "/videos/", "/about/", "/progress/", "/revise/", "/plan/", "/privacy/", "/disclaimer/"];
+  UI.path = location.pathname.replace(/^\/kn(?=\/)/, "");
+  UI.to = function (u) {
+    if (UI.lang !== "kn" || !u) return u;
+    var m = String(u).match(/^(https?:\/\/[^\/?#]+)?(\/[^?#]*)([^]*)$/);
+    if (!m || (m[1] && m[1] !== location.origin && m[1] !== "https://dakshacivilsprep.com") || KN_PAGES.indexOf(m[2]) < 0) return u;
+    return (m[1] || "") + "/kn" + m[2] + m[3];
+  };
+  /* Kannada pages: links written by the scripts also stay in /kn/ */
+  if (window.DLANG === "kn" && UI.lang === "kn" && window.MutationObserver) (function () {
+    function fix(a) { var h = a.getAttribute("href"), t = UI.to(h); if (t !== h) a.setAttribute("href", t); }
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        if (m.type === "attributes") { if (m.target.tagName === "A") fix(m.target); return; }
+        m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.tagName === "A") fix(n); n.querySelectorAll("a[href]").forEach(fix); });
+      });
+    }).observe(d, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  })();
   if (UI.site_en) {
     d.setAttribute("lang", "en"); d.classList.add("lang-en");
     document.write('<script src="/assets/js/i18n-en.js' + tag + '"><\/script><script src="/assets/js/i18n.js' + tag + '"><\/script>');
@@ -48,7 +71,7 @@
   if (UI.on) {
     d.classList.add("v2");
     UI.css("tokens"); UI.css("v2");
-    if (d.classList.contains("app") || !/^\/(index\.html|library\/|mind\/|revise\/|maps\/pro\/)?$/.test(location.pathname)) UI.css("pages");
+    if (d.classList.contains("app") || !/^\/(index\.html|library\/|mind\/|revise\/|maps\/pro\/)?$/.test(UI.path)) UI.css("pages");
     /* the phone's status bar follows the theme (app: light or dark) */
     var bar = function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", d.getAttribute("data-theme") === "dark" ? "#192135" : "#FFFFFF"); };
     bar(); if (window.MutationObserver) new MutationObserver(bar).observe(d, { attributes: true, attributeFilter: ["data-theme"] });

@@ -223,13 +223,7 @@
     if (pan.hidden) return; pan.hidden = true; body.innerHTML = ""; cur = null; document.body.style.overflow = ""; drawTop(); render();
     var f = grid.querySelector('[data-set="' + from + '"]'); if (f) f.focus({ preventScroll: true });
   }
-  /* study loop (loop.js): remember the chapter so its test can be offered afterwards. Parts of several chapters (Land Reforms): only after the last one. */
-  function loop(id, h) {
-    var hit = null; if (!window.LOOP) return false;
-    books.forEach(function (b) { (b.chapters || []).forEach(function (c, i) { if (!hit && c.file && encodeURI(c.file) === h) hit = { b: b, c: c, i: i }; }); });
-    if (!hit || hit.b.no_tests || hit.c.no_test || hit.b.chapters.slice(hit.i + 1).some(function (c) { return testId(hit.b, c) === id; })) { LOOP.hide(); return false; }
-    LOOP.read({ ch: id, t: hit.c.n + ". " + hit.c.title, te: hit.c.n + ". " + (hit.c.title_en || hit.c.title), en: /-english$/.test(slug(hit.b)) ? 1 : 0 }); return true;
-  }
+  if (window.LOOP) LOOP.tests = function (s) { var x = setOf(s); return x && x.tb ? x.turl : ""; };       /* study loop (loop.js): the tests of a full book, also for its PYQ book */
   function find(s) { return books.filter(function (b) { return slug(b) === s; })[0]; }
   function title(b) { return L(b.title, b.title_en || b.title); }
 
@@ -245,15 +239,14 @@
     if ((x = t.closest("[data-ch]"))) {                            /* a chapter: remember it, mark it read, open it */
       var h = x.getAttribute("href"), r = D.get("daksha-read"); r[x.dataset.ch] = Date.now(); D.put("daksha-read", r);
       LN.recent({ k: "pdf", id: h, title: x.dataset.t, sub: x.dataset.s, url: h });
-      var lp = loop(+x.dataset.ch, h);
-      if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { e.preventDefault(); D.preview(x.dataset.t, h, true); if (lp) LOOP.preview(); }
+      if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { e.preventDefault(); D.preview(x.dataset.t, h, true); if (window.LOOP) LOOP.preview(); }
       if (cur) draw(); else drawTop(); return;
     }
     if (t.closest("[data-close]")) return close();
     if ((x = t.closest("[data-edall]"))) { cur.parts.forEach(function (p) { pick[p.kind] = x.dataset.edall; }); keep("daksha-lib-ed", x.dataset.edall); draw(); return refocus('[data-edall="' + x.dataset.edall + '"]'); }
     if ((x = t.closest("[data-ed]"))) { pick[x.dataset.k] = x.dataset.ed; keep("daksha-lib-ed", x.dataset.ed); draw(); return refocus('[data-ed="' + x.dataset.ed + '"][data-k="' + x.dataset.k + '"]'); }
     if (t.closest("[data-all]")) { all = true; draw(); return refocus('[data-n="7"] a'); }
-    if ((x = t.closest("[data-read]"))) { var b = find(x.dataset.read); LN.recent({ k: "pdf", id: url(b), title: title(b), sub: "", url: url(b) }); return D.preview(title(b), url(b), true); }
+    if ((x = t.closest("[data-read]"))) { var b = find(x.dataset.read); LN.recent({ k: "pdf", id: url(b), title: title(b), sub: "", url: url(b) }); D.preview(title(b), url(b), true); if (window.LOOP) LOOP.preview(); return; }
     if ((x = t.closest("[data-share]"))) { var sb = find(x.dataset.share); return D.share(title(sb), "/library/#" + slug(sb)); }
     if ((x = t.closest("[data-set]"))) return open(x.dataset.set, { ch: +x.dataset.c || 0, to: x.dataset.to });
     if (t.closest("[data-to]")) return to($("vs-ch"));

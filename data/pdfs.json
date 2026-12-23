@@ -1,6 +1,28 @@
 {
   "items": [
     {
+      "title": "ಸಂವಹನ ಪತ್ರಿಕೆ-2: ಬಿಡಿಸಿದ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು · ಸಂಪುಟ 1",
+      "title_en": "Communication Paper-2: Solved Papers · Volume 1",
+      "category": "PYQ",
+      "description": "KEA ಮತ್ತು KPSC ಪತ್ರಿಕೆ-2ರ 31 ನೈಜ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು ಪತ್ರಿಕೆವಾರು, 1,172 ಪುಟ, 3,099 ಪ್ರಶ್ನೆಗಳು. 16 KEA ಪತ್ರಿಕೆಗಳು (SDA, FDA, VAO, Group A & B, Legislative Council, BMTC, GTTC; 2023–2026) ಮತ್ತು 15 KPSC ಪತ್ರಿಕೆಗಳು (Group-C, CTI, MVI; 2016–2025). ಪ್ರತಿ ಪ್ರಶ್ನೆ ಮೂಲ ಪತ್ರಿಕೆಯಲ್ಲಿ ಇದ್ದಂತೆಯೇ; ಸರಿ ಉತ್ತರ ಏಕೆ ಸರಿ, ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು, Trap ಮತ್ತು ನೆನಪಿನ ಸೂತ್ರ ಸಹಿತ. ಕನ್ನಡ ವಿಭಾಗ ಕನ್ನಡದಲ್ಲಿ, ಇಂಗ್ಲಿಷ್ ವಿಭಾಗ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ, ಕಂಪ್ಯೂಟರ್ ವಿಭಾಗ ಎರಡೂ ಭಾಷೆಗಳಲ್ಲಿ.",
+      "size": "104 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/comm-solved-vol1.webp",
+      "slug": "comm-solved-papers-vol1",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-comm-solved-vol1.pdf"
+    },
+    {
+      "title": "ಸಂವಹನ ಪತ್ರಿಕೆ-2: ಬಿಡಿಸಿದ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು · ಸಂಪುಟ 2",
+      "title_en": "Communication Paper-2: Solved Papers · Volume 2",
+      "category": "PYQ",
+      "description": "KPSC FDA ಮತ್ತು SDA ಪರೀಕ್ಷೆಗಳ 17 ನೈಜ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು (2011–2021) ಪತ್ರಿಕೆವಾರು, 580 ಪುಟ, 1,680 ಪ್ರಶ್ನೆಗಳು: ಸಾಮಾನ್ಯ ಕನ್ನಡ, General English ಮತ್ತು ಕಂಪ್ಯೂಟರ್. ಪ್ರತಿ ಪ್ರಶ್ನೆ ಮೂಲ ಪತ್ರಿಕೆಯಲ್ಲಿ ಇದ್ದಂತೆಯೇ; ಸರಿ ಉತ್ತರ ಏಕೆ ಸರಿ, ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು, ವ್ಯಾಕರಣ ನಿಯಮ ಮತ್ತು Trap ಸಹಿತ. ಪ್ರತಿ ಪತ್ರಿಕೆಗೂ ಅಂಕಪಟ್ಟಿ ಮತ್ತು ಪುನರಾವರ್ತನೆಯ ನಕ್ಷೆ.",
+      "size": "59 MB",
+      "date": "2026-12-23",
+      "cover": "/assets/covers/comm-solved-vol2.webp",
+      "slug": "comm-solved-papers-vol2",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-comm-solved-vol2.pdf"
+    },
+    {
       "title": "GPSTR Paper 1 – General Paper (English Edition)",
       "category": "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ",
       "description": "Full book in English. 418 pages, 51 chapters, 1,827 MCQs with answers and 3 full mock tests for the Graduate Primary School Teacher (Classes 6 to 8) examination of 2026-27. Covers General Knowledge, Current Affairs, General Kannada (written in Kannada), General English, Educational Psychology, Computer Literacy, Value Education and Health Education. Every chapter has short notes, diagrams, Traps and a one-minute revision; revision sheets at the end. Follows the department's syllabus and the official 2026 model paper. Real questions carry their exam name and year. Facts as of December 2026.",

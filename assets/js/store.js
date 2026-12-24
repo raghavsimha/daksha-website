@@ -162,9 +162,16 @@
     var box = $("#shelves"); if (!box) return;
     var all = listed().filter(match), on = sorted(all.filter(function (i) { return i.status === "available"; })), soon = sorted(all.filter(function (i) { return i.status === "soon"; }));
     var filtering = filter !== "All" || query;
+    /* Daksha's own books get their own line; daksha:true marks one that has no free PDF (external) */
+    var own = function (i) { return !!i.daksha || !i.external; }, ours = on.filter(own), others = on.filter(function (i) { return !own(i); });
+    var shelf = function (name, list) { return list.length ? '<div class="sh-h"><h2>' + name + "</h2><span>" + list.length + " " + L("ಪುಸ್ತಕ", list.length === 1 ? "book" : "books") + "</span></div>" + grid(list) : ""; };
     box.innerHTML = (all.length ? "" : '<div class="empty"><p>' + L("ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವ ಪುಸ್ತಕವೂ ಸಿಗಲಿಲ್ಲ.", "No book matches this search.") + "</p></div>") +
-      (on.length ? '<div class="sh-h"><h2>' + (filtering ? L("ಫಲಿತಾಂಶ", "Results") : L("ಮಾರಾಟದಲ್ಲಿರುವ ಪುಸ್ತಕಗಳು", "Books on sale")) + "</h2><span>" + on.length + " " + L("ಪುಸ್ತಕ", on.length === 1 ? "book" : "books") + "</span></div>" + grid(on) : "") +
-      (soon.length ? '<div class="sh-h"><h2>' + L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ", "Coming soon") + "</h2><span>" + soon.length + " " + L("ಪುಸ್ತಕ", soon.length === 1 ? "book" : "books") + "</span></div>" + grid(soon) : "");
+      (filtering ? shelf(L("ಫಲಿತಾಂಶ", "Results"), on) :
+        !ours.length || !others.length ? shelf(L("ಮಾರಾಟದಲ್ಲಿರುವ ಪುಸ್ತಕಗಳು", "Books on sale"), on) :
+        shelf(L("ಮಾರಾಟದಲ್ಲಿರುವ ದಕ್ಷ ಪುಸ್ತಕಗಳು", "Daksha books on sale"), ours) + shelf(L("ಮಾರಾಟದಲ್ಲಿರುವ ಇತರ ಪುಸ್ತಕಗಳು", "Other books on sale"), others)) +
+      (filtering || !soon.some(own) || soon.every(own) ? shelf(L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ", "Coming soon"), soon) :
+        shelf(L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿರುವ ದಕ್ಷ ಪುಸ್ತಕಗಳು", "Daksha books coming soon"), soon.filter(own)) +
+        shelf(L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿರುವ ಇತರ ಪುಸ್ತಕಗಳು", "Other books coming soon"), soon.filter(function (i) { return !own(i); })));
     badge();
   }
   function promo(list) {

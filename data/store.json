@@ -72,7 +72,8 @@
     "Science": "ವಿಜ್ಞಾನ",
     "Geography": "ಭೂಗೋಳ",
     "Economy": "ಅರ್ಥಶಾಸ್ತ್ರ",
-    "Beat Forester": "ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ"
+    "Beat Forester": "ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ",
+    "KEA IEO": "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ"
   },
   "items": [
     {
@@ -115,6 +116,94 @@
       "reviews": [],
       "by": "Kotresh Danammanavar",
       "by_kn": "ಕೊಟ್ರೇಶ್ ದಾನಮ್ಮನವರ"
+    },
+    {
+      "id": "ieo-kannada",
+      "title": "Industrial Extension Officer (Kannada Edition) – Specific Paper 2, KEA recruitment",
+      "title_kn": "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (ಕನ್ನಡ ಆವೃತ್ತಿ) – KEA ನೇಮಕಾತಿ, ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ 2",
+      "short": "Kannada: Industrial Extension Officer",
+      "short_kn": "ಕನ್ನಡ: ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ",
+      "tag": "KEA IEO",
+      "cover": "/assets/store/ieo-kannada/cover.webp",
+      "hero": "/assets/store/ieo-kannada/hero.webp",
+      "look": 10,
+      "price": 350,
+      "mrp": 495,
+      "status": "soon",
+      "order": "",
+      "external": true,
+      "daksha": true,
+      "edition": "1st edition · 2027",
+      "edition_kn": "ಮೊದಲನೇ ಆವೃತ್ತಿ · 2027",
+      "spec": "A4 · 370+ pages · Kannada · two-colour printing inside",
+      "spec_kn": "A4 · 370ಕ್ಕೂ ಹೆಚ್ಚು ಪುಟಗಳು · ಕನ್ನಡ · ಒಳಪುಟಗಳಲ್ಲಿ ಎರಡು ಬಣ್ಣಗಳ ಮುದ್ರಣ",
+      "about": "A syllabus-based guide in Kannada for Paper 2 (Specific Paper) of the KEA Industrial Extension Officer exam. Every topic starts from the basics, so students from an engineering, science or commerce background can all follow it.",
+      "about_kn": "KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ ಪರೀಕ್ಷೆಯ ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ 2ಕ್ಕಾಗಿ ಪಠ್ಯಕ್ರಮ ಆಧಾರಿತ ಕೈಪಿಡಿ. ಈ ಪುಸ್ತಕ ಕನ್ನಡ ಭಾಷೆಯಲ್ಲಿದೆ. ಪ್ರತಿ ವಿಷಯವನ್ನೂ ಮೂಲದಿಂದ ವಿವರಿಸಲಾಗಿದೆ. ಆದ್ದರಿಂದ ಇಂಜಿನಿಯರಿಂಗ್, ವಿಜ್ಞಾನ ಅಥವಾ ವಾಣಿಜ್ಯ, ಯಾವುದೇ ಹಿನ್ನೆಲೆಯ ವಿದ್ಯಾರ್ಥಿಯೂ ಸುಲಭವಾಗಿ ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳಬಹುದು.",
+      "inside": [
+        "29 chapters in syllabus order: management, entrepreneurship, communication, business plan, rural industrialisation and MSME, Acts and policies",
+        "505 practice questions with answers and explanations; 118 of them are real questions from other recruitment exams, shown with exam name and year",
+        "Companies Act, GST, MSMED, KVIC, KIFA, RTI, KTPP and the Karnataka Industrial Policy, each in its own chapter",
+        "Charts, tables, flow charts and worked calculations such as ROI, NPV and IRR",
+        "A complete sample business plan: one millet unit in Dharwad, from the idea to the bank loan",
+        "The official syllabus with chapter and page numbers, and a 30-day reading plan",
+        "Unit 1 (Constitution and polity): a short guide to how KEA asks these questions. Read the lessons of this unit from a polity book"
+      ],
+      "inside_kn": [
+        "ಪಠ್ಯಕ್ರಮದ ಕ್ರಮದಲ್ಲೇ 29 ಅಧ್ಯಾಯಗಳಿವೆ: ನಿರ್ವಹಣೆ, ಉದ್ಯಮಶೀಲತೆ, ಸಂವಹನ, ವ್ಯವಹಾರ ಯೋಜನೆ, ಗ್ರಾಮೀಣ ಕೈಗಾರಿಕೀಕರಣ ಮತ್ತು MSME, ಕಾಯಿದೆಗಳು ಮತ್ತು ನೀತಿಗಳು.",
+        "ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯಿರುವ 505 ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳಿವೆ. ಇವುಗಳಲ್ಲಿ 118 ಪ್ರಶ್ನೆಗಳು ಬೇರೆ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ ನೈಜ ಪ್ರಶ್ನೆಗಳಾಗಿದ್ದು, ಪರೀಕ್ಷೆಯ ಹೆಸರು ಮತ್ತು ವರ್ಷವನ್ನು ನೀಡಲಾಗಿದೆ.",
+        "ಕಂಪನಿಗಳ ಕಾಯಿದೆ, GST, MSMED, KVIC, KIFA, RTI, KTPP ಮತ್ತು ಕರ್ನಾಟಕ ಕೈಗಾರಿಕಾ ನೀತಿಗೆ ಪ್ರತ್ಯೇಕ ಅಧ್ಯಾಯಗಳಿವೆ.",
+        "ಚಿತ್ರಗಳು, ಕೋಷ್ಟಕಗಳು, ಫ್ಲೋಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ROI, NPV, IRR ಲೆಕ್ಕದ ಉದಾಹರಣೆಗಳಿವೆ.",
+        "ಒಂದು ಸಂಪೂರ್ಣ ಮಾದರಿ ವ್ಯವಹಾರ ಯೋಜನೆಯಿದೆ. ಧಾರವಾಡದ ಸಿರಿಧಾನ್ಯ ಘಟಕವೊಂದು ಕಲ್ಪನೆಯಿಂದ ಬ್ಯಾಂಕ್ ಸಾಲದವರೆಗೆ ಹೇಗೆ ಸಾಗುತ್ತದೆ ಎಂದು ತೋರಿಸಲಾಗಿದೆ.",
+        "ಅಧಿಕೃತ ಪಠ್ಯಕ್ರಮವನ್ನು ಅಧ್ಯಾಯ ಮತ್ತು ಪುಟ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ನೀಡಲಾಗಿದೆ. 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆಯೂ ಇದೆ.",
+        "ಘಟಕ 1 (ಸಂವಿಧಾನ ಮತ್ತು ರಾಜ್ಯಶಾಸ್ತ್ರ): KEA ಈ ವಿಷಯದಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳುವ ರೀತಿಯನ್ನು ಸಂಕ್ಷಿಪ್ತವಾಗಿ ವಿವರಿಸಲಾಗಿದೆ. ಈ ಘಟಕದ ಪಾಠಗಳನ್ನು ರಾಜ್ಯಶಾಸ್ತ್ರ ಪುಸ್ತಕದಿಂದ ಓದಬೇಕು."
+      ],
+      "reviews": [],
+      "by": "Daksha Civils Prep Team · Guidance: Raghav",
+      "by_kn": "ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ ತಂಡ · ಮಾರ್ಗದರ್ಶನ: ರಾಘವ್"
+    },
+    {
+      "id": "ieo-english",
+      "title": "Industrial Extension Officer (English Edition) – Specific Paper 2, KEA recruitment",
+      "title_kn": "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (ಇಂಗ್ಲಿಷ್ ಆವೃತ್ತಿ) – KEA ನೇಮಕಾತಿ, ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ 2",
+      "short": "English: Industrial Extension Officer",
+      "short_kn": "ಇಂಗ್ಲಿಷ್: ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ",
+      "tag": "KEA IEO",
+      "cover": "/assets/store/ieo-english/cover.webp",
+      "hero": "/assets/store/ieo-english/hero.webp",
+      "look": 10,
+      "price": 350,
+      "mrp": 495,
+      "status": "soon",
+      "order": "",
+      "external": true,
+      "daksha": true,
+      "edition": "1st edition · 2027",
+      "edition_kn": "ಮೊದಲನೇ ಆವೃತ್ತಿ · 2027",
+      "spec": "A4 · 370+ pages · English · two-colour printing inside",
+      "spec_kn": "A4 · 370ಕ್ಕೂ ಹೆಚ್ಚು ಪುಟಗಳು · ಇಂಗ್ಲಿಷ್ · ಒಳಪುಟಗಳಲ್ಲಿ ಎರಡು ಬಣ್ಣಗಳ ಮುದ್ರಣ",
+      "about": "A syllabus-based guide in English for Paper 2 (Specific Paper) of the KEA Industrial Extension Officer exam. Every topic starts from the basics, so students from an engineering, science or commerce background can all follow it.",
+      "about_kn": "KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ ಪರೀಕ್ಷೆಯ ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ 2ಕ್ಕಾಗಿ ಪಠ್ಯಕ್ರಮ ಆಧಾರಿತ ಕೈಪಿಡಿ. ಈ ಪುಸ್ತಕ ಇಂಗ್ಲಿಷ್ ಭಾಷೆಯಲ್ಲಿದೆ. ಪ್ರತಿ ವಿಷಯವನ್ನೂ ಮೂಲದಿಂದ ವಿವರಿಸಲಾಗಿದೆ. ಆದ್ದರಿಂದ ಇಂಜಿನಿಯರಿಂಗ್, ವಿಜ್ಞಾನ ಅಥವಾ ವಾಣಿಜ್ಯ, ಯಾವುದೇ ಹಿನ್ನೆಲೆಯ ವಿದ್ಯಾರ್ಥಿಯೂ ಸುಲಭವಾಗಿ ಅರ್ಥ ಮಾಡಿಕೊಳ್ಳಬಹುದು.",
+      "inside": [
+        "29 chapters in syllabus order: management, entrepreneurship, communication, business plan, rural industrialisation and MSME, Acts and policies",
+        "505 practice questions with answers and explanations; 118 of them are real questions from other recruitment exams, shown with exam name and year",
+        "Companies Act, GST, MSMED, KVIC, KIFA, RTI, KTPP and the Karnataka Industrial Policy, each in its own chapter",
+        "Charts, tables, flow charts and worked calculations such as ROI, NPV and IRR",
+        "A complete sample business plan: one millet unit in Dharwad, from the idea to the bank loan",
+        "The official syllabus with chapter and page numbers, and a 30-day reading plan",
+        "Unit 1 (Constitution and polity): a short guide to how KEA asks these questions. Read the lessons of this unit from a polity book"
+      ],
+      "inside_kn": [
+        "ಪಠ್ಯಕ್ರಮದ ಕ್ರಮದಲ್ಲೇ 29 ಅಧ್ಯಾಯಗಳಿವೆ: ನಿರ್ವಹಣೆ, ಉದ್ಯಮಶೀಲತೆ, ಸಂವಹನ, ವ್ಯವಹಾರ ಯೋಜನೆ, ಗ್ರಾಮೀಣ ಕೈಗಾರಿಕೀಕರಣ ಮತ್ತು MSME, ಕಾಯಿದೆಗಳು ಮತ್ತು ನೀತಿಗಳು.",
+        "ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯಿರುವ 505 ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳಿವೆ. ಇವುಗಳಲ್ಲಿ 118 ಪ್ರಶ್ನೆಗಳು ಬೇರೆ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ ನೈಜ ಪ್ರಶ್ನೆಗಳಾಗಿದ್ದು, ಪರೀಕ್ಷೆಯ ಹೆಸರು ಮತ್ತು ವರ್ಷವನ್ನು ನೀಡಲಾಗಿದೆ.",
+        "ಕಂಪನಿಗಳ ಕಾಯಿದೆ, GST, MSMED, KVIC, KIFA, RTI, KTPP ಮತ್ತು ಕರ್ನಾಟಕ ಕೈಗಾರಿಕಾ ನೀತಿಗೆ ಪ್ರತ್ಯೇಕ ಅಧ್ಯಾಯಗಳಿವೆ.",
+        "ಚಿತ್ರಗಳು, ಕೋಷ್ಟಕಗಳು, ಫ್ಲೋಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ROI, NPV, IRR ಲೆಕ್ಕದ ಉದಾಹರಣೆಗಳಿವೆ.",
+        "ಒಂದು ಸಂಪೂರ್ಣ ಮಾದರಿ ವ್ಯವಹಾರ ಯೋಜನೆಯಿದೆ. ಧಾರವಾಡದ ಸಿರಿಧಾನ್ಯ ಘಟಕವೊಂದು ಕಲ್ಪನೆಯಿಂದ ಬ್ಯಾಂಕ್ ಸಾಲದವರೆಗೆ ಹೇಗೆ ಸಾಗುತ್ತದೆ ಎಂದು ತೋರಿಸಲಾಗಿದೆ.",
+        "ಅಧಿಕೃತ ಪಠ್ಯಕ್ರಮವನ್ನು ಅಧ್ಯಾಯ ಮತ್ತು ಪುಟ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ನೀಡಲಾಗಿದೆ. 30 ದಿನಗಳ ಓದುವ ಯೋಜನೆಯೂ ಇದೆ.",
+        "ಘಟಕ 1 (ಸಂವಿಧಾನ ಮತ್ತು ರಾಜ್ಯಶಾಸ್ತ್ರ): KEA ಈ ವಿಷಯದಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳುವ ರೀತಿಯನ್ನು ಸಂಕ್ಷಿಪ್ತವಾಗಿ ವಿವರಿಸಲಾಗಿದೆ. ಈ ಘಟಕದ ಪಾಠಗಳನ್ನು ರಾಜ್ಯಶಾಸ್ತ್ರ ಪುಸ್ತಕದಿಂದ ಓದಬೇಕು."
+      ],
+      "reviews": [],
+      "by": "Daksha Civils Prep Team · Guidance: Raghav",
+      "by_kn": "ದಕ್ಷ ಸಿವಿಲ್ಸ್ ಪ್ರೆಪ್ ತಂಡ · ಮಾರ್ಗದರ್ಶನ: ರಾಘವ್"
     },
     {
       "id": "gandhadagudi-maths",
@@ -374,6 +463,8 @@
   ],
   "order_whatsapp": "",
   "feature": [
+    "ieo-kannada",
+    "ieo-english",
     "gandhadagudi"
   ]
 }

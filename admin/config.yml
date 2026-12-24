@@ -318,6 +318,7 @@ collections:
               - { name: Geography, label: "Geography", widget: string }
               - { name: Economy, label: "Economy", widget: string }
               - { name: "Beat Forester", label: "Beat Forester", widget: string, required: false }
+              - { name: "KEA IEO", label: "KEA IEO", widget: string, required: false }
           - name: items
             label: "Books (shown in this order)"
             label_singular: "Book"
@@ -337,7 +338,7 @@ collections:
               - { name: mrp, label: "MRP ₹ (shown struck out; leave equal to price for no discount)", widget: number, value_type: int, min: 1, required: false }
               - { name: title, label: "Title (English)", widget: string }
               - { name: title_kn, label: "Title (Kannada)", widget: string, required: false }
-              - { name: tag, label: "Subject", widget: select, options: ["History", "Polity", "Combo", "Science", "Geography", "Economy", "Beat Forester"] }
+              - { name: tag, label: "Subject", widget: select, options: ["History", "Polity", "Combo", "Science", "Geography", "Economy", "Beat Forester", "KEA IEO"] }
               - { name: spec, label: "Details line (English, e.g. A4 · 500 pages · Kannada)", widget: string, required: false }
               - { name: spec_kn, label: "Details line (Kannada)", widget: string, required: false }
               - { name: about, label: "About (English)", widget: text, required: false }
@@ -350,7 +351,8 @@ collections:
               - { name: pdf, label: "Free PDF share-link name in the Library (don't change)", widget: string, required: false }
               - { name: look, label: "Look-inside pages (number; Claude makes these)", widget: number, value_type: int, required: false }
               - { name: order, label: "How to order (WhatsApp = 'Order on WhatsApp' button instead of the cart)", widget: select, required: false, options: [{ label: "Cart + online payment", value: "" }, { label: "WhatsApp", value: "whatsapp" }] }
-              - { name: external, label: "Not a Daksha book (hides the Free PDF comparison)", widget: boolean, required: false, default: false }
+              - { name: external, label: "No free PDF of this book (hides the Free PDF comparison)", widget: boolean, required: false, default: false }
+              - { name: daksha, label: "Daksha's own book (shown on the Daksha line in the store)", widget: boolean, required: false, default: false }
               - { name: by, label: "Author / publisher line (English, shown on the card)", widget: string, required: false }
               - { name: by_kn, label: "Author / publisher line (Kannada)", widget: string, required: false }
               - { name: short, label: "Short name (English, for the banner)", widget: string, required: false }

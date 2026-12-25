@@ -4,7 +4,7 @@
 // The page side: assets/js/kn-vote.js (hides itself once the Kannada book is in the library) and wantBtn() in assets/js/store.js.
 import { json, sameOrigin, isAdmin } from "./store/_store.js";
 
-const POLLS = { "gensci-kn": ["kn", "en"], "want-ieo-kannada": ["yes"], "want-ieo-english": ["yes"] };
+const POLLS = { "gensci-kn": ["kn", "en"], "want-ieo-kannada": ["yes"], "want-ieo-english": ["yes"], "want-current-affairs-2026-kannada": ["yes"], "want-current-affairs-2026-english": ["yes"] };
 
 let ready = null;
 function vdb(env) {

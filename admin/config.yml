@@ -319,6 +319,7 @@ collections:
               - { name: Economy, label: "Economy", widget: string }
               - { name: "Beat Forester", label: "Beat Forester", widget: string, required: false }
               - { name: "KEA IEO", label: "KEA IEO", widget: string, required: false }
+              - { name: "Current Affairs", label: "Current Affairs", widget: string, required: false }
           - name: items
             label: "Books (shown in this order)"
             label_singular: "Book"
@@ -338,7 +339,7 @@ collections:
               - { name: mrp, label: "MRP ₹ (shown struck out; leave equal to price for no discount)", widget: number, value_type: int, min: 1, required: false }
               - { name: title, label: "Title (English)", widget: string }
               - { name: title_kn, label: "Title (Kannada)", widget: string, required: false }
-              - { name: tag, label: "Subject", widget: select, options: ["History", "Polity", "Combo", "Science", "Geography", "Economy", "Beat Forester", "KEA IEO"] }
+              - { name: tag, label: "Subject", widget: select, options: ["History", "Polity", "Combo", "Science", "Geography", "Economy", "Beat Forester", "KEA IEO", "Current Affairs"] }
               - { name: spec, label: "Details line (English, e.g. A4 · 500 pages · Kannada)", widget: string, required: false }
               - { name: spec_kn, label: "Details line (Kannada)", widget: string, required: false }
               - { name: about, label: "About (English)", widget: text, required: false }

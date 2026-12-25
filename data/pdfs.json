@@ -1,6 +1,124 @@
 {
   "items": [
     {
+      "title": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026 · ಇಡೀ ವರ್ಷ ಒಂದೇ ಪುಸ್ತಕದಲ್ಲಿ",
+      "title_en": "Current Affairs 2026 (Full Book)",
+      "category": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ",
+      "description": "290 ಪುಟಗಳಲ್ಲಿ ಇಡೀ 2026ರ ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ: ಕರ್ನಾಟಕ, ರಾಜ್ಯವ್ಯವಸ್ಥೆ, ಆರ್ಥಿಕತೆ, ಪರಿಸರ, ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ, ಅಂತರರಾಷ್ಟ್ರೀಯ ಸಂಬಂಧಗಳು, ಯೋಜನೆಗಳು ಮತ್ತು ವರದಿಗಳು, ರಕ್ಷಣೆ, ಸಮಾಜ, ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ, ಪ್ರಶಸ್ತಿಗಳು ಮತ್ತು ಕ್ರೀಡೆ. ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳ ನಕ್ಷೆಗಳು, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್ ಮತ್ತು ವಿವರಣೆ ಸಹಿತ 400 ಪ್ರಶ್ನೆಗಳು. 25 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. ಅದೇ 400 ಪ್ರಶ್ನೆಗಳ 18 ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್‌ಗಳು. KPSC · KEA · FDA · SDA · PSI · UPSC.",
+      "size": "69 MB",
+      "date": "2026-12-25",
+      "cover": "/assets/covers/ca-book-2026.webp",
+      "slug": "current-affairs-2026",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-current-affairs-2026-kannada.pdf",
+      "tests": "#ca",
+      "ch_offset": 1900,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಕರ್ನಾಟಕ: ಸರ್ಕಾರ ಮತ್ತು ರಾಜಕೀಯ",
+          "title_en": "Karnataka: Government and Politics"
+        },
+        {
+          "n": 2,
+          "title": "ಕರ್ನಾಟಕ: ಕಾನೂನು, ಮೀಸಲಾತಿ ಮತ್ತು ಬಜೆಟ್",
+          "title_en": "Karnataka: Laws, Reservation and Budget"
+        },
+        {
+          "n": 3,
+          "title": "ಕರ್ನಾಟಕ: ಯೋಜನೆಗಳು, ಕೈಗಾರಿಕೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Karnataka: Schemes, Industry and Technology"
+        },
+        {
+          "n": 4,
+          "title": "ಕರ್ನಾಟಕ: ನದಿ, ಬರ, ಪರಿಸರ ಮತ್ತು ಪರಂಪರೆ",
+          "title_en": "Karnataka: Rivers, Drought, Environment and Heritage"
+        },
+        {
+          "n": 5,
+          "title": "ಕರ್ನಾಟಕ: ಪ್ರಶಸ್ತಿ, ಕ್ರೀಡೆ, ಜಿಲ್ಲೆಗಳು ಮತ್ತು ಸಾರಿಗೆ",
+          "title_en": "Karnataka: Awards, Sports, Districts and Transport"
+        },
+        {
+          "n": 6,
+          "title": "ಸಂವಿಧಾನ, ಸಂಸತ್ತು ಮತ್ತು ನ್ಯಾಯಾಂಗ",
+          "title_en": "The Constitution, Parliament and the Judiciary"
+        },
+        {
+          "n": 7,
+          "title": "ಚುನಾವಣೆ, ಒಕ್ಕೂಟ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಆಡಳಿತ",
+          "title_en": "Elections, Federalism and Governance"
+        },
+        {
+          "n": 8,
+          "title": "ಆರ್ಥಿಕತೆ: ಬಜೆಟ್, ಬೆಳವಣಿಗೆ ಮತ್ತು ಬೆಲೆ",
+          "title_en": "Economy: Budget, Growth and Prices"
+        },
+        {
+          "n": 9,
+          "title": "ಆರ್ಥಿಕತೆ: ತೆರಿಗೆ, ಕೃಷಿ, ವ್ಯಾಪಾರ ಮತ್ತು ಸಾರಿಗೆ",
+          "title_en": "Economy: Taxes, Agriculture, Trade and Transport"
+        },
+        {
+          "n": 10,
+          "title": "ಪರಿಸರ, ಹವಾಮಾನ ಮತ್ತು ವನ್ಯಜೀವಿ",
+          "title_en": "Environment, Climate and Wildlife"
+        },
+        {
+          "n": 11,
+          "title": "ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
+          "title_en": "Science and Technology"
+        },
+        {
+          "n": 12,
+          "title": "ಅಂತರರಾಷ್ಟ್ರೀಯ ಸಂಬಂಧಗಳು",
+          "title_en": "International Relations"
+        },
+        {
+          "n": 13,
+          "title": "ಯೋಜನೆಗಳು, ವರದಿಗಳು ಮತ್ತು ಸೂಚ್ಯಂಕಗಳು",
+          "title_en": "Schemes, Reports and Indices"
+        },
+        {
+          "n": 14,
+          "title": "ರಕ್ಷಣೆ ಮತ್ತು ಭದ್ರತೆ",
+          "title_en": "Defence and Security"
+        },
+        {
+          "n": 15,
+          "title": "ಸಮಾಜ, ಕಲೆ ಮತ್ತು ಸಂಸ್ಕೃತಿ",
+          "title_en": "Society, Art and Culture"
+        },
+        {
+          "n": 16,
+          "title": "ಪ್ರಶಸ್ತಿಗಳು, ಕ್ರೀಡೆ ಮತ್ತು ವ್ಯಕ್ತಿಗಳು",
+          "title_en": "Awards, Sports and People"
+        },
+        {
+          "n": 17,
+          "title": "ನಕ್ಷೆ ಪ್ರಶ್ನೆಗಳು: ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ",
+          "title_en": "Map Questions: Karnataka and India"
+        },
+        {
+          "n": 18,
+          "title": "ನಕ್ಷೆ ಪ್ರಶ್ನೆಗಳು: ಜಗತ್ತು",
+          "title_en": "Map Questions: The World"
+        }
+      ]
+    },
+    {
+      "title": "Current Affairs 2026 (English Edition)",
+      "category": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ",
+      "description": "The full book in English, 292 pages: the current affairs of the whole of 2026. Karnataka, polity, economy, environment, science and technology, international relations, schemes and reports, defence, society, art and culture, awards and sports. Maps of places in the news, infographics and 400 questions with explanations. Information up to 25 December 2026. The same 400 questions as 18 online tests. KPSC · KEA · FDA · SDA · PSI · UPSC.",
+      "size": "51 MB",
+      "date": "2026-12-25",
+      "cover": "/assets/covers/ca-book-2026-en.webp",
+      "slug": "current-affairs-2026-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-current-affairs-2026-english.pdf",
+      "tests": "#ca",
+      "ch_offset": 1900,
+      "chapters": []
+    },
+    {
       "title": "ಸಂವಹನ ಪತ್ರಿಕೆ-2: ಬಿಡಿಸಿದ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು · ಸಂಪುಟ 1",
       "title_en": "Communication Paper-2: Solved Papers · Volume 1",
       "category": "PYQ",

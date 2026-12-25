@@ -160,7 +160,7 @@
     return '<div class="ed off"><span><b>' + t + "</b><small>" + (p.soon ? L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ", "Coming soon") : L("ಇನ್ನೂ ಬಂದಿಲ್ಲ", "Not available yet")) + "</small></span>" + (p.soon ? '<em class="vs-p s">' + L("ಶೀಘ್ರ", "Soon") + "</em>" : wantBtn(cur, "wb")) + "</div>";
   }
   function partHTML(p) {
-    var b = edition(p, pick[p.kind]), chs = cur.tb && b === chBook(cur, 1) && (b.chapters || []).length, d = T(b.description || "");
+    var b = edition(p, pick[p.kind]), chs = cur.tb && b === chBook(cur, 1) && (b.chapters || []).some(function (c) { return c.file; }), d = T(b.description || "");
     return '<article class="pt" data-part="' + p.kind + '"><div class="im">' + cover(b, 176) + '</div><div class="inf"><h3>' + part(cur, p) + '</h3><p class="d">' + LINES[p.kind] + '</p><div class="eds" role="radiogroup" aria-label="' + L("ಆವೃತ್ತಿ", "Edition") + '">' + edRow(p, "kn") + edRow(p, "en") + '</div><div class="ac">' +
       (b.file ? '<button type="button" class="vs-b" data-read="' + esc(slug(b)) + '">' + ic("book") + L("ಓದಿ", "Read") + "</button>" : chs ? '<button type="button" class="vs-b" data-to="chapters">' + ic("book") + NAMES.read + "</button>" : "") +
       '<a class="vs-b o" href="' + safe(url(b)) + '"' + (b.file ? " download" : ' target="_blank" rel="noopener"') + ' data-dl="' + esc(slug(b)) + '">' + ic("dl") + L("ಡೌನ್‌ಲೋಡ್", "Download") + '</a><button type="button" class="vs-b o sq" data-share="' + esc(slug(b)) + '" aria-label="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '" title="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '">' + ic("send") + "</button></div>" +

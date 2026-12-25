@@ -353,6 +353,7 @@ collections:
               - { name: order, label: "How to order (WhatsApp = 'Order on WhatsApp' button instead of the cart)", widget: select, required: false, options: [{ label: "Cart + online payment", value: "" }, { label: "WhatsApp", value: "whatsapp" }] }
               - { name: external, label: "No free PDF of this book (hides the Free PDF comparison)", widget: boolean, required: false, default: false }
               - { name: daksha, label: "Daksha's own book (shown on the Daksha line in the store)", widget: boolean, required: false, default: false }
+              - { name: interest, label: "Show the I'm interested button while Coming soon (a new book also needs Claude to add its counter)", widget: boolean, required: false, default: false }
               - { name: by, label: "Author / publisher line (English, shown on the card)", widget: string, required: false }
               - { name: by_kn, label: "Author / publisher line (Kannada)", widget: string, required: false }
               - { name: short, label: "Short name (English, for the banner)", widget: string, required: false }

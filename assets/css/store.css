@@ -413,6 +413,7 @@ body[data-page="store"] .wrap { max-width: 1240px; }
 .buybox .pin { margin: 0 0 12px; }
 .buybox .bbtns { grid-template-columns: 1fr; gap: 8px; }
 .buybox .bbtns .gbtn { order: -1; }
+.wantb .gbtn { width: 100%; margin-bottom: 8px; } .want.done, .wantb .gbtn.done { background: var(--s-okbg); color: var(--s-ok); box-shadow: none; cursor: default; } .wantb a { color: var(--s-gold2); font-weight: 700; }
 .bx-t { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--s-line2); font-size: .7rem; color: var(--s-ink3); display: grid; gap: 4px; }
 @media (min-width: 1000px) {
   .pd { grid-template-columns: 300px 1fr; }

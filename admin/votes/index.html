@@ -24,7 +24,9 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var NAMES = { "gensci-kn": ["General Science book in Kannada too?", { kn: "ಹೌದು, ಕನ್ನಡದಲ್ಲಿ ಬೇಕು (Yes, Kannada)", en: "ಇಂಗ್ಲಿಷ್ ಸಾಕು (English is enough)" }] };
+  var NAMES = { "gensci-kn": ["General Science book in Kannada too?", { kn: "ಹೌದು, ಕನ್ನಡದಲ್ಲಿ ಬೇಕು (Yes, Kannada)", en: "ಇಂಗ್ಲಿಷ್ ಸಾಕು (English is enough)" }],
+    "want-ieo-kannada": ["IEO printed book, Kannada: who wants it?", { yes: "ಈ ಪುಸ್ತಕ ಬೇಕು (I'm interested)" }],
+    "want-ieo-english": ["IEO printed book, English: who wants it?", { yes: "ಈ ಪುಸ್ತಕ ಬೇಕು (I'm interested)" }] };
   $("k").value = sessionStorage.getItem("dk-store-tok") || "";
   function load() {
     $("msg").textContent = "";

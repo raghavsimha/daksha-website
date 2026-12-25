@@ -1,10 +1,10 @@
-// "Which edition do you want?" votes. Stored per vote: poll id, a random id made on that device, the choice, the time. No name, phone or IP.
+// Votes: "which edition do you want?" and "I'm interested" in a coming-soon printed book (poll want-<store id>). Stored per vote: poll id, a random id made on that device, the choice, the time. No name, phone or IP.
 // POST { poll, choice, voter } = one vote per device; voting again changes the choice.
 // GET (owner only, same key as /admin/orders/: STORE_ADMIN_TOKEN) = totals.
-// The page side is assets/js/kn-vote.js, which hides the vote by itself once the Kannada book is in the library.
+// The page side: assets/js/kn-vote.js (hides itself once the Kannada book is in the library) and wantBtn() in assets/js/store.js.
 import { json, sameOrigin, isAdmin } from "./store/_store.js";
 
-const POLLS = { "gensci-kn": ["kn", "en"] };
+const POLLS = { "gensci-kn": ["kn", "en"], "want-ieo-kannada": ["yes"], "want-ieo-english": ["yes"] };
 
 let ready = null;
 function vdb(env) {

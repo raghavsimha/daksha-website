@@ -146,6 +146,36 @@
     return '<div class="bbtns' + c + '"><button type="button" class="gbtn" disabled>' + (i.status === "soon" || open() ? L("ಶೀಘ್ರದಲ್ಲೇ", "Coming soon") : L("ಆರ್ಡರ್‌ಗಳು ಶೀಘ್ರದಲ್ಲೇ", "Orders open soon")) + "</button>" +
       (pages.length ? '<button type="button" class="obtn" data-look="0" data-book="' + esc(i.id) + '">' + L("ಒಳಗೆ ನೋಡಿ", "Look inside") + "</button>" : "") + "</div>";
   }
+  /* "I'm interested" on a coming-soon book (interest:true in store.json): one anonymous vote per device to /api/vote, poll want-<id>
+     (the poll must be listed in functions/api/vote.js). Totals: /admin/votes/. Kept here: daksha-want = { id: random device id, b: { <book id>: 1 } }.
+     It disappears by itself when the book goes on sale. */
+  function wants(i) { return !!(i && i.interest && i.status === "soon"); }
+  function wantBtn(i) {
+    var done = (load("daksha-want", {}).b || {})[i.id];
+    return '<button type="button" class="gbtn want' + (done ? " done" : "") + '" data-want="' + esc(i.id) + '" aria-pressed="' + !!done + '">' + (done ? L("✓ ನಿಮ್ಮ ಆಸಕ್ತಿ ದಾಖಲಾಗಿದೆ", "✓ Interest noted") : L("ನನಗೆ ಈ ಪುಸ್ತಕ ಬೇಕು", "I'm interested")) + "</button>";
+  }
+  function wantNote(i) {
+    return (load("daksha-want", {}).b || {})[i.id] ? L("ಧನ್ಯವಾದ! ಪುಸ್ತಕ ಬಂದ ತಕ್ಷಣ ಟೆಲಿಗ್ರಾಂನಲ್ಲಿ ತಿಳಿಸುತ್ತೇವೆ.", "Thank you! We will announce the book on Telegram as soon as it is out.") +
+      ' <a href="https://t.me/dakshacivilsprep" target="_blank" rel="noopener">' + L("ಟೆಲಿಗ್ರಾಂ ಸೇರಿ", "Join Telegram") + "</a>" :
+      L("ಈ ಪುಸ್ತಕ ಬೇಕಿದ್ದರೆ ಬಟನ್ ಒತ್ತಿ. ಹೆಸರು, ಫೋನ್ ಸಂಖ್ಯೆ ಬೇಡ. ಹಣ ಪಾವತಿಸಬೇಕಿಲ್ಲ.", "Tap the button if you want this book. No name, phone number or payment needed.");
+  }
+  var wantBusy = false;
+  function sendWant(id) {
+    var v = load("daksha-want", {}), i = item(id); v.b = v.b || {};
+    if (wantBusy || !wants(i) || v.b[id]) return;
+    if (!v.id) { var a = new Uint8Array(12), s = ""; crypto.getRandomValues(a); for (var k = 0; k < a.length; k++) s += ("0" + a[k].toString(16)).slice(-2); v.id = s; save("daksha-want", v); }   /* kept if sending fails, so a retry is the same device */
+    wantBusy = true;
+    fetch("/api/vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ poll: "want-" + id, choice: "yes", voter: v.id }) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        v.b[id] = 1; save("daksha-want", v); track("store-want-" + id);
+        document.querySelectorAll('[data-want="' + id + '"]').forEach(function (b) { b.outerHTML = wantBtn(i); });
+        var n = $("#want-n"); if (n) n.innerHTML = wantNote(i);
+        toast(L("ಧನ್ಯವಾದ! ನಿಮ್ಮ ಆಸಕ್ತಿ ದಾಖಲಾಗಿದೆ.", "Thank you! Your interest is noted."));
+      })
+      .catch(function () { toast(L("ದಾಖಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಒತ್ತಿ.", "Not saved. Check your internet and tap again.")); })
+      .then(function () { wantBusy = false; });
+  }
   function card(i) {
     var off = pct(i), soon = i.status === "soon";
     return '<article class="bc"><a class="bc-c" href="#b/' + esc(i.id) + '" aria-label="' + esc(T(i, "title")) + '">' + cover(i) +
@@ -247,9 +277,10 @@
     return '<aside class="buybox"><div class="pr">' + priceBlock(i, true) + "</div>" +
       (priced(i) ? '<p class="bx-l">🚚 <b>' + delivTxt() + "</b> · " + L("ಭಾರತದ ಎಲ್ಲೆಡೆ " + days() + " ತಲುಪುತ್ತದೆ", "arrives " + days() + " anywhere in India") + "</p>" : "") +
       (soon ? '<p class="bx-l">' + L("ಈ ಪುಸ್ತಕ ಶೀಘ್ರದಲ್ಲೇ ಮಾರಾಟಕ್ಕೆ ಬರಲಿದೆ. ಅಲ್ಲಿಯವರೆಗೆ ಒಳಗಿನ ಮಾದರಿ ಪುಟಗಳನ್ನು ನೋಡಿ.", "This book goes on sale soon. Meanwhile, look at the sample pages inside.") + "</p>" : "") +
+      (wants(i) ? '<div class="wantb">' + wantBtn(i) + '<p class="bx-l" id="want-n" aria-live="polite">' + wantNote(i) + "</p></div>" : "") +
       '<form class="pin" id="pinf" novalidate' + (soon ? " hidden" : "") + '><label for="pin-in">' + L("ನಿಮ್ಮ ಊರಿಗೆ ಎಷ್ಟು ದಿನದಲ್ಲಿ ತಲುಪುತ್ತದೆ?", "When will it reach you?") + "</label>" +
       '<div><input id="pin-in" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="' + L("ಪಿನ್ ಕೋಡ್", "PIN code") + '" value="' + esc(load("daksha-pin", "")) + '"><button class="obtn">' + L("ನೋಡಿ", "Check") + '</button></div><p id="pin-out">' + shipLine() + "</p></form>" +
-      buyBtns(i) + (waBook(i) ? waSteps() : "") +
+      (wants(i) ? (looks(i).length ? '<div class="bbtns"><button type="button" class="obtn" data-look="0">' + L("ಒಳಗೆ ನೋಡಿ", "Look inside") + "</button></div>" : "") : buyBtns(i)) + (waBook(i) ? waSteps() : "") +
       (priced(i) ? '<ul class="bx-t"><li>🔒 ' + L("Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ", "Secure payment by Razorpay") + "</li><li>UPI · " + L("ಕಾರ್ಡ್ · ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್", "cards · netbanking") + "</li><li>📍 " + L("ಆರ್ಡರ್ ಸಂಖ್ಯೆಯಿಂದ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ", "Track with your order number") + "</li></ul>" : "") +
       "</aside>";
   }
@@ -287,7 +318,7 @@
       "</div></div>" +
       (more.length ? '<div class="sh-h"><h2>' + L("ಇತರ ಪುಸ್ತಕಗಳು", "More books") + '</h2></div><div class="rowshelf">' + more.map(card).join("") + "</div>" : "") +
       "</div>" +
-      (buyable(i) ? '<div class="mbar"><div>' + priceBlock(i) + '</div><button type="button" class="gbtn" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + "</button></div>" : "");
+      (buyable(i) ? '<div class="mbar"><div>' + priceBlock(i) + '</div><button type="button" class="gbtn" data-buy="' + esc(i.id) + '">' + L("ಈಗಲೇ ಖರೀದಿಸಿ", "Buy now") + "</button></div>" : wants(i) ? '<div class="mbar"><div>' + priceBlock(i) + "</div>" + wantBtn(i) + "</div>" : "");
     window.scrollTo(0, 0);
     $("#pinf").onsubmit = function (e) {
       e.preventDefault();
@@ -500,6 +531,8 @@
     if (a) { e.preventDefault(); if (!inCart(a.getAttribute("data-add"))) addToCart(a.getAttribute("data-add")); route(); return; }
     var lk = e.target.closest("[data-look]");
     if (lk) { e.preventDefault(); var bi = item(lk.getAttribute("data-book") || location.hash.replace(/^#b\//, "")); if (bi) viewer(bi, +lk.getAttribute("data-look")); return; }
+    var wt = e.target.closest("[data-want]");
+    if (wt) { sendWant(wt.getAttribute("data-want")); return; }
     var w = e.target.closest("[data-wa]");
     if (w) { track("store-wa-" + w.getAttribute("data-wa")); return; }
     var t = e.target.closest("[data-tag]");

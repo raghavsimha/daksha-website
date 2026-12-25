@@ -4,3 +4,5 @@
 # Make a link + QR with tools\website\creator_link.py <name>
 /c/:name  /?utm_source=:name&utm_medium=creator&utm_campaign=creators  302
 # /tests needs no rule: Cloudflare Pages serves tests.html at /tests (and 308s /tests.html -> /tests)
+/assets/pdf/daksha-indian-polity-pyq.pdf  https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-indian-polity-pyq.pdf  302
+/assets/pdf/daksha-modern-india-pyq.pdf  https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-modern-india-pyq.pdf  302

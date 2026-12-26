@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"q1etkiwa1r":["Where was the naval base INS Aravali commissioned on 12 September 2025?",["Mumbai","Gurugram","Kochi","Visakhapatnam"],"It is at Gurugram (→ 115.3)."],"q1e9py7q1m":["Where is the Internal Security Academy located?",["Hyderabad","Nashik","Pune","Mount Abu"],"It is at Mount Abu (→ 115.2)."]});

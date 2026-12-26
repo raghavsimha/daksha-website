@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"qancifg2q":["Which national parks of Karnataka are part of the Nilgiri Biosphere Reserve?",["Bannerghatta and Kudremukh","Bandipur and Nagarahole","Anshi and Kudremukh","Periyar and Silent Valley"],"Bandipur and Nagarahole are in the Karnataka part of the Nilgiri reserve. Periyar and Silent Valley are in Kerala (→ 99.3)."]});

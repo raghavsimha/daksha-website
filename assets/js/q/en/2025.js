@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"q1lxeb3yj":["Which is the wrong pair?",["Kadamba – lion","Ganga – elephant","Rashtrakuta – boar","Chalukya – boar"],"The emblem of the Rashtrakutas was Garuda, not the boar. The boar was the emblem of the Chalukyas. The Kadambas had the lion and the Gangas the elephant."]});

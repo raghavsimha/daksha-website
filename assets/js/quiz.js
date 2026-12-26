@@ -57,15 +57,15 @@
      Land Reforms (ch 201–204 = Parts ಎ–ಡಿ; one test per part, read PDF = that part) */
   /* + UPSC CSE Prelims year papers (ch 300 + yy, from tests-upsc.js; "read" = that year in the PYQ bank) */
   /* + Paper-2 PYQ books: General Kannada 601+, General English 701+, Computer 801+ (tests-comm.js: index; questions load on demand, long chapters in sets) */
-  function bookOf(n) { return n > 3700 ? "gp" : n > 3600 ? "ie" : n > 3000 ? "bf" : n > 2700 && n < 2800 ? "mx" : n > 1900 && n < 2000 ? "ca" : n > 1800 && n < 1900 ? "gs" : n > 1700 && n < 1800 ? "ma" : n > 1500 ? "gk" : n > 1400 ? "po" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
+  function bookOf(n) { return n > 3700 ? "gp" : n > 3600 ? "ie" : n > 3000 ? "bf" : n > 2700 && n < 2800 ? "mx" : n > 2000 && n < 2100 ? "sg" : n > 1900 && n < 2000 ? "ca" : n > 1800 && n < 1900 ? "gs" : n > 1700 && n < 1800 ? "ma" : n > 1500 ? "gk" : n > 1400 ? "po" : n > 1300 ? "kh" : n > 1200 ? "mo" : n > 1100 ? "md" : n > 1000 ? "ah" : n > 800 ? "cs" : n > 700 ? "en" : n > 600 ? "kn" : n > 500 ? "pr" : n > 400 ? "sc" : n > 300 ? "up" : n > 200 ? "lr" : n > 100 ? "in" : "ka"; }
   function isIn(n) { return bookOf(n) === "in"; }
-  function dn(n) { return n > 2700 && n < 2800 ? n - 2700 : n > 1900 && n < 2000 ? n - 1900 : n > 1800 && n < 1900 ? (n - 1800) % 30 : n > 1700 && n < 1800 ? n - 1700 : n > 1500 && n < 3000 ? n - 1500 : n % 100; }
+  function dn(n) { return n > 2700 && n < 2800 ? n - 2700 : n > 2000 && n < 2100 ? n - 2000 : n > 1900 && n < 2000 ? n - 1900 : n > 1800 && n < 1900 ? (n - 1800) % 30 : n > 1700 && n < 1800 ? n - 1700 : n > 1500 && n < 3000 ? n - 1500 : n % 100; }
   var PL = ["", "ಎ", "ಬಿ", "ಸಿ", "ಡಿ"];
   var UWD = { lr: "ಭಾಗ", up: "ಪತ್ರಿಕೆ" }, GEN = { "ಅಧ್ಯಾಯ": "ಅಧ್ಯಾಯದ", "ಭಾಗ": "ಭಾಗದ", "ಪತ್ರಿಕೆ": "ಪತ್ರಿಕೆಯ" };
   function UB(bk) { return UWD[bk] || "ಅಧ್ಯಾಯ"; }                          // unit word of a book
   function U(n) { return UB(bookOf(n)); }                                   // unit word: chapter / part / paper
   function num(n) { var b = bookOf(n); return n === 2799 ? "★" : b === "lr" ? PL[dn(n)] : b === "gs" ? "PCB".charAt(Math.floor((n - 1800) / 30)) + dn(n) : b === "up" ? String(2000 + dn(n)) : String(dn(n)); }
-  function lbl(n) { return n > 3000 ? (n > 3700 ? "GPSTR · " : n > 3600 ? "IEO · " : "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ") + (LN && LN.seriesNames[n] || [n])[0] : bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · ", pr: "ಪಂಚಾಯತ್ ರಾಜ್ · ", ah: "ಪ್ರಾಚೀನ ಭಾರತ · ", md: "ಮಧ್ಯಕಾಲೀನ ಭಾರತ · ", mo: "ಆಧುನಿಕ ಭಾರತ · ", kh: "ಕರ್ನಾಟಕ ಇತಿಹಾಸ · ", po: "ರಾಜ್ಯವ್ಯವಸ್ಥೆ · ", gk: "ಸಾಮಾನ್ಯ ಜ್ಞಾನ · ", ma: "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ · ", mx: "CDS / CSAT · ", gs: "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ · ", ca: "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026 · ", kn: "ಕನ್ನಡ · ", en: "English · ", cs: "ಕಂಪ್ಯೂಟರ್ · " }[bookOf(n)] + (n === 531 ? "ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್" : n === 2799 ? "ಮಿಶ್ರ ಅಭ್ಯಾಸ" : U(n) + " " + num(n)); }
+  function lbl(n) { return n > 3000 ? (n > 3700 ? "GPSTR · " : n > 3600 ? "IEO · " : "ಬೀಟ್ ಫಾರೆಸ್ಟರ್ · ") + (LN && LN.seriesNames[n] || [n])[0] : bookOf(n) === "up" ? "UPSC " + num(n) : { ka: "", "in": "ಭಾರತ · ", lr: "ಭೂ ಸುಧಾರಣೆ · ", sc: "ವಿಜ್ಞಾನ · ", pr: "ಪಂಚಾಯತ್ ರಾಜ್ · ", ah: "ಪ್ರಾಚೀನ ಭಾರತ · ", md: "ಮಧ್ಯಕಾಲೀನ ಭಾರತ · ", mo: "ಆಧುನಿಕ ಭಾರತ · ", kh: "ಕರ್ನಾಟಕ ಇತಿಹಾಸ · ", po: "ರಾಜ್ಯವ್ಯವಸ್ಥೆ · ", gk: "ಸಾಮಾನ್ಯ ಜ್ಞಾನ · ", ma: "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ · ", mx: "CDS / CSAT · ", gs: "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ · ", ca: "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026 · ", sg: "Static GK · ", kn: "ಕನ್ನಡ · ", en: "English · ", cs: "ಕಂಪ್ಯೂಟರ್ · " }[bookOf(n)] + (n === 531 ? "ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್" : n === 2799 ? "ಮಿಶ್ರ ಅಭ್ಯಾಸ" : n > 2028 && n < 2032 ? "ಅಣಕು ಪರೀಕ್ಷೆ " + (n - 2028) : U(n) + " " + num(n)); }
   function home(n) { var b = bookOf(n); return b === "ka" ? "#" : "#" + b; }
   function pdf(n) {
     if (bookOf(n) === "up") return "/pyq/#ex=" + encodeURIComponent("UPSC CSE Prelims") + "&yr=" + num(n);
@@ -82,6 +82,7 @@
     mx: { name: "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ · CDS / CSAT ಉನ್ನತ ಹಂತ", mix: "mix-mx", src: "UPSC CDS ಗಣಿತ (2016–2026) ಮತ್ತು CSAT (2016–2023) ಪತ್ರಿಕೆಗಳಿಂದ – ದಕ್ಷ “ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ” ಪುಸ್ತಕದಲ್ಲಿ ಇಲ್ಲದ ಹೆಚ್ಚುವರಿ ಪ್ರಶ್ನೆಗಳು, ಸರಿಯಾದ ಉತ್ತರ ಮತ್ತು ಹಂತ ಹಂತದ ಪರಿಹಾರದೊಂದಿಗೆ. ದೊಡ್ಡ ಅಧ್ಯಾಯಗಳು ಸುಮಾರು 25 ಪ್ರಶ್ನೆಗಳ ಸೆಟ್‌ಗಳಲ್ಲಿವೆ." },
     ma: { name: "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ", mix: "mix-ma", src: "ದಕ್ಷ “ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ” ಪುಸ್ತಕದಿಂದ – ಪ್ರತಿ ಅಧ್ಯಾಯದ ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳು: ನೈಜ KEA, KPSC, ಕರ್ನಾಟಕ ಪೊಲೀಸ್ ಮತ್ತು UPSC ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು, ಸರಿಯಾದ ಉತ್ತರ ಮತ್ತು ಹಂತ ಹಂತದ ಪರಿಹಾರದೊಂದಿಗೆ." },
     gk: { name: "ಸಾಮಾನ್ಯ ಜ್ಞಾನ", mix: "mix-gk", src: "ದಕ್ಷ “ಸಾಮಾನ್ಯ ಜ್ಞಾನ” ಪುಸ್ತಕದಿಂದ – ಪ್ರತಿ ಅಧ್ಯಾಯದ ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳು: ನೈಜ KEA, KPSC, ಕರ್ನಾಟಕ ಪೊಲೀಸ್ ಮತ್ತು UPSC ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು ಹಾಗೂ ದಕ್ಷ ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ಸರಿಯಾದ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯೊಂದಿಗೆ; ಕೊನೆಯಲ್ಲಿ 100 ಪ್ರಶ್ನೆಗಳ 3 ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆಗಳು." },
+    sg: { name: "ದಕ್ಷ ಸ್ಥಿರ ಸಾಮಾನ್ಯ ಜ್ಞಾನ", mix: "mix-sg", src: "ದಕ್ಷ “ಸ್ಥಿರ ಸಾಮಾನ್ಯ ಜ್ಞಾನ (Static GK)” ಪುಸ್ತಕದಿಂದ – 28 ಅಧ್ಯಾಯಗಳ 1,534 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು (KEA, KPSC, ಪೊಲೀಸ್, UPSC) ಮತ್ತು 100 ಪ್ರಶ್ನೆಗಳ 3 ಅಣಕು ಪರೀಕ್ಷೆಗಳು, ವಿವರಣೆ ಮತ್ತು ಪುಸ್ತಕದ ವಿಭಾಗದ ಸಂಖ್ಯೆಯೊಂದಿಗೆ. ಪ್ರಶ್ನೆಗಳು ಕನ್ನಡ ಮತ್ತು English ಎರಡರಲ್ಲೂ ಇವೆ." },
     ca: { name: "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026", mix: "mix-ca", src: "ದಕ್ಷ “ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026” ಪುಸ್ತಕದಿಂದ – ಪುಸ್ತಕದ ಎಲ್ಲ 400 ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆ ಮತ್ತು ಪುಸ್ತಕದ ಪುಟ ಸಂಖ್ಯೆಯೊಂದಿಗೆ: ಹೇಳಿಕೆಗಳು, ಜೋಡಿಗಳು, ಪ್ರತಿಪಾದನೆ–ಕಾರಣ, ಕಾಲಾನುಕ್ರಮ ಮತ್ತು 13 ನಕ್ಷೆಗಳ ಪ್ರಶ್ನೆಗಳು. ಪ್ರಶ್ನೆಗಳು ಕನ್ನಡ ಮತ್ತು English ಎರಡರಲ್ಲೂ ಇವೆ." },
     gs: { name: "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ PYQ", mix: "mix-gs", src: "ದಕ್ಷ “General Science & Technology – PYQ Analysis” (ಇಂಗ್ಲಿಷ್, 3 ಸಂಪುಟ) ಪುಸ್ತಕದಿಂದ – ಪ್ರತಿ ಅಧ್ಯಾಯದ ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳು: ನೈಜ KEA, KPSC, KAS, UPSC (CSE, CDS, NDA, CAPF, EPFO) ಮತ್ತು ಕರ್ನಾಟಕ ಪೊಲೀಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು ಹಾಗೂ ದಕ್ಷ ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ಸರಿಯಾದ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯೊಂದಿಗೆ. ಪ್ರಶ್ನೆಗಳು English ನಲ್ಲಿವೆ." },
     po: { name: "ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ", mix: "mix-po", src: "ದಕ್ಷ “ಭಾರತದ ರಾಜ್ಯವ್ಯವಸ್ಥೆ” ಪುಸ್ತಕದಿಂದ – ಪ್ರತಿ ಅಧ್ಯಾಯದ ನೈಜ UPSC (CSE, CDS, NDA, CAPF), KPSC, KEA ಮತ್ತು ಕರ್ನಾಟಕ ಪೊಲೀಸ್ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು, ಸರಿಯಾದ ಉತ್ತರ ಮತ್ತು ದಕ್ಷ ವಿವರಣೆಯೊಂದಿಗೆ; ಕಡಿಮೆ PYQ ಇರುವ ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಪುಸ್ತಕದ ಅಭ್ಯಾಸ MCQಗಳೂ ಇವೆ." },
@@ -95,7 +96,7 @@
     lr: { name: "ಭೂ ಸುಧಾರಣೆ", mix: "mix-lr", src: "ದಕ್ಷ “ಭೂ ಸುಧಾರಣೆಗಳು – ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ” ಪುಸ್ತಕದ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್‌ನಿಂದ (ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು, ವಿವರಣೆ ಸಹಿತ). ಪ್ರತಿ ಭಾಗದ ಟೆಸ್ಟ್ ಆ ಭಾಗದ ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳನ್ನು ಒಳಗೊಳ್ಳುತ್ತದೆ." },
     up: { name: "UPSC ಪ್ರಿಲಿಮ್ಸ್", mix: "mix-up", src: "UPSC ನಾಗರಿಕ ಸೇವಾ ಪ್ರಾಥಮಿಕ ಪರೀಕ್ಷೆಯ ಸಾಮಾನ್ಯ ಅಧ್ಯಯನ ಪತ್ರಿಕೆ I ರ ಮೂಲ ಪ್ರಶ್ನೆಗಳು (ಇಂಗ್ಲಿಷ್ ಮೂಲ ಸಹಿತ), ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ದಕ್ಷ ವಿವರಣೆಯೊಂದಿಗೆ." }
   };
-  var MIXB = { mix: "ka", "mix-in": "in", "mix-sc": "sc", "mix-pr": "pr", "mix-ah": "ah", "mix-md": "md", "mix-mo": "mo", "mix-kh": "kh", "mix-po": "po", "mix-gk": "gk", "mix-ma": "ma", "mix-mx": "mx", "mix-gs": "gs", "mix-ca": "ca", "mix-kn": "kn", "mix-en": "en", "mix-cs": "cs", "mix-lr": "lr", "mix-up": "up" };
+  var MIXB = { mix: "ka", "mix-in": "in", "mix-sc": "sc", "mix-pr": "pr", "mix-ah": "ah", "mix-md": "md", "mix-mo": "mo", "mix-kh": "kh", "mix-po": "po", "mix-gk": "gk", "mix-ma": "ma", "mix-mx": "mx", "mix-gs": "gs", "mix-ca": "ca", "mix-sg": "sg", "mix-kn": "kn", "mix-en": "en", "mix-cs": "cs", "mix-lr": "lr", "mix-up": "up" };
   function ofBook(bk) { return T.filter(function (t) { return bookOf(t.ch) === bk; }); }
   function chap(n) { return T.find(function (x) { return x.ch === n; }); }
   function pyq(q) { return q.pyq ? [q.pyq].concat(q.rep || []).map(function (p) { return ' <span class="tag pyq">PYQ · ' + esc(p) + "</span>"; }).join("") : ""; }
@@ -175,7 +176,7 @@
     if (h === "daily" && window.DAILY) return startDaily();
     if (MIXB[h]) return start(h);
     if (h === "hist") return list("md");     // the printed Medieval India book links every page to /tests#hist
-    if (h === "in" || h === "sc" || h === "pr" || h === "ah" || h === "md" || h === "mo" || h === "kh" || h === "po" || h === "gk" || h === "ma" || h === "gs" || h === "ca" || h === "lr" || h === "up" || (CM && CM.secs.indexOf(h) >= 0)) return list(h);
+    if (h === "in" || h === "sc" || h === "pr" || h === "ah" || h === "md" || h === "mo" || h === "kh" || h === "po" || h === "gk" || h === "ma" || h === "gs" || h === "ca" || h === "sg" || h === "lr" || h === "up" || (CM && CM.secs.indexOf(h) >= 0)) return list(h);
     if (/^pyq(\?|$)/.test(h)) return startPyq(h.split("?")[1] || "");
     if ((m = h.match(/^t-([\w-]+)$/))) { var x = XT.find(function (t) { return t.id === m[1]; }); if (x) return start("t-" + x.id, x); }
     if ((m = h.match(/^(ch|rev)-(\d+)(?:-(\d+))?$/)) && chap(+m[2])) {
@@ -219,7 +220,7 @@
     var bm = bestOf(B.mix), p = pref();
 
     var html = resumeCard() + seriesCard() + dailyCard() + '<div class="chips" role="tablist" aria-label="ಪುಸ್ತಕ ಆಯ್ಕೆ" style="margin-bottom:22px">' +
-      ["ka", "in", "ca", "sc", "pr", "ah", "md", "mo", "kh", "po", "gk", "ma", "mx", "gs", "kn", "en", "cs", "lr", "up"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
+      ["ka", "in", "ca", "sc", "pr", "ah", "md", "mo", "kh", "po", "gk", "sg", "ma", "mx", "gs", "kn", "en", "cs", "lr", "up"].filter(function (k) { return ofBook(k).length; }).map(function (k) {
         var n = ofBook(k).length;
         return '<a class="chip' + (k === bk ? " on" : "") + '" role="tab" aria-selected="' + (k === bk) + '" href="' + (k === "ka" ? "#" : "#" + k) + '" style="text-decoration:none">' +
           BK[k].name + " · " + n + " " + UB(k) + "</a>";

@@ -1,6 +1,189 @@
 {
   "items": [
     {
+      "title": "ದಕ್ಷ ಸ್ಥಿರ ಸಾಮಾನ್ಯ ಜ್ಞಾನ (Static GK)",
+      "title_en": "Daksha Static GK (Full Book)",
+      "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+      "description": "665 ಪುಟಗಳ ಉಚಿತ ಆವೃತ್ತಿ: ಪ್ರತಿ ಪರೀಕ್ಷೆಯಲ್ಲೂ ಕೇಳುವ ಸ್ಥಿರ ಸಾಮಾನ್ಯ ಜ್ಞಾನ (Static GK) 28 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಕರ್ನಾಟಕ ಮತ್ತು ಭಾರತ, ನದಿಗಳು ಮತ್ತು ಅಣೆಕಟ್ಟುಗಳು, ಉದ್ಯಾನಗಳು, ವಿಶ್ವ ಪರಂಪರೆ, ಕಲೆ, ಸಾಹಿತ್ಯ, ವ್ಯಕ್ತಿಗಳು, ಪ್ರಶಸ್ತಿಗಳು, ಕ್ರೀಡೆ, ಪ್ರಮುಖ ದಿನಗಳು, ವಿಶ್ವ ಸಂಸ್ಥೆಗಳು, ಸಂವಿಧಾನ, ಆರ್ಥಿಕತೆ, ವಿಜ್ಞಾನ, ಬಾಹ್ಯಾಕಾಶ ಮತ್ತು ರಕ್ಷಣೆ. ನಕ್ಷೆಗಳು, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ವಿವರಣೆ ಸಹಿತ 1,535 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು 3 ಅಣಕು ಪರೀಕ್ಷೆಗಳು. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KEA · KPSC · FDA · SDA · PSI · PC · UPSC.",
+      "size": "75 MB",
+      "date": "2026-12-26",
+      "cover": "/assets/covers/static-gk-book.webp",
+      "slug": "static-gk-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-static-gk-book.pdf",
+      "tests": "#sg",
+      "ch_offset": 2000,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಕರ್ನಾಟಕ: ಒಂದು ನೋಟ",
+          "title_en": "Karnataka at a Glance"
+        },
+        {
+          "n": 2,
+          "title": "ಕರ್ನಾಟಕ: ನದಿ, ಅಣೆಕಟ್ಟು, ಶಿಖರ ಮತ್ತು ಕರಾವಳಿ",
+          "title_en": "Karnataka: Rivers, Dams, Peaks and Coast"
+        },
+        {
+          "n": 3,
+          "title": "ಕರ್ನಾಟಕ: ಸಂಸ್ಥೆ, ಖನಿಜ, GI ಮತ್ತು ಪ್ರಸಿದ್ಧ ಸ್ಥಳ",
+          "title_en": "Karnataka: institutions, firsts, minerals, GI tags and places"
+        },
+        {
+          "n": 4,
+          "title": "ಕನ್ನಡ ಸಾಹಿತ್ಯ ಮತ್ತು ವ್ಯಕ್ತಿಗಳು",
+          "title_en": "Kannada Literature and Personalities"
+        },
+        {
+          "n": 5,
+          "title": "ಭಾರತ: ಒಂದು ನೋಟ",
+          "title_en": "India at a Glance"
+        },
+        {
+          "n": 6,
+          "title": "ಭಾರತದ ನದಿ, ಅಣೆಕಟ್ಟು, ಜಲಪಾತ ಮತ್ತು ಸರೋವರಗಳು",
+          "title_en": "Rivers, Dams, Waterfalls and Lakes of India"
+        },
+        {
+          "n": 7,
+          "title": "ಭಾರತ: ಸಾರಿಗೆ, ಕೈಗಾರಿಕೆ, ಖನಿಜ, ಬೆಳೆ",
+          "title_en": "Transport, industry, minerals and crops"
+        },
+        {
+          "n": 8,
+          "title": "ಉದ್ಯಾನ, ಹುಲಿ ಮೀಸಲು, ರಾಮ್‌ಸರ್ ತಾಣ",
+          "title_en": "Parks, Tiger Reserves and Ramsar Sites"
+        },
+        {
+          "n": 9,
+          "title": "ಬುಡಕಟ್ಟುಗಳು, ಭಾಷೆಗಳು ಮತ್ತು ಸಮುದಾಯಗಳು",
+          "title_en": "Tribes, Languages and Communities"
+        },
+        {
+          "n": 10,
+          "title": "ವಿಶ್ವ ಪರಂಪರೆ ಮತ್ತು ಸ್ಮಾರಕಗಳು",
+          "title_en": "World Heritage and Monuments"
+        },
+        {
+          "n": 11,
+          "title": "ನೃತ್ಯ, ಸಂಗೀತ, ಚಿತ್ರಕಲೆ, GI ಮತ್ತು ಹಬ್ಬಗಳು",
+          "title_en": "Dances, music, art, GI and festivals"
+        },
+        {
+          "n": 12,
+          "title": "ಪ್ರಸಿದ್ಧ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಸಂಘಟನೆಗಳು",
+          "title_en": "Famous people and organisations"
+        },
+        {
+          "n": 13,
+          "title": "ಪುಸ್ತಕಗಳು ಮತ್ತು ಲೇಖಕರು",
+          "title_en": "Books and authors"
+        },
+        {
+          "n": 14,
+          "title": "ಮೊದಲುಗಳು ಮತ್ತು ದಾಖಲೆಗಳು: ಭಾರತ, ಜಗತ್ತು",
+          "title_en": "Firsts and records: India and the world"
+        },
+        {
+          "n": 15,
+          "title": "ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಪ್ರಶಸ್ತಿಗಳು",
+          "title_en": "Awards of India and Karnataka"
+        },
+        {
+          "n": 16,
+          "title": "ಜಗತ್ತಿನ ಪ್ರಶಸ್ತಿಗಳು",
+          "title_en": "World Awards"
+        },
+        {
+          "n": 17,
+          "title": "ಕ್ರೀಡೆ 1: ಕಪ್, ಪದಗಳು, ಕ್ರೀಡಾಂಗಣ, ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Sports 1: cups, terms, stadiums, sports bodies"
+        },
+        {
+          "n": 18,
+          "title": "ಕ್ರೀಡೆ 2: ಒಲಿಂಪಿಕ್ಸ್, ಏಷ್ಯನ್ ಗೇಮ್ಸ್, ವಿಶ್ವಕಪ್ ಮತ್ತು ಚಾಂಪಿಯನ್‌ಗಳು",
+          "title_en": "Sports 2: Olympics, Asian Games, world cups and champions"
+        },
+        {
+          "n": 19,
+          "title": "ಪ್ರಮುಖ ದಿನಗಳು ಮತ್ತು ವರ್ಷಗಳು",
+          "title_en": "Important days, weeks and years"
+        },
+        {
+          "n": 20,
+          "title": "ಜಗತ್ತಿನ ನಕ್ಷೆಯ ಮುಖ್ಯ ಅಂಶಗಳು",
+          "title_en": "World map facts"
+        },
+        {
+          "n": 21,
+          "title": "ಅಂತರರಾಷ್ಟ್ರೀಯ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "International Organisations"
+        },
+        {
+          "n": 22,
+          "title": "ಸಂವಿಧಾನದ ತ್ವರಿತ ಅಂಶಗಳು",
+          "title_en": "Constitution quick facts"
+        },
+        {
+          "n": 23,
+          "title": "ಆರ್ಥಿಕ ಅಂಶಗಳು: ಬ್ಯಾಂಕ್, ಮಂಡಳಿ ಮತ್ತು ಕ್ರಾಂತಿಗಳು",
+          "title_en": "Economy: banks, boards, companies and revolutions"
+        },
+        {
+          "n": 24,
+          "title": "ಆವಿಷ್ಕಾರ, ಉಪಕರಣ ಮತ್ತು ಏಕಮಾನ",
+          "title_en": "Inventions, Instruments and Units"
+        },
+        {
+          "n": 25,
+          "title": "ವಿಜ್ಞಾನದ ಕೋಷ್ಟಕಗಳು",
+          "title_en": "Science Tables"
+        },
+        {
+          "n": 26,
+          "title": "ಬಾಹ್ಯಾಕಾಶ: ISRO ಮತ್ತು ವಿಶ್ವದ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Space: ISRO and world agencies"
+        },
+        {
+          "n": 27,
+          "title": "ರಕ್ಷಣೆ ಮತ್ತು ಅಣುಶಕ್ತಿ",
+          "title_en": "Defence and Nuclear Power"
+        },
+        {
+          "n": 28,
+          "title": "ಪೂರ್ಣ ರೂಪಗಳು ಮತ್ತು ಸಂಶೋಧನಾ ಸಂಸ್ಥೆಗಳು",
+          "title_en": "Full forms and research institutes"
+        },
+        {
+          "n": 29,
+          "title": "ಅಣಕು ಪರೀಕ್ಷೆ 1",
+          "title_en": "Mock Test 1"
+        },
+        {
+          "n": 30,
+          "title": "ಅಣಕು ಪರೀಕ್ಷೆ 2",
+          "title_en": "Mock Test 2"
+        },
+        {
+          "n": 31,
+          "title": "ಅಣಕು ಪರೀಕ್ಷೆ 3",
+          "title_en": "Mock Test 3"
+        }
+      ]
+    },
+    {
+      "title": "Daksha Static GK (English Edition)",
+      "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+      "description": "The free edition in English, 664 pages: the static GK that every exam asks, in 28 chapters. Karnataka and India, rivers and dams, national parks, world heritage, art, literature, people, awards, sports, important days, world organisations, the Constitution, economy, science, space and defence. Maps, infographics, 1,535 past questions with explanations and 3 mock tests. An online test for every chapter. KEA · KPSC · FDA · SDA · PSI · PC · UPSC.",
+      "size": "55 MB",
+      "date": "2026-12-26",
+      "cover": "/assets/covers/static-gk-book-en.webp",
+      "slug": "static-gk-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-static-gk-book-english.pdf",
+      "tests": "#sg",
+      "ch_offset": 2000,
+      "chapters": []
+    },
+    {
       "title": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ 2026 · ಇಡೀ ವರ್ಷ ಒಂದೇ ಪುಸ್ತಕದಲ್ಲಿ",
       "title_en": "Current Affairs 2026 (Full Book)",
       "category": "ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ",

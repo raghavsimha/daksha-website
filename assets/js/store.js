@@ -226,7 +226,7 @@
     app.innerHTML = '<div class="wrap">' + promo(featured()) +
       '<ul class="trust"><li><b>🚚 ' + delivTxt() + "</b><span>" + L("ಭಾರತದ ಎಲ್ಲೆಡೆ", "Anywhere in India") + "</span></li>" +
       "<li><b>📦 " + L((CAT.ship_days || [7, 10]).join("–") + " ದಿನಗಳಲ್ಲಿ", (CAT.ship_days || [7, 10]).join("–") + " days") + "</b><span>" + L("ಮನೆ ಬಾಗಿಲಿಗೆ", "To your door") + "</span></li>" +
-      "<li><b>🔒 " + L("ಸುರಕ್ಷಿತ ಪಾವತಿ", "Secure payment") + "</b><span>UPI · " + L("ಕಾರ್ಡ್ · ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್", "cards · netbanking") + "</span></li>" +
+      "<li><b>🔒 " + L("ಸುರಕ್ಷಿತ ಪಾವತಿ", "Secure payment") + "</b><span>UPI · " + L("ಕಾರ್ಡ್", "cards") + "</span></li>" +
       "<li><b>📍 " + L("ಆರ್ಡರ್ ಟ್ರ್ಯಾಕಿಂಗ್", "Order tracking") + "</b><span>" + L("ಪ್ರತಿ ಹಂತದ ಮಾಹಿತಿ", "Every step on WhatsApp") + "</span></li></ul>" +
       (open() ? "" : '<div class="closed">' + L("<b>ಆರ್ಡರ್‌ಗಳು ಶೀಘ್ರದಲ್ಲೇ ಆರಂಭ.</b>", "<b>Orders open soon.</b>") + "</div>") +
       '<div class="tools"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
@@ -281,7 +281,7 @@
       '<form class="pin" id="pinf" novalidate' + (soon ? " hidden" : "") + '><label for="pin-in">' + L("ನಿಮ್ಮ ಊರಿಗೆ ಎಷ್ಟು ದಿನದಲ್ಲಿ ತಲುಪುತ್ತದೆ?", "When will it reach you?") + "</label>" +
       '<div><input id="pin-in" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="' + L("ಪಿನ್ ಕೋಡ್", "PIN code") + '" value="' + esc(load("daksha-pin", "")) + '"><button class="obtn">' + L("ನೋಡಿ", "Check") + '</button></div><p id="pin-out">' + shipLine() + "</p></form>" +
       (wants(i) ? (looks(i).length ? '<div class="bbtns"><button type="button" class="obtn" data-look="0">' + L("ಒಳಗೆ ನೋಡಿ", "Look inside") + "</button></div>" : "") : buyBtns(i)) + (waBook(i) ? waSteps() : "") +
-      (priced(i) ? '<ul class="bx-t"><li>🔒 ' + L("Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ", "Secure payment by Razorpay") + "</li><li>UPI · " + L("ಕಾರ್ಡ್ · ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್", "cards · netbanking") + "</li><li>📍 " + L("ಆರ್ಡರ್ ಸಂಖ್ಯೆಯಿಂದ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ", "Track with your order number") + "</li></ul>" : "") +
+      (priced(i) ? '<ul class="bx-t"><li>🔒 ' + L("Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ", "Secure payment by Razorpay") + "</li><li>UPI · " + L("ಕಾರ್ಡ್", "cards") + "</li><li>📍 " + L("ಆರ್ಡರ್ ಸಂಖ್ಯೆಯಿಂದ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ", "Track with your order number") + "</li></ul>" : "") +
       "</aside>";
   }
   function viewBook(id) {
@@ -405,7 +405,7 @@
       '<label class="agree"><input type="checkbox" id="agree"> <span>' + L(pol("terms", "ನಿಯಮಗಳು", "") + ", " + pol("refund", "ಮರುಪಾವತಿ", "") + " ಮತ್ತು " + pol("shipping", "ವಿತರಣೆ", "") + " ನೀತಿಗಳಿಗೆ ನನ್ನ ಒಪ್ಪಿಗೆ ಇದೆ.",
         "I agree to the " + pol("terms", "", "Terms") + ", " + pol("refund", "", "Refund") + " and " + pol("shipping", "", "Shipping") + " policies.") + "</span></label>" +
       '<button type="button" class="gbtn wide" id="pay" style="margin-top:12px">' + payLabel(sub + del) + "</button>" +
-      '<div class="secure">' + L("UPI · ಕಾರ್ಡ್ · ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್ · Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ", "UPI · cards · netbanking · secured by Razorpay") + "</div>" +
+      '<div class="secure">' + L("UPI · ಕಾರ್ಡ್ · Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ", "UPI · cards · secured by Razorpay") + "</div>" +
       '<p class="safe">' + L("🛡 ನಾವು ಹಣ ಪಡೆಯುವುದು ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ. WhatsApp ಅಥವಾ ಫೋನ್ ಕರೆಯಲ್ಲಿ ನಾವು ಎಂದಿಗೂ ಹಣ ಕೇಳುವುದಿಲ್ಲ.", "🛡 We take payment only on this website. We never ask for money on WhatsApp or a phone call.") + "</p>" +
       '<div id="paymsg"></div></div></div></div>';
     if (!open()) { $("#pay").disabled = true; $("#paymsg").innerHTML = '<div class="msg info">' + L("ಆರ್ಡರ್‌ಗಳು ಶೀಘ್ರದಲ್ಲೇ ಆರಂಭ.", "Orders open soon.") + "</div>"; }
@@ -486,6 +486,8 @@
           key: o.key, amount: o.amount * 100, currency: "INR", order_id: o.rzp_order,
           name: "Daksha Civils Prep", description: "Print Edition order " + o.code, image: location.origin + "/assets/img/app/icon-192.png",
           prefill: o.prefill, notes: { order: o.code }, theme: { color: "#272361" },
+          // netbanking hidden 2026-12-26: 9 tries, 0 paid (bank / gateway errors); all 38 paid orders used UPI
+          config: { display: { hide: [{ method: "netbanking" }], preferences: { show_default_blocks: true } } },
           handler: function (res) {
             btn.textContent = L("ಪಾವತಿ ಖಚಿತಪಡಿಸಲಾಗುತ್ತಿದೆ…", "Confirming payment…");
             post("/api/store/verify", { code: o.code, k: o.k, razorpay_order_id: res.razorpay_order_id, razorpay_payment_id: res.razorpay_payment_id, razorpay_signature: res.razorpay_signature })

@@ -4,13 +4,13 @@
       "title": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು: ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ",
       "title_en": "Government Schemes: India and Karnataka (Full Book)",
       "category": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
-      "description": "284 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು 36 ಅಧ್ಯಾಯಗಳಲ್ಲಿ, ಸಿನಿಮಾದ ರೂಪದಲ್ಲಿ. ಉಜ್ವಲ, ಆವಾಸ್, ಜಲ ಜೀವನ್, ಸ್ವಚ್ಛ ಭಾರತ್, MGNREGAಯಿಂದ VB-G RAM G, PM-KISAN, ಬೆಳೆ ವಿಮೆ, ಜನ್ ಧನ್, ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಮತ್ತು ಆಹಾರ ಭದ್ರತೆ; ಕರ್ನಾಟಕದ ಐದು ಗ್ಯಾರಂಟಿಗಳು ಮತ್ತು ಮಹಿಳೆಯರು, ರೈತರು, ಆರೋಗ್ಯ, ವಸತಿ ಮತ್ತು ಗ್ರಾಮಗಳ ಯೋಜನೆಗಳು; ಇತರ ರಾಜ್ಯಗಳ ಪ್ರಮುಖ ಯೋಜನೆಗಳು. ಉತ್ತರ ಮತ್ತು ಕಾರಣ ಸಹಿತ 184 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು, 105 ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಒಂದು ಮಾದರಿ ಪರೀಕ್ಷೆ. 26 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. KAS · KPSC · KEA · PSI · PC · UPSC · CDS · NDA · CAPF.",
+      "description": "284 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು 36 ಅಧ್ಯಾಯಗಳಲ್ಲಿ, ಸಿನಿಮಾದ ರೂಪದಲ್ಲಿ. ಉಜ್ವಲ, ಆವಾಸ್, ಜಲ ಜೀವನ್, ಸ್ವಚ್ಛ ಭಾರತ್, MGNREGAಯಿಂದ VB-G RAM G, PM-KISAN, ಬೆಳೆ ವಿಮೆ, ಜನ್ ಧನ್, ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಮತ್ತು ಆಹಾರ ಭದ್ರತೆ; ಕರ್ನಾಟಕದ ಐದು ಗ್ಯಾರಂಟಿಗಳು ಮತ್ತು ಮಹಿಳೆಯರು, ರೈತರು, ಆರೋಗ್ಯ, ವಸತಿ ಮತ್ತು ಗ್ರಾಮಗಳ ಯೋಜನೆಗಳು; ಇತರ ರಾಜ್ಯಗಳ ಪ್ರಮುಖ ಯೋಜನೆಗಳು. ಉತ್ತರ ಮತ್ತು ಕಾರಣ ಸಹಿತ 184 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು, 105 ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಒಂದು ಮಾದರಿ ಪರೀಕ್ಷೆ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. 26 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. KAS · KPSC · KEA · PSI · PC · UPSC · CDS · NDA · CAPF.",
       "size": "41 MB",
       "date": "2026-12-27",
       "cover": "/assets/covers/sch-book.webp",
       "slug": "schemes-book",
       "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-government-schemes.pdf",
-      "no_tests": true,
+      "tests": "#sch",
       "ch_offset": 2200,
       "chapters": [
         {
@@ -342,13 +342,13 @@
     {
       "title": "Government Schemes: India and Karnataka (English Edition)",
       "category": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
-      "description": "284 pages: the schemes of the Union and Karnataka governments in 36 chapters, in a book in cinema form. Ujjwala, Awas, Jal Jeevan, Swachh Bharat, MGNREGA to VB-G RAM G, PM-KISAN, crop insurance, Jan Dhan, Ayushman Bharat and food security; Karnataka's five guarantees and its schemes for women, farmers, health, housing and villages; flagship schemes of other states. 184 past questions and 105 model questions with answers and reasons, and a mock test. Facts up to 26 December 2026. KAS · KPSC · KEA · PSI · PC · UPSC · CDS · NDA · CAPF.",
+      "description": "284 pages: the schemes of the Union and Karnataka governments in 36 chapters, in a book in cinema form. Ujjwala, Awas, Jal Jeevan, Swachh Bharat, MGNREGA to VB-G RAM G, PM-KISAN, crop insurance, Jan Dhan, Ayushman Bharat and food security; Karnataka's five guarantees and its schemes for women, farmers, health, housing and villages; flagship schemes of other states. 184 past questions and 105 model questions with answers and reasons, and a mock test. An online test for every chapter. Facts up to 26 December 2026. KAS · KPSC · KEA · PSI · PC · UPSC · CDS · NDA · CAPF.",
       "size": "33 MB",
       "date": "2026-12-27",
       "cover": "/assets/covers/sch-book-en.webp",
       "slug": "schemes-book-english",
       "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-government-schemes-english.pdf",
-      "no_tests": true,
+      "tests": "#sch",
       "ch_offset": 2200,
       "chapters": [
         {

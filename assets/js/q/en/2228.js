@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"qirwt2519":["Which statement about the Bhagyalakshmi scheme is not correct?",["Its aim is to encourage the birth of girls in BPL families.","It is only for one girl of a BPL family.","The child must not be a child labourer.","She must not marry before 18 years."],"Bhagyalakshmi is given to two girls of one family (→ 76.1)."]});

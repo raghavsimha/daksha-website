@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"q1yswb3p1k":["Which of the following is not an online service of the Gram Panchayat?",["Panchatantra","Gandhi Sakshi Kayaka","e-Khata","Dishank"],"Dishank is KSRSAC's survey map app; the other three are gram panchayat services (→ 78.1, 78.2)."]});

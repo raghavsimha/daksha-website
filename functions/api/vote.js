@@ -1,7 +1,7 @@
 // Votes: "which edition do you want?" and "I'm interested" in a coming-soon printed book (poll want-<store id>). Stored per vote: poll id, a random id made on that device, the choice, the time. No name, phone or IP.
 // POST { poll, choice, voter } = one vote per device; voting again changes the choice.
 // GET (owner only, same key as /admin/orders/: STORE_ADMIN_TOKEN) = totals.
-// The page side: assets/js/kn-vote.js (hides itself once the Kannada book is in the library) and wantBtn() in assets/js/store.js.
+// The page side: wantBtn() in assets/js/store.js. The "gensci-kn" poll ended on 2026-12-27 (its box is gone; the totals stay on /admin/votes/).
 import { json, sameOrigin, isAdmin } from "./store/_store.js";
 
 const POLLS = { "gensci-kn": ["kn", "en"], "want-ieo-kannada": ["yes"], "want-ieo-english": ["yes"], "want-current-affairs-2026-kannada": ["yes"], "want-current-affairs-2026-english": ["yes"], "want-static-gk-kannada": ["yes"], "want-static-gk-english": ["yes"] };

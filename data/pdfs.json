@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "title": "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ PYQ ವಿಶ್ಲೇಷಣೆ · ಸಂಪುಟ 3: ಜೀವಶಾಸ್ತ್ರ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
+      "title_en": "General Science & Technology – PYQ Analysis, Vol 3: Biology & Life-Science Technology (Kannada)",
+      "category": "PYQ",
+      "description": "ಕನ್ನಡದಲ್ಲಿ ಪೂರ್ಣ ಪುಸ್ತಕ: 920 ಪುಟಗಳು, 19 ಅಧ್ಯಾಯಗಳು. 309 ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳ 2,451 ನೈಜ ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು 1,739 ಕಾರ್ಡ್‌ಗಳಲ್ಲಿವೆ. KEA, KPSC, KAS, UPSC (CSE, CDS, NDA, CAPF, EPFO) ಮತ್ತು ಕರ್ನಾಟಕ ಪೊಲೀಸ್ ಪರೀಕ್ಷೆಗಳ ಪ್ರಶ್ನೆಗಳಿವೆ; ಹೊಸ ವಿಷಯ ಸಿಕ್ಕಲ್ಲಿ ಇತರ ರಾಜ್ಯಗಳ PSC ಪ್ರಶ್ನೆಗಳನ್ನೂ ಸೇರಿಸಲಾಗಿದೆ. ಭಾಗ A ಜೀವಶಾಸ್ತ್ರ, ಭಾಗ B ತಂತ್ರಜ್ಞಾನ (ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ, ಆರೋಗ್ಯ ತಂತ್ರಜ್ಞಾನ, ಜೀವವಿಜ್ಞಾನ ಸಂಸ್ಥೆಗಳು). ಹಿಂದೆ ಕೇಳಿದ ಪ್ರಶ್ನೆಗಳನ್ನು ನೋಡಿಯೇ ಪಾಠವನ್ನು ಬರೆಯಲಾಗಿದೆ. ಉತ್ತರ ಏಕೆ ಸರಿ, ಉಳಿದ ಆಯ್ಕೆಗಳು ಏಕೆ ತಪ್ಪು ಎಂಬ ವಿವರಣೆ ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಇದೆ. ಅಧ್ಯಾಯಗಳ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್‌ಗಳು ಸದ್ಯ English ನಲ್ಲಿವೆ.",
+      "size": "62 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/gensci-pyq-vol3.webp",
+      "slug": "gensci-pyq-vol3",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gensci-pyq-vol3.pdf",
+      "tests": "#gs",
+      "ntests": 19
+    },
+    {
       "title": "ದಕ್ಷ ಸ್ಥಿರ ಸಾಮಾನ್ಯ ಜ್ಞಾನ (Static GK)",
       "title_en": "Daksha Static GK (Full Book)",
       "category": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",

@@ -58,6 +58,22 @@ td .addr { max-width: 260px; }
 .selbar .sp { flex: 1; }
 td > b { white-space: nowrap; }
 .selbar select { padding: 6px 8px; font-size: .78rem; }
+.sold { margin-bottom: 14px; }
+.sold table { box-shadow: none; border-radius: 0; margin-top: 8px; }
+.sold th, .sold td { padding: 7px 10px; }
+.sold .n { text-align: right; }
+.sold td .lk { border: 0; background: none; padding: 0; color: var(--in); font-weight: 700; text-align: left; }
+.sold tr.on td { background: #F5F4FF; }
+.sold .scroll { overflow-x: auto; }
+.filt { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: .8rem; color: var(--ink2); }
+.filt select { font-weight: 700; max-width: 100%; }
+.pager { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; margin: 10px 0; font-size: .8rem; color: var(--ink2); }
+.pager .sp { flex: 1; }
+.pager select { padding: 5px 8px; font-weight: 700; }
+.pages { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.pages button { min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 9px; background: #fff; color: var(--ink); font-weight: 700; }
+.pages button.on { background: var(--in); border-color: var(--in); color: #fff; }
+.pages button:disabled { opacity: .45; cursor: default; }
 .empty { text-align: center; color: var(--ink2); padding: 40px; background: #fff; border-radius: 14px; }
 .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
 @media (max-width: 900px) { .panel { grid-template-columns: 1fr; } }
@@ -86,7 +102,9 @@ td > b { white-space: nowrap; }
   var when = function (t) { return t ? new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) : ""; };
   var TABS = [["paid", "New"], ["sent", "Sent to printer"], ["shipped", "Shipped"], ["delivered", "Delivered"], ["problem", "Problems"], ["unpaid", "Unpaid"], ["all", "All"]];
   var LABEL = { paid: "New", sent: "Sent to printer", shipped: "Shipped", delivered: "Delivered", problem: "Problem", cancelled: "Cancelled", refunded: "Refunded", created: "Unpaid", failed: "Failed" };
-  var S = { tab: "paid", q: "", orders: [], sel: {}, data: null };
+  var SIZES = [10, 25, 50, 100, 500, 1000];
+  var S = { tab: "paid", q: "", orders: [], sel: {}, data: null, book: "", lang: "", page: 1, size: 10 };
+  try { var z = Number(localStorage.getItem("daksha-orders-size")); if (SIZES.indexOf(z) >= 0) S.size = z; } catch (e) {}
   var tok = function () { return sessionStorage.getItem("dk-store-tok") || ""; };
 
   var tt;
@@ -110,6 +128,7 @@ td > b { white-space: nowrap; }
     var qs = "?status=" + encodeURIComponent(S.tab) + (S.q ? "&q=" + encodeURIComponent(S.q) : "");
     return api("GET", null, qs).then(function (d) {
       S.data = d; S.orders = d.orders; S.sel = {};
+      S.page = Math.min(S.page, pageCount());
       render();
     }, function (e) { if (e.message !== "unauthorised") root.innerHTML = '<div class="page"><div class="empty">Could not load orders: ' + esc(e.message) + "</div></div>"; });
   }
@@ -135,6 +154,7 @@ td > b { white-space: nowrap; }
 
   function render() {
     var d = S.data, st = d.stats, c = d.counts;
+    var rows = soldBy(), nList = list().length;
     var nNew = c.paid || 0, nPrint = c.sent || 0, nShip = c.shipped || 0;
     root.innerHTML = '<div class="page">' +
       '<div class="kpis">' +
@@ -143,6 +163,7 @@ td > b { white-space: nowrap; }
       '<div class="kpi"><small>New: send to printer</small><b style="color:var(--warn)">' + nNew + "</b><span>waiting for you</span></div>" +
       '<div class="kpi"><small>With printer / shipped</small><b>' + (nPrint + nShip) + "</b><span>" + nPrint + " printing · " + nShip + " shipped</span></div>" +
       '<div class="kpi"><small>This month</small><b>' + rs(st.month_amt) + "</b><span>" + st.month + " orders · " + st.month_books + " books</span></div></div>" +
+      (rows.length ? soldTable(rows) : "") +
       '<div class="tools"><div class="tabs">' + TABS.map(function (t) {
         var n = t[0] === "unpaid" ? (c.created || 0) + (c.failed || 0) : t[0] === "all" ? "" : c[t[0]] || 0;
         return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + (n !== "" ? " (" + n + ")" : "") + "</button>";
@@ -151,7 +172,8 @@ td > b { white-space: nowrap; }
       '<button class="btn o" id="xall">Excel: this list</button>' +
       (S.tab === "unpaid" ? '<button class="btn" id="chk" title="Asks Razorpay whether any unpaid order was really paid">Check with Razorpay</button>' : "") + "</div>" +
       (S.tab === "unpaid" ? '<p style="margin:-4px 0 12px;font-size:.8rem;opacity:.8">Unpaid = the student opened payment but we got no success. Press <b>Check with Razorpay</b> to find any order that was really paid (it moves to <b>New</b>). The green WhatsApp button sends a polite reminder.</p>' : "") +
-      (S.orders.length ? table() : '<div class="empty">' + (S.tab === "paid" ? "No new orders. 🎉" : "Nothing here.") + "</div>") +
+      (rows.length ? filters(rows) : "") +
+      (nList ? pager("top") + table() + pager("bottom") : '<div class="empty">' + (S.orders.length ? "No orders in this tab for the chosen book and language." : S.tab === "paid" ? "No new orders. 🎉" : "Nothing here.") + "</div>") +
       '<div class="selbar" id="selbar" hidden></div>' +
       '<div class="panel"><div class="card"><h3>Paste tracking numbers from the printing partner</h3><p>One order per line: <b>order no, courier, tracking number</b>. Example: <code>DK-1042, DTDC, D41827736</code>. Each order becomes "Shipped".</p>' +
       '<textarea id="paste" placeholder="DK-1042, DTDC, D41827736"></textarea><button class="btn" id="pastego" style="margin-top:8px">Save tracking numbers</button><div id="log"></div></div>' +
@@ -161,10 +183,60 @@ td > b { white-space: nowrap; }
       '4. Refunds: open the payment in Razorpay (link under each order), refund there, then mark the order "Refunded".</p></div></div></div>';
     bind(); bar();
   }
+  // one book can have a Kannada and an English edition: "x-kannada" and "x-english" are the same book "x"
+  function bookKey(l) { return String(l.id || l.title).replace(/-(kannada|english)$/, ""); }
+  function bookName(l) { return String(l.title).replace(/\s*\((Kannada|English) Edition\)/i, "").split(" – ")[0]; }
+  function langOf(l) { return /-english$/.test(l.id || "") || /\(English/i.test(l.title) ? "English" : /bilingual/i.test(l.title) ? "Bilingual" : "Kannada"; }
+  function hit(items) { return items.some(function (l) { return (!S.book || bookKey(l) === S.book) && (!S.lang || langOf(l) === S.lang); }); }
+  function list() { return S.book || S.lang ? S.orders.filter(function (o) { return hit(o.items); }) : S.orders; }
+  function soldBy() {
+    var m = {};
+    var row = function (l) { var k = bookKey(l); return m[k] || (m[k] = { key: k, name: bookName(l), orders: 0, copies: 0, wait: 0, Kannada: 0, English: 0, Bilingual: 0 }); };
+    S.data.sold.forEach(function (g) {
+      var seen = {};
+      g.items.forEach(function (l) {
+        var r = row(l), lg = langOf(l);
+        r.copies += l.qty * g.n;
+        if (!seen[r.key]) { seen[r.key] = 1; r.orders += g.n; if (g.status === "paid") r.wait += g.n; }
+        if (!seen[r.key + lg]) { seen[r.key + lg] = 1; r[lg] += g.n; }
+      });
+    });
+    S.orders.forEach(function (o) { o.items.forEach(row); });   // books seen only in unpaid orders are listed too
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.orders - a.orders || a.name.localeCompare(b.name); });
+  }
+  function soldTable(rows) {
+    var bi = rows.some(function (r) { return r.Bilingual; });
+    var cell = function (r, lg) { return '<td class="n">' + (r[lg] ? '<button class="lk" data-book="' + esc(r.key) + '" data-lang="' + lg + '" aria-label="' + esc(r.name) + ", " + lg + ": " + r[lg] + ' orders">' + r[lg] + "</button>" : "–") + "</td>"; };
+    return '<div class="card sold"><h3>Orders by book</h3><p style="margin:0">All paid orders so far, without cancelled or refunded ones. Press a book or a number to see its orders. (The All list also shows cancelled and refunded orders.)</p><div class="scroll"><table><thead><tr><th>Book</th><th class="n">Kannada</th><th class="n">English</th>' + (bi ? '<th class="n">Bilingual</th>' : "") + '<th class="n">Total orders</th><th class="n">Copies</th><th class="n">New, to send</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr class="' + (S.book === r.key ? "on" : "") + '"><td><button class="lk" data-book="' + esc(r.key) + '" data-lang="">' + esc(r.name) + "</button></td>" + cell(r, "Kannada") + cell(r, "English") + (bi ? cell(r, "Bilingual") : "") +
+          '<td class="n"><b>' + r.orders + '</b></td><td class="n">' + r.copies + '</td><td class="n">' + r.wait + "</td></tr>";
+      }).join("") + "</tbody></table></div></div>";
+  }
+  function filters(rows) {
+    var opt = function (v, t, cur) { return '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(t) + "</option>"; };
+    return '<div class="filt"><label>Book <select id="fb">' + opt("", "All books", S.book) + rows.map(function (r) { return opt(r.key, r.name, S.book); }).join("") + "</select></label>" +
+      '<label>Language <select id="fl">' + opt("", "All languages", S.lang) + ["Kannada", "English"].concat(rows.some(function (r) { return r.Bilingual; }) ? ["Bilingual"] : []).map(function (x) { return opt(x, x, S.lang); }).join("") + "</select></label>" +
+      (S.book || S.lang ? '<button class="btn g" id="fx">Clear filters</button>' : "") + "</div>";
+  }
+  function filterBy(book, lang) { S.book = book; S.lang = lang; S.page = 1; S.sel = {}; redraw(); }   // ticks are cleared so no hidden order stays chosen
+  function pageCount() { return Math.max(1, Math.ceil(list().length / S.size)); }
+  function shown() { return list().slice((S.page - 1) * S.size, S.page * S.size); }
+  function pager(where) {
+    var n = list().length, last = pageCount(), a = (S.page - 1) * S.size + 1, b = Math.min(n, S.page * S.size), nums = [], i;
+    for (i = 1; i <= last; i++) if (i === 1 || i === last || Math.abs(i - S.page) <= 2) nums.push(i);
+    var btn = function (p, t, off, label) { return '<button data-page="' + p + '"' + (off ? " disabled" : "") + (label ? ' aria-label="' + label + '"' : "") + (p === S.page && !label ? ' class="on" aria-current="page"' : "") + ">" + t + "</button>"; };
+    var html = "", prev = 0;
+    nums.forEach(function (p) { if (prev && p > prev + 1) html += "<span>…</span>"; html += btn(p, p); prev = p; });
+    return '<div class="pager" data-pager="' + where + '"><label>Show <select data-size aria-label="Orders per page">' +
+      SIZES.map(function (s) { return "<option" + (s === S.size ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select> orders per page</label>" +
+      "<span><b>" + a + "–" + b + "</b> of <b>" + n + "</b> · newest first" + (S.data.more ? " · only the newest " + S.orders.length + " were loaded; use search for older ones" : "") + "</span><span class=sp></span>" +
+      (last > 1 ? '<div class="pages">' + btn(S.page - 1, "‹", S.page === 1, "Previous page") + html + btn(S.page + 1, "›", S.page === last, "Next page") + "</div>" : "") + "</div>";
+  }
   function table() {
     var showTrk = S.tab === "sent" || S.tab === "shipped";
     return "<table><thead><tr><th><input type=checkbox class=cb id=all></th><th>Order</th><th>Student</th><th>Address</th><th>Books</th><th>Paid</th><th>Status</th><th>Actions</th></tr></thead><tbody>" +
-      S.orders.map(function (o) {
+      shown().map(function (o) {
         return '<tr data-code="' + esc(o.code) + '" class="' + (S.sel[o.code] ? "sel" : "") + '">' +
           '<td><input type=checkbox class="cb pick" ' + (S.sel[o.code] ? "checked" : "") + "></td>" +
           "<td><b>" + esc(o.code) + "</b><small>" + when(o.paid_at || o.created) + "</small></td>" +
@@ -182,6 +254,12 @@ td > b { white-space: nowrap; }
           "</td></tr>";
       }).join("") + "</tbody></table>";
   }
+  // changes the page without asking the server again; ticks and half-pasted tracking numbers stay
+  function redraw() {
+    var t = $("#paste").value, l = $("#log").textContent;
+    render();
+    $("#paste").value = t; $("#log").textContent = l;
+  }
   function picked() { return S.orders.filter(function (o) { return S.sel[o.code]; }); }
   function bar() {
     var p = picked(), b = $("#selbar");
@@ -189,10 +267,12 @@ td > b { white-space: nowrap; }
     b.hidden = !p.length;
     if (!p.length) return;
     var nb = p.reduce(function (s, o) { return s + o.books; }, 0);
-    b.innerHTML = "<b>" + p.length + " order(s) · " + nb + " book(s)</b><span class=sp></span>" +
+    var here = shown().filter(function (o) { return S.sel[o.code]; }).length, away = p.length - here;
+    b.innerHTML = "<b>" + p.length + " order(s) · " + nb + " book(s)" + (away ? " · " + away + " on other pages" : "") + '</b><button class="btn g" id="clr">Clear ticks</button><span class=sp></span>' +
       '<button class="btn g" id="cw">Copy for WhatsApp</button><button class="btn g" id="xl">Excel for printer</button>' +
       (S.tab === "paid" ? '<button class="btn" id="ms">Mark "Sent to printer"</button>' : "") +
       '<select id="setst"><option value="">Change status…</option>' + ["paid", "sent", "shipped", "delivered", "problem", "cancelled", "refunded"].map(function (s) { return '<option value="' + s + '">' + LABEL[s] + "</option>"; }).join("") + "</select>";
+    $("#clr").onclick = function () { S.sel = {}; redraw(); };
     $("#cw").onclick = copyWA; $("#xl").onclick = function () { excel(picked(), "daksha-orders-for-printer"); };
     if ($("#ms")) $("#ms").onclick = function () { setStatus(p.map(function (o) { return o.code; }), "sent"); };
     $("#setst").onchange = function () {
@@ -202,14 +282,39 @@ td > b { white-space: nowrap; }
     };
   }
   function setStatus(codes, status, extra) {
-    var body = Object.assign({ codes: codes, status: status }, extra || {});
-    return api("POST", body).then(function (r) { toast(r.changed + " order(s) updated"); return load(); }, function (e) { toast("Failed: " + e.message); });
+    var done = 0;   // sent in groups: the database takes at most 100 order numbers in one question
+    return (function next(i) {
+      if (i >= codes.length) return Promise.resolve();
+      return api("POST", Object.assign({ codes: codes.slice(i, i + 90), status: status }, extra || {})).then(function (r) { done += r.changed; return next(i + 90); });
+    })(0).then(function () { toast(done + " order(s) updated"); return load(); }, function (e) { toast("Failed: " + e.message + (done ? " (" + done + " updated before that)" : "")); if (done) return load(); });
   }
   function bind() {
-    root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute("data-tab"); load(); }; });
-    var qt; $("#q").oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { S.q = v.trim(); load().then(function () { var q = $("#q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 400); };
+    root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute("data-tab"); S.page = 1; load(); }; });
+    var qt; $("#q").oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { S.q = v.trim(); S.page = 1; load().then(function () { var q = $("#q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); }, 400); };
     $("#rf").onclick = load;
-    $("#xall").onclick = function () { excel(S.orders, "daksha-orders-" + S.tab); };
+    if ($("#fb")) $("#fb").onchange = function () { filterBy(this.value, S.lang); };
+    if ($("#fl")) $("#fl").onchange = function () { filterBy(S.book, this.value); };
+    if ($("#fx")) $("#fx").onclick = function () { filterBy("", ""); };
+    root.querySelectorAll("[data-book]").forEach(function (b) {
+      b.onclick = function () {   // the counts cover every paid order, so open the All tab
+        S.tab = "all"; S.q = ""; S.book = b.getAttribute("data-book"); S.lang = b.getAttribute("data-lang"); S.page = 1; load();
+      };
+    });
+    root.querySelectorAll("[data-page]").forEach(function (b) {
+      b.onclick = function () {
+        var low = b.closest("[data-pager]").getAttribute("data-pager") === "bottom";
+        S.page = Number(b.getAttribute("data-page")); redraw();
+        if (low) root.querySelector('[data-pager="top"]').scrollIntoView({ block: "start" });
+      };
+    });
+    root.querySelectorAll("[data-size]").forEach(function (s) {
+      s.onchange = function () {
+        S.size = Number(s.value); S.page = 1;
+        try { localStorage.setItem("daksha-orders-size", S.size); } catch (e) {}
+        redraw();
+      };
+    });
+    $("#xall").onclick = function () { excel(list(), "daksha-orders-" + S.tab + (S.book ? "-" + S.book : "") + (S.lang ? "-" + S.lang.toLowerCase() : "")); };
     if ($("#chk")) $("#chk").onclick = function () {
       var b = this, p = picked().filter(function (o) { return o.status === "created"; });
       b.disabled = true; b.textContent = "Checking…";
@@ -220,7 +325,8 @@ td > b { white-space: nowrap; }
       }, function (e) { toast("Failed: " + e.message); b.disabled = false; b.textContent = "Check with Razorpay"; });
     };
     var all = $("#all");
-    if (all) all.onchange = function () { var on = this.checked; S.orders.forEach(function (o) { S.sel[o.code] = on; }); root.querySelectorAll(".pick").forEach(function (c) { c.checked = on; c.closest("tr").classList.toggle("sel", on); }); bar(); };
+    if (all) all.checked = shown().every(function (o) { return S.sel[o.code]; });
+    if (all) all.onchange = function () { var on = this.checked; shown().forEach(function (o) { S.sel[o.code] = on; }); root.querySelectorAll(".pick").forEach(function (c) { c.checked = on; c.closest("tr").classList.toggle("sel", on); }); bar(); };
     root.querySelectorAll(".pick").forEach(function (c) {
       c.onchange = function () { var tr = c.closest("tr"), code = tr.getAttribute("data-code"); S.sel[code] = c.checked; tr.classList.toggle("sel", c.checked); bar(); };
     });

@@ -53,6 +53,7 @@ async function checkRazorpay(env, D, codes, waitUntil) {
   return json({ ok: true, checked: out.length, paid: out.filter((x) => x.result === "paid").length, results: out });
 }
 
+const MAX_LIST = 5000;   // newest first; /admin/orders/ cuts the list into pages
 const STATUSES = ["paid", "sent", "shipped", "delivered", "problem", "cancelled", "refunded"];
 const STAMP = { paid: "paid_at", sent: "sent_at", shipped: "shipped_at", delivered: "delivered_at" };
 
@@ -84,12 +85,13 @@ export async function onRequestGet({ request, env }) {
     where.push(`(code LIKE ?${i} OR name LIKE ?${i} OR phone LIKE ?${i} OR pin LIKE ?${i} OR city LIKE ?${i} OR awb LIKE ?${i})`);
     args.push("%" + q + "%");
   }
-  const order = st === "paid" ? "created ASC" : "created DESC";   // New: oldest first, so it gets sent first
-  const { results } = await D.prepare(`SELECT * FROM orders WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT 500`).bind(...args).all();
+  const { results } = await D.prepare(`SELECT * FROM orders WHERE ${where.join(" AND ")} ORDER BY COALESCE(paid_at, created) DESC, n DESC LIMIT ${MAX_LIST}`).bind(...args).all();
 
   const cr = await D.prepare("SELECT status, COUNT(*) AS n FROM orders GROUP BY status").all();
   const counts = {};
   for (const r of cr.results) counts[r.status] = r.n;
+  // sales per book: the same basket is stored as the same text, so grouping keeps this small
+  const sold = await D.prepare("SELECT items, status, COUNT(*) AS n FROM orders WHERE status IN ('paid','sent','shipped','delivered','problem') GROUP BY items, status").all();
   const now = Date.now(), day = istDayStart(now), month = istMonthStart(now);
   const paidish = "status IN ('paid','sent','shipped','delivered','problem')";
   const t = await D.prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(amount),0) AS amt FROM orders WHERE ${paidish} AND paid_at >= ?1`).bind(day).first();
@@ -99,6 +101,8 @@ export async function onRequestGet({ request, env }) {
   return json({
     orders: results.map((o) => ({ ...o, items: JSON.parse(o.items || "[]") })),   // k is kept: the owner sends students their tracking link
     counts,
+    sold: sold.results.map((r) => ({ items: JSON.parse(r.items || "[]"), status: r.status, n: r.n })),
+    more: results.length === MAX_LIST,
     stats: { today: t.n, today_amt: t.amt, yesterday: y.n, month: m.n, month_amt: m.amt, month_books: m.books },
   });
 }

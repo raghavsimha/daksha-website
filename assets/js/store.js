@@ -451,6 +451,20 @@
     return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || "Something went wrong (" + r.status + ")."); e.d = d; throw e; } return d; }); });
   }
+  // Phones: Razorpay by itself shows one app (mostly Google Pay) and hides the rest under "More Options" (2026-12-27).
+  // Each app gets its own row, so the buyer picks. Computers keep the normal window with the UPI QR code.
+  function payDisplay() {
+    var hide = [{ method: "netbanking" }];
+    if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return { hide: hide, preferences: { show_default_blocks: true } };
+    var app = function (a) { return { method: "upi", flows: ["intent"], apps: [a] }; };
+    return {
+      blocks: {
+        apps: { name: L("ನಿಮ್ಮ UPI ಆ್ಯಪ್ ಆಯ್ಕೆ ಮಾಡಿ", "Choose your UPI app"), instruments: [app("phonepe"), app("google_pay"), app("paytm")] },
+        other: { name: L("ಬೇರೆ ಯಾವುದೇ UPI ಆ್ಯಪ್", "Any other UPI app"), instruments: [{ method: "upi" }] },
+      },
+      sequence: ["block.apps", "block.other", "card"], hide: hide, preferences: { show_default_blocks: false },
+    };
+  }
   var rzpLoaded = null;
   function loadRzp() {
     if (window.Razorpay) return Promise.resolve();
@@ -487,7 +501,7 @@
           name: "Daksha Civils Prep", description: "Print Edition order " + o.code, image: location.origin + "/assets/img/app/icon-192.png",
           prefill: o.prefill, notes: { order: o.code }, theme: { color: "#272361" },
           // netbanking hidden 2026-12-26: 9 tries, 0 paid (bank / gateway errors); all 38 paid orders used UPI
-          config: { display: { hide: [{ method: "netbanking" }], preferences: { show_default_blocks: true } } },
+          config: { display: payDisplay() },
           handler: function (res) {
             btn.textContent = L("ಪಾವತಿ ಖಚಿತಪಡಿಸಲಾಗುತ್ತಿದೆ…", "Confirming payment…");
             post("/api/store/verify", { code: o.code, k: o.k, razorpay_order_id: res.razorpay_order_id, razorpay_payment_id: res.razorpay_payment_id, razorpay_signature: res.razorpay_signature })

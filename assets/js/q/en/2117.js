@@ -1,0 +1,1 @@
+Object.assign(window.QEN=window.QEN||{},{"q93pyp1y":["Which neighbouring country was the first to adopt India's BHIM UPI payment system?",["Sri Lanka","Bhutan","Myanmar","Bangladesh"],"Bhutan adopted BHIM UPI in 2021, the first neighbour to do so; UPI now works in Nepal, Sri Lanka, Mauritius, the UAE and more (→ 59.5)."]});

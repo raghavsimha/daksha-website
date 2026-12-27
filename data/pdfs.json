@@ -1,6 +1,823 @@
 {
   "items": [
     {
+      "title": "ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ",
+      "title_en": "Indian and Karnataka Economy (Full Book)",
+      "category": "ಅರ್ಥಶಾಸ್ತ್ರ",
+      "description": "707 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಆರ್ಥಿಕತೆಯನ್ನು ಮೊದಲಿನಿಂದ ಸರಳವಾಗಿ 44 ಅಧ್ಯಾಯಗಳಲ್ಲಿ. ಬೇಡಿಕೆ ಮತ್ತು ಪೂರೈಕೆ, ರಾಷ್ಟ್ರೀಯ ಆದಾಯ, ಯೋಜನೆ, 1991ರ ಸುಧಾರಣೆಗಳು, ಬಡತನ, ಹಣದುಬ್ಬರ, RBI ಮತ್ತು ಬ್ಯಾಂಕಿಂಗ್, ಆಯವ್ಯಯ, GST, ಕೃಷಿ, ಕೈಗಾರಿಕೆ, ವಿದೇಶಿ ವ್ಯಾಪಾರ, IMF ಮತ್ತು WTO, ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು. ದಿನನಿತ್ಯದ ಉದಾಹರಣೆಗಳು, ಸಣ್ಣ ಲೆಕ್ಕಗಳು, ಇನ್ಫೋಗ್ರಾಫಿಕ್ಸ್, ವಿವರಣೆ ಸಹಿತ 556 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು 440 ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು. 26 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. ಪ್ರತಿ ಅಧ್ಯಾಯಕ್ಕೂ ಆನ್‌ಲೈನ್ ಟೆಸ್ಟ್. KAS · PSI · FDA · SDA · KEA · UPSC.",
+      "size": "45 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/ec-book.webp",
+      "slug": "economy-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-economy.pdf",
+      "tests": "#ec",
+      "ch_offset": 2100,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಅರ್ಥಶಾಸ್ತ್ರ ಎಂದರೇನು?",
+          "title_en": "What is Economics?",
+          "file": "/assets/book-ec/ch01.pdf",
+          "pages": 14,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಬೇಡಿಕೆ, ಪೂರೈಕೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ",
+          "title_en": "Demand, Supply and Markets",
+          "file": "/assets/book-ec/ch02.pdf",
+          "pages": 14,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ರಾಷ್ಟ್ರೀಯ ಆದಾಯ",
+          "title_en": "National Income",
+          "file": "/assets/book-ec/ch03.pdf",
+          "pages": 16,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/ec-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಬೆಳವಣಿಗೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿ",
+          "title_en": "Growth and Development",
+          "file": "/assets/book-ec/ch04.pdf",
+          "pages": 14,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "1947ಕ್ಕಿಂತ ಮೊದಲಿನ ಆರ್ಥಿಕತೆ",
+          "title_en": "The economy before 1947",
+          "file": "/assets/book-ec/ch05.pdf",
+          "pages": 14,
+          "size": "4.8 MB",
+          "cover": "/assets/covers/ec-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಆರ್ಥಿಕ ಯೋಜನೆ",
+          "title_en": "Planning in India",
+          "file": "/assets/book-ec/ch06.pdf",
+          "pages": 16,
+          "size": "5.6 MB",
+          "cover": "/assets/covers/ec-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "1991ರ ಆರ್ಥಿಕ ಸುಧಾರಣೆಗಳು",
+          "title_en": "The 1991 Economic Reforms",
+          "file": "/assets/book-ec/ch07.pdf",
+          "pages": 14,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ec-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ನೀತಿ ಆಯೋಗ ಮತ್ತು ವಿಕಸಿತ ಭಾರತ",
+          "title_en": "NITI Aayog and Viksit Bharat",
+          "file": "/assets/book-ec/ch08.pdf",
+          "pages": 14,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/ec-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಜನಸಂಖ್ಯೆ",
+          "title_en": "Population",
+          "file": "/assets/book-ec/ch09.pdf",
+          "pages": 15,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/ec-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಬಡತನ ಮತ್ತು ಅಸಮಾನತೆ",
+          "title_en": "Poverty and inequality",
+          "file": "/assets/book-ec/ch10.pdf",
+          "pages": 14,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ನಿರುದ್ಯೋಗ, ಕಾರ್ಮಿಕರು ಮತ್ತು ಕೌಶಲ",
+          "title_en": "Unemployment, Labour and Skills",
+          "file": "/assets/book-ec/ch11.pdf",
+          "pages": 15,
+          "size": "3.7 MB",
+          "cover": "/assets/covers/ec-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಹಣ",
+          "title_en": "Money",
+          "file": "/assets/book-ec/ch12.pdf",
+          "pages": 17,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/ec-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "ಹಣದುಬ್ಬರ",
+          "title_en": "Inflation",
+          "file": "/assets/book-ec/ch13.pdf",
+          "pages": 20,
+          "size": "4.3 MB",
+          "cover": "/assets/covers/ec-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "RBI ಮತ್ತು ಹಣಕಾಸು ನೀತಿ",
+          "title_en": "RBI and Monetary Policy",
+          "file": "/assets/book-ec/ch14.pdf",
+          "pages": 15,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ಬ್ಯಾಂಕಿಂಗ್ ವ್ಯವಸ್ಥೆ",
+          "title_en": "The Banking System",
+          "file": "/assets/book-ec/ch15.pdf",
+          "pages": 16,
+          "size": "5.2 MB",
+          "cover": "/assets/covers/ec-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಬ್ಯಾಂಕಿಂಗ್ ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳು",
+          "title_en": "Banking Problems and Reforms",
+          "file": "/assets/book-ec/ch16.pdf",
+          "pages": 15,
+          "size": "3.7 MB",
+          "cover": "/assets/covers/ec-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ಆರ್ಥಿಕ ಸೇರ್ಪಡೆ ಮತ್ತು ಡಿಜಿಟಲ್ ಪಾವತಿ",
+          "title_en": "Financial Inclusion and Digital Payments",
+          "file": "/assets/book-ec/ch17.pdf",
+          "pages": 15,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ec-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಹಣದ ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಬಂಡವಾಳ ಮಾರುಕಟ್ಟೆ",
+          "title_en": "Money Market and Capital Market",
+          "file": "/assets/book-ec/ch18.pdf",
+          "pages": 16,
+          "size": "4.9 MB",
+          "cover": "/assets/covers/ec-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ವಿಮೆ, ಪಿಂಚಣಿ ಮತ್ತು ಹಣಕಾಸು ನಿಯಂತ್ರಕರು",
+          "title_en": "Insurance, Pensions and Financial Regulators",
+          "file": "/assets/book-ec/ch19.pdf",
+          "pages": 15,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಕೇಂದ್ರ ಆಯವ್ಯಯ",
+          "title_en": "Union Budget",
+          "file": "/assets/book-ec/ch20.pdf",
+          "pages": 16,
+          "size": "5.0 MB",
+          "cover": "/assets/covers/ec-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಕೊರತೆ, ಸಾಲ ಮತ್ತು ವಿತ್ತೀಯ ನೀತಿ",
+          "title_en": "Deficits, Debt and Fiscal Policy",
+          "file": "/assets/book-ec/ch21.pdf",
+          "pages": 15,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ec-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "ತೆರಿಗೆ ವ್ಯವಸ್ಥೆ",
+          "title_en": "Taxation",
+          "file": "/assets/book-ec/ch22.pdf",
+          "pages": 16,
+          "size": "4.1 MB",
+          "cover": "/assets/covers/ec-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ (GST)",
+          "title_en": "Goods and Services Tax (GST)",
+          "file": "/assets/book-ec/ch23.pdf",
+          "pages": 16,
+          "size": "4.4 MB",
+          "cover": "/assets/covers/ec-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "ಹಣಕಾಸು ಆಯೋಗ ಮತ್ತು ಕೇಂದ್ರ–ರಾಜ್ಯ ಹಣಕಾಸು",
+          "title_en": "Finance Commission and Centre-State Finance",
+          "file": "/assets/book-ec/ch24.pdf",
+          "pages": 16,
+          "size": "3.4 MB",
+          "cover": "/assets/covers/ec-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "ಭಾರತದ ಕೃಷಿ",
+          "title_en": "Indian Agriculture",
+          "file": "/assets/book-ec/ch25.pdf",
+          "pages": 16,
+          "size": "4.0 MB",
+          "cover": "/assets/covers/ec-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "ಬೆಂಬಲ ಬೆಲೆ, ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಆಹಾರ ಭದ್ರತೆ",
+          "title_en": "MSP, Markets and Food Security",
+          "file": "/assets/book-ec/ch26.pdf",
+          "pages": 16,
+          "size": "4.7 MB",
+          "cover": "/assets/covers/ec-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಭೂ ಸುಧಾರಣೆ",
+          "title_en": "Land reforms",
+          "file": "/assets/book-ec/ch27.pdf",
+          "pages": 12,
+          "size": "3.6 MB",
+          "cover": "/assets/covers/ec-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "ಸಹಕಾರ ಮತ್ತು ಕೃಷಿ ಪೂರಕ ವಲಯಗಳು",
+          "title_en": "Co-operation and Allied Sectors",
+          "file": "/assets/book-ec/ch28.pdf",
+          "pages": 13,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ec-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ",
+          "title_en": "Rural Development",
+          "file": "/assets/book-ec/ch29.pdf",
+          "pages": 17,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/ec-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "ಕೈಗಾರಿಕೆ",
+          "title_en": "Industry",
+          "file": "/assets/book-ec/ch30.pdf",
+          "pages": 15,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "MSME, ಗ್ರಾಮೋದ್ಯೋಗ, ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಮತ್ತು ಬೌದ್ಧಿಕ ಆಸ್ತಿ",
+          "title_en": "MSMEs, Village Industry, Startups and Intellectual Property",
+          "file": "/assets/book-ec/ch31.pdf",
+          "pages": 15,
+          "size": "4.1 MB",
+          "cover": "/assets/covers/ec-ch31.webp"
+        },
+        {
+          "n": 32,
+          "title": "ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಇಂಧನ",
+          "title_en": "Infrastructure and Energy",
+          "file": "/assets/book-ec/ch32.pdf",
+          "pages": 17,
+          "size": "6.2 MB",
+          "cover": "/assets/covers/ec-ch32.webp"
+        },
+        {
+          "n": 33,
+          "title": "ಸೇವಾ ವಲಯ",
+          "title_en": "The Services Sector",
+          "file": "/assets/book-ec/ch33.pdf",
+          "pages": 15,
+          "size": "4.0 MB",
+          "cover": "/assets/covers/ec-ch33.webp"
+        },
+        {
+          "n": 34,
+          "title": "ವಿದೇಶಿ ವ್ಯಾಪಾರ",
+          "title_en": "Foreign Trade",
+          "file": "/assets/book-ec/ch34.pdf",
+          "pages": 15,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch34.webp"
+        },
+        {
+          "n": 35,
+          "title": "ಪಾವತಿ ಸಮತೋಲನ ಮತ್ತು ವಿದೇಶಿ ವಿನಿಮಯ",
+          "title_en": "Balance of Payments and Foreign Exchange",
+          "file": "/assets/book-ec/ch35.pdf",
+          "pages": 16,
+          "size": "5.1 MB",
+          "cover": "/assets/covers/ec-ch35.webp"
+        },
+        {
+          "n": 36,
+          "title": "IMF, ವಿಶ್ವ ಬ್ಯಾಂಕ್ ಸಮೂಹ ಮತ್ತು WTO",
+          "title_en": "IMF, World Bank Group and WTO",
+          "file": "/assets/book-ec/ch36.pdf",
+          "pages": 15,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch36.webp"
+        },
+        {
+          "n": 37,
+          "title": "ಪ್ರಾದೇಶಿಕ ಬ್ಯಾಂಕ್‌ಗಳು, ಗುಂಪುಗಳು ಮತ್ತು ಸೂಚ್ಯಂಕಗಳು",
+          "title_en": "Regional banks, groups and global indices",
+          "file": "/assets/book-ec/ch37.pdf",
+          "pages": 15,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ec-ch37.webp"
+        },
+        {
+          "n": 38,
+          "title": "ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ: ಆದಾಯ, ವಲಯ ಮತ್ತು ಜಿಲ್ಲೆಗಳು",
+          "title_en": "The Economy of Karnataka: Income, Sectors and Districts",
+          "file": "/assets/book-ec/ch38.pdf",
+          "pages": 15,
+          "size": "4.5 MB",
+          "cover": "/assets/covers/ec-ch38.webp"
+        },
+        {
+          "n": 39,
+          "title": "ಕರ್ನಾಟಕದ ಕೃಷಿ, ನೀರಾವರಿ ಮತ್ತು ಕೈಗಾರಿಕೆ",
+          "title_en": "Karnataka’s Farming, Irrigation and Industry",
+          "file": "/assets/book-ec/ch39.pdf",
+          "pages": 16,
+          "size": "4.2 MB",
+          "cover": "/assets/covers/ec-ch39.webp"
+        },
+        {
+          "n": 40,
+          "title": "ಕರ್ನಾಟಕದ ಆಯವ್ಯಯ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಅಸಮತೋಲನ",
+          "title_en": "Karnataka's Budget and Regional Imbalance",
+          "file": "/assets/book-ec/ch40.pdf",
+          "pages": 16,
+          "size": "3.9 MB",
+          "cover": "/assets/covers/ec-ch40.webp"
+        },
+        {
+          "n": 41,
+          "title": "ಕೇಂದ್ರ ಸರ್ಕಾರದ ಆರ್ಥಿಕ ಯೋಜನೆಗಳು",
+          "title_en": "Economic Schemes of the Union Government",
+          "file": "/assets/book-ec/ch41.pdf",
+          "pages": 16,
+          "size": "4.6 MB",
+          "cover": "/assets/covers/ec-ch41.webp"
+        },
+        {
+          "n": 42,
+          "title": "ಕರ್ನಾಟಕದ ಯೋಜನೆಗಳು ಮತ್ತು ಐದು ಗ್ಯಾರಂಟಿಗಳು",
+          "title_en": "Karnataka Schemes and the Five Guarantees",
+          "file": "/assets/book-ec/ch42.pdf",
+          "pages": 16,
+          "size": "3.8 MB",
+          "cover": "/assets/covers/ec-ch42.webp"
+        },
+        {
+          "n": 43,
+          "title": "ಸುಸ್ಥಿರ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಹವಾಮಾನ ಅರ್ಥಶಾಸ್ತ್ರ",
+          "title_en": "Sustainable Development and Climate Economics",
+          "file": "/assets/book-ec/ch43.pdf",
+          "pages": 17,
+          "size": "4.4 MB",
+          "cover": "/assets/covers/ec-ch43.webp"
+        },
+        {
+          "n": 44,
+          "title": "ಆರ್ಥಿಕತೆ ಇಂದು",
+          "title_en": "The Economy Now",
+          "file": "/assets/book-ec/ch44.pdf",
+          "pages": 16,
+          "size": "4.0 MB",
+          "cover": "/assets/covers/ec-ch44.webp"
+        },
+        {
+          "n": 45,
+          "title": "ಅನುಬಂಧಗಳು: ಸೂತ್ರಗಳು, ಸಮಿತಿಗಳು, ಸಂಸ್ಥೆಗಳು, ಕಾಲರೇಖೆ ಮತ್ತು ಪದಕೋಶ",
+          "title_en": "Appendices: formulas, committees, institutions, timeline and glossary",
+          "file": "/assets/book-ec/ch45.pdf",
+          "pages": 23,
+          "size": "4.7 MB",
+          "cover": "/assets/covers/ec-ch45.webp",
+          "no_test": true
+        }
+      ]
+    },
+    {
+      "title": "Indian and Karnataka Economy (English Edition)",
+      "category": "ಅರ್ಥಶಾಸ್ತ್ರ",
+      "description": "669 pages: economics explained simply from the beginning, in 44 chapters: demand and supply, national income, planning, the 1991 reforms, poverty, inflation, RBI and banking, the budget, GST, agriculture, industry, foreign trade, IMF and WTO, Karnataka's economy and government schemes. Everyday examples, small sums, infographics, 556 past questions with explanations and 440 practice questions. Facts up to 26 December 2026. An online test for every chapter. KAS · PSI · FDA · SDA · KEA · UPSC.",
+      "size": "36 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/ec-book-en.webp",
+      "slug": "economy-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-economy-english.pdf",
+      "tests": "#ec",
+      "ch_offset": 2100,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "What is Economics?",
+          "file": "/assets/book-ec-en/ch01.pdf",
+          "pages": 13,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/ec-en-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "Demand, Supply and Markets",
+          "file": "/assets/book-ec-en/ch02.pdf",
+          "pages": 13,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "National Income",
+          "file": "/assets/book-ec-en/ch03.pdf",
+          "pages": 16,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/ec-en-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "Growth and Development",
+          "file": "/assets/book-ec-en/ch04.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "The economy before 1947",
+          "file": "/assets/book-ec-en/ch05.pdf",
+          "pages": 14,
+          "size": "2.4 MB",
+          "cover": "/assets/covers/ec-en-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "Planning in India",
+          "file": "/assets/book-ec-en/ch06.pdf",
+          "pages": 16,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/ec-en-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "The 1991 Economic Reforms",
+          "file": "/assets/book-ec-en/ch07.pdf",
+          "pages": 13,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "NITI Aayog and Viksit Bharat",
+          "file": "/assets/book-ec-en/ch08.pdf",
+          "pages": 13,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/ec-en-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "Population",
+          "file": "/assets/book-ec-en/ch09.pdf",
+          "pages": 14,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/ec-en-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "Poverty and inequality",
+          "file": "/assets/book-ec-en/ch10.pdf",
+          "pages": 13,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "Unemployment, Labour and Skills",
+          "file": "/assets/book-ec-en/ch11.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "Money",
+          "file": "/assets/book-ec-en/ch12.pdf",
+          "pages": 16,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/ec-en-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "Inflation",
+          "file": "/assets/book-ec-en/ch13.pdf",
+          "pages": 19,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/ec-en-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "RBI and Monetary Policy",
+          "file": "/assets/book-ec-en/ch14.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "The Banking System",
+          "file": "/assets/book-ec-en/ch15.pdf",
+          "pages": 15,
+          "size": "2.6 MB",
+          "cover": "/assets/covers/ec-en-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "Banking Problems and Reforms",
+          "file": "/assets/book-ec-en/ch16.pdf",
+          "pages": 14,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/ec-en-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "Financial Inclusion and Digital Payments",
+          "file": "/assets/book-ec-en/ch17.pdf",
+          "pages": 14,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "Money Market and Capital Market",
+          "file": "/assets/book-ec-en/ch18.pdf",
+          "pages": 15,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/ec-en-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "Insurance, Pensions and Financial Regulators",
+          "file": "/assets/book-ec-en/ch19.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "Union Budget",
+          "file": "/assets/book-ec-en/ch20.pdf",
+          "pages": 15,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/ec-en-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "Deficits, Debt and Fiscal Policy",
+          "file": "/assets/book-ec-en/ch21.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "Taxation",
+          "file": "/assets/book-ec-en/ch22.pdf",
+          "pages": 15,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/ec-en-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "Goods and Services Tax (GST)",
+          "file": "/assets/book-ec-en/ch23.pdf",
+          "pages": 15,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/ec-en-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "Finance Commission and Centre-State Finance",
+          "file": "/assets/book-ec-en/ch24.pdf",
+          "pages": 15,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/ec-en-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "Indian Agriculture",
+          "file": "/assets/book-ec-en/ch25.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "MSP, Markets and Food Security",
+          "file": "/assets/book-ec-en/ch26.pdf",
+          "pages": 15,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/ec-en-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "Land reforms",
+          "file": "/assets/book-ec-en/ch27.pdf",
+          "pages": 12,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/ec-en-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "Co-operation and Allied Sectors",
+          "file": "/assets/book-ec-en/ch28.pdf",
+          "pages": 13,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "Rural Development",
+          "file": "/assets/book-ec-en/ch29.pdf",
+          "pages": 16,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/ec-en-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "Industry",
+          "file": "/assets/book-ec-en/ch30.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "MSMEs, Village Industry, Startups and Intellectual Property",
+          "file": "/assets/book-ec-en/ch31.pdf",
+          "pages": 14,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/ec-en-ch31.webp"
+        },
+        {
+          "n": 32,
+          "title": "Infrastructure and Energy",
+          "file": "/assets/book-ec-en/ch32.pdf",
+          "pages": 16,
+          "size": "3.3 MB",
+          "cover": "/assets/covers/ec-en-ch32.webp"
+        },
+        {
+          "n": 33,
+          "title": "The Services Sector",
+          "file": "/assets/book-ec-en/ch33.pdf",
+          "pages": 14,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch33.webp"
+        },
+        {
+          "n": 34,
+          "title": "Foreign Trade",
+          "file": "/assets/book-ec-en/ch34.pdf",
+          "pages": 14,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch34.webp"
+        },
+        {
+          "n": 35,
+          "title": "Balance of Payments and Foreign Exchange",
+          "file": "/assets/book-ec-en/ch35.pdf",
+          "pages": 15,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/ec-en-ch35.webp"
+        },
+        {
+          "n": 36,
+          "title": "IMF, World Bank Group and WTO",
+          "file": "/assets/book-ec-en/ch36.pdf",
+          "pages": 14,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch36.webp"
+        },
+        {
+          "n": 37,
+          "title": "Regional banks, groups and global indices",
+          "file": "/assets/book-ec-en/ch37.pdf",
+          "pages": 14,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/ec-en-ch37.webp"
+        },
+        {
+          "n": 38,
+          "title": "The Economy of Karnataka: Income, Sectors and Districts",
+          "file": "/assets/book-ec-en/ch38.pdf",
+          "pages": 15,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/ec-en-ch38.webp"
+        },
+        {
+          "n": 39,
+          "title": "Karnataka’s Farming, Irrigation and Industry",
+          "file": "/assets/book-ec-en/ch39.pdf",
+          "pages": 15,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/ec-en-ch39.webp"
+        },
+        {
+          "n": 40,
+          "title": "Karnataka's Budget and Regional Imbalance",
+          "file": "/assets/book-ec-en/ch40.pdf",
+          "pages": 15,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch40.webp"
+        },
+        {
+          "n": 41,
+          "title": "Economic Schemes of the Union Government",
+          "file": "/assets/book-ec-en/ch41.pdf",
+          "pages": 15,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/ec-en-ch41.webp"
+        },
+        {
+          "n": 42,
+          "title": "Karnataka Schemes and the Five Guarantees",
+          "file": "/assets/book-ec-en/ch42.pdf",
+          "pages": 15,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch42.webp"
+        },
+        {
+          "n": 43,
+          "title": "Sustainable Development and Climate Economics",
+          "file": "/assets/book-ec-en/ch43.pdf",
+          "pages": 16,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/ec-en-ch43.webp"
+        },
+        {
+          "n": 44,
+          "title": "The Economy Now",
+          "file": "/assets/book-ec-en/ch44.pdf",
+          "pages": 15,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/ec-en-ch44.webp"
+        },
+        {
+          "n": 45,
+          "title": "Appendices: formulas, committees, institutions, timeline and glossary",
+          "file": "/assets/book-ec-en/ch45.pdf",
+          "pages": 23,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/ec-en-ch45.webp",
+          "no_test": true
+        }
+      ]
+    },
+    {
+      "title": "ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Indian and Karnataka Economy – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "467 ಪುಟ, 18 ಅಧ್ಯಾಯ: UPSC, KPSC, KAS, KEA ಮತ್ತು ಪೊಲೀಸ್ ಪರೀಕ್ಷೆಗಳ ಆರ್ಥಿಕತೆಯ 896 ನೈಜ ಪ್ರಶ್ನೆಗಳು. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠದ ಸಾರ ಮತ್ತು Traps. ಬೇಡಿಕೆ ಮತ್ತು ಪೂರೈಕೆ, ರಾಷ್ಟ್ರೀಯ ಆದಾಯ, ಯೋಜನೆ, 1991ರ ಸುಧಾರಣೆಗಳು, ಬಡತನ, ಹಣದುಬ್ಬರ, RBI ಮತ್ತು ಬ್ಯಾಂಕಿಂಗ್, ಆಯವ್ಯಯ, GST, ಕೃಷಿ, ಕೈಗಾರಿಕೆ, ವಿದೇಶಿ ವ್ಯಾಪಾರ, IMF ಮತ್ತು WTO, ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು.",
+      "size": "35 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/ec-pyq-book.webp",
+      "slug": "economy-pyq-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-economy-pyq.pdf"
+    },
+    {
+      "title": "Indian and Karnataka Economy – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "434 pages, 18 chapters: 896 real economy questions from UPSC, KPSC, KAS, KEA and Police exams. Every question has its answer and an explanation; every chapter has short notes and Traps. Topics: demand and supply, national income, planning, the 1991 reforms, poverty, inflation, RBI and banking, the budget, GST, agriculture, industry, foreign trade, IMF and WTO, Karnataka's economy and government schemes.",
+      "size": "28 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/ec-pyq-book-en.webp",
+      "slug": "economy-pyq-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-economy-pyq-english.pdf"
+    },
+    {
       "title": "ಸಾಮಾನ್ಯ ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ PYQ ವಿಶ್ಲೇಷಣೆ · ಸಂಪುಟ 1: ಭೌತಶಾಸ್ತ್ರ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ",
       "title_en": "General Science & Technology – PYQ Analysis, Vol 1: Physics & Physical Technology (Kannada)",
       "category": "PYQ",

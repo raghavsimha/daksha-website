@@ -17,10 +17,11 @@
   var MA = window.MA_N || { q: 0, p: 0 };   // Daksha Mental Ability book bank (tests-ma.js not loaded here either)
   var MX = window.MX_N || { q: 0, p: 0 };   // CDS / CSAT advanced bank (tests-comm-mx.js not loaded here either)
   var SGK = window.SGK_N || { q: 0, p: 0 };   // Static GK book (tests-sg.js not loaded here either)
+  var EC = window.EC_N || { q: 0, p: 0 };   // Economy book (tests-ec.js not loaded here either)
   var CAY = window.CAY_N || { q: 0, p: 0 };   // Current Affairs 2026 book (tests-ca.js not loaded here either)
   var GS = window.GS_N || { q: 0, p: 0 };   // General Science PYQ book bank (tests-gs.js not loaded here either)
   var Z = window.COMM_N || { q: 0, p: 0 };  // Paper-2 PYQ books (tests-comm-*.js)
-  set("st-q", all.length + X.q + Y.q + Z.q + W.q + M.q + O.q + KH.q + PO.q + GK.q + GS.q + MA.q + MX.q + CAY.q + SGK.q);
+  set("st-q", all.length + X.q + Y.q + Z.q + W.q + M.q + O.q + KH.q + PO.q + GK.q + GS.q + MA.q + MX.q + CAY.q + SGK.q + EC.q);
   set("st-pyq", all.filter(function (q) { return q.pyq; }).length + X.p + Y.p + Z.p + W.p + M.p + O.p + KH.p + PO.p + GK.p + GS.p + MA.p + MX.p);
 
   /* Question of the Day — one PYQ a day, the same for everyone (assets/js/daily.js) */

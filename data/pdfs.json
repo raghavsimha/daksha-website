@@ -1,6 +1,647 @@
 {
   "items": [
     {
+      "title": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು: ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ",
+      "title_en": "Government Schemes: India and Karnataka (Full Book)",
+      "category": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+      "description": "284 ಪುಟಗಳ ಕನ್ನಡ ಪುಸ್ತಕ: ಕೇಂದ್ರ ಮತ್ತು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಯೋಜನೆಗಳು 36 ಅಧ್ಯಾಯಗಳಲ್ಲಿ, ಸಿನಿಮಾದ ರೂಪದಲ್ಲಿ. ಉಜ್ವಲ, ಆವಾಸ್, ಜಲ ಜೀವನ್, ಸ್ವಚ್ಛ ಭಾರತ್, MGNREGAಯಿಂದ VB-G RAM G, PM-KISAN, ಬೆಳೆ ವಿಮೆ, ಜನ್ ಧನ್, ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಮತ್ತು ಆಹಾರ ಭದ್ರತೆ; ಕರ್ನಾಟಕದ ಐದು ಗ್ಯಾರಂಟಿಗಳು ಮತ್ತು ಮಹಿಳೆಯರು, ರೈತರು, ಆರೋಗ್ಯ, ವಸತಿ ಮತ್ತು ಗ್ರಾಮಗಳ ಯೋಜನೆಗಳು; ಇತರ ರಾಜ್ಯಗಳ ಪ್ರಮುಖ ಯೋಜನೆಗಳು. ಉತ್ತರ ಮತ್ತು ಕಾರಣ ಸಹಿತ 184 ಹಿಂದಿನ ವರ್ಷಗಳ ಪ್ರಶ್ನೆಗಳು, 105 ಮಾದರಿ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಒಂದು ಮಾದರಿ ಪರೀಕ್ಷೆ. 26 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. KAS · KPSC · KEA · PSI · PC · UPSC · CDS · NDA · CAPF.",
+      "size": "41 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/sch-book.webp",
+      "slug": "schemes-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-government-schemes.pdf",
+      "no_tests": true,
+      "ch_offset": 2200,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "ಯೋಜನೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?",
+          "title_en": "How a scheme works",
+          "file": "/assets/book-sch/ch01.pdf",
+          "pages": 9,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/sch-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಉಜ್ವಲ ಯೋಜನೆ",
+          "title_en": "Pradhan Mantri Ujjwala Yojana",
+          "file": "/assets/book-sch/ch02.pdf",
+          "pages": 6,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/sch-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಆವಾಸ್ ಯೋಜನೆ",
+          "title_en": "Pradhan Mantri Awas Yojana",
+          "file": "/assets/book-sch/ch03.pdf",
+          "pages": 5,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/sch-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "ಜಲ ಜೀವನ್ ಮಿಷನ್",
+          "title_en": "Jal Jeevan Mission",
+          "file": "/assets/book-sch/ch04.pdf",
+          "pages": 5,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/sch-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "ಸ್ವಚ್ಛ ಭಾರತ್ ಮಿಷನ್",
+          "title_en": "Swachh Bharat Mission",
+          "file": "/assets/book-sch/ch05.pdf",
+          "pages": 8,
+          "size": "2.2 MB",
+          "cover": "/assets/covers/sch-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "ಬೆಳಕು ಮತ್ತು ಸೂರ್ಯ",
+          "title_en": "Light and sun",
+          "file": "/assets/book-sch/ch06.pdf",
+          "pages": 6,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/sch-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "MGNREGAಯಿಂದ VB-G RAM Gವರೆಗೆ",
+          "title_en": "MGNREGA to VB-G RAM G",
+          "file": "/assets/book-sch/ch07.pdf",
+          "pages": 15,
+          "size": "3.2 MB",
+          "cover": "/assets/covers/sch-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "ರಸ್ತೆ, ಆಸ್ತಿ ಕಾರ್ಡ್ ಮತ್ತು ಮಾದರಿ ಗ್ರಾಮ",
+          "title_en": "Roads, property cards and model villages",
+          "file": "/assets/book-sch/ch08.pdf",
+          "pages": 6,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/sch-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "ಸ್ವಸಹಾಯ ಸಂಘಗಳ ಶಕ್ತಿ: DAY-NRLM",
+          "title_en": "The power of self-help groups: DAY-NRLM",
+          "file": "/assets/book-sch/ch09.pdf",
+          "pages": 7,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/sch-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "ಪಿಎಂ-ಕಿಸಾನ್ ಮತ್ತು ಕಿಸಾನ್ ಮಾನ್‌ಧನ್",
+          "title_en": "PM-KISAN and PM Kisan Maandhan",
+          "file": "/assets/book-sch/ch10.pdf",
+          "pages": 4,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/sch-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "ಬೆಳೆ ವಿಮೆ",
+          "title_en": "Crop insurance",
+          "file": "/assets/book-sch/ch11.pdf",
+          "pages": 4,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/sch-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "ಕೃಷಿಯ ಸಾಧನಗಳು",
+          "title_en": "The farm toolkit",
+          "file": "/assets/book-sch/ch12.pdf",
+          "pages": 9,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/sch-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "PM ಜನ್ ಧನ್ ಯೋಜನೆ",
+          "title_en": "PM Jan Dhan Yojana",
+          "file": "/assets/book-sch/ch13.pdf",
+          "pages": 6,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/sch-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "ಸಣ್ಣ ಕೆಲಸಕ್ಕೆ ಸಾಲ",
+          "title_en": "Credit for small work",
+          "file": "/assets/book-sch/ch14.pdf",
+          "pages": 9,
+          "size": "2.0 MB",
+          "cover": "/assets/covers/sch-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "ವಿಮೆ ಮತ್ತು ವೃದ್ಧಾಪ್ಯ",
+          "title_en": "Insurance and old age",
+          "file": "/assets/book-sch/ch15.pdf",
+          "pages": 9,
+          "size": "3.1 MB",
+          "cover": "/assets/covers/sch-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್",
+          "title_en": "Ayushman Bharat",
+          "file": "/assets/book-sch/ch16.pdf",
+          "pages": 7,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/sch-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "ತಾಯಿ, ಮಗು ಮತ್ತು ಔಷಧ",
+          "title_en": "Mother, child and medicine",
+          "file": "/assets/book-sch/ch17.pdf",
+          "pages": 8,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/sch-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "ಮಗುವಿನ ಊಟ",
+          "title_en": "Food for the child",
+          "file": "/assets/book-sch/ch18.pdf",
+          "pages": 7,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/sch-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "ಹೆಣ್ಣು ಮಕ್ಕಳು",
+          "title_en": "Daughters",
+          "file": "/assets/book-sch/ch19.pdf",
+          "pages": 6,
+          "size": "1.5 MB",
+          "cover": "/assets/covers/sch-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "ಶಾಲೆ ಮತ್ತು ಕಾಲೇಜು",
+          "title_en": "School and college",
+          "file": "/assets/book-sch/ch20.pdf",
+          "pages": 7,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/sch-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "ಕೌಶಲ, ಉದ್ಯೋಗ ಮತ್ತು ಕ್ರೀಡೆ",
+          "title_en": "Skill, job and sport",
+          "file": "/assets/book-sch/ch21.pdf",
+          "pages": 8,
+          "size": "1.9 MB",
+          "cover": "/assets/covers/sch-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "ಆಹಾರ ಭದ್ರತೆ",
+          "title_en": "Food security",
+          "file": "/assets/book-sch/ch22.pdf",
+          "pages": 7,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/sch-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "ತಯಾರಿಸು, ಆರಂಭಿಸು, ಸಂಪರ್ಕಿಸು",
+          "title_en": "Make, start, connect",
+          "file": "/assets/book-sch/ch23.pdf",
+          "pages": 10,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/sch-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "ನಗರ ಮತ್ತು ಸಂಪರ್ಕ",
+          "title_en": "Cities and connections",
+          "file": "/assets/book-sch/ch24.pdf",
+          "pages": 8,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/sch-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "ನದಿ, ಕಾಡು ಮತ್ತು ಬುಡಕಟ್ಟು",
+          "title_en": "River, forest and tribe",
+          "file": "/assets/book-sch/ch25.pdf",
+          "pages": 8,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/sch-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "ಐದು ಗ್ಯಾರಂಟಿಗಳು, ಗೃಹಲಕ್ಷ್ಮಿ ಮತ್ತು ಗೃಹಜ್ಯೋತಿ",
+          "title_en": "The five guarantees, Gruha Lakshmi and Gruha Jyothi",
+          "file": "/assets/book-sch/ch26.pdf",
+          "pages": 9,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/sch-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "ಶಕ್ತಿ, ಅನ್ನಭಾಗ್ಯ ಮತ್ತು ಯುವನಿಧಿ",
+          "title_en": "Shakti, Anna Bhagya and Yuva Nidhi",
+          "file": "/assets/book-sch/ch27.pdf",
+          "pages": 6,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/sch-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "ಕರ್ನಾಟಕದ ಮಹಿಳೆಯರು ಮತ್ತು ಹೆಣ್ಣುಮಕ್ಕಳು",
+          "title_en": "Women and girls of Karnataka",
+          "file": "/assets/book-sch/ch28.pdf",
+          "pages": 9,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/sch-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "ಒಂದು ತಟ್ಟೆ ಊಟ",
+          "title_en": "A plate of food",
+          "file": "/assets/book-sch/ch29.pdf",
+          "pages": 7,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/sch-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "ಕರ್ನಾಟಕದ ರೈತರಿಗೆ",
+          "title_en": "Karnataka’s farmers",
+          "file": "/assets/book-sch/ch30.pdf",
+          "pages": 9,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/sch-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "ಕರ್ನಾಟಕದ ಆರೋಗ್ಯ",
+          "title_en": "Karnataka’s health",
+          "file": "/assets/book-sch/ch31.pdf",
+          "pages": 6,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/sch-ch31.webp"
+        },
+        {
+          "n": 32,
+          "title": "ಮನೆ, ಓದು, ಘನತೆ",
+          "title_en": "House, study and dignity",
+          "file": "/assets/book-sch/ch32.pdf",
+          "pages": 8,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/sch-ch32.webp"
+        },
+        {
+          "n": 33,
+          "title": "ಕೌಂಟರ್‌ನಲ್ಲಿ ಸರ್ಕಾರ",
+          "title_en": "Government at the counter",
+          "file": "/assets/book-sch/ch33.pdf",
+          "pages": 8,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/sch-ch33.webp"
+        },
+        {
+          "n": 34,
+          "title": "ಕರ್ನಾಟಕದ ಹಳ್ಳಿ ಮತ್ತು ನೀರು",
+          "title_en": "Village and water in Karnataka",
+          "file": "/assets/book-sch/ch34.pdf",
+          "pages": 6,
+          "size": "1.6 MB",
+          "cover": "/assets/covers/sch-ch34.webp"
+        },
+        {
+          "n": 35,
+          "title": "ಇತರ ರಾಜ್ಯಗಳ ಪ್ರಮುಖ ಯೋಜನೆಗಳು",
+          "title_en": "Flagship schemes of other States",
+          "file": "/assets/book-sch/ch35.pdf",
+          "pages": 12,
+          "size": "2.7 MB",
+          "cover": "/assets/covers/sch-ch35.webp"
+        },
+        {
+          "n": 36,
+          "title": "ಪರೀಕ್ಷಾ ಕೊಠಡಿ",
+          "title_en": "The exam room",
+          "file": "/assets/book-sch/ch36.pdf",
+          "pages": 12,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/sch-ch36.webp"
+        }
+      ]
+    },
+    {
+      "title": "Government Schemes: India and Karnataka (English Edition)",
+      "category": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+      "description": "284 pages: the schemes of the Union and Karnataka governments in 36 chapters, in a book in cinema form. Ujjwala, Awas, Jal Jeevan, Swachh Bharat, MGNREGA to VB-G RAM G, PM-KISAN, crop insurance, Jan Dhan, Ayushman Bharat and food security; Karnataka's five guarantees and its schemes for women, farmers, health, housing and villages; flagship schemes of other states. 184 past questions and 105 model questions with answers and reasons, and a mock test. Facts up to 26 December 2026. KAS · KPSC · KEA · PSI · PC · UPSC · CDS · NDA · CAPF.",
+      "size": "33 MB",
+      "date": "2026-12-27",
+      "cover": "/assets/covers/sch-book-en.webp",
+      "slug": "schemes-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-government-schemes-english.pdf",
+      "no_tests": true,
+      "ch_offset": 2200,
+      "chapters": [
+        {
+          "n": 1,
+          "title": "How a scheme works",
+          "file": "/assets/book-sch-en/ch01.pdf",
+          "pages": 9,
+          "size": "1.1 MB",
+          "cover": "/assets/covers/sch-en-ch01.webp"
+        },
+        {
+          "n": 2,
+          "title": "Pradhan Mantri Ujjwala Yojana",
+          "file": "/assets/book-sch-en/ch02.pdf",
+          "pages": 6,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/sch-en-ch02.webp"
+        },
+        {
+          "n": 3,
+          "title": "Pradhan Mantri Awas Yojana",
+          "file": "/assets/book-sch-en/ch03.pdf",
+          "pages": 5,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/sch-en-ch03.webp"
+        },
+        {
+          "n": 4,
+          "title": "Jal Jeevan Mission",
+          "file": "/assets/book-sch-en/ch04.pdf",
+          "pages": 5,
+          "size": "0.7 MB",
+          "cover": "/assets/covers/sch-en-ch04.webp"
+        },
+        {
+          "n": 5,
+          "title": "Swachh Bharat Mission",
+          "file": "/assets/book-sch-en/ch05.pdf",
+          "pages": 8,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/sch-en-ch05.webp"
+        },
+        {
+          "n": 6,
+          "title": "Light and sun",
+          "file": "/assets/book-sch-en/ch06.pdf",
+          "pages": 6,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/sch-en-ch06.webp"
+        },
+        {
+          "n": 7,
+          "title": "MGNREGA to VB-G RAM G",
+          "file": "/assets/book-sch-en/ch07.pdf",
+          "pages": 15,
+          "size": "2.1 MB",
+          "cover": "/assets/covers/sch-en-ch07.webp"
+        },
+        {
+          "n": 8,
+          "title": "Roads, property cards and model villages",
+          "file": "/assets/book-sch-en/ch08.pdf",
+          "pages": 6,
+          "size": "0.8 MB",
+          "cover": "/assets/covers/sch-en-ch08.webp"
+        },
+        {
+          "n": 9,
+          "title": "The power of self-help groups: DAY-NRLM",
+          "file": "/assets/book-sch-en/ch09.pdf",
+          "pages": 7,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/sch-en-ch09.webp"
+        },
+        {
+          "n": 10,
+          "title": "PM-KISAN and PM Kisan Maandhan",
+          "file": "/assets/book-sch-en/ch10.pdf",
+          "pages": 4,
+          "size": "0.6 MB",
+          "cover": "/assets/covers/sch-en-ch10.webp"
+        },
+        {
+          "n": 11,
+          "title": "Crop insurance",
+          "file": "/assets/book-sch-en/ch11.pdf",
+          "pages": 4,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/sch-en-ch11.webp"
+        },
+        {
+          "n": 12,
+          "title": "The farm toolkit",
+          "file": "/assets/book-sch-en/ch12.pdf",
+          "pages": 9,
+          "size": "1.1 MB",
+          "cover": "/assets/covers/sch-en-ch12.webp"
+        },
+        {
+          "n": 13,
+          "title": "PM Jan Dhan Yojana",
+          "file": "/assets/book-sch-en/ch13.pdf",
+          "pages": 6,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/sch-en-ch13.webp"
+        },
+        {
+          "n": 14,
+          "title": "Credit for small work",
+          "file": "/assets/book-sch-en/ch14.pdf",
+          "pages": 9,
+          "size": "1.1 MB",
+          "cover": "/assets/covers/sch-en-ch14.webp"
+        },
+        {
+          "n": 15,
+          "title": "Insurance and old age",
+          "file": "/assets/book-sch-en/ch15.pdf",
+          "pages": 9,
+          "size": "2.3 MB",
+          "cover": "/assets/covers/sch-en-ch15.webp"
+        },
+        {
+          "n": 16,
+          "title": "Ayushman Bharat",
+          "file": "/assets/book-sch-en/ch16.pdf",
+          "pages": 7,
+          "size": "0.8 MB",
+          "cover": "/assets/covers/sch-en-ch16.webp"
+        },
+        {
+          "n": 17,
+          "title": "Mother, child and medicine",
+          "file": "/assets/book-sch-en/ch17.pdf",
+          "pages": 8,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/sch-en-ch17.webp"
+        },
+        {
+          "n": 18,
+          "title": "Food for the child",
+          "file": "/assets/book-sch-en/ch18.pdf",
+          "pages": 7,
+          "size": "0.8 MB",
+          "cover": "/assets/covers/sch-en-ch18.webp"
+        },
+        {
+          "n": 19,
+          "title": "Daughters",
+          "file": "/assets/book-sch-en/ch19.pdf",
+          "pages": 6,
+          "size": "0.8 MB",
+          "cover": "/assets/covers/sch-en-ch19.webp"
+        },
+        {
+          "n": 20,
+          "title": "School and college",
+          "file": "/assets/book-sch-en/ch20.pdf",
+          "pages": 7,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/sch-en-ch20.webp"
+        },
+        {
+          "n": 21,
+          "title": "Skill, job and sport",
+          "file": "/assets/book-sch-en/ch21.pdf",
+          "pages": 8,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/sch-en-ch21.webp"
+        },
+        {
+          "n": 22,
+          "title": "Food security",
+          "file": "/assets/book-sch-en/ch22.pdf",
+          "pages": 7,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/sch-en-ch22.webp"
+        },
+        {
+          "n": 23,
+          "title": "Make, start, connect",
+          "file": "/assets/book-sch-en/ch23.pdf",
+          "pages": 10,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/sch-en-ch23.webp"
+        },
+        {
+          "n": 24,
+          "title": "Cities and connections",
+          "file": "/assets/book-sch-en/ch24.pdf",
+          "pages": 8,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/sch-en-ch24.webp"
+        },
+        {
+          "n": 25,
+          "title": "River, forest and tribe",
+          "file": "/assets/book-sch-en/ch25.pdf",
+          "pages": 8,
+          "size": "1.8 MB",
+          "cover": "/assets/covers/sch-en-ch25.webp"
+        },
+        {
+          "n": 26,
+          "title": "The five guarantees, Gruha Lakshmi and Gruha Jyothi",
+          "file": "/assets/book-sch-en/ch26.pdf",
+          "pages": 9,
+          "size": "0.6 MB",
+          "cover": "/assets/covers/sch-en-ch26.webp"
+        },
+        {
+          "n": 27,
+          "title": "Shakti, Anna Bhagya and Yuva Nidhi",
+          "file": "/assets/book-sch-en/ch27.pdf",
+          "pages": 6,
+          "size": "0.7 MB",
+          "cover": "/assets/covers/sch-en-ch27.webp"
+        },
+        {
+          "n": 28,
+          "title": "Women and girls of Karnataka",
+          "file": "/assets/book-sch-en/ch28.pdf",
+          "pages": 9,
+          "size": "0.9 MB",
+          "cover": "/assets/covers/sch-en-ch28.webp"
+        },
+        {
+          "n": 29,
+          "title": "A plate of food",
+          "file": "/assets/book-sch-en/ch29.pdf",
+          "pages": 7,
+          "size": "1.3 MB",
+          "cover": "/assets/covers/sch-en-ch29.webp"
+        },
+        {
+          "n": 30,
+          "title": "Karnataka’s farmers",
+          "file": "/assets/book-sch-en/ch30.pdf",
+          "pages": 9,
+          "size": "1.2 MB",
+          "cover": "/assets/covers/sch-en-ch30.webp"
+        },
+        {
+          "n": 31,
+          "title": "Karnataka’s health",
+          "file": "/assets/book-sch-en/ch31.pdf",
+          "pages": 6,
+          "size": "0.7 MB",
+          "cover": "/assets/covers/sch-en-ch31.webp"
+        },
+        {
+          "n": 32,
+          "title": "House, study and dignity",
+          "file": "/assets/book-sch-en/ch32.pdf",
+          "pages": 8,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/sch-en-ch32.webp"
+        },
+        {
+          "n": 33,
+          "title": "Government at the counter",
+          "file": "/assets/book-sch-en/ch33.pdf",
+          "pages": 8,
+          "size": "1.4 MB",
+          "cover": "/assets/covers/sch-en-ch33.webp"
+        },
+        {
+          "n": 34,
+          "title": "Village and water in Karnataka",
+          "file": "/assets/book-sch-en/ch34.pdf",
+          "pages": 6,
+          "size": "1.0 MB",
+          "cover": "/assets/covers/sch-en-ch34.webp"
+        },
+        {
+          "n": 35,
+          "title": "Flagship schemes of other States",
+          "file": "/assets/book-sch-en/ch35.pdf",
+          "pages": 12,
+          "size": "1.7 MB",
+          "cover": "/assets/covers/sch-en-ch35.webp"
+        },
+        {
+          "n": 36,
+          "title": "The exam room",
+          "file": "/assets/book-sch-en/ch36.pdf",
+          "pages": 12,
+          "size": "0.6 MB",
+          "cover": "/assets/covers/sch-en-ch36.webp"
+        }
+      ]
+    },
+    {
       "title": "ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕದ ಆರ್ಥಿಕತೆ",
       "title_en": "Indian and Karnataka Economy (Full Book)",
       "category": "ಅರ್ಥಶಾಸ್ತ್ರ",

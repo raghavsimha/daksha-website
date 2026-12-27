@@ -59,7 +59,8 @@
     sets.forEach(function (s) {                                   /* tests and chapters belong to the first book that has them */
       if (s.series) { s.tb = s.parts[0].kn || s.parts[0].en; s.tn = s.series.n; s.turl = s.series.url; return; }   /* full tests on the series page */
       s.parts.forEach(function (p) {
-        var b = p.kn || p.en; if (s.tb || b.no_tests || !(b.tests || b.chapters)) return;
+        var b = p.kn || p.en; if (b.no_tests && b.chapters && !s.cb) s.cb = b;   /* cb: chapters to read, but no online tests */
+        if (s.tb || b.no_tests || !(b.tests || b.chapters)) return;
         s.tb = b; s.tn = {}; (b.chapters || []).forEach(function (c) { if (!c.no_test) s.tn[testId(b, c)] = 1; }); s.tn = Object.keys(s.tn).length || +b.ntests || 0;   /* ntests: a book with tests but no chapter PDFs */
         s.turl = "/tests" + (b.tests || (+b.ch_offset ? "#in" : ""));
       });
@@ -70,7 +71,7 @@
   function siteLang() { return UI.site_en ? "en" : UI.lang === "kn" ? "kn" : str("daksha-lang"); }              /* the address decides: / = English edition first, /kn/ = Kannada first */
   function edition(p, l) { l = l || lang || str("daksha-lib-ed") || siteLang() || "kn"; return p[l] || p.kn || p.en; }
   function chBook(s, set) {                                       /* chapters to read: the chosen edition when it has its own, else the first book that has them. Same test ids in both. */
-    var b = s.tb, p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0], e = p && edition(p, set && pick[p.kind]);
+    var b = s.tb || s.cb, p = b && s.parts.filter(function (x) { return x.kn === b || x.en === b; })[0], e = p && edition(p, set && pick[p.kind]);
     return e && (e.chapters || []).length ? e : b;
   }
   function name(s) { return L(s.kn, s.en); }
@@ -139,8 +140,8 @@
       h += '<section class="vs-sh n' + Math.min(4, l.length) + '"><h2>' + esc(L(sh.kn, sh.en)) + (sh.note_en ? "<small>" + esc(L(sh.note_kn, sh.note_en)) + "</small>" : "") + '</h2><div class="rw">' + l.map(card).join("") + "</div></section>";
     });
     if (s) sets.forEach(function (x) {
-      if (!x.tb || (shelf && x.shelf !== shelf) || !setHas(x, lang)) return;
-      (x.tb.chapters || []).forEach(function (c) { if (hit(c.title) || hit(c.title_en)) hits += '<button type="button" class="v-row" data-set="' + esc(x.id) + '" data-c="' + c.n + '"><img src="' + safe(c.cover || x.tb.cover) + '" alt="" loading="lazy" width="38" height="52"><span><b>' + c.n + ". " + esc(L(c.title, c.title_en || c.title)) + "</b><small>" + esc(name(x)) + "</small></span>" + ic("next") + "</button>"; });
+      var tb = x.tb || x.cb; if (!tb || (shelf && x.shelf !== shelf) || !setHas(x, lang)) return;
+      (tb.chapters || []).forEach(function (c) { if (hit(c.title) || hit(c.title_en)) hits += '<button type="button" class="v-row" data-set="' + esc(x.id) + '" data-c="' + c.n + '"><img src="' + safe(c.cover || tb.cover) + '" alt="" loading="lazy" width="38" height="52"><span><b>' + c.n + ". " + esc(L(c.title, c.title_en || c.title)) + "</b><small>" + esc(name(x)) + "</small></span>" + ic("next") + "</button>"; });
     });
     if (hits) h += '<section class="v-card vs-hits"><h2>' + L("ಅಧ್ಯಾಯಗಳು", "Chapters") + '</h2><div class="v-list">' + hits + "</div></section>";
     if (!h) h = '<p class="v-empty">' + (s ? L("“" + esc(q.value) + "” ಸಿಗಲಿಲ್ಲ. ಚಿಕ್ಕ ಪದ ಅಥವಾ ಇಂಗ್ಲಿಷ್ ಹೆಸರಿನಿಂದ ಹುಡುಕಿ.", "No match for “" + esc(q.value) + "”. Try a shorter word.") : L("ಈ ವಿಷಯದಲ್ಲಿ English ಪುಸ್ತಕ ಇನ್ನೂ ಇಲ್ಲ.", "No " + (lang === "kn" ? "Kannada" : "English") + " book in this subject yet.")) + "</p>";
@@ -160,7 +161,7 @@
     return '<div class="ed off"><span><b>' + t + "</b><small>" + (p.soon ? L("ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ", "Coming soon") : L("ಇನ್ನೂ ಬಂದಿಲ್ಲ", "Not available yet")) + "</small></span>" + (p.soon ? '<em class="vs-p s">' + L("ಶೀಘ್ರ", "Soon") + "</em>" : wantBtn(cur, "wb")) + "</div>";
   }
   function partHTML(p) {
-    var b = edition(p, pick[p.kind]), chs = cur.tb && b === chBook(cur, 1) && (b.chapters || []).some(function (c) { return c.file; }), d = T(b.description || "");
+    var b = edition(p, pick[p.kind]), chs = (cur.tb || cur.cb) && b === chBook(cur, 1) && (b.chapters || []).some(function (c) { return c.file; }), d = T(b.description || "");
     return '<article class="pt" data-part="' + p.kind + '"><div class="im">' + cover(b, 176) + '</div><div class="inf"><h3>' + part(cur, p) + '</h3><p class="d">' + LINES[p.kind] + '</p><div class="eds" role="radiogroup" aria-label="' + L("ಆವೃತ್ತಿ", "Edition") + '">' + edRow(p, "kn") + edRow(p, "en") + '</div><div class="ac">' +
       (b.file ? '<button type="button" class="vs-b" data-read="' + esc(slug(b)) + '">' + ic("book") + L("ಓದಿ", "Read") + "</button>" : chs ? '<button type="button" class="vs-b" data-to="chapters">' + ic("book") + NAMES.read + "</button>" : "") +
       '<a class="vs-b o" href="' + safe(url(b)) + '"' + (b.file ? " download" : ' target="_blank" rel="noopener"') + ' data-dl="' + esc(slug(b)) + '">' + ic("dl") + L("ಡೌನ್‌ಲೋಡ್", "Download") + '</a><button type="button" class="vs-b o sq" data-share="' + esc(slug(b)) + '" aria-label="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '" title="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '">' + ic("send") + "</button></div>" +
@@ -190,7 +191,7 @@
   function draw() {
     var s = cur, y = pan.scrollTop, bits = s.parts.map(function (p) { return part(s, p); }).concat(s.tb ? [testName(s)] : []);
     body.innerHTML = '<header class="hd" style="--dk:' + esc(s.dark) + '"><div><h2 id="vs-h">' + esc(name(s)) + "</h2><p>" + esc(other(s)) + " · " + bits.join(" · ") + "</p></div>" + headSeg(s) + '<button type="button" class="cl" data-close aria-label="' + L("ಮುಚ್ಚಿ", "Close") + '">' + ic("x") + '</button></header><div class="bks' + (s.parts.length > 1 ? " two" : "") + '">' + s.parts.map(partHTML).join("") + "</div>" +
-      (s.tb ? '<div class="low' + ((s.tb.chapters || []).length ? "" : " one") + '">' + chapters(s) + side(s) + "</div>" : "") + setPrint(s);
+      (s.tb || s.cb ? '<div class="low' + (!s.tb || (s.tb.chapters || []).length ? "" : " one") + '"' + (s.tb ? "" : ' style="grid-template-columns:1fr"') + ">" + chapters(s) + side(s) + "</div>" : "") + setPrint(s);
     pan.scrollTop = y;
   }
   function to(el, hit) { if (!el) return; el.scrollIntoView({ block: hit ? "center" : "start" }); if (hit) el.classList.add("hit"); }

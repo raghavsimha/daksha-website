@@ -119,6 +119,7 @@
     if (q.q_kn == null && q.q_en) {
       q.q_kn = q.q; q.q = q.q_en;
       if (q.o_en && q.o && q.o_en.length === q.o.length) { q.o_kn = q.o; q.o = q.o_en; }
+      if (q.img_en) q.img = q.img_en; if (q.m_en != null) q.m = q.m_en;
     }
     if (q.pas_en && q.pas_kn == null) { q.pas_kn = q.pas; q.pas = q.pas_en; }
     if (q.x && q.x_kn == null) {

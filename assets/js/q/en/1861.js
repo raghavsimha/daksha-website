@@ -1,1 +1,1 @@
-Object.assign(window.QEN=window.QEN||{},{});
+Object.assign(window.QEN=window.QEN||{},{"q1g7pry2z":["Viruses are considered as",["Prokaryotic","Eukaryotic","Cellular","Acellular"],"A virus is not a cell, only DNA or RNA in a protein coat; so it is neither prokaryotic nor eukaryotic (→ 89.3)."]});

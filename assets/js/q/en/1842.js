@@ -1,1 +1,1 @@
-Object.assign(window.QEN=window.QEN||{},{});
+Object.assign(window.QEN=window.QEN||{},{"q1qvh4bqq":["Which of the following statements is not correct?",["The Public Accounts Committee consists of members of the Rajya Sabha only","The Public Accounts Committee is the oldest financial committee","The term of members of the Public Accounts Committee is one year","A minister is not eligible to be a member of the Public Accounts Committee"],"The PAC has 15 Lok Sabha and 7 Rajya Sabha members, so the first statement is wrong; the other three are correct (→ 50.5)."]});

@@ -1,1 +1,1 @@
-Object.assign(window.QEN=window.QEN||{},{});
+Object.assign(window.QEN=window.QEN||{},{"q1l7cr95s":["Identify the incorrect statement.",["Jaya and Ratna are semi-dwarf wheat varieties.","Norman E. Borlaug developed semi-dwarf wheat varieties.","The International Rice Research Institute is in the Philippines.","Sonalika and Kalyan Sona are high-yielding, disease-resistant wheat varieties."],"Jaya and Ratna are rice varieties, not wheat. The other three statements are correct (→ 41.2)."]});

@@ -1,1 +1,1 @@
-Object.assign(window.QEN=window.QEN||{},{});
+Object.assign(window.QEN=window.QEN||{},{"q88m1ze10":["Expand the acronym RT-PCR.",["Right Transverse-Polymer Chain Rate","Reverse Transport-Polythene Cold Reaction","Reverse Transcriptase-Polymerase Chain Reaction","Right Transcription-Polymerase Chain Reaction"],"Answer (3). RT-PCR means Reverse Transcription (Transcriptase) Polymerase Chain Reaction; it was used in COVID tests (→ 112.6)."]});

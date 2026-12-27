@@ -1,1 +1,1 @@
-Object.assign(window.QEN=window.QEN||{},{});
+Object.assign(window.QEN=window.QEN||{},{"qgfav5j18":["Which of the following is wrongly matched?",["India's biggest museum – Salar Jung, Hyderabad","India's biggest dome – Gol Gumbaz, Vijayapura","India's biggest planetarium – Birla Planetarium","India's biggest gurudwara – Golden Temple, Amritsar"],"The biggest museum is the Indian Museum, Kolkata (→ 105.2)."]});

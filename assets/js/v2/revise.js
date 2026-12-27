@@ -47,9 +47,18 @@
 
   /* the missed questions with their answers: only the question file of that chapter's book is downloaded */
   var files = {};
+  function chap(c) {                                             /* General Science: one chapter's file, the book is large */
+    return files[c] = files[c] || new Promise(function (ok, no) {
+      var B = window.BANKS, t = null, s = document.createElement("script");
+      window.BANKS = { put: function (ch, qs) { if (window.DQ_EN) qs.forEach(window.DQ_EN); t = [{ ch: ch, qs: qs }]; } };
+      s.src = "/assets/js/q/" + c + ".js" + UI.tag;
+      s.onload = function () { window.BANKS = B; if (t) ok(t); else no(); }; s.onerror = function () { window.BANKS = B; no(); }; document.body.appendChild(s);
+    }).catch(function (e) { delete files[c]; throw e; });
+  }
   function bank(c) {
+    if (c > 1800 && c < 1900) return chap(c);
     if (c > 2700 && c < 2800) return file("tests-comm").then(function () { return file("tests-mx"); });      // its index joins the Paper-2 loader
-    return file(c > 2000 && c < 2100 ? "tests-sg" : c > 1900 && c < 2000 ? "tests-ca" : c > 1800 && c < 1900 ? "tests-gs" : c > 1700 && c < 1800 ? "tests-ma" : c > 1500 && c < 3000 ? "tests-gk" : c > 1400 ? "tests-po" : c > 1300 ? "tests-kh" : c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests");
+    return file(c > 2000 && c < 2100 ? "tests-sg" : c > 1900 && c < 2000 ? "tests-ca" : c > 1700 && c < 1800 ? "tests-ma" : c > 1500 && c < 3000 ? "tests-gk" : c > 1400 ? "tests-po" : c > 1300 ? "tests-kh" : c > 1200 ? "tests-mo" : c > 1100 ? "tests-md" : c > 1000 ? "tests-ah" : c > 600 ? "tests-comm" : c > 500 ? "tests-pr" : c > 400 ? "tests-sci" : c > 300 ? "tests-upsc" : c > 200 ? "tests-lr" : c > 100 ? "tests-india" : "tests");
   }
   function file(f) {
     return files[f] = files[f] || (window.DQ_ENP && !/^tests-(comm|mx)$/.test(f) ? DQ_ENP(f) : Promise.resolve()).then(function () { return new Promise(function (ok, no) {

@@ -1,1 +1,1 @@
-Object.assign(window.QEN=window.QEN||{},{});
+Object.assign(window.QEN=window.QEN||{},{"qcj8tu6s":["Which one of the following statements is not correct?",["K2 (Godwin Austen) is the highest peak of India","The Indira Gandhi Canal is the longest canal of India","Hirakud is the longest dam of India","Geographically, Uttar Pradesh is the biggest state of India"],"Rajasthan is the biggest by area; Uttar Pradesh is first by population (→ 105.1)."]});

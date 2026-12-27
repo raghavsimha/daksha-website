@@ -48,15 +48,43 @@
   var done = Object.keys(MG.L || {}).filter(function (k) { return MG.L[k] > 0; }).length, pins = Object.keys(MG.P || {}).filter(function (k) { return MG.P[k] > 0; }).length;
   function game(u, icn, c, t, s, p) { return '<a class="vh-game ' + c + '" href="' + u + '">' + ic(icn) + "<b>" + t + "</b><small>" + s + "</small>" + (p == null ? "" : UI.bar(p)) + "</a>"; }
 
+  /* Bookstore banner: Daksha's own printed books that are on sale in data/store.json (never write a book name here).
+     For 30 days after a book's "since" date it shows that book; otherwise it names all of them. Both editions of a book count as one. */
+  function shop(C) {
+    var by = {}, all = [], today = DY.today();
+    ((C && C.items) || []).forEach(function (i) {
+      if (i.status !== "available" || (i.external && !i.daksha)) return;
+      var k = i.id.replace(/-(kannada|english)$/, ""), o = by[k]; if (!o) all.push(o = by[k] = { eds: [], since: "" });
+      o.eds.push(i); if (i.since && i.since <= today && i.since > o.since) o.since = i.since;
+    });
+    all.forEach(function (o) {
+      o.i = o.eds.filter(function (i) { return /-english$/.test(i.id) === (UI.lang !== "kn"); })[0] || o.eds[0];                 /* the visitor's language first */
+      o.name = L(o.i.short_kn || o.i.title_kn, o.i.short || o.i.title).replace(/^(ಕನ್ನಡ|ಇಂಗ್ಲಿಷ್|Kannada|English): /, "");
+    });
+    var nw = all.filter(function (o) { return o.since && Date.parse(today) - Date.parse(o.since) < 30 * 864e5; }).sort(function (x, y) { return y.since.localeCompare(x.since); })[0];
+    return { all: all, nw: nw, price: !!(C && C.open && C.show_prices), free: !!C && !C.delivery };
+  }
+  function banner(C) {
+    var s = shop(C), n = s.nw, t, d = [];
+    if (n) {
+      t = esc(n.name);
+      if (s.price && n.i.price) { var off = n.i.mrp > n.i.price ? Math.round(100 * (n.i.mrp - n.i.price) / n.i.mrp) : 0; d.push("₹" + n.i.price + (off ? " · " + L(off + "% ರಿಯಾಯಿತಿ", off + "% off") : "")); }
+      if (n.eds.length > 1) d.push(L("ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಆವೃತ್ತಿ", "Kannada and English editions"));
+    } else {
+      t = L("ದಕ್ಷ ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Daksha printed books");
+      if (s.all.length) d.push(esc(s.all.slice(0, 4).map(function (o) { return o.name; }).join(" · ")));
+    }
+    d.push(s.free ? L("ಉಚಿತವಾಗಿ ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ", "free home delivery") : L("ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ", "delivered home"));
+    return { url: "/store/" + (n ? "#b/" + n.i.id : ""), html: '<span class="pe-mk">' + (n ? L("ಹೊಸ<br>ಪುಸ್ತಕ", "NEW<br>BOOK") : L("ದಕ್ಷ<br>ಪುಸ್ತಕ", "DAKSHA<br>BOOKS")) + "</span><span><b>" + t + "</b><small>" + d.join(" · ") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em>" };
+  }
+
   main.innerHTML = '<div class="v-wrap vh">' +
     '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><div class="vh-map" id="vh-map" aria-hidden="true"></div>' +
     '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
     '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
     '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>ಹೊಸದು: ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ GPSTR 50 ಪೂರ್ಣ ಟೆಸ್ಟ್ · KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ, ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ ತಲಾ 20 ಟೆಸ್ಟ್ · ನಿಮ್ಮ ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್‌ನಲ್ಲಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
-    /* Daksha Print Edition: one quiet card; the study above stays free */
-    '<a class="print-link gg" data-noi18n href="/store/"><span class="pe-mk">' + L("ಹೊಸ<br>ಪುಸ್ತಕ", "NEW<br>BOOK") + "</span><span><b>" + L("ಗಂಧದಗುಡಿ – ಗಸ್ತು ಅರಣ್ಯ ಪಾಲಕ ಪರೀಕ್ಷೆಗೆ", "Gandhada Gudi – for the Beat Forester exam") + "</b><small>" +
-    L("8 ನೇಮಕಾತಿ ಪರೀಕ್ಷೆಗಳ ಪ್ರಶ್ನೋತ್ತರ, ಗಣಿತ, ಅರಣ್ಯ ಮತ್ತು ಪರಿಸರ ಅಧ್ಯಯನ · 30% ರಿಯಾಯಿತಿ · ಮನೆಗೇ ತಲುಪಿಸುತ್ತೇವೆ", "Solved papers of 8 recruitment exams, maths, forest and environment studies · 30% off · delivered home") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em></a>" +
+    '<a class="print-link" id="vh-new" data-noi18n href="/store/">' + banner().html + "</a>" +
     '<div class="vh-two"><section id="qotd-sec" class="vh-q" aria-labelledby="qotd-h"></section><div class="vh-side">' + progress() + cont() + "</div></div>" +
     '<section class="vh-sec"><div class="v-ch"><h2>ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +
     '<div class="vh-two b"><section class="v-card"><div class="v-ch"><h2>ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</h2><a href="/maps/pro/">ನಕ್ಷೆ ತೆರೆಯಿರಿ</a></div><div class="v-list">' +
@@ -70,6 +98,8 @@
   main.querySelector(".vh-dp").addEventListener("click", function () { if (D.track) D.track("home-plan", "Home page: My Day Plan opened"); });
   UI.ready();
   document.addEventListener("daksha-qotd", function () { ready = true; document.getElementById("vh-plan").innerHTML = plan(); });
+
+  D.json("/data/store.json").then(function (C) { var b = banner(C), a = document.getElementById("vh-new"); a.href = b.url; a.innerHTML = b.html; }).catch(function () {});      /* the plain text stays */
 
   LIB.load().then(function (items) {
     document.getElementById("vh-books").innerHTML = items.slice(0, 8).map(function (b) {

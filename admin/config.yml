@@ -336,6 +336,7 @@ collections:
                   - { label: "On sale (students can buy)", value: "available" }
                   - { label: "Coming soon (shown, cannot buy)", value: "soon" }
                   - { label: "Hidden", value: "hidden" }
+              - { name: since, label: "On sale from (YYYY-MM-DD). Fill this when a book goes on sale: the home page banner shows it as the new book for 30 days", widget: string, required: false, pattern: ['^(\d{4}-\d{2}-\d{2})?$', 'Write the date as 2027-01-15'] }
               - { name: price, label: "Selling price ₹ (what the student pays)", widget: number, value_type: int, min: 1 }
               - { name: mrp, label: "MRP ₹ (shown struck out; leave equal to price for no discount)", widget: number, value_type: int, min: 1, required: false }
               - { name: title, label: "Title (English)", widget: string }

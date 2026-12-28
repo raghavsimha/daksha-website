@@ -131,7 +131,8 @@
       "look": 10,
       "price": 350,
       "mrp": 495,
-      "status": "soon",
+      "status": "available",
+      "since": "2026-12-28",
       "order": "",
       "external": true,
       "daksha": true,
@@ -176,7 +177,8 @@
       "look": 10,
       "price": 350,
       "mrp": 495,
-      "status": "soon",
+      "status": "available",
+      "since": "2026-12-28",
       "order": "",
       "external": true,
       "daksha": true,
@@ -669,12 +671,12 @@
   ],
   "order_whatsapp": "",
   "feature": [
-    "current-affairs-2026-kannada",
-    "current-affairs-2026-english",
-    "static-gk-kannada",
-    "static-gk-english",
     "ieo-kannada",
     "ieo-english",
-    "gandhadagudi"
+    "current-affairs-2026-kannada",
+    "current-affairs-2026-english",
+    "gandhadagudi",
+    "static-gk-kannada",
+    "static-gk-english"
   ]
 }

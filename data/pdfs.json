@@ -1,6 +1,27 @@
 {
   "items": [
     {
+      "title": "ಭಾರತ, ಕರ್ನಾಟಕ ಮತ್ತು ವಿಶ್ವ ಭೂಗೋಳ – PYQ ವಿಶ್ಲೇಷಣೆ",
+      "title_en": "Geography of India, Karnataka and the World – PYQ Analysis (Full Book)",
+      "category": "PYQ",
+      "description": "626 ಪುಟ, 25 ಅಧ್ಯಾಯ: 2011ರಿಂದ 2026ರವರೆಗಿನ 189 ಪತ್ರಿಕೆಗಳಿಂದ ಆಯ್ದ ಭೂಗೋಳದ 1,287 ನೈಜ ಪ್ರಶ್ನೆಗಳು. ಪ್ರತಿ ಪ್ರಶ್ನೆಗೂ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಇದೆ; ಪ್ರತಿ ಅಧ್ಯಾಯದಲ್ಲಿ ಪಾಠ, ನಕ್ಷೆಗಳು ಮತ್ತು Traps ಇವೆ. ಭೂಮಿ ಮತ್ತು ಭೂಸ್ವರೂಪಗಳು, ವಾಯುಮಂಡಲ, ಸಾಗರಗಳು, ವಿಶ್ವ ಭೂಗೋಳ; ಭಾರತದ ನದಿಗಳು, ವಾಯುಗುಣ, ಮಣ್ಣು, ಅರಣ್ಯ, ಕೃಷಿ, ಖನಿಜಗಳು, ಕೈಗಾರಿಕೆ ಮತ್ತು ಜನಸಂಖ್ಯೆ; ಕರ್ನಾಟಕದ ಭೂಗೋಳಕ್ಕೆ ನಾಲ್ಕು ಅಧ್ಯಾಯಗಳು. 27 ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ. UPSC · CDS · NDA · CAPF · KAS · KPSC · KEA · PSI · PC.",
+      "size": "111 MB",
+      "date": "2026-12-28",
+      "cover": "/assets/covers/geo-pyq-book.webp",
+      "slug": "geography-pyq-book",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-geography-pyq.pdf"
+    },
+    {
+      "title": "Geography of India, Karnataka and the World – PYQ Analysis (English Edition)",
+      "category": "PYQ",
+      "description": "561 pages, 25 chapters: 1,287 real geography questions chosen from 189 papers of 2011 to 2026. Every question has its answer and an explanation; every chapter has a lesson, maps and Traps. The Earth and its landforms, the atmosphere, oceans and world geography; India's rivers, climate, soils, forests, agriculture, minerals, industries and population; four chapters on Karnataka. Facts up to 27 December 2026. UPSC · CDS · NDA · CAPF · KAS · KPSC · KEA · PSI · PC.",
+      "size": "84 MB",
+      "date": "2026-12-28",
+      "cover": "/assets/covers/geo-pyq-book-en.webp",
+      "slug": "geography-pyq-book-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-geography-pyq-english.pdf"
+    },
+    {
       "title": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು: ಭಾರತ ಮತ್ತು ಕರ್ನಾಟಕ",
       "title_en": "Government Schemes: India and Karnataka (Full Book)",
       "category": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",

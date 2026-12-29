@@ -353,6 +353,8 @@ collections:
               - { name: includes, label: "Books in this set (Book IDs; sets only)", widget: list, required: false, field: { name: b, label: "Book ID", widget: string } }
               - { name: pdf, label: "Free PDF share-link name in the Library (don't change)", widget: string, required: false }
               - { name: look, label: "Look-inside pages (number; Claude makes these)", widget: number, value_type: int, required: false }
+              - { name: sample, label: "Free sample PDF (path; Claude makes this)", widget: string, required: false }
+              - { name: sample_pages, label: "Pages in the free sample PDF", widget: number, value_type: int, required: false }
               - { name: order, label: "How to order (WhatsApp = 'Order on WhatsApp' button instead of the cart)", widget: select, required: false, options: [{ label: "Cart + online payment", value: "" }, { label: "WhatsApp", value: "whatsapp" }] }
               - { name: external, label: "No free PDF of this book (hides the Free PDF comparison)", widget: boolean, required: false, default: false }
               - { name: daksha, label: "Daksha's own book (shown on the Daksha line in the store)", widget: boolean, required: false, default: false }

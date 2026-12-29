@@ -398,6 +398,7 @@ body[data-page="store"] .wrap { max-width: 1240px; }
 .pd-th { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; }
 .pd-th button { border: 1px solid var(--s-line2); background: #fff; border-radius: 6px; padding: 0; overflow: hidden; aspect-ratio: .72; }
 .pd-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.smp { width: 100%; margin-top: 12px; text-decoration: none; }
 .pd-th .more { background: var(--s-card2); color: #fff; font-weight: 800; font-size: .8rem; }
 .pd-i h1 { font-family: var(--s-serif); color: #fff; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; margin: 6px 0 4px; }
 .pd-i .by { color: var(--s-goldt); font-size: .84rem; margin: 0 0 6px; }

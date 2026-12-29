@@ -260,6 +260,10 @@
     for (var k = 1; k <= n; k++) a.push("/assets/store/look/" + i.id + "/" + k + ".webp");
     return a;
   }
+  /* free sample PDF of a printed book: item fields sample (path) and sample_pages in store.json */
+  function sampleBtn(i) {
+    return i.sample ? '<a class="obtn smp" href="' + esc(i.sample) + '" target="_blank" rel="noopener" data-smp="' + esc(i.id) + '">📄 ' + L("ಉಚಿತ ಮಾದರಿ PDF", "Free sample PDF") + (i.sample_pages ? " · " + L(i.sample_pages + " ಪುಟಗಳು", i.sample_pages + " pages") : "") + "</a>" : "";
+  }
   function contents(i) {
     if (!BOOKS) return "";
     var ids = i.includes ? i.includes.map(function (x) { return (item(x) || {}).pdf; }) : [i.pdf];
@@ -295,7 +299,7 @@
     app.innerHTML = '<div class="wrap"><nav class="crumb"><a href="#">' + L("ಮುದ್ರಿತ ಪುಸ್ತಕಗಳು", "Print Edition") + '</a><span>›</span><a href="#" data-tag="' + esc(i.tag) + '">' + esc(tag(i.tag)) + "</a><span>›</span><b>" + esc(T(i, "short") || T(i, "title")) + "</b></nav>" +
       '<div class="pd"><div class="pd-g"><button type="button" class="pd-cv" data-look="0"' + (pages.length ? "" : " disabled") + ">" + cover(i) + (pages.length ? '<span class="lk-tag">📖 ' + L("ಒಳಗೆ ನೋಡಿ", "Look inside") + "</span>" : "") + "</button>" +
       (pages.length ? '<div class="pd-th">' + pages.slice(0, 5).map(function (p, k) { return '<button type="button" data-look="' + k + '" aria-label="' + L("ಪುಟ ", "Page ") + (k + 1) + '"><img src="' + p + '" alt="" loading="lazy"></button>'; }).join("") +
-        (pages.length > 5 ? '<button type="button" class="more" data-look="5">+' + (pages.length - 5) + "</button>" : "") + "</div>" : "") + "</div>" +
+        (pages.length > 5 ? '<button type="button" class="more" data-look="5">+' + (pages.length - 5) + "</button>" : "") + "</div>" : "") + sampleBtn(i) + "</div>" +
       '<div class="pd-i"><div class="eyebrow">' + esc(T(i, "edition") || CAT.edition) + " · " + esc(tag(i.tag)) + "</div>" +
       "<h1>" + esc(T(i, "title")) + "</h1>" + (byLine(i) ? '<p class="by">' + esc(byLine(i)) + "</p>" : "") +
       '<p class="spec">' + esc(T(i, "spec")) + "</p>" +
@@ -545,6 +549,7 @@
     if (bu) { e.preventDefault(); var id = bu.getAttribute("data-buy"); if (!inCart(id)) addToCart(id, true); track("store-buynow-" + id); location.hash = "cart"; return; }
     var a = e.target.closest("[data-add]");
     if (a) { e.preventDefault(); if (!inCart(a.getAttribute("data-add"))) addToCart(a.getAttribute("data-add")); route(); return; }
+    var sp = e.target.closest("[data-smp]"); if (sp) track("store-sample-" + sp.getAttribute("data-smp"));
     var lk = e.target.closest("[data-look]");
     if (lk) { e.preventDefault(); var bi = item(lk.getAttribute("data-book") || location.hash.replace(/^#b\//, "")); if (bi) viewer(bi, +lk.getAttribute("data-look")); return; }
     var wt = e.target.closest("[data-want]");

@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "KEA Agriculture Officer (AO/AAO): Specific Paper",
+      "title_en": "KEA Agriculture Officer (AO/AAO): Specific Paper",
+      "category": "ಕೃಷಿ",
+      "description": "728 pages, 49 chapters for the 85% posts (B.Sc. Agriculture syllabus): 600 real questions from six KEA papers and 657 model questions, each with its answer and an explanation. The papers are AO, AAO and ADA of 2017 and three Horticulture papers of 2026. Agronomy, soil science, breeding, biotechnology, seed, insects, plant diseases, horticulture, economics, extension, statistics, engineering, animal science, sericulture and forestry; 14-day plan and paper index. No official key was found for the 2017 papers, so those answers are worked out by the Daksha team and marked so. Facts up to December 2026.",
+      "size": "45 MB",
+      "date": "2026-12-29",
+      "cover": "/assets/covers/agriculture-officer-en.webp",
+      "slug": "agriculture-officer-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-agriculture-officer-english.pdf"
+    },
+    {
       "title": "ಭಾರತ, ಕರ್ನಾಟಕ ಮತ್ತು ವಿಶ್ವ ಭೂಗೋಳ – PYQ ವಿಶ್ಲೇಷಣೆ",
       "title_en": "Geography of India, Karnataka and the World – PYQ Analysis (Full Book)",
       "category": "PYQ",

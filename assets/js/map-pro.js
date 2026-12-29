@@ -95,7 +95,7 @@
   window.MAP_PRO_KC = KC;
   function bsites() {
     if (!topic || !topic.sites || topic.map !== cur) return [];
-    return topic._p || (topic._p = topic.sites.map(function (s, i) { return { key: topic.id + ":" + i, kn: s[1], en: s[2] || s[1], lat: s[3], lon: s[4], tk: s[0], note: s[5], note_en: s[6] || s[5], pq: s[7] || [], npq: s[8] || 0, bs: topic, layers: [], facts: [] }; }));
+    return topic._p || (topic._p = topic.sites.map(function (s, i) { return { key: topic.id + ":" + i, kn: s[1], en: s[2] || s[1], lat: s[3], lon: s[4], tk: s[0], note: s[5], note_en: s[6] || s[5], pq: s[7] || [], npq: s[8] || 0, nw: !!s[9], bs: topic, layers: [], facts: [] }; }));
   }
   /* real past questions (from our live chapter tests) that name this book-map place; texts come with the map's shape file */
   function pyqs(o) {
@@ -226,6 +226,7 @@
     var H = t.hf ? hb[t.hf] : hist, z = H && H[cur] && H[cur][t.id];
     return z && (H[cur]._ ? [["_", H[cur]._]] : []).concat(z);
   }
+  function rd(t) { return Array.isArray(t.read) ? L(t.read[0], t.read[1]) : t.read; }      /* book link; the 2026 book has one per language */
   function hgroup(t) { return t && t.grp ? t.grp[0] : ""; }
   function hlist(t) { return (TP[cur] || []).filter(function (x) { return x.hist && hgroup(x) === hgroup(t); }); }
   function clsAt(r, q) {                                                    /* class at the tapped point (zones) or of the region */
@@ -237,15 +238,15 @@
   }
   function paint() {
     var z = shapes(topic), col = { _: "var(--land)" }, ln = {}, hs = (TP[cur] || []).filter(function (t) { return t.hist; }), gs = [];
-    hs.forEach(function (t) { if (gs.indexOf(hgroup(t)) < 0) gs.push(hgroup(t)); });
-    function opt(t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + (t.ch ? L("ಅ. ", "Ch ") + t.ch + " · " + esc(nm(t)) : esc(nm(t)) + (t.when ? " · " + esc(L(t.when[0], t.when[1])) : "")) + "</option>"; }
+    hs.forEach(function (t) { if (gs.indexOf(hgroup(t)) < 0) gs[t.news ? "unshift" : "push"](hgroup(t)); });
+    function opt(t) { return '<option value="' + t.id + '"' + (t === topic ? " selected" : "") + ">" + t.ic + " " + (t.ch ? L("ಅ. ", "Ch ") + t.ch + " · " + esc(nm(t)) : esc(nm(t)) + (t.when && !t.news ? " · " + esc(L(t.when[0], t.when[1])) : "")) + "</option>"; }
     svg.classList.toggle("topic", !!topic);
     if (topic) topic.cls.forEach(function (c) { col[c.k] = c.c; if (c.line) ln[c.k] = 1; });
     svg.querySelector(".mp-zone").innerHTML = z ? z.map(function (x) {
       return ln[x[0]] ? '<path class="ln" data-k="' + x[0] + '" fill="none" stroke="' + col[x[0]] + '" d="' + x[1] + '"/>'
         : '<path data-k="' + x[0] + '" fill="' + col[x[0]] + '" stroke="' + col[x[0]] + '"' + (topic.hf && x[0] !== "_" ? ' class="bk"' : "") + ' d="' + x[1] + '"/>';
     }).join("") : "";
-    svg.querySelectorAll(".mp-reg path").forEach(function (e, i) { var c = topic && !z && clsOf(topic, M.regions[i]); e.style.fill = c ? c.c : topic && topic.pol ? POL[(X.pol || {})[M.regions[i].en] || 0] : topic && !z ? "var(--none)" : ""; });
+    svg.querySelectorAll(".mp-reg path").forEach(function (e, i) { var c = topic && !z && clsOf(topic, M.regions[i]); e.style.fill = c ? c.c : topic && topic.pol ? POL[(X.pol || {})[M.regions[i].en] || 0] : topic && !z && !topic.news ? "var(--none)" : ""; });
     dim();
     svg.classList.toggle("zoned", !!z);
     legend();
@@ -281,7 +282,8 @@
         (t.kinds ? '<p class="mp-iso">' + esc(L("ನಕ್ಷೆಯ ಸೂಚಿ: ಸ್ಥಳ ತಟ್ಟಿದರೆ ಅದರ ಹೆಸರು ಮತ್ತು ಬಗೆ", "Key: tap a place for its name and type")) + '</p><ul class="mp-kinds">' + Object.keys(t.kinds).map(function (k) {
           var n = t.sites.filter(function (s) { return s[0] === k; }).length; return '<li><i style="background:' + kcol(t, k) + '"></i>' + esc(L(t.kinds[k][0], t.kinds[k][1])) + " <small>" + n + "</small></li>"; }).join("") +
           (function () { var p = t.sites.filter(function (s) { return s[8]; }).length; return p ? '<li class="pq"><i></i>' + esc(L("ಚಿನ್ನದ ಉಂಗುರ: PYQನಲ್ಲಿ ಕೇಳಿದ ಸ್ಥಳ", "Gold ring: asked in a PYQ")) + " <small>" + p + "</small></li>" : ""; })() + "</ul>" : "") +
-        (t.hist ? (t.read || t.test ? '<div class="mp-act">' + (t.read ? '<a class="btn btn-gold btn-sm" href="' + esc(t.read) + '" target="_blank" rel="noopener">📖 ' + esc(t.readl ? L(t.readl[0], t.readl[1]) : L("ಅಧ್ಯಾಯ " + t.ch + " ಓದಿ", "Read chapter " + t.ch)) + "</a>" : "") +
+        (t.hist ? (t.read || t.test || t.quiz ? '<div class="mp-act">' + (t.read ? '<a class="btn btn-gold btn-sm" href="' + esc(rd(t)) + '" target="_blank" rel="noopener">📖 ' + esc(t.readl ? L(t.readl[0], t.readl[1]) : L("ಅಧ್ಯಾಯ " + t.ch + " ಓದಿ", "Read chapter " + t.ch)) + "</a>" : "") +
+          (t.quiz ? '<a class="btn btn-line btn-sm" href="' + t.quiz + '">📝 ' + esc(L("ಪ್ರಚಲಿತ ಘಟನೆಗಳ ಟೆಸ್ಟ್", "Current affairs tests")) + "</a>" : "") +
           (t.test ? '<a class="btn btn-line btn-sm" href="/tests#ch-' + t.test + '">📝 ' + esc(L("ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Chapter test")) + "</a>" : "") +
           (t.hf && t.sites.length >= 4 ? '<a class="btn btn-line btn-sm" href="/mind/#bk-' + t.id + '">📍 ' + esc(L("ಪಿನ್ ಡ್ರಾಪ್ ಆಡಿ", "Play Pin Drop")) + "</a>" : "") + "</div>" : "") +
           (t.play ? '<a class="btn btn-gold btn-sm" href="/mind/#lyr-' + cur + "-" + t.play + '">▶ ' + esc(L("ಆಟ: " + MP.layer(cur, t.play)[1], "Play: " + MP.layer(cur, t.play)[2])) + "</a>" : "") + '<div class="mp-step">' + step(hs[hi - 1], "◀ ", "") + step(hs[hi + 1], "", " ▶") + "</div>" : "");
@@ -292,7 +294,7 @@
     var t = (TP[cur] || []).filter(function (x) { return x.id === id; })[0] || null, k = cur;
     topic = t;
     iso = ""; legTab = "exp";
-    if (!t || t.pol || t.v || t.cls[0] && t.cls[0].r || shapes(t) || t.hf && hb[t.hf]) { paint(); return Promise.resolve(); }
+    if (!t || t.pol || t.v || t.news || t.cls[0] && t.cls[0].r || shapes(t) || t.hf && hb[t.hf]) { paint(); return Promise.resolve(); }
     return fetch(t.hf ? "/data/mappro-hist-" + t.hf + ".json?v=2" : t.hist ? "/data/mappro-history.json?v=2" : "/data/mappro/" + k + "-" + t.id + ".json?v=1").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { if (t.hf) hb[t.hf] = d; else if (t.hist) hist = d; else zones[k + "-" + t.id] = d; if (topic === t && cur === k) { paint(); draw(); } })
       .catch(function () { if (topic === t) { topic = null; paint(); hash(); } D.toast(L("ವಿಷಯ ನಕ್ಷೆ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.", "The topic map did not load. Check your internet.")); });
   }
@@ -364,7 +366,7 @@
     function head(o, sub) { return "<b>" + esc(nm(o)) + "</b>" + (o.kn !== o.en ? "<em>" + esc(L(o.en, o.kn)) + "</em>" : "") + (sub ? "<small>" + esc(sub) + "</small>" : ""); }
     shown().forEach(function (o) { var m = XY(o.lat, o.lon), d = Math.hypot(m[0] - p[0], m[1] - p[1]) / u; if (d < bd) { bd = d; best = o; } });
     document.elementsFromPoint(e.clientX, e.clientY).some(function (x) { var d = x.dataset || {}; if (d.r != null && on.riv || d.i != null || d.b != null) { el = x; ds = d; return true; } return x === svg; });
-    if (best) { var y = MP.layer(cur, best.layers[0]); h = head(best, L(y[1], y[2])); el = null; }
+    if (best) { var y = best.bs ? [0].concat(best.bs.kinds[best.tk] || ["", ""]) : MP.layer(cur, best.layers[0]); h = head(best, L(y[1], y[2])); el = null; }      /* book-map places have a kind, not a layer */
     else if (ds.r != null) { h = head(M.rivers[+ds.r], L("ನದಿ", "River")); el = null; }
     else if (ds.i != null) {
       var r = M.regions[+ds.i], tc = topic && !topic.pol && clsAt(r, p), cap = r.cap && L(r.cap[0], r.cap[1]);
@@ -423,8 +425,8 @@
     return MP.places(cur).filter(function (p) { var m = XY(p.lat, p.lon); pt.x = m[0]; pt.y = m[1]; try { return e.isPointInFill(pt); } catch (x) { return false; } });
   }
   function fact(f) {
-    var t = L(f.kn, f.en), m = t.match(/^(?:ಸುದ್ದಿ|News):\s*([\s\S]*?)\s*(?:ಪರೀಕ್ಷೆ|Exam):\s*([\s\S]*)$/);
-    return (m ? [["📰 " + L("ಸುದ್ದಿಯಲ್ಲಿ ಏಕೆ?", "Why in the news?"), m[1]], ["📘 " + L("ಪರೀಕ್ಷೆಗೆ ವಿವರಣೆ", "Exam explanation"), m[2]]] : [["📘 " + L("ವಿವರಣೆ", "Explanation"), t]])
+    var t = L(f.kn, f.en), m = t.match(/^(?:ಸುದ್ದಿ|News):\s*([\s\S]*?)(?:\s*(?:ಪರೀಕ್ಷೆ|Exam):\s*([\s\S]*))?$/);
+    return (m ? [["📰 " + L("ಸುದ್ದಿಯಲ್ಲಿ ಏಕೆ?", "Why in the news?"), m[1]]].concat(m[2] ? [["📘 " + L("ಪರೀಕ್ಷೆಗೆ ವಿವರಣೆ", "Exam explanation"), m[2]]] : []) : [["📘 " + L("ವಿವರಣೆ", "Explanation"), t]])
       .map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
   }
   function render() {
@@ -440,9 +442,9 @@
       h = '<div class="mp-ch"><div><h2>' + esc(nm(o)) + "</h2>" + (o.kn !== o.en ? "<small>" + esc(L(o.en, o.kn)) + "</small>" : "") + '</div><button type="button" class="icon-btn" data-x aria-label="' + esc(L("ಮುಚ್ಚಿ", "Close")) + '">' + D.icon("x") + "</button></div>";
       if (o.bs) {                                                         /* a place from a book history map */
         var bt = o.bs, kd = bt.kinds[o.tk] || ["", ""];
-        h += '<div class="mp-tags"><span style="--c:' + kcol(bt, o.tk) + '">' + esc(L(kd[0], kd[1])) + "</span></div><dl>" + (o.note ? "<dt>📘 " + esc(L("ವಿವರಣೆ", "Explanation")) + "</dt><dd>" + esc(L(o.note, o.note_en)) + "</dd>" : "") +
+        h += '<div class="mp-tags"><span style="--c:' + kcol(bt, o.tk) + '">' + esc(L(kd[0], kd[1])) + "</span></div><dl>" + (o.note ? "<dt>" + (o.nw ? "📰 " + esc(L("ಸುದ್ದಿಯಲ್ಲಿ ಏಕೆ?", "Why in the news?")) : "📘 " + esc(L("ವಿವರಣೆ", "Explanation"))) + "</dt><dd>" + esc(L(o.note, o.note_en)) + "</dd>" : "") +
           "<dt>" + bt.ic + " " + esc(L("ಪುಸ್ತಕದ ನಕ್ಷೆ", "Book map")) + "</dt><dd>" + esc(nm(bt)) + "<br><small>" + esc(L(bt.when[0], bt.when[1])) + "</small></dd>" + pyqs(o) + "</dl>" +
-          '<div class="mp-act">' + (bt.read ? '<a class="btn btn-gold btn-sm" href="' + esc(bt.read) + '" target="_blank" rel="noopener">📖 ' + esc(bt.readl ? L(bt.readl[0], bt.readl[1]) : L("ಅಧ್ಯಾಯ ಓದಿ", "Read the chapter")) + "</a>" : "") +
+          '<div class="mp-act">' + (bt.read ? '<a class="btn btn-gold btn-sm" href="' + esc(rd(bt)) + '" target="_blank" rel="noopener">📖 ' + esc(bt.readl ? L(bt.readl[0], bt.readl[1]) : L("ಅಧ್ಯಾಯ ಓದಿ", "Read the chapter")) + "</a>" : "") +
           '<button type="button" class="btn btn-line btn-sm" data-share>' + D.icon("share") + esc(L("ಹಂಚಿಕೊಳ್ಳಿ", "Share")) + "</button></div>";
       } else if (o.layers) {
         h += '<div class="mp-tags">' + o.layers.map(function (l) { var y = MP.layer(cur, l); return '<span style="--c:' + y[4] + '">' + y[3] + " " + esc(L(y[1], y[2])) + "</span>"; }).join("") + "</div><dl>" + o.facts.map(fact).join("") + "</dl>" +

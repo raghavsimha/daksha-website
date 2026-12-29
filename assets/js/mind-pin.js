@@ -14,8 +14,8 @@
   var DIFF = { e: ["ಸುಲಭ", "Easy", "🟢"], m: ["ಮಧ್ಯಮ", "Medium", "🟡"], h: ["ಕಠಿಣ", "Hard", "🔴"] };
   /* fact text "ಸುದ್ದಿ: … ಪರೀಕ್ಷೆ: …" / "News: … Exam: …" → labelled lines; plain facts → one explanation line */
   function explain(kn, en, cls) {
-    var t = L(kn, en), m = t.match(/^(?:ಸುದ್ದಿ|News):\s*([\s\S]*?)\s*(?:ಪರೀಕ್ಷೆ|Exam):\s*([\s\S]*)$/);
-    var rows = m ? [["📰 " + L("ಸುದ್ದಿಯಲ್ಲಿ ಏಕೆ?", "Why in the news?"), m[1]], ["📘 " + L("ಪರೀಕ್ಷೆಗೆ ವಿವರಣೆ", "Exam explanation"), m[2]]]
+    var t = L(kn, en), m = t.match(/^(?:ಸುದ್ದಿ|News):\s*([\s\S]*?)(?:\s*(?:ಪರೀಕ್ಷೆ|Exam):\s*([\s\S]*))?$/);
+    var rows = m ? [["📰 " + L("ಸುದ್ದಿಯಲ್ಲಿ ಏಕೆ?", "Why in the news?"), m[1]]].concat(m[2] ? [["📘 " + L("ಪರೀಕ್ಷೆಗೆ ವಿವರಣೆ", "Exam explanation"), m[2]]] : [])
       : [["📘 " + L("ವಿವರಣೆ", "Explanation"), t]];
     return '<dl class="' + (cls || "pd-ex") + '">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>";
   }
@@ -75,10 +75,10 @@
         (flt.t === "all" || (flt.t === "news") === !!lv[4]);
     }
     function card(n) {
-      var lv = LV[n - 1], s = o.P[n] || 0, d = DIFF[diffOf(n)], r = REG[lv[0]], is26 = /2026/.test(lv[2]);
+      var lv = LV[n - 1], s = o.P[n] || 0, d = DIFF[diffOf(n)], r = REG[lv[0]];
       return '<a class="pc pc-' + lv[0] + (s > 0 ? " done" : "") + (n === nx ? " next" : "") + '" href="#P' + n + '">' +
         '<span class="pc-reg" aria-hidden="true">' + r[2] + "</span>" +
-        '<span class="pc-body"><small>' + esc(L("ಹಂತ ", "Level ")) + n + " · " + esc(L(r[0], r[1])) + (lv[4] ? ' · <em class="pc-news">' + (is26 ? "📰 2026" : "📰 2025") + "</em>" : "") + "</small>" +
+        '<span class="pc-body"><small>' + esc(L("ಹಂತ ", "Level ")) + n + " · " + esc(L(r[0], r[1])) + (lv[4] ? ' · <em class="pc-news">' + "📰 " + esc(L("ಸುದ್ದಿ", "News")) + "</em>" : "") + "</small>" +
         "<b>" + esc(L(lv[1], lv[2])) + '</b><span class="pc-meta"><i class="pc-d ' + diffOf(n) + '">' + d[2] + " " + esc(L(d[0], d[1])) + "</i><i>" + lv[3].length + " " + esc(L("ಸ್ಥಳಗಳು", "places")) + "</i></span></span>" +
         '<span class="pc-st" aria-label="' + s + ' stars">' + (s > 0 ? A().starsTxt(s) : '<span class="pc-go">▶</span>') + "</span></a>";
     }
@@ -86,7 +86,7 @@
     for (var n = LV.length; n >= 1; n--) if (LV[n - 1][4] && ok(n)) newsIds.push(n);        /* newest news first */
     for (n = 1; n <= LV.length; n++) if (!LV[n - 1][4] && ok(n)) gk[LV[n - 1][0]].push(n);
     var any = newsIds.length + gk.ka.length + gk.in.length + gk.w.length;
-    if (newsIds.length) h += '<h3 class="pd-gh">📰 ' + esc(L("ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the News")) + " <small>" + esc(L("2026 ಮೊದಲು · UPSC / KPSC ಮಟ್ಟ", "2026 first · UPSC / KPSC level")) + '</small></h3><div class="pc-grid">' + newsIds.map(card).join("") + "</div>";
+    if (newsIds.length) h += '<h3 class="pd-gh">📰 ' + esc(L("ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the News")) + " <small>" + esc(L("UPSC / KPSC ಮಟ್ಟ", "UPSC / KPSC level")) + '</small></h3><div class="pc-grid">' + newsIds.map(card).join("") + "</div>";
     ["ka", "in", "w"].forEach(function (k) {
       if (gk[k].length) h += '<h3 class="pd-gh">📚 ' + esc(L(REG[k][0], REG[k][1])) + " <small>" + esc(L("ಸ್ಥಿರ ಜಿಕೆ ನಕ್ಷೆ", "static GK map")) + '</small></h3><div class="pc-grid">' + gk[k].map(card).join("") + "</div>";
     });
@@ -191,7 +191,7 @@
   /* Daksha Map Pro layer: "lyr-in-dams" -> ["in", "dams"]; its data file loads only when such a link is opened */
   function lyr(n) { var m = String(n).match(/^lyr-(ka|in|w)-([a-z]+)$/); return m && [m[1], m[2]]; }
   /* A book history map in Map Pro: "bk-md-m4_empire" -> its places (map-pro-hbook-md.js, loaded only when such a link is opened) */
-  function bk(n) { var m = String(n).match(/^bk-(ah|md|mo|kh|at)-[a-z0-9_]+$/); return m && [m[1], String(n).slice(3)]; }
+  function bk(n) { var m = String(n).match(/^bk-(ah|md|mo|kh|at|ca)-[a-z0-9_]+$/); return m && [m[1], String(n).slice(3)]; }
   function bkTopic(n) {
     var x = bk(n), T = window.MAP_PRO_TOPICS || {};
     if (!x) return null;

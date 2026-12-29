@@ -1,7 +1,8 @@
 /* Daksha Map Pro (/maps/pro/): layers and places. Used by map-pro.js and by Pin Drop's "play this layer" (mind-pin.js, #lyr-<map>-<layer>).
    Most places come from Pin Drop (mind-pin-levels.js): a layer lists the level numbers it uses, so news levels appended there
    only need their number added to a "news" layer (levels with a difficulty tag are picked up automatically).
-   EXTRA = places only Map Pro has. Place = [name kn, name en, lat, lon, fact kn, fact en]. Check with tools/website/map_pro_check.js + .py */
+   EXTRA = places only Map Pro has. Place = [name kn, name en, lat, lon, fact kn, fact en]. Check with tools/website/map_pro_check.js + .py
+   News pins of the 2026 book maps (map-pro-hbook-ca.js, site[9]) join the "news" layers when that file is loaded. */
 (function () {
   /* id, kn, en, icon, colour, Pin Drop levels */
   /* order = order of the buttons: water first, then towns, news, land, history, economy */
@@ -32,6 +33,7 @@
       ["peaks", "ಶಿಖರಗಳು", "Peaks", "⛰", "#6D4C41", [22]],
       ["passes", "ಕಣಿವೆ ದಾರಿಗಳು", "Mountain passes", "🏔", "#455A64", []],
       ["parks", "ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನಗಳು", "National parks", "🐅", "#2E7D32", [18]],
+      ["links", "ಸೇತುವೆ, ರೈಲು ಮತ್ತು ವಿಮಾನ ನಿಲ್ದಾಣ", "Bridges, rail & airports", "🌉", "#00695C", []],
       ["heritage", "ವಿಶ್ವ ಪರಂಪರೆ", "World Heritage", "🛕", "#A1560B", [19]],
       ["indus", "ಸಿಂಧೂ ನಾಗರಿಕತೆ", "Indus sites", "🏺", "#BF360C", []],
       ["edicts", "ಅಶೋಕನ ಶಾಸನಗಳು", "Ashokan edicts", "📜", "#7B4B94", []],
@@ -59,8 +61,8 @@
   };
   /* … or to one more layer */
   var ALSO = {
-    "in|Kavaratti": "caps", "in|Sri Vijaya Puram": "caps", "in|Sarnath": "edicts", "in|Sanchi": "edicts", "in|Lipulekh Pass": "passes",
-    "in|Vadhavan Port": "ports", "in|Lonar Lake": "lakes", "in|Tso Kar Lake": "lakes", "in|Sheshnag Lake": "lakes", "in|Sukhna Wetland": "lakes",
+    "in|Kavaratti": "caps", "in|Sri Vijaya Puram": "caps", "in|Sarnath": "edicts", "in|Sanchi": "edicts",
+    "in|Deepor Beel": "lakes", "in|Patna Bird Sanctuary": "parks", "in|Tuna Tekra": "ports", "in|Lonar Lake": "lakes", "in|Tso Kar Lake": "lakes", "in|Sheshnag Lake": "lakes", "in|Sukhna Wetland": "lakes",
     "in|Veeranam Lake": "lakes", "in|Bakhira Lake": "lakes", "in|Kuno National Park": "parks", "in|Sriharikota": "science",
     "ka|Bhadra Dam": "dams", "ka|Bhadra Tiger Reserve": "wild", "ka|Lakkundi": "heritage", "ka|Barakuru": "heritage"
   };
@@ -281,7 +283,11 @@
         ["ಸೈಲೆಂಟ್ ವ್ಯಾಲಿ", "Silent Valley", 11.10, 76.44, "ಕೇರಳದ ಪಾಲಕ್ಕಾಡ್; ಸಿಂಹಬಾಲದ ಸಿಂಗಳೀಕ; 1970–80ರ ದಶಕದ ಪ್ರಸಿದ್ಧ ಪರಿಸರ ಚಳವಳಿ.", "Palakkad, Kerala; lion-tailed macaque; famous environmental movement of the 1970s–80s."],
         ["ನಾಮ್ದಾಫಾ", "Namdapha", 27.49, 96.39, "ಅರುಣಾಚಲ ಪ್ರದೇಶ; ಹುಲಿ, ಚಿರತೆ, ಹಿಮ ಚಿರತೆ ಮತ್ತು ಮೋಡ ಚಿರತೆ – ನಾಲ್ಕೂ ಇರುವ ಉದ್ಯಾನ.", "Arunachal Pradesh; home to tiger, leopard, snow leopard and clouded leopard."],
         ["ಸಿಮ್ಲಿಪಾಲ್", "Simlipal", 21.83, 86.33, "ಒಡಿಶಾದ ಮಯೂರ್‌ಭಂಜ್; ಕಪ್ಪು ಪಟ್ಟೆಯ (ಮೆಲನಿಸ್ಟಿಕ್) ಹುಲಿಗಳಿಗೆ ಪ್ರಸಿದ್ಧ.", "Mayurbhanj, Odisha; known for its melanistic (black) tigers."],
-        ["ಕೈಬುಲ್ ಲಾಮ್ಜಾವೊ", "Keibul Lamjao", 24.50, 93.83, "ಮಣಿಪುರದ ಲೋಕ್‌ಟಕ್ ಸರೋವರದಲ್ಲಿರುವ ವಿಶ್ವದ ಏಕೈಕ ತೇಲುವ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ; ಸಂಗಾಯ್ ಜಿಂಕೆ.", "The world's only floating national park, on Loktak Lake, Manipur; sangai deer."]
+        ["ಕೈಬುಲ್ ಲಾಮ್ಜಾವೊ", "Keibul Lamjao", 24.50, 93.83, "ಮಣಿಪುರದ ಲೋಕ್‌ಟಕ್ ಸರೋವರದಲ್ಲಿರುವ ವಿಶ್ವದ ಏಕೈಕ ತೇಲುವ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ; ಸಂಗಾಯ್ ಜಿಂಕೆ.", "The world's only floating national park, on Loktak Lake, Manipur; sangai deer."],
+        ["ಗಾಂಧಿ ಸಾಗರ ಅಭಯಾರಣ್ಯ", "Gandhi Sagar Sanctuary", 24.70, 75.55, "ಮಧ್ಯಪ್ರದೇಶ; ಚಂಬಲ್ ನದಿ; ಕುನೊ ನಂತರ ಚೀತಾಗಳ ಎರಡನೇ ನೆಲೆ.", "Madhya Pradesh, on the Chambal; the second home for cheetahs after Kuno."]
+      ],
+      islands: [
+        ["ಗ್ರೇಟ್ ನಿಕೋಬಾರ್", "Great Nicobar", 7.0, 93.85, "ಅಂಡಮಾನ್ ಮತ್ತು ನಿಕೋಬಾರ್‌ನ ದಕ್ಷಿಣ ತುದಿಯ ದೊಡ್ಡ ದ್ವೀಪ; ಶೋಂಪೆನ್ (PVTG) ಸಮುದಾಯ; ಗಲಾಥಿಯಾ ಕೊಲ್ಲಿ; ಆರು ಡಿಗ್ರಿ ಕಾಲುವೆಯ ಉತ್ತರಕ್ಕೆ.", "Southernmost large island of the Andaman and Nicobar group; the Shompen (PVTG); Galathea Bay; north of the Six Degree Channel."]
       ],
       indus: [
         ["ಹರಪ್ಪಾ", "Harappa", 30.63, 72.86, "ಪಾಕಿಸ್ತಾನದ ಪಂಜಾಬ್, ರಾವಿ ನದಿ; 1921ರಲ್ಲಿ ದಯಾರಾಮ್ ಸಾಹ್ನಿ ಉತ್ಖನನ; ಕಣಜಗಳು.", "Punjab, Pakistan, on the Ravi; excavated by Daya Ram Sahni from 1921; granaries."],
@@ -334,9 +340,18 @@
         ["ನಾಥು ಲಾ", "Nathu La", 27.39, 88.83, "ಸಿಕ್ಕಿಂ–ಟಿಬೆಟ್; ಭಾರತ–ಚೀನಾ ಗಡಿ ವ್ಯಾಪಾರಕ್ಕೆ 2006ರಲ್ಲಿ ಮರುತೆರೆಯಿತು.", "Sikkim–Tibet; reopened for India–China border trade in 2006."],
         ["ಸೇಲಾ", "Sela Pass", 27.50, 92.10, "ಅರುಣಾಚಲ; ತವಾಂಗ್‌ಗೆ ಹೋಗುವ ದಾರಿ; ಸೇಲಾ ಸುರಂಗ (2024).", "Arunachal; on the road to Tawang; Sela tunnel (2024)."],
         ["ಬುಮ್ ಲಾ", "Bum La", 27.72, 91.89, "ಅರುಣಾಚಲದ ತವಾಂಗ್; ಭಾರತ–ಚೀನಾ ಸೇನಾಧಿಕಾರಿಗಳ ಗಡಿ ಸಭೆಯ ಸ್ಥಳ.", "Tawang, Arunachal; a border meeting point for Indian and Chinese army officers."],
-        ["ಪಾಲಕ್ಕಾಡ್ ಕಣಿವೆ", "Palakkad Gap", 10.77, 76.65, "ಪಶ್ಚಿಮ ಘಟ್ಟದ ಅಗಲವಾದ ಅಂತರ; ನೀಲಗಿರಿ ಮತ್ತು ಅಣ್ಣಾಮಲೈ ನಡುವೆ; ಕೇರಳ–ತಮಿಳುನಾಡು.", "Wide break in the Western Ghats between the Nilgiris and Anaimalai; Kerala–Tamil Nadu."]
+        ["ಪಾಲಕ್ಕಾಡ್ ಕಣಿವೆ", "Palakkad Gap", 10.77, 76.65, "ಪಶ್ಚಿಮ ಘಟ್ಟದ ಅಗಲವಾದ ಅಂತರ; ನೀಲಗಿರಿ ಮತ್ತು ಅಣ್ಣಾಮಲೈ ನಡುವೆ; ಕೇರಳ–ತಮಿಳುನಾಡು.", "Wide break in the Western Ghats between the Nilgiris and Anaimalai; Kerala–Tamil Nadu."],
+        ["ಲಿಪುಲೇಖ್ ಪಾಸ್", "Lipulekh Pass", 30.23, 81.03, "ಉತ್ತರಾಖಂಡ; ಭಾರತ, ಚೀನಾ ಮತ್ತು ನೇಪಾಳದ ಗಡಿಗಳು ಸೇರುವ ಪ್ರದೇಶದ ಬಳಿ ಇದೆ; ಕೈಲಾಸ–ಮಾನಸ ಸರೋವರ ಯಾತ್ರೆಯ ದಾರಿ.", "Uttarakhand, near the meeting point of India, China and Nepal; on the Kailash–Mansarovar Yatra route."]
+      ],
+      links: [
+        ["ಚೆನಾಬ್ ಸೇತುವೆ", "Chenab Bridge", 33.15, 74.88, "ಜಮ್ಮು–ಕಾಶ್ಮೀರದ ರಿಯಾಸಿ ಜಿಲ್ಲೆ; ವಿಶ್ವದ ಅತಿ ಎತ್ತರದ ರೈಲ್ವೆ ಕಮಾನು ಸೇತುವೆ.", "Reasi district, Jammu & Kashmir; the world's highest railway arch bridge."],
+        ["ಪಾಂಬನ್ ಸೇತುವೆ", "Pamban Bridge", 9.28, 79.21, "ತಮಿಳುನಾಡಿನ ಮುಖ್ಯ ಭೂಭಾಗವನ್ನು ರಾಮೇಶ್ವರಂ ದ್ವೀಪಕ್ಕೆ ಜೋಡಿಸುತ್ತದೆ; ಭಾರತದ ಮೊದಲ ವರ್ಟಿಕಲ್-ಲಿಫ್ಟ್ ಸಮುದ್ರ ಸೇತುವೆ.", "Links the Tamil Nadu mainland with Rameswaram island; India's first vertical-lift sea bridge."],
+        ["ನವಿ ಮುಂಬೈ ವಿಮಾನ ನಿಲ್ದಾಣ", "Navi Mumbai Airport", 18.99, 73.07, "ಮಹಾರಾಷ್ಟ್ರ; ಮುಂಬೈ ಮಹಾನಗರ ಪ್ರದೇಶದ ಎರಡನೇ ಅಂತರರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ.", "Maharashtra; the second international airport of the Mumbai region."],
+        ["ಸಾಯಿರಾಂಗ್", "Sairang", 23.81, 92.65, "ಮಿಜೋರಾಂನ ಐಜ್ವಾಲ್ ಬಳಿ; ಬೈರಾಬಿ–ಸಾಯಿರಾಂಗ್ ರೈಲು ಮಾರ್ಗದ ಕೊನೆಯ ನಿಲ್ದಾಣ.", "Near Aizawl, Mizoram; the last station of the Bairabi–Sairang railway line."]
       ],
       ports: [
+        ["ವಿಳಿಂಜಂ", "Vizhinjam", 8.38, 76.99, "ಕೇರಳದ ತಿರುವನಂತಪುರ ಬಳಿ; ಭಾರತದ ಮೊದಲ ಆಳ ಸಮುದ್ರ ಟ್ರಾನ್ಸ್‌ಶಿಪ್‌ಮೆಂಟ್ ಬಂದರು.", "Near Thiruvananthapuram, Kerala; India's first deep-water transshipment port."],
+        ["ವಾಢವಣ್ ಬಂದರು", "Vadhavan Port", 19.93, 72.67, "ಮಹಾರಾಷ್ಟ್ರದ ಪಾಲ್ಘರ್ ಜಿಲ್ಲೆ; ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿರುವ ಆಳ ಸಮುದ್ರದ ದೊಡ್ಡ ಬಂದರು.", "Palghar district, Maharashtra; a large deep-water port under construction."],
         ["ಜವಾಹರಲಾಲ್ ನೆಹರೂ ಬಂದರು", "Jawaharlal Nehru Port (Nhava Sheva)", 18.95, 72.95, "ನವಿ ಮುಂಬೈ; ಭಾರತದ ಪ್ರಮುಖ ಕಂಟೇನರ್ ಬಂದರು.", "Navi Mumbai; one of India's leading container ports."],
         ["ಮುಂಬೈ ಬಂದರು", "Mumbai Port", 18.94, 72.85, "ನೈಸರ್ಗಿಕ ಬಂದರು; ಪಶ್ಚಿಮ ಕರಾವಳಿಯ ಹಳೆಯ ಪ್ರಮುಖ ಬಂದರು.", "Natural harbour; old major port of the west coast."],
         ["ಮರ್ಮಗೋವಾ", "Mormugao", 15.41, 73.80, "ಗೋವಾ; ಜುವಾರಿ ನದಿ ಅಳಿವೆ; ಕಬ್ಬಿಣದ ಅದಿರು ರಫ್ತಿಗೆ ಹೆಸರುವಾಸಿ.", "Goa, on the Zuari estuary; known for iron-ore exports."],
@@ -397,6 +412,9 @@
       lv[3].forEach(function (p) { var k = m + "|" + norm(p[1]); add(p, [(!lv[4] && MOVE[k]) || home, ALSO[k]], lv[4] ? i + 1 : 0); });
     });
     Object.keys(EXTRA[m]).forEach(function (l) { EXTRA[m][l].forEach(function (p) { add(p, [l], 0); }); });
+    ((window.MAP_PRO_TOPICS || {})[m] || []).forEach(function (t) {                              /* 2026 book maps: after the Pin Drop news of the same place */
+      if (t.news) t.sites.forEach(function (s) { if (s[9] && s[9].charAt(0) !== "-") add([s[2] === s[9] ? s[1] : s[9], s[9], s[3], s[4], "ಸುದ್ದಿ: " + s[5], "News: " + s[6]], ["news", ALSO[m + "|" + norm(s[9])]], .5); });
+    });
     out.forEach(function (o) { o.facts.sort(function (a, b) { return b.lv - a.lv; }); });      /* newest news first, then static facts */
     return (cache[m] = out);
   }

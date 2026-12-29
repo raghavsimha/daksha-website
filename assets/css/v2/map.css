@@ -84,6 +84,7 @@ html.v2 .mp-leg li i { border-color: rgba(23, 32, 51, .15); }
 }
 
 /* attractive maps (2026-12): theme groups, wider explanation panel, two-column controls */
+.vm-note { margin: 4px 4px 8px; font-size: var(--t-sm); line-height: 1.55; color: var(--v-ink-2); }
 .vm-gh { margin: 14px 4px 4px; font-size: .78rem; font-weight: 700; color: var(--v-ink-2); } .vm-gh:first-child { margin-top: 4px; }
 html.v2 .mp-back path { stroke: #B7AD9A; } html.v2 #mp[data-mt="dark"] .mp-back path { stroke: #34416A; }
 html.v2 .mp-ctl { grid-template-columns: 1fr 1fr; } html.v2 .mp-ctl button:nth-child(2) { border-top: 0; } html.v2 .mp-ctl button:nth-child(even) { border-left: 1px solid var(--v-line); }

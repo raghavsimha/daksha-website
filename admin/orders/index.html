@@ -126,6 +126,11 @@ details table { box-shadow: none; margin-top: 8px; } details td, details th { pa
 .rank .br { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .rank .br span { height: 20px; } .rank .br span.end { border-radius: 0 4px 4px 0; }
 .rank .br b { margin-left: 8px; }
+.two > * { min-width: 0; }
+.two .rank { grid-template-columns: minmax(96px, 170px) 1fr; }
+@media (max-width: 600px) { .two .rank { grid-template-columns: 1fr; } }
+.split { display: flex; gap: 2px; height: 28px; margin-top: 4px; }
+.split span { border-radius: 4px; color: #fff; font-weight: 700; font-size: .76rem; line-height: 28px; padding-left: 9px; }
 </style>
 </head>
 <body>
@@ -502,8 +507,11 @@ details table { box-shadow: none; margin-top: 8px; } details td, details th { pa
   var many = function (n, w) { return n.toLocaleString("en-IN") + " " + w + (n === 1 ? "" : "s"); };
   function loadSales() {
     if (!tok()) return Promise.resolve();
-    return api("GET", null, "?view=sales").then(function (d) { S.sales = d; S.salesErr = ""; }, function (e) { S.salesErr = e.message; }).then(paintSales);
+    return api("GET", null, "?view=sales").then(function (d) { S.sales = d; S.salesErr = ""; morePlaces(d.pending); }, function (e) { S.salesErr = e.message; }).then(paintSales);
   }
+  // new PIN codes are looked up 20 at a time, so ask again until all districts are known
+  var asks = 0, askT;
+  function morePlaces(n) { clearTimeout(askT); if (n && S.view === "sales" && asks < 15) { asks++; askT = setTimeout(loadSales, 5000); } }
   function paintSales() {
     if (!tok() || !$(".views")) return;
     if (S.view === "sales") { if (!S.editing) render(); return; }
@@ -641,6 +649,66 @@ details table { box-shadow: none; margin-top: 8px; } details td, details th { pa
           parts.map(function (g, i) { return '<span title="' + g + ": " + b[g] + '" class="' + (i === parts.length - 1 ? "end" : "") + '" style="background:' + TINT[g] + ";width:calc((100% - 52px) * " + b[g] / max + ')"></span>'; }).join("") + "<b>" + b.n + "</b></div>";
       }).join("") + "</div></div>";
   }
+  // bars with one colour: [name, value, small text]
+  function bars(a, fmt) {
+    var max = Math.max.apply(null, a.map(function (x) { return x[1]; }).concat([1]));
+    return '<div class="rank">' + a.map(function (x) {
+      return '<div class="nm">' + esc(x[0]) + (x[2] ? "<small>" + esc(x[2]) + "</small>" : "") + '</div><div class="br">' + (x[1] ? '<span class="end" style="background:#4338CA;width:calc((100% - 76px) * ' + x[1] / max + ')"></span>' : "") + "<b>" + fmt(x[1]) + "</b></div>";
+    }).join("") + "</div>";
+  }
+  var inRange = function (t) { return t >= span().from * DAY - IST; };
+  var num = function (n) { return n.toLocaleString("en-IN"); };
+  var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
+  /* Days are calendar days from payment to the day the order was marked Shipped. Late = more than 2. */
+  function speed() {
+    var today = dayNo(S.sales.now), first = span().first, n = [0, 0, 0, 0, 0, 0], tot = 0, sum = 0, lateDay = first - 1;
+    S.sales.rows.forEach(function (r) {
+      var out = r[1] !== "paid" && r[1] !== "sent", d = dayNo(r[2]);
+      if (out && !r[6]) return;
+      var age = Math.max(0, (out ? dayNo(r[6]) : today) - d);
+      if (age > 2) lateDay = Math.max(lateDay, out ? Math.min(today, d + age) : today);   // a late order spoils every day until it goes out
+      if (out && inRange(r[6])) { n[Math.min(age, 5)]++; tot++; sum += age; }
+    });
+    var streak = today - lateDay, ok = n[0] + n[1] + n[2];
+    var head = '<div class="card"><h3>Dispatch speed</h3><p style="margin:0">From payment to the day an order is marked Shipped, for orders shipped in the chosen days.</p>';
+    if (!tot) return head + '<p style="margin-top:12px">No orders were marked Shipped in these days.</p></div>';
+    return head + '<div class="ages"><div><b>' + (sum / tot).toFixed(1) + '</b><small>days on average</small></div><div><b>' + pct(ok, tot) + '%</b><small>within 2 days</small></div><div><b>' + streak + "</b><small>" + (streak === 1 ? "day" : "days") + " in a row with no late order" + (streak > 2 ? " 🔥" : "") + "</small></div></div>" +
+      bars([["Same day", n[0]], ["1 day", n[1]], ["2 days", n[2]], ["3 days", n[3], "Late"], ["4 days", n[4], "Late"], ["5 days or more", n[5], "Late"]], num) + "</div>";
+  }
+  // India Post still uses some old names
+  var DIST = { bangalore: "Bengaluru Urban", bengaluru: "Bengaluru Urban", "bangalore urban": "Bengaluru Urban", "bangalore rural": "Bengaluru Rural", belgaum: "Belagavi", bellary: "Ballari", "bijapur(kar)": "Vijayapura", bijapur: "Vijayapura", chamrajnagar: "Chamarajanagar", chamarajanagara: "Chamarajanagar", chickmagalur: "Chikkamagaluru", chikmagalur: "Chikkamagaluru", chikkaballapura: "Chikkaballapur", davangere: "Davanagere", gulbarga: "Kalaburagi", mysore: "Mysuru", ramanagar: "Ramanagara", shimoga: "Shivamogga", tumkur: "Tumakuru", vijayanagar: "Vijayanagara", yadgiri: "Yadgir", bagalkote: "Bagalkot" };
+  var KAR = ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru", "Chitradurga", "Dakshina Kannada", "Davanagere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru", "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi", "Uttara Kannada", "Vijayapura", "Yadgir"];
+  function districts() {
+    var k = S.metric, m = {}, unknown = 0;
+    S.sales.rows.forEach(function (r) {
+      if (!inRange(r[2])) return;
+      var v = k === "orders" ? 1 : k === "books" ? r[3] : r[4], p = S.sales.places[r[7]];
+      if (!p) { unknown++; return; }
+      var kar = p[1] === "Karnataka", name = kar ? DIST[p[0].toLowerCase()] || p[0] : p[0] + ", " + p[1];
+      m[name] = (m[name] || 0) + v;
+    });
+    var a = Object.keys(m).map(function (n) { return [n, m[n]]; }).sort(function (x, y) { return y[1] - x[1] || x[0].localeCompare(y[0]); });
+    var rest = a.slice(10), none = KAR.filter(function (d) { return !m[d]; });
+    return '<div class="card"><h3>Top districts</h3><p style="margin:0">' + METRIC[k][0] + " in the chosen days, by the student's PIN code.</p>" +
+      (a.length ? bars(a.slice(0, 10), k === "money" ? rs : num) : "") +
+      (rest.length ? "<details><summary>" + many(rest.length, "more district") + "</summary><p style=\"margin-top:8px\">" + rest.map(function (x) { return esc(x[0]) + " " + (k === "money" ? rs(x[1]) : x[1]); }).join(" · ") + "</p></details>" : "") +
+      (unknown ? '<p style="margin-top:10px">' + many(unknown, "order") + (S.sales.pending ? ": still finding the district…" : ": district not found from the PIN code.") + "</p>" : "") +
+      (a.length && none.length && !S.sales.pending ? '<p style="margin-top:10px"><b>No orders in these days from:</b> ' + none.join(", ") + ". Good places to promote.</p>" : "") + "</div>";
+  }
+  function unpaidCard() {
+    var b = {}, paid, u = S.sales.unpaid.filter(function (x) { return inRange(x[0]); }), money = u.reduce(function (t, x) { return t + x[1]; }, 0), books = {};
+    S.sales.rows.forEach(function (r) { if (inRange(r[2])) b[r[8]] = 1; });
+    paid = Object.keys(b).length;
+    u.forEach(function (x) { var seen = {}; S.sales.baskets[x[2]].forEach(function (l) { var n = bookName(l); if (!seen[n]) { seen[n] = 1; books[n] = (books[n] || 0) + 1; } }); });
+    var all = paid + u.length, share = pct(paid, all), a = Object.keys(books).map(function (n) { return [n, books[n]]; }).sort(function (x, y) { return y[1] - x[1]; });
+    var head = '<div class="card"><h3>Unpaid orders</h3><p style="margin:0">Students who opened payment in the chosen days and never paid. Each student is counted once, even after many tries.</p>';
+    if (!u.length) return head + '<p style="margin-top:12px">None in these days. 🎉</p></div>';
+    var seg = function (n, name, col) { return n ? '<span title="' + name + ": " + num(n) + '" style="flex:' + n + ";background:" + col + '">' + (n / all > .12 ? pct(n, all) + "%" : "") + "</span>" : ""; };
+    return head + '<div class="ages"><div><b>' + num(u.length) + "</b><small>" + (u.length === 1 ? "student" : "students") + ' did not pay</small></div><div><b>' + rs(money) + "</b><small>sales not completed</small></div><div><b>" + share + '%</b><small>of students paid</small></div></div>' +
+      '<div class="split" role="img" aria-label="' + num(paid) + " paid, " + num(u.length) + ' did not pay">' + seg(paid, "Paid", "#4338CA") + seg(u.length, "Did not pay", "#B45309") + '</div><div class="key"><span><i style="background:#4338CA"></i>Paid: ' + num(paid) + '</span><span><i style="background:#B45309"></i>Did not pay: ' + num(u.length) + "</span></div>" +
+      '<p style="margin:14px 0 -4px"><b>Books they wanted</b> (students)</p>' + bars(a.slice(0, 5), num) +
+      '<button class="btn o" id="tounpaid" style="margin-top:14px">Open unpaid orders</button></div>';
+  }
   function dayTable() {
     var s = series();
     return '<details id="dt"' + (S.tbl ? " open" : "") + "><summary>Show the numbers as a table</summary><table><thead><tr><th>" + (s.week ? "Week" : "Day") + '</th><th class="n">Orders</th><th class="n">Books</th><th class="n">Sales</th></tr></thead><tbody>' +
@@ -661,7 +729,7 @@ details table { box-shadow: none; margin-top: 8px; } details td, details th { pa
     else {
       var p = span(), sum = series().rows.reduce(function (t, x) { t.o += x.orders; t.b += x.books; t.m += x.money; return t; }, { o: 0, b: 0, m: 0 });
       body = '<div class="two">' + goal(true) + waiting() + '</div><div class="scope">' + seg("range", [[7, "Last 7 days"], [30, "Last 30 days"], [0, "All time"]]) + seg("metric", [["orders", "Orders"], ["books", "Books"], ["money", "₹ Sales"]]) + "</div>" +
-        '<div class="card" style="margin-bottom:14px"><h3>Daily sales</h3><p style="margin:0">' + dayName(p.from) + " to today: <b>" + many(sum.o, "order") + "</b> · <b>" + many(sum.b, "book") + "</b> · <b>" + rs(sum.m) + '</b> (without cancelled and refunded orders)</p><div class="chart" id="chart"></div><div class="key" id="key"></div>' + dayTable() + "</div>" + ranking();
+        '<div class="card" style="margin-bottom:14px"><h3>Daily sales</h3><p style="margin:0">' + dayName(p.from) + " to today: <b>" + many(sum.o, "order") + "</b> · <b>" + many(sum.b, "book") + "</b> · <b>" + rs(sum.m) + '</b> (without cancelled and refunded orders)</p><div class="chart" id="chart"></div><div class="key" id="key"></div>' + dayTable() + '</div><div class="two">' + ranking() + speed() + '</div><div class="two">' + districts() + unpaidCard() + "</div>";
     }
     root.innerHTML = '<div class="page">' + viewTabs() + body + "</div>";
     bindViews();
@@ -669,6 +737,7 @@ details table { box-shadow: none; margin-top: 8px; } details td, details th { pa
     bindGoal(); draw();
     root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); S[k] = k === "range" ? Number(v) : v; render(); }; });
     root.querySelectorAll("[data-find]").forEach(function (b) { b.onclick = function () { S.view = "orders"; S.tab = "all"; S.q = b.getAttribute("data-find"); S.book = S.lang = ""; S.page = 1; load(); }; });
+    if ($("#tounpaid")) $("#tounpaid").onclick = function () { S.view = "orders"; S.tab = "unpaid"; S.q = S.book = S.lang = ""; S.page = 1; load(); };
     $("#dt").ontoggle = function () { S.tbl = this.open; };
   }
   var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(draw, 150); });

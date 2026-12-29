@@ -122,3 +122,16 @@ html[data-theme="dark"] { --s-py: #C4B5FD; --s-va: #BEF264; --s-sp: #BEF264; }
 .dot.sp, .sr-key .sp, .sr-bar.sp i { background: var(--s-sp); } .sr-chart .l.sp { stroke: var(--s-sp); } .sr-chart .p.sp { fill: var(--s-sp); }
 .sr-tabs:has(button:nth-child(8)) { flex-wrap: wrap; } .sr-tabs:has(button:nth-child(8)) button { flex: 1 1 calc(25% - 8px); }
 @media (max-width: 640px) { .sr-tabs button.t-kn { border-top-color: var(--s-kn); } .sr-tabs button.t-en { border-top-color: var(--s-en); } .sr-tabs button.t-cs { border-top-color: var(--s-cs); } .sr-tabs button.t-gk { border-top-color: var(--s-gk); } .sr-tabs button.t-ca { border-top-color: var(--s-ca); } .sr-tabs button.t-py { border-top-color: var(--s-py); } .sr-tabs button.t-va { border-top-color: var(--s-va); } .sr-tabs button.t-he { border-top-color: var(--s-he); } .sr-tabs button.t-ma { border-top-color: var(--s-ma); } .sr-tabs button.t-mp { border-top-color: var(--s-mp); } .sr-tabs button.t-ph { border-top-color: var(--s-ph); } .sr-tabs button.t-sp { border-top-color: var(--s-sp); } }
+
+/* KEA AO/AAO (/series/#kea-aao): the colours of the eight parts of the book */
+:root { --s-ag: #15803D; --s-sl: #92400E; --s-bt: #7E22CE; --s-mb: #0284C7; --s-pp: #B91C1C; --s-hf: #EA580C; --s-ex: #A16207; --s-an: #475569; }
+html[data-theme="dark"] { --s-ag: #4ADE80; --s-sl: #D6A77A; --s-bt: #C4B5FD; --s-mb: #7DD3FC; --s-pp: #FCA5A5; --s-hf: #FDBA74; --s-ex: #FDE047; --s-an: #CBD5E1; }
+.dot.ag, .sr-key .ag, .sr-bar.ag i { background: var(--s-ag); } .sr-chart .l.ag { stroke: var(--s-ag); } .sr-chart .p.ag { fill: var(--s-ag); }
+.dot.sl, .sr-key .sl, .sr-bar.sl i { background: var(--s-sl); } .sr-chart .l.sl { stroke: var(--s-sl); } .sr-chart .p.sl { fill: var(--s-sl); }
+.dot.bt, .sr-key .bt, .sr-bar.bt i { background: var(--s-bt); } .sr-chart .l.bt { stroke: var(--s-bt); } .sr-chart .p.bt { fill: var(--s-bt); }
+.dot.mb, .sr-key .mb, .sr-bar.mb i { background: var(--s-mb); } .sr-chart .l.mb { stroke: var(--s-mb); } .sr-chart .p.mb { fill: var(--s-mb); }
+.dot.pp, .sr-key .pp, .sr-bar.pp i { background: var(--s-pp); } .sr-chart .l.pp { stroke: var(--s-pp); } .sr-chart .p.pp { fill: var(--s-pp); }
+.dot.hf, .sr-key .hf, .sr-bar.hf i { background: var(--s-hf); } .sr-chart .l.hf { stroke: var(--s-hf); } .sr-chart .p.hf { fill: var(--s-hf); }
+.dot.ex, .sr-key .ex, .sr-bar.ex i { background: var(--s-ex); } .sr-chart .l.ex { stroke: var(--s-ex); } .sr-chart .p.ex { fill: var(--s-ex); }
+.dot.an, .sr-key .an, .sr-bar.an i { background: var(--s-an); } .sr-chart .l.an { stroke: var(--s-an); } .sr-chart .p.an { fill: var(--s-an); }
+@media (max-width: 640px) { .sr-tabs button.t-ag { border-top-color: var(--s-ag); } .sr-tabs button.t-sl { border-top-color: var(--s-sl); } .sr-tabs button.t-bt { border-top-color: var(--s-bt); } .sr-tabs button.t-mb { border-top-color: var(--s-mb); } .sr-tabs button.t-pp { border-top-color: var(--s-pp); } .sr-tabs button.t-hf { border-top-color: var(--s-hf); } .sr-tabs button.t-ex { border-top-color: var(--s-ex); } .sr-tabs button.t-an { border-top-color: var(--s-an); } }

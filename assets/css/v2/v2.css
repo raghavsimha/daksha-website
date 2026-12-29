@@ -168,6 +168,18 @@ html.v2 .vh-glass h1 { font-size: 1.5rem; line-height: 1.45; margin: 2px 0 14px;
 .vh-place span { display: flex; align-items: center; gap: 4px; font-size: var(--t-sm); font-weight: 700; color: var(--v-ind-t); } .vh-place .vi { width: 15px; height: 15px; }
 .vh-place.news { width: 340px; } .vh-place.news:hover { transform: none; } .vh-place.news p { display: block; margin: 2px 0 6px; font-size: .86rem; line-height: 1.55; } .vh-place.news .x { color: var(--v-ink-2); }
 .vh-place.news a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin-bottom: 6px; font-size: var(--t-sm); font-weight: 700; color: var(--v-ind-t); text-decoration: none; } .vh-place.news > small { display: block; }
+.vh-place .tb { display: none; }
+@media (min-width: 961px) {                                      /* news of the day: a slim panel below the map, beside the welcome panel; news and exam note take turns */
+  .vh-place.news { left: 446px; right: 18px; width: auto; padding: 14px 16px 13px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 10px; align-items: center; }
+  .vh-place.news > small { grid-area: 1 / 1; } .vh-place.news > b { grid-area: 2 / 1; font-size: 1.2rem; line-height: 1.4; } .vh-place.news > .s2 { display: none; }
+  .vh-place.news .tb { grid-area: 1 / 2 / 3 / 3; display: flex; padding: 3px; border-radius: 99px; background: var(--v-soft); }
+  .vh-place.news .tb button { min-height: 32px; padding: 3px 13px; border: 0; border-radius: 99px; background: none; color: var(--v-ink-2); font: 600 .8rem/1.5 var(--v-font); cursor: pointer; }
+  .vh-place.news .tb button[aria-pressed="true"] { background: var(--v-card); color: var(--v-ind-t); box-shadow: var(--d-1); }
+  .vh-place.news > a { grid-area: 1 / 3 / 3 / 4; min-height: 38px; margin: 0; padding: 4px 14px; border-radius: 99px; background: var(--v-indigo); color: #fff; } .vh-place.news > a:hover { background: var(--v-indigo-d); }
+  .vh-place.news .tx { grid-area: 3 / 1 / 4 / 4; display: grid; margin-top: 8px; } .vh-place.news .tx p { grid-area: 1 / 1; margin: 0; transition: opacity .2s; } .vh-place.news .x strong { display: none; }
+  .vh-place.news:not(.ex) .x, .vh-place.news.ex .n { opacity: 0; visibility: hidden; } .vh-place.news .x { color: var(--v-ink); }
+  .vh-place.news .pl { grid-area: 4 / 1 / 5 / 4; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--v-line); }
+}
 .vh-place .pl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .vh-place .pl button { min-height: 34px; padding: 4px 12px; border: 1px solid var(--v-line); border-radius: 99px; background: var(--v-card); color: var(--v-ink); font: 600 .8rem/1.5 var(--v-font); cursor: pointer; }
 .vh-place .pl button[aria-pressed="true"] { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-card); }

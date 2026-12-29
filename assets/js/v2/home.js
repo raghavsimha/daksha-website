@@ -79,7 +79,7 @@
   }
 
   main.innerHTML = '<div class="v-wrap vh">' +
-    '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><div class="vh-map" id="vh-map" aria-hidden="true"></div>' +
+    '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><a class="vh-map" id="vh-map" href="/maps/pro/" tabindex="-1" aria-hidden="true"></a>' +
     '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
     '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
@@ -117,7 +117,7 @@
       "<span class=\"vm-steps\"><i>① ಓದಿ</i><i>② " + s.questions + " ಪ್ರಶ್ನೆ ಟೆಸ್ಟ್</i><i>③ ಅಂಕ ನೋಡಿ</i></span><em>ಮ್ಯಾಗಜಿನ್ ತೆರೆಯಿರಿ →</em></span></a>";
   }).catch(function () { document.getElementById("vh-ca").innerHTML = '<p class="v-empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>'; });
 
-  /* place of the day: a real map behind the welcome panel. Loaded after everything else.
+  /* place of the day: a real map behind the welcome panel; a tap on it opens Map Pro, like the link in the card (box.href). Loaded after everything else.
      A date listed in data/place-day.json shows that day's news places; any other day shows a Karnataka place, picked by date. */
   function js(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/assets/js/" + f + ".js" + UI.tag; s.onload = ok; s.onerror = no; document.body.appendChild(s); }); }
   function mapWindow() {
@@ -130,13 +130,15 @@
         var q = list[i];
         return (geo[q.map] = geo[q.map] || D.json("/data/mappro-" + q.map + ".json")).then(function (m) {
           M = m; p = q;
-          c.innerHTML = '<small>' + L("ಇಂದಿನ ಸ್ಥಳ · ಸುದ್ದಿಯಲ್ಲಿ", "Place of the day · In the news") + "</small><b>" + esc(L(q.kn, q.en)) + "</b><p>" + esc(L(q.news_kn, q.news_en)) + '</p><p class="x"><strong>' + L("ಪರೀಕ್ಷೆಗೆ:", "For the exam:") + "</strong> " + esc(L(q.exam_kn, q.exam_en)) + '</p><a href="/maps/pro/' + esc(q.open) + '">' + L("ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ", "See on the map") + " " + ic("next") + "</a>" +
-            (list.length > 1 ? "<small>" + L("ಇಂದು ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the news today") + '</small><div class="pl">' + list.map(function (o, n) { return '<button type="button" data-i="' + n + '" aria-pressed="' + (n === i) + '">' + esc(L(o.kn, o.en)) + "</button>"; }).join("") + "</div>" : "");
-          show();
+          c.innerHTML = '<small>' + L("ಇಂದಿನ ಸ್ಥಳ · ಸುದ್ದಿಯಲ್ಲಿ", "Place of the day · In the news") + "</small><b>" + esc(L(q.kn, q.en)) + '</b><div class="tb" role="group">' + [["n", L("ಸುದ್ದಿ", "News")], ["x", L("ಪರೀಕ್ಷೆಗೆ", "For the exam")]].map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === "n") + '">' + t[1] + "</button>"; }).join("") + '</div><div class="tx"><p class="n">' + esc(L(q.news_kn, q.news_en)) + '</p><p class="x"><strong>' + L("ಪರೀಕ್ಷೆಗೆ:", "For the exam:") + "</strong> " + esc(L(q.exam_kn, q.exam_en)) + '</p></div><a href="/maps/pro/' + esc(q.open) + '">' + L("ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ", "See on the map") + " " + ic("next") + "</a>" +
+            (list.length > 1 ? '<small class="s2">' + L("ಇಂದು ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the news today") + '</small><div class="pl">' + list.map(function (o, n) { return '<button type="button" data-i="' + n + '" aria-pressed="' + (n === i) + '">' + esc(L(o.kn, o.en)) + "</button>"; }).join("") + "</div>" : "");
+          c.classList.remove("ex"); box.href = "/maps/pro/" + q.open; show();
         });
       }
       c.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-i]"); if (!b) return;
+        var t = e.target.closest("[data-t]"), b = e.target.closest("[data-i]");
+        if (t) { c.classList.toggle("ex", t.dataset.t === "x"); c.querySelectorAll("[data-t]").forEach(function (o) { o.setAttribute("aria-pressed", o === t); }); }      /* computer screen only: one text at a time, so the map stays free */
+        if (!b) return;
         pick(+b.dataset.i).then(function () { c.querySelector('[data-i="' + b.dataset.i + '"]').focus({ preventScroll: true }); }).catch(function () {});
       });
       return pick(0);
@@ -146,14 +148,15 @@
       var ps = MAP_PRO.places("ka").filter(function (x) { return x.lat > 12.4 && x.lat < 17.4 && x.layers[0] !== "news" && x.layers[0] !== "hq" && x.facts.some(function (f) { return !f.lv; }); });
       p = ps[Math.floor(Date.parse(DY.today()) / 864e5) * 7 % ps.length];
       var ly = MAP_PRO.layer("ka", p.layers[0]), f0 = p.facts.filter(function (x) { return !x.lv; })[0], f = L(f0.kn, f0.en || f0.kn), a = document.getElementById("vh-place");
-      a.href = "/maps/pro/#ka/" + ly[0] + ",nm,riv/" + encodeURIComponent(p.en);
+      a.href = box.href = "/maps/pro/#ka/" + ly[0] + ",nm,riv/" + encodeURIComponent(p.en);
       a.innerHTML = "<small>ಇಂದಿನ ಸ್ಥಳ · " + esc(L(ly[1], ly[2])) + "</small><b>" + esc(L(p.kn, p.en)) + "</b><p>" + esc(f) + "</p><span>ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ " + ic("next") + "</span>";
       a.hidden = false; show();
     }); }
     function draw() {
       var w = box.clientWidth, h = box.clientHeight; if (!w || w === was) return; was = w;
-      var wide = w > 760, deg = p.map === "w" ? [42, 21] : p.map === "in" ? [15, 9] : 0, vw = deg ? deg[wide ? 0 : 1] * M.k : wide ? 900 : 520, u = vw / w, x = (p.lon - M.lon0) * M.k * M.c, y = (M.lat0 - p.lat) * M.k, vh = h * u;
-      var mx = p.mid ? (p.mid - M.lon0) * M.k * M.c : x, vx = mx - vw * (wide ? deg ? .53 : .6 : .5), vy = y - (wide ? vh * .36 : 96 * u);
+      var wide = window.matchMedia("(min-width: 961px)").matches, deg = p.map === "w" ? [42, 21] : p.map === "in" ? [15, 9] : 0, vw = deg ? deg[wide ? 0 : 1] * M.k : wide ? 900 : 520, u = vw / w, x = (p.lon - M.lon0) * M.k * M.c, y = (M.lat0 - p.lat) * M.k, vh = h * u;
+      var mx = p.mid ? (p.mid - M.lon0) * M.k * M.c : x, b = box.getBoundingClientRect(), g = box.parentNode.querySelector(".vh-glass").getBoundingClientRect(), c = document.getElementById("vh-place").getBoundingClientRect();
+      var vx = mx - (wide ? ((g.right + b.right) / 2 - b.left) * u : vw * .5), vy = y - (wide ? (c.top - b.top) * .46 * u : 96 * u);      /* wide: the middle of the part that no panel covers */
       box.innerHTML = '<svg viewBox="' + [vx, vy, vw, vh].join(" ") + '"><g class="b">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="r">' + M.regions.map(function (r) { return "<path" + (p.region === r.en ? ' class="on"' : "") + ' d="' + r.d + '"/>'; }).join("") + '</g><g class="v">' +
         M.rivers.map(function (r) { return '<path class="w' + r.w + '" d="' + r.d + '"/>'; }).join("") + "</g>" + M.regions.filter(function (r) { return (p.map !== "w" || r.a > 1) && Math.hypot(r.c[0] - x, r.c[1] - y) > 46 * u; }).map(function (r) { return '<text x="' + r.c[0] + '" y="' + r.c[1] + '" font-size="' + 12 * u + '" stroke-width="' + 3 * u + '">' + esc(L(r.kn, r.en || r.kn)) + "</text>"; }).join("") +
         '<circle class="h" cx="' + x + '" cy="' + y + '" r="' + 20 * u + '"/><circle class="p" cx="' + x + '" cy="' + y + '" r="' + 7 * u + '" stroke-width="' + 3 * u + '"/><text class="pn" x="' + x + '" y="' + (y - 16 * u) + '" font-size="' + 15 * u + '" stroke-width="' + 4 * u + '">' + esc(L(p.pin_kn || p.kn, p.pin_en || p.en)) + "</text></svg>";

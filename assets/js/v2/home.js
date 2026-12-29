@@ -117,26 +117,46 @@
       "<span class=\"vm-steps\"><i>① ಓದಿ</i><i>② " + s.questions + " ಪ್ರಶ್ನೆ ಟೆಸ್ಟ್</i><i>③ ಅಂಕ ನೋಡಿ</i></span><em>ಮ್ಯಾಗಜಿನ್ ತೆರೆಯಿರಿ →</em></span></a>";
   }).catch(function () { document.getElementById("vh-ca").innerHTML = '<p class="v-empty">ಪ್ರಚಲಿತ ವಿದ್ಯಮಾನ ಲೋಡ್ ಆಗಲಿಲ್ಲ.</p>'; });
 
-  /* place of the day: the real Karnataka map behind the welcome panel. Loaded after everything else. */
+  /* place of the day: a real map behind the welcome panel. Loaded after everything else.
+     A date listed in data/place-day.json shows that day's news places; any other day shows a Karnataka place, picked by date. */
   function js(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/assets/js/" + f + ".js" + UI.tag; s.onload = ok; s.onerror = no; document.body.appendChild(s); }); }
   function mapWindow() {
-    var box = document.getElementById("vh-map"), M, p, was = 0;
-    Promise.all([D.json("/data/mappro-ka.json"), js("mind-pin-levels").then(function () { return js("map-pro-data"); })]).then(function (r) {
+    var box = document.getElementById("vh-map"), M, p, was = 0, geo = {};
+    D.json("/data/place-day.json").then(function (d) { return (d.days || {})[DY.today()]; }).catch(function () {}).then(function (l) { return l && l.length ? news(l) : auto(); }).catch(function () {});   /* decoration: the dashboard works without it */
+    function show() { was = 0; draw(); if (window.ResizeObserver && !show.on) { show.on = new ResizeObserver(draw); show.on.observe(box); } box.classList.add("on"); }
+    function news(list) {
+      var a = document.getElementById("vh-place"), c = document.createElement("div"); c.className = "vh-place news"; c.id = "vh-place"; a.replaceWith(c);
+      function pick(i) {
+        var q = list[i];
+        return (geo[q.map] = geo[q.map] || D.json("/data/mappro-" + q.map + ".json")).then(function (m) {
+          M = m; p = q;
+          c.innerHTML = '<small>' + L("ಇಂದಿನ ಸ್ಥಳ · ಸುದ್ದಿಯಲ್ಲಿ", "Place of the day · In the news") + "</small><b>" + esc(L(q.kn, q.en)) + "</b><p>" + esc(L(q.news_kn, q.news_en)) + '</p><p class="x"><strong>' + L("ಪರೀಕ್ಷೆಗೆ:", "For the exam:") + "</strong> " + esc(L(q.exam_kn, q.exam_en)) + '</p><a href="/maps/pro/' + esc(q.open) + '">' + L("ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ", "See on the map") + " " + ic("next") + "</a>" +
+            (list.length > 1 ? "<small>" + L("ಇಂದು ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the news today") + '</small><div class="pl">' + list.map(function (o, n) { return '<button type="button" data-i="' + n + '" aria-pressed="' + (n === i) + '">' + esc(L(o.kn, o.en)) + "</button>"; }).join("") + "</div>" : "");
+          show();
+        });
+      }
+      c.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-i]"); if (!b) return;
+        pick(+b.dataset.i).then(function () { c.querySelector('[data-i="' + b.dataset.i + '"]').focus({ preventScroll: true }); }).catch(function () {});
+      });
+      return pick(0);
+    }
+    function auto() { return Promise.all([D.json("/data/mappro-ka.json"), js("mind-pin-levels").then(function () { return js("map-pro-data"); })]).then(function (r) {
       M = r[0];
       var ps = MAP_PRO.places("ka").filter(function (x) { return x.lat > 12.4 && x.lat < 17.4 && x.layers[0] !== "news" && x.layers[0] !== "hq" && x.facts.some(function (f) { return !f.lv; }); });
       p = ps[Math.floor(Date.parse(DY.today()) / 864e5) * 7 % ps.length];
       var ly = MAP_PRO.layer("ka", p.layers[0]), f0 = p.facts.filter(function (x) { return !x.lv; })[0], f = L(f0.kn, f0.en || f0.kn), a = document.getElementById("vh-place");
       a.href = "/maps/pro/#ka/" + ly[0] + ",nm,riv/" + encodeURIComponent(p.en);
       a.innerHTML = "<small>ಇಂದಿನ ಸ್ಥಳ · " + esc(L(ly[1], ly[2])) + "</small><b>" + esc(L(p.kn, p.en)) + "</b><p>" + esc(f) + "</p><span>ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ " + ic("next") + "</span>";
-      a.hidden = false; draw(); if (window.ResizeObserver) new ResizeObserver(draw).observe(box); box.classList.add("on");
-    }).catch(function () {});                                   /* decoration: the dashboard works without it */
+      a.hidden = false; show();
+    }); }
     function draw() {
       var w = box.clientWidth, h = box.clientHeight; if (!w || w === was) return; was = w;
-      var wide = w > 760, vw = wide ? 900 : 520, u = vw / w, x = (p.lon - M.lon0) * M.k * M.c, y = (M.lat0 - p.lat) * M.k, vh = h * u;
-      var vx = x - vw * (wide ? .6 : .5), vy = y - (wide ? vh * .36 : 96 * u);
-      box.innerHTML = '<svg viewBox="' + [vx, vy, vw, vh].join(" ") + '"><g class="b">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="r">' + M.regions.map(function (r) { return '<path d="' + r.d + '"/>'; }).join("") + '</g><g class="v">' +
-        M.rivers.map(function (r) { return '<path class="w' + r.w + '" d="' + r.d + '"/>'; }).join("") + "</g>" + M.regions.filter(function (r) { return Math.hypot(r.c[0] - x, r.c[1] - y) > 46 * u; }).map(function (r) { return '<text x="' + r.c[0] + '" y="' + r.c[1] + '" font-size="' + 12 * u + '" stroke-width="' + 3 * u + '">' + esc(L(r.kn, r.en || r.kn)) + "</text>"; }).join("") +
-        '<circle class="h" cx="' + x + '" cy="' + y + '" r="' + 20 * u + '"/><circle class="p" cx="' + x + '" cy="' + y + '" r="' + 7 * u + '" stroke-width="' + 3 * u + '"/><text class="pn" x="' + x + '" y="' + (y - 16 * u) + '" font-size="' + 15 * u + '" stroke-width="' + 4 * u + '">' + esc(L(p.kn, p.en)) + "</text></svg>";
+      var wide = w > 760, deg = p.map === "w" ? [42, 21] : p.map === "in" ? [15, 9] : 0, vw = deg ? deg[wide ? 0 : 1] * M.k : wide ? 900 : 520, u = vw / w, x = (p.lon - M.lon0) * M.k * M.c, y = (M.lat0 - p.lat) * M.k, vh = h * u;
+      var mx = p.mid ? (p.mid - M.lon0) * M.k * M.c : x, vx = mx - vw * (wide ? deg ? .53 : .6 : .5), vy = y - (wide ? vh * .36 : 96 * u);
+      box.innerHTML = '<svg viewBox="' + [vx, vy, vw, vh].join(" ") + '"><g class="b">' + M.back.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g><g class="r">' + M.regions.map(function (r) { return "<path" + (p.region === r.en ? ' class="on"' : "") + ' d="' + r.d + '"/>'; }).join("") + '</g><g class="v">' +
+        M.rivers.map(function (r) { return '<path class="w' + r.w + '" d="' + r.d + '"/>'; }).join("") + "</g>" + M.regions.filter(function (r) { return (p.map !== "w" || r.a > 1) && Math.hypot(r.c[0] - x, r.c[1] - y) > 46 * u; }).map(function (r) { return '<text x="' + r.c[0] + '" y="' + r.c[1] + '" font-size="' + 12 * u + '" stroke-width="' + 3 * u + '">' + esc(L(r.kn, r.en || r.kn)) + "</text>"; }).join("") +
+        '<circle class="h" cx="' + x + '" cy="' + y + '" r="' + 20 * u + '"/><circle class="p" cx="' + x + '" cy="' + y + '" r="' + 7 * u + '" stroke-width="' + 3 * u + '"/><text class="pn" x="' + x + '" y="' + (y - 16 * u) + '" font-size="' + 15 * u + '" stroke-width="' + 4 * u + '">' + esc(L(p.pin_kn || p.kn, p.pin_en || p.en)) + "</text></svg>";
     }
   }
   var net = navigator.connection || {}; if (net.saveData || /2g/.test(net.effectiveType || "")) return;      /* about 370 KB (before gzip): not on data saver or 2G */

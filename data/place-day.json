@@ -1,0 +1,47 @@
+{
+  "note": "Place of the day on the home page. Key = date in India (YYYY-MM-DD). The first place is the main one; the rest show under 'Also in the news'. map = w (world), in (India) or ka (Karnataka). region = English name in data/mappro-<map>.json, coloured on the map (optional). mid = longitude to centre the map on (optional). open = the Map Pro link. A date that is not here shows the automatic Karnataka place.",
+  "days": {
+    "2026-12-29": [
+      {
+        "map": "w", "region": "Cuba", "lat": 23.13, "lon": -82.36, "mid": -79.5, "open": "#w/nm,t-ca-w_cuba",
+        "kn": "ಕ್ಯೂಬಾ", "en": "Cuba", "pin_kn": "ಹವಾನಾ", "pin_en": "Havana",
+        "news_kn": "2026ರ ಡಿಸೆಂಬರ್ 28ರಂದು ಅಮೆರಿಕವು ಹವಾನಾ ಬಂದರಿನ ಹಡಗುಕಟ್ಟೆಯ (Shipyard) ಮೇಲೆ ದಾಳಿ ಮಾಡಿತು. ಅಲ್ಲಿ ದಾಳಿ ಡ್ರೋನ್‌ಗಳನ್ನು ತಯಾರಿಸಲಾಗುತ್ತಿತ್ತು ಎಂದು ಅಮೆರಿಕ ಹೇಳಿದೆ. ಕ್ಯೂಬಾ ಇದನ್ನು ನಿರಾಕರಿಸಿ, ಅಮೆರಿಕದೊಂದಿಗಿನ ರಾಜತಾಂತ್ರಿಕ ಸಂಬಂಧವನ್ನು ಕಡಿದುಕೊಂಡಿದೆ.",
+        "news_en": "On 28 December 2026 the US struck a shipyard in the port of Havana. The US says attack drones were made there. Cuba denies this and has cut diplomatic ties with the US.",
+        "exam_kn": "ಕ್ಯೂಬಾ ಕೆರಿಬಿಯನ್‌ನ ಅತಿ ದೊಡ್ಡ ದ್ವೀಪ. ಫ್ಲಾರಿಡಾ ಜಲಸಂಧಿ (Straits of Florida) ಇದನ್ನು ಅಮೆರಿಕದಿಂದ ಬೇರ್ಪಡಿಸುತ್ತದೆ. ಅಮೆರಿಕದ ಗ್ವಾಂಟನಾಮೊ ಬೇ (Guantanamo Bay) ನೌಕಾನೆಲೆ ಇಲ್ಲಿದೆ.",
+        "exam_en": "Cuba is the largest island in the Caribbean. The Straits of Florida separate it from the US. The US naval base at Guantanamo Bay is on this island."
+      },
+      {
+        "map": "w", "region": "United Arab Emirates", "lat": 25.34, "lon": 56.35, "open": "#w/nm/United%20Arab%20Emirates",
+        "kn": "ಖೋರ್ ಫಕ್ಕಾನ್", "en": "Khor Fakkan",
+        "news_kn": "2026ರ ಡಿಸೆಂಬರ್ 28ರಂದು MV Ocean Freedom ಹಡಗಿನ ಮೇಲೆ ಡ್ರೋನ್ ದಾಳಿ ನಡೆದು, ಭಾರತೀಯ ನಾವಿಕರೊಬ್ಬರು ಮೃತಪಟ್ಟರು. ಹಡಗನ್ನು ಯುಎಇಯ ಈ ಬಂದರಿನತ್ತ ತಿರುಗಿಸಲಾಯಿತು.",
+        "news_en": "An Indian seafarer died after a drone attack on the ship MV Ocean Freedom on 28 December 2026. The ship was diverted to this port in the UAE.",
+        "exam_kn": "ಈ ಬಂದರು ಒಮಾನ್ ಕೊಲ್ಲಿಯ (Gulf of Oman) ತೀರದಲ್ಲಿದೆ. ಆದ್ದರಿಂದ ಹೋರ್ಮುಜ್ ಜಲಸಂಧಿಯನ್ನು (Strait of Hormuz) ದಾಟದೆಯೇ ಇಲ್ಲಿಗೆ ತಲುಪಬಹುದು.",
+        "exam_en": "This port is on the Gulf of Oman, so ships can reach it without crossing the Strait of Hormuz."
+      },
+      {
+        "map": "in", "region": "West Bengal", "lat": 23.04, "lon": 88.87, "open": "#in/nm,riv/West%20Bengal",
+        "kn": "ಪೆಟ್ರಾಪೋಲ್", "en": "Petrapole",
+        "news_kn": "2026ರ ಡಿಸೆಂಬರ್ 28ರಂದು ಬಾಂಗ್ಲಾದೇಶದ ಮಾಜಿ ಪ್ರಧಾನಿ ಶೇಖ್ ಹಸೀನಾ ಅವರು ಪೆಟ್ರಾಪೋಲ್–ಬೇನಾಪೋಲ್ ಗಡಿಯಿಂದ ಹಿಂತಿರುಗಿದರು. ಬಾಂಗ್ಲಾದೇಶವು ತಮಗೆ ಪ್ರವೇಶ ನಿರಾಕರಿಸಿತು ಎಂದು ಅವರು ಹೇಳಿದ್ದಾರೆ.",
+        "news_en": "Former Bangladesh Prime Minister Sheikh Hasina turned back from the Petrapole–Benapole border crossing on 28 December 2026. She said Bangladesh refused her entry.",
+        "exam_kn": "ಪೆಟ್ರಾಪೋಲ್ ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಉತ್ತರ 24 ಪರಗಣ ಜಿಲ್ಲೆಯಲ್ಲಿದೆ. ಗಡಿಯ ಆಚೆ ಬಾಂಗ್ಲಾದೇಶದ ಬೇನಾಪೋಲ್ ಇದೆ.",
+        "exam_en": "Petrapole is a land port in North 24 Parganas district of West Bengal. Benapole is on the Bangladesh side."
+      },
+      {
+        "map": "in", "lat": 34.53, "lon": 74.26, "open": "#in/nm/Jammu%20and%20Kashmir",
+        "kn": "ಕುಪ್ವಾರಾ", "en": "Kupwara",
+        "news_kn": "ಮಚಿಲ್ (Machil) ವಲಯದಲ್ಲಿ ಸಂಭವಿಸಿದ ಹಿಮಕುಸಿತದಲ್ಲಿ ನಾಲ್ವರು ಸೈನಿಕರು ಮೃತಪಟ್ಟರು. ಅವರ ದೇಹಗಳನ್ನು 2026ರ ಡಿಸೆಂಬರ್ 28ರಂದು ಹೊರತೆಗೆಯಲಾಯಿತು.",
+        "news_en": "Four soldiers died in an avalanche in the Machil sector. Their bodies were recovered on 28 December 2026.",
+        "exam_kn": "ಕುಪ್ವಾರಾ ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರದ ಗಡಿ ಜಿಲ್ಲೆ. ಇದು ನಿಯಂತ್ರಣ ರೇಖೆಯ (Line of Control) ಪಕ್ಕದಲ್ಲಿದೆ.",
+        "exam_en": "Kupwara is a border district of Jammu and Kashmir. It lies along the Line of Control."
+      },
+      {
+        "map": "in", "region": "Odisha", "lat": 21.52, "lon": 83.87, "open": "#in/nm,riv/Odisha",
+        "kn": "ಹಿರಾಕುಡ್", "en": "Hirakud",
+        "news_kn": "ಮಹಾನದಿ ನೀರು ಹಂಚಿಕೆ ವಿವಾದದ ಬಗ್ಗೆ 2026ರ ಡಿಸೆಂಬರ್ 28ರಂದು ಕೇಂದ್ರ ಗೃಹ ಸಚಿವರು ಒಡಿಶಾ ಮತ್ತು ಛತ್ತೀಸ್‌ಗಢ ಮುಖ್ಯಮಂತ್ರಿಗಳ ಸಭೆ ನಡೆಸಿದರು.",
+        "news_en": "The Union Home Minister met the Chief Ministers of Odisha and Chhattisgarh on 28 December 2026 about sharing the water of the Mahanadi.",
+        "exam_kn": "ಹಿರಾಕುಡ್ ಅಣೆಕಟ್ಟು ಒಡಿಶಾದ ಸಂಬಲ್‌ಪುರದ ಬಳಿ ಮಹಾನದಿಗೆ ಅಡ್ಡಲಾಗಿದೆ. ಈ ವಿವಾದದ ನ್ಯಾಯಮಂಡಳಿಯನ್ನು (Tribunal) 2018ರಲ್ಲಿ ರಚಿಸಲಾಯಿತು.",
+        "exam_en": "Hirakud Dam is on the Mahanadi near Sambalpur in Odisha. The tribunal for this dispute was set up in 2018."
+      }
+    ]
+  }
+}

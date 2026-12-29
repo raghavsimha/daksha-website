@@ -135,3 +135,17 @@ html[data-theme="dark"] { --s-ag: #4ADE80; --s-sl: #D6A77A; --s-bt: #C4B5FD; --s
 .dot.ex, .sr-key .ex, .sr-bar.ex i { background: var(--s-ex); } .sr-chart .l.ex { stroke: var(--s-ex); } .sr-chart .p.ex { fill: var(--s-ex); }
 .dot.an, .sr-key .an, .sr-bar.an i { background: var(--s-an); } .sr-chart .l.an { stroke: var(--s-an); } .sr-chart .p.an { fill: var(--s-an); }
 @media (max-width: 640px) { .sr-tabs button.t-ag { border-top-color: var(--s-ag); } .sr-tabs button.t-sl { border-top-color: var(--s-sl); } .sr-tabs button.t-bt { border-top-color: var(--s-bt); } .sr-tabs button.t-mb { border-top-color: var(--s-mb); } .sr-tabs button.t-pp { border-top-color: var(--s-pp); } .sr-tabs button.t-hf { border-top-color: var(--s-hf); } .sr-tabs button.t-ex { border-top-color: var(--s-ex); } .sr-tabs button.t-an { border-top-color: var(--s-an); } }
+
+/* KEA JE Civil (/series/#kea-je-civil): the colours of its nine sections */
+:root { --s-ja: #B45309; --s-jb: #15803D; --s-jc: #7E22CE; --s-jd: #B91C1C; --s-jw: #0891B2; --s-jh: #1D4ED8; --s-ji: #0F766E; --s-jx: #475569; --s-jt: #BE185D; }
+html[data-theme="dark"] { --s-ja: #FDBA74; --s-jb: #4ADE80; --s-jc: #C4B5FD; --s-jd: #FCA5A5; --s-jw: #67E8F9; --s-jh: #93C5FD; --s-ji: #5EEAD4; --s-jx: #CBD5E1; --s-jt: #F9A8D4; }
+.dot.ja, .sr-key .ja, .sr-bar.ja i { background: var(--s-ja); } .sr-chart .l.ja { stroke: var(--s-ja); } .sr-chart .p.ja { fill: var(--s-ja); }
+.dot.jb, .sr-key .jb, .sr-bar.jb i { background: var(--s-jb); } .sr-chart .l.jb { stroke: var(--s-jb); } .sr-chart .p.jb { fill: var(--s-jb); }
+.dot.jc, .sr-key .jc, .sr-bar.jc i { background: var(--s-jc); } .sr-chart .l.jc { stroke: var(--s-jc); } .sr-chart .p.jc { fill: var(--s-jc); }
+.dot.jd, .sr-key .jd, .sr-bar.jd i { background: var(--s-jd); } .sr-chart .l.jd { stroke: var(--s-jd); } .sr-chart .p.jd { fill: var(--s-jd); }
+.dot.jw, .sr-key .jw, .sr-bar.jw i { background: var(--s-jw); } .sr-chart .l.jw { stroke: var(--s-jw); } .sr-chart .p.jw { fill: var(--s-jw); }
+.dot.jh, .sr-key .jh, .sr-bar.jh i { background: var(--s-jh); } .sr-chart .l.jh { stroke: var(--s-jh); } .sr-chart .p.jh { fill: var(--s-jh); }
+.dot.ji, .sr-key .ji, .sr-bar.ji i { background: var(--s-ji); } .sr-chart .l.ji { stroke: var(--s-ji); } .sr-chart .p.ji { fill: var(--s-ji); }
+.dot.jx, .sr-key .jx, .sr-bar.jx i { background: var(--s-jx); } .sr-chart .l.jx { stroke: var(--s-jx); } .sr-chart .p.jx { fill: var(--s-jx); }
+.dot.jt, .sr-key .jt, .sr-bar.jt i { background: var(--s-jt); } .sr-chart .l.jt { stroke: var(--s-jt); } .sr-chart .p.jt { fill: var(--s-jt); }
+@media (max-width: 640px) { .sr-tabs button.t-ja { border-top-color: var(--s-ja); } .sr-tabs button.t-jb { border-top-color: var(--s-jb); } .sr-tabs button.t-jc { border-top-color: var(--s-jc); } .sr-tabs button.t-jd { border-top-color: var(--s-jd); } .sr-tabs button.t-jw { border-top-color: var(--s-jw); } .sr-tabs button.t-jh { border-top-color: var(--s-jh); } .sr-tabs button.t-ji { border-top-color: var(--s-ji); } .sr-tabs button.t-jx { border-top-color: var(--s-jx); } .sr-tabs button.t-jt { border-top-color: var(--s-jt); } }

@@ -377,14 +377,19 @@ td > b { white-space: nowrap; }
   // The printing press's shipping sheet: same 18 columns, order and colours as their own file. Keep it that way.
   // One row per book. The order number goes in "Comment if any", so their tracking numbers can be matched to our orders.
   var SHEET = ["DATE", "item name", "No. of Books", "phone", "name", "address", "city", "state", "pincode", "Courier Partner", "Shipping date (DD-MMM-YYYY)", "Tracker_Id", "Status", "Delivered date\n (DD-MMM-YYYY)", "Comment if any", "Return date if the parcel returned)\n (DD-MMM-YYYY)", "packing cost", "shipping cost"];
-  var WIDTH = [12.5, 28.83, 17.16, 12.66, 17.66, 42.5, 15, 12.66, 12.66, 12.66, 12.66, 14, 12.66, 12.66, 12.66, 12.66, 12.66, 12.66];
+  var WIDTH = [12.5, 36, 17.16, 12.66, 17.66, 42.5, 15, 12.66, 12.66, 12.66, 12.66, 14, 12.66, 12.66, 12.66, 12.66, 12.66, 12.66];
+  // the edition comes first, in capitals, so the press cannot miss it: "KANNADA - Current Affairs 2026"
+  function itemName(t) {
+    var n = String(t).split(" – ")[0], m = n.match(/\s*\((Kannada|English) Edition\)/i);
+    return m ? m[1].toUpperCase() + " - " + n.replace(m[0], "").trim() : n;
+  }
   function excel(list, name) {
     var day = function (t) { return t ? { d: Math.floor((Number(t) + 5.5 * 3600e3) / 86400e3) + 25569 } : ""; };   // Excel day number, Indian date
     var rows = [];
     list.forEach(function (o) {
       o.items.forEach(function (l) {
         (l.includes && l.includes.length ? l.includes : [l.title]).forEach(function (t) {
-          rows.push([day(o.paid_at || o.created), String(t).split(" – ")[0], l.qty, o.phone, o.name, o.addr, o.city, o.state, o.pin, o.courier, day(o.shipped_at), o.awb,
+          rows.push([day(o.paid_at || o.created), itemName(t), l.qty, o.phone, o.name, o.addr, o.city, o.state, o.pin, o.courier, day(o.shipped_at), o.awb,
             o.status === "paid" || o.status === "sent" ? "" : LABEL[o.status] || o.status, day(o.delivered_at), o.code, "", "", ""]);
         });
       });
@@ -407,7 +412,7 @@ td > b { white-space: nowrap; }
     var bodyStyle = function (c) { return c === 0 ? 4 : c < 9 ? 3 : c === 10 || c === 13 || c === 15 ? 6 : c < 16 ? 5 : 7; };
     var body = '<row r="1" ht="90" customHeight="1">' + SHEET.map(function (h, c) { return cell(h, 1, c, headStyle(c)); }).join("") + "</row>" +
       rows.map(function (row, i) {
-        var lines = Math.max(2, Math.ceil(String(row[5] || "").length / 38), Math.ceil(String(row[1]).length / 25), Math.ceil(String(row[4] || "").length / 15));
+        var lines = Math.max(2, Math.ceil(String(row[5] || "").length / 38), Math.ceil(String(row[1]).length / 32), Math.ceil(String(row[4] || "").length / 15));
         return '<row r="' + (i + 2) + '" ht="' + Math.min(400, lines * 15.75) + '" customHeight="1">' + row.map(function (v, c) { return cell(v, i + 2, c, bodyStyle(c)); }).join("") + "</row>";
       }).join("");
     var head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', ns = "http://schemas.openxmlformats.org/", main = ns + "spreadsheetml/2006/main", rel = ns + "officeDocument/2006/relationships", ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.";

@@ -1,5 +1,7 @@
 // Owner only (Authorization: Bearer STORE_ADMIN_TOKEN). Used by /admin/orders/.
 // GET  ?status=paid|sent|shipped|delivered|problem|unpaid|all&q=text → { orders, counts, stats }
+// GET  ?view=sales → { rows, baskets, target } for the sales graphs: no names, phones or addresses
+// POST { action: "target", target: 25 } → saves the daily order target
 // POST { codes: [...], status, courier?, awb?, track_url?, note? } → updates those orders
 import { json, sameOrigin, odb, isAdmin, payMode, rzp, markPaid } from "./_store.js";
 import { waOn, waShipped, waConfirm } from "./_wa.js";
@@ -68,6 +70,22 @@ function istMonthStart(now) {
   return d.getTime() - ist;
 }
 
+/* Sales graphs. A row is [order no., status, paid_at, books, amount, basket number]. */
+const TARGET = 25, MAX_SALES = 20000;
+const settings = (D) => D.prepare("CREATE TABLE IF NOT EXISTS store_settings (k TEXT PRIMARY KEY, v TEXT)").run();
+async function sales(D) {
+  await settings(D);
+  const { results } = await D.prepare(`SELECT code, status, paid_at, books, amount, items FROM orders WHERE status IN ('paid','sent','shipped','delivered','problem') AND paid_at IS NOT NULL ORDER BY paid_at DESC LIMIT ${MAX_SALES}`).all();
+  const t = await D.prepare("SELECT v FROM store_settings WHERE k = 'daily_target'").first();
+  const seen = new Map(), baskets = [];
+  const rows = results.map((o) => {
+    const key = o.items || "[]";
+    if (!seen.has(key)) { seen.set(key, baskets.length); baskets.push(JSON.parse(key)); }
+    return [o.code, o.status, o.paid_at, o.books || 0, o.amount || 0, seen.get(key)];
+  });
+  return json({ rows, baskets, target: Number(t && t.v) || TARGET, now: Date.now() });
+}
+
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return json({ error: "off" }, 404);
   if (!isAdmin(request, env)) return json({ error: "unauthorised" }, 401);
@@ -75,6 +93,7 @@ export async function onRequestGet({ request, env }) {
   const st = u.searchParams.get("status") || "paid";
   const q = String(u.searchParams.get("q") || "").trim().slice(0, 60);
   const D = await odb(env);
+  if (u.searchParams.get("view") === "sales") return sales(D);
 
   let where = [], args = [];
   if (st === "unpaid") where.push("status IN ('created','failed')");
@@ -114,6 +133,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let b;
   try { b = await request.json(); } catch (e) { return json({ error: "bad request" }, 400); }
   const codes = Array.isArray(b.codes) ? b.codes.map(String).slice(0, 300) : [];
+  if (b.action === "target") {
+    const n = Number(b.target);
+    if (!Number.isInteger(n) || n < 1 || n > 9999) return json({ error: "The target must be a whole number from 1 to 9999." }, 400);
+    const D = await odb(env);
+    await settings(D);
+    await D.prepare("INSERT INTO store_settings (k, v) VALUES ('daily_target', ?1) ON CONFLICT(k) DO UPDATE SET v = ?1").bind(String(n)).run();
+    return json({ ok: true, target: n });
+  }
   if (b.action === "check") return checkRazorpay(env, await odb(env), codes.slice(0, 40), waitUntil);
   if (!codes.length) return json({ error: "no orders chosen" }, 400);
   if (b.status && !STATUSES.includes(b.status)) return json({ error: "bad status" }, 400);

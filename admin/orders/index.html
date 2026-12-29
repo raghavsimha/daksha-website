@@ -86,6 +86,46 @@ td > b { white-space: nowrap; }
 .toast.on { opacity: 1; }
 .cb { width: 16px; height: 16px; accent-color: var(--in); }
 .mode { font-size: .7rem; font-weight: 800; border-radius: 99px; padding: 2px 9px; background: #FEF3C7; color: #92400E; }
+.views { display: flex; gap: 8px; margin-bottom: 14px; }
+.views button { border: 1.5px solid var(--line2); background: #fff; color: var(--ink2); border-radius: 12px; padding: 9px 18px; font-weight: 800; font-size: .88rem; }
+.views button.on { background: var(--dd); border-color: var(--dd); color: #fff; }
+.goal { margin-bottom: 14px; }
+.goal .row { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+.goal .big { font-size: 1.35rem; font-weight: 800; }
+.goal .msg { font-weight: 700; color: var(--ink); }
+.goal .sp { flex: 1; }
+.goal .sub { color: var(--ink2); font-size: .78rem; margin-top: 7px; }
+.goal.hero .big { font-size: 3rem; line-height: 1.1; }
+.goal form { display: flex; gap: 6px; align-items: center; font-size: .8rem; }
+.goal form input { width: 84px; padding: 6px 8px; }
+.meter { height: 12px; border-radius: 99px; background: #E0E7FF; margin-top: 9px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: var(--in); }
+.meter.done { background: #D1FAE5; } .meter.done i { background: var(--ok); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.two .goal { margin: 0; }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+.ages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+.ages div { background: var(--soft); border-radius: 10px; padding: 8px 10px; }
+.ages b { display: block; font-size: 1.3rem; font-weight: 800; } .ages small { color: var(--ink2); font-size: .72rem; font-weight: 600; }
+.ages .w { background: #FEF3C7; } .ages .late { background: #FFE4E6; } .ages .late b { color: var(--bad); }
+.old button { border: 1px solid #FECDD3; background: #fff; color: var(--bad); border-radius: 8px; padding: 6px 9px; font-weight: 700; font-size: .74rem; margin: 0 6px 6px 0; }
+.scope { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.chart { position: relative; margin-top: 8px; }
+.chart svg { display: block; width: 100%; font: 11px "Plus Jakarta Sans", system-ui, sans-serif; }
+.chart .hit { fill: transparent; outline: none; } .chart .hit:hover, .chart .hit:focus { fill: rgba(67,56,202,.07); }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: #fff; border-radius: 9px; padding: 7px 10px; font-size: .74rem; line-height: 1.5; white-space: nowrap; z-index: 2; }
+.tip b { display: block; }
+.key { display: flex; gap: 4px 16px; flex-wrap: wrap; font-size: .76rem; color: var(--ink2); margin-top: 6px; }
+.key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.key i.ln { height: 0; border-top: 2px solid; border-radius: 0; width: 16px; vertical-align: 4px; }
+details { margin-top: 10px; font-size: .8rem; } summary { cursor: pointer; font-weight: 700; color: var(--in); }
+details table { box-shadow: none; margin-top: 8px; } details td, details th { padding: 6px 10px; } details .n { text-align: right; font-variant-numeric: tabular-nums; }
+.rank { display: grid; grid-template-columns: minmax(110px, 260px) 1fr; gap: 10px 14px; align-items: center; margin-top: 12px; font-size: .82rem; }
+@media (max-width: 600px) { .rank { grid-template-columns: 1fr; gap: 4px; } .rank .br { margin-bottom: 10px; } }
+.rank .nm { font-weight: 700; } .rank .nm small { display: block; font-weight: 600; color: var(--ink2); font-size: .72rem; }
+.rank .br { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.rank .br span { height: 20px; } .rank .br span.end { border-radius: 0 4px 4px 0; }
+.rank .br b { margin-left: 8px; }
 </style>
 </head>
 <body>
@@ -103,7 +143,7 @@ td > b { white-space: nowrap; }
   var TABS = [["paid", "New"], ["sent", "Sent to printer"], ["shipped", "Shipped"], ["delivered", "Delivered"], ["problem", "Problems"], ["unpaid", "Unpaid"], ["all", "All"]];
   var LABEL = { paid: "New", sent: "Sent to printer", shipped: "Shipped", delivered: "Delivered", problem: "Problem", cancelled: "Cancelled", refunded: "Refunded", created: "Unpaid", failed: "Failed" };
   var SIZES = [10, 25, 50, 100, 500, 1000];
-  var S = { tab: "paid", q: "", orders: [], sel: {}, data: null, book: "", lang: "", page: 1, size: 10 };
+  var S = { tab: "paid", q: "", orders: [], sel: {}, data: null, book: "", lang: "", page: 1, size: 10, view: "orders", range: 30, metric: "orders", sales: null, launch: null, paste: "" };
   try { var z = Number(localStorage.getItem("daksha-orders-size")); if (SIZES.indexOf(z) >= 0) S.size = z; } catch (e) {}
   var tok = function () { return sessionStorage.getItem("dk-store-tok") || ""; };
 
@@ -129,7 +169,7 @@ td > b { white-space: nowrap; }
     return api("GET", null, qs).then(function (d) {
       S.data = d; S.orders = d.orders; S.sel = {};
       S.page = Math.min(S.page, pageCount());
-      render();
+      render(); loadSales();
     }, function (e) { if (e.message !== "unauthorised") root.innerHTML = '<div class="page"><div class="empty">Could not load orders: ' + esc(e.message) + "</div></div>"; });
   }
   fetch("/api/store/order", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
@@ -153,10 +193,11 @@ td > b { white-space: nowrap; }
   }
 
   function render() {
+    if (S.view === "sales") { renderSales(); return; }
     var d = S.data, st = d.stats, c = d.counts;
     var rows = soldBy(), nList = list().length;
     var nNew = c.paid || 0, nPrint = c.sent || 0, nShip = c.shipped || 0;
-    root.innerHTML = '<div class="page">' +
+    root.innerHTML = '<div class="page">' + viewTabs() + '<div id="goal">' + (S.sales ? goal(false) : "") + "</div>" +
       '<div class="kpis">' +
       '<div class="kpi"><small>Today\'s orders</small><b>' + st.today + "</b><span>" + st.yesterday + " yesterday</span></div>" +
       '<div class="kpi"><small>Today\'s sales</small><b>' + rs(st.today_amt) + "</b><span>before Razorpay fee (~2%)</span></div>" +
@@ -181,7 +222,8 @@ td > b { white-space: nowrap; }
       '2. When the partner sends tracking numbers, paste them on the left (or type them in the <b>Sent to printer</b> tab).<br>' +
       '3. Press the green WhatsApp button on an order to send the student its update.<br>' +
       '4. Refunds: open the payment in Razorpay (link under each order), refund there, then mark the order "Refunded".</p></div></div></div>';
-    bind(); bar();
+    bind(); bar(); bindViews(); bindGoal();
+    if (S.paste) { $("#paste").value = S.paste; S.paste = ""; }
   }
   // one book can have a Kannada and an English edition: "x-kannada" and "x-english" are the same book "x"
   function bookKey(l) { return String(l.id || l.title).replace(/-(kannada|english)$/, ""); }
@@ -453,6 +495,186 @@ td > b { white-space: nowrap; }
     });
     return new Blob(out.concat(dir, [pack([[0x06054b50, 4], [0, 2], [0, 2], [files.length, 2], [files.length, 2], [dirLen, 4], [at, 4], [0, 2]])]));
   }
+  /* ---------- sales graphs ---------- */
+  var DAY = 864e5, IST = 5.5 * 36e5, TINT = { Kannada: "#4338CA", English: "#0D9488", Bilingual: "#D97706" };
+  var dayNo = function (t) { return Math.floor((Number(t) + IST) / DAY); };   // Indian calendar day
+  var dayName = function (n, long) { return new Date(n * DAY).toLocaleDateString("en-IN", long ? { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" } : { day: "numeric", month: "short", timeZone: "UTC" }); };
+  var many = function (n, w) { return n.toLocaleString("en-IN") + " " + w + (n === 1 ? "" : "s"); };
+  function loadSales() {
+    if (!tok()) return Promise.resolve();
+    return api("GET", null, "?view=sales").then(function (d) { S.sales = d; S.salesErr = ""; }, function (e) { S.salesErr = e.message; }).then(paintSales);
+  }
+  function paintSales() {
+    if (!tok() || !$(".views")) return;
+    if (S.view === "sales") { if (!S.editing) render(); return; }
+    var g = $("#goal"); if (g) { g.innerHTML = S.sales ? goal(false) : ""; bindGoal(); }
+  }
+  // the day each book went on sale comes from the store's own list
+  fetch("/data/store.json").then(function (r) { return r.text(); }).then(function (t) {
+    var d = JSON.parse(t.replace(/^\ufeff/, "")), m = {};
+    (d.books || d.items || []).forEach(function (b) {
+      if (b.status !== "available" || !/^\d{4}-\d\d-\d\d$/.test(b.since || "")) return;
+      var k = Date.parse(b.since + "T00:00:00Z") / DAY, n = bookName(b);
+      m[k] = m[k] || []; if (m[k].indexOf(n) < 0) m[k].push(n);
+    });
+    S.launch = m; if (S.view === "sales") paintSales();
+  }).catch(function () {});
+
+  function perDay() {
+    var m = {};
+    S.sales.rows.forEach(function (r) { var d = dayNo(r[2]), x = m[d] || (m[d] = { orders: 0, books: 0, money: 0 }); x.orders++; x.books += r[3]; x.money += r[4]; });
+    return m;
+  }
+  function goal(hero) {
+    var m = perDay(), today = dayNo(S.sales.now), T = S.sales.target, n = (m[today] || {}).orders || 0, y = (m[today - 1] || {}).orders || 0, best = null;
+    Object.keys(m).forEach(function (d) { d = Number(d); if (d < today && (!best || m[d].orders >= best.n)) best = { d: d, n: m[d].orders }; });
+    var done = n >= T, rec = best && n > best.n;
+    var msg = rec ? "New record day! 🏆" + (done ? " Target reached too." : " " + many(T - n, "more order") + " to reach the target.") : done ? "Target reached! 🎉" : many(T - n, "more order") + " to reach today's target";
+    var sub = [y ? "Yesterday: " + many(y, "order") : "No orders yesterday"];
+    if (best) sub.push("Best day " + (rec ? "before today" : "so far") + ": " + many(best.n, "order") + " on " + dayName(best.d) + (rec ? "" : ". " + (best.n - n + 1) + " more today makes a new record"));
+    return '<div class="card goal' + (hero ? " hero" : "") + '"><div class="row"><span class="big">' + n + "</span><span>of <b>" + T + '</b> orders today</span><span class="msg">' + msg + '</span><span class="sp"></span>' +
+      (S.editing ? '<form id="tf"><label>Daily target <input id="tv" type="number" min="1" max="9999" step="1" required value="' + T + '"></label><button class="btn">Save</button><button type="button" class="btn g" id="tx">Cancel</button></form>' : '<button class="btn g" id="te">Change target</button>') +
+      '</div><div class="meter' + (done ? " done" : "") + '" role="meter" aria-label="Orders today against the target" aria-valuemin="0" aria-valuemax="' + T + '" aria-valuenow="' + Math.min(n, T) + '"><i style="width:' + Math.min(100, n / T * 100) + '%"></i></div><div class="sub">' + sub.join(" · ") + "</div></div>";
+  }
+  function bindGoal() {
+    var again = function () { if (S.view === "sales") render(); else { $("#goal").innerHTML = goal(false); bindGoal(); } };
+    if ($("#te")) $("#te").onclick = function () { S.editing = true; again(); $("#tv").focus(); $("#tv").select(); };
+    if ($("#tx")) $("#tx").onclick = function () { S.editing = false; again(); };
+    if ($("#tf")) $("#tf").onsubmit = function (e) {
+      e.preventDefault();
+      api("POST", { action: "target", target: Number($("#tv").value) }).then(function (r) { S.sales.target = r.target; S.editing = false; toast("Target saved: " + r.target + " a day"); again(); }, function (x) { toast("Not saved: " + x.message); });
+    };
+  }
+  function waiting() {
+    var today = dayNo(S.sales.now), w = S.sales.rows.filter(function (r) { return r[1] === "paid" || r[1] === "sent"; }).map(function (r) { return { code: r[0], st: r[1], age: today - dayNo(r[2]), at: r[2] }; });
+    w.sort(function (a, b) { return a.at - b.at; });
+    var cnt = function (f) { return w.filter(f).length; }, late = cnt(function (o) { return o.age > 2; }), printer = cnt(function (o) { return o.st === "sent"; });
+    if (!w.length) return '<div class="card"><h3>Waiting to be shipped</h3><p>Every paid order is shipped. Well done! 🎉</p></div>';
+    return '<div class="card"><h3>Waiting to be shipped: ' + many(w.length, "order") + "</h3><p>" + (w.length - printer) + " new · " + printer + ' with the printer. An order leaves this list when it is marked Shipped.</p><div class="ages">' +
+      "<div><b>" + cnt(function (o) { return o.age < 2; }) + "</b><small>Today or yesterday</small></div>" +
+      '<div class="w"><b>' + cnt(function (o) { return o.age === 2; }) + "</b><small>2 days old</small></div>" +
+      '<div class="' + (late ? "late" : "") + '"><b>' + late + "</b><small>" + (late ? "⚠ Late: " : "") + "3 days or more</small></div></div>" +
+      (late ? '<div class="old">' + w.filter(function (o) { return o.age > 2; }).slice(0, 6).map(function (o) { return '<button data-find="' + esc(o.code) + '">' + esc(o.code) + " · " + o.age + " days</button>"; }).join("") + (late > 6 ? "<small>and " + (late - 6) + " more</small>" : "") + "</div>" : "") + "</div>";
+  }
+  var METRIC = { orders: ["Orders", function (n) { return many(n, "order"); }], books: ["Books", function (n) { return many(n, "book"); }], money: ["Sales in ₹", rs] };
+  function span() {   // first and last day of the chosen range, never before the first order
+    var today = dayNo(S.sales.now), first = S.sales.rows.reduce(function (a, r) { return Math.min(a, dayNo(r[2])); }, today);
+    return { today: today, first: first, from: S.range ? Math.max(first, today - S.range + 1) : first };
+  }
+  function series() {
+    var m = perDay(), p = span(), week = p.today - p.from + 1 > 92 ? 7 : 1, out = [], d, i, x;
+    for (d = p.from; d <= p.today; d += week) {
+      x = { d: d, to: Math.min(d + week - 1, p.today), orders: 0, books: 0, money: 0, avg: null, launch: [] };
+      for (i = d; i <= x.to; i++) {
+        if (m[i]) { x.orders += m[i].orders; x.books += m[i].books; x.money += m[i].money; }
+        if (S.launch && S.launch[i]) x.launch = x.launch.concat(S.launch[i]);
+      }
+      if (week === 1 && d < p.today && d - 6 >= p.first) { x.avg = 0; for (i = d - 6; i <= d; i++) x.avg += m[i] ? m[i][S.metric] / 7 : 0; }
+      out.push(x);
+    }
+    return { rows: out, week: week > 1, today: p.today };
+  }
+  function label(x, long) { return x.to > x.d ? dayName(x.d) + " – " + dayName(x.to) : dayName(x.d, long); }
+  function draw() {
+    var box = $("#chart"); if (!box) return;
+    var s = series(), a = s.rows, k = S.metric, W = Math.max(280, box.clientWidth), H = 270, L = 46, R = 8, top = 34, base = H - 28, goalOn = k === "orders" && !s.week;
+    var max = Math.max.apply(null, a.map(function (x) { return x[k]; }).concat(goalOn ? [S.sales.target] : [], [1]));
+    var pow = Math.pow(10, Math.floor(Math.log(max / 4) / Math.LN10)), step = Math.max(1, [1, 2, 5, 10].map(function (q) { return q * pow; }).filter(function (q) { return max / q <= 5; })[0]), hi = Math.ceil(max / step) * step;
+    var y = function (v) { return base - v / hi * (base - top); }, slot = (W - L - R) / a.length, X = function (i) { return L + slot * (i + .5); }, bw = Math.min(24, Math.max(2, slot - 2));
+    var short = function (v) { return hi >= 10000 ? (v >= 1000 ? Math.round(v / 100) / 10 + "K" : v) : v.toLocaleString("en-IN"); };
+    var h = "", v, i, peak = a.reduce(function (p, x, j) { return x[k] > a[p][k] ? j : p; }, 0);
+    for (v = 0; v <= hi + step / 2; v += step) h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v ? "#E8ECF3" : "#CBD5E1") + '"/><text x="' + (L - 7) + '" y="' + (y(v) + 4) + '" text-anchor="end" fill="#55627A">' + short(v) + "</text>";
+    a.forEach(function (x, j) {
+      var ht = base - y(x[k]), r = Math.min(4, ht, bw / 2), l = X(j) - bw / 2;
+      if (x[k]) h += '<path d="M' + l + " " + base + "v" + -(ht - r) + "q0 " + -r + " " + r + " " + -r + "h" + (bw - 2 * r) + "q" + r + " 0 " + r + " " + r + "v" + (ht - r) + 'z" fill="' + (x.to === s.today ? "#8E88E0" : TINT.Kannada) + '"/>';
+    });
+    if (goalOn) h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(S.sales.target) + '" y2="' + y(S.sales.target) + '" stroke="#55627A" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    var pts = a.map(function (x, j) { return x.avg == null ? null : X(j) + "," + y(x.avg); }).filter(Boolean);
+    if (pts.length > 1) h += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#D97706" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    var halo = ' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
+    a.forEach(function (x, j) {
+      var t = short(x[k]);
+      if (x[k] && (slot >= String(t).length * 7 + 10 || j === peak)) h += '<text x="' + X(j) + '" y="' + (y(x[k]) - 6) + '" text-anchor="middle" font-weight="700" fill="#172033"' + halo + ">" + t + "</text>";
+      if (x.launch.length) h += '<text x="' + X(j) + '" y="13" text-anchor="middle" font-size="13" fill="#B45309">★</text>';
+    });
+    var every = Math.ceil(54 / slot);
+    for (i = a.length - 1; i >= 0; i -= every) h += '<text x="' + Math.min(X(i), W - 18) + '" y="' + (H - 9) + '" text-anchor="middle" fill="#55627A">' + (a[i].d === s.today ? "Today" : dayName(a[i].d)) + "</text>";
+    a.forEach(function (x, j) { h += '<rect class="hit" data-i="' + j + '" tabindex="0" role="img" aria-label="' + esc(label(x, true) + ": " + METRIC[k][1](x[k])) + '" x="' + (L + slot * j) + '" y="0" width="' + slot + '" height="' + base + '"/>'; });
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" height="' + H + '" role="group" aria-label="' + METRIC[k][0] + (s.week ? " per week" : " per day") + '">' + h + '</svg><div class="tip" hidden></div>';
+    var tip = box.querySelector(".tip");
+    box.querySelectorAll(".hit").forEach(function (e) {
+      var show = function () {
+        var j = Number(e.getAttribute("data-i")), x = a[j];
+        tip.innerHTML = "<b>" + label(x, true) + (x.to === s.today ? " (so far)" : "") + "</b>" + many(x.orders, "order") + " · " + many(x.books, "book") + "<br>" + rs(x.money) +
+          (x.avg == null ? "" : "<br>7-day average: " + (k === "money" ? rs(Math.round(x.avg)) : x.avg.toFixed(1))) + (goalOn ? "<br>Target: " + S.sales.target : "") + (x.launch.length ? "<br>★ On sale: " + esc(x.launch.join(", ")) : "");
+        tip.hidden = false;
+        tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, X(j) - tip.offsetWidth / 2)) + "px";
+        tip.style.top = Math.max(0, y(x[k]) - tip.offsetHeight - 24) + "px";
+      };
+      e.onmouseenter = e.onfocus = e.onclick = show;
+      e.onmouseleave = e.onblur = function () { tip.hidden = true; };
+    });
+    var marks = a.filter(function (x) { return x.launch.length; });
+    $("#key").innerHTML = '<span><i style="background:#4338CA"></i>' + METRIC[k][0] + (s.week ? " per week" : " per day") + '</span><span><i style="background:#8E88E0"></i>' + (s.week ? "This week" : "Today") + ", so far</span>" +
+      (pts.length > 1 ? '<span><i class="ln" style="border-color:#D97706"></i>7-day average</span>' : "") + (goalOn ? '<span><i class="ln" style="border-top-style:dashed;border-color:#55627A"></i>Target ' + S.sales.target + "</span>" : "") +
+      marks.map(function (x) { return "<span>★ " + label(x) + ": " + esc(x.launch.join(", ")) + " went on sale</span>"; }).join("");
+  }
+  function ranking() {
+    var p = span(), len = (p.today - p.from + 1) * DAY, start = p.from * DAY - IST, now = S.sales.now, m = {};
+    // rise or fall only when the days before are fully inside our sales history; both parts end at the same hour
+    var cmp = S.range && p.today - 2 * S.range + 1 >= p.first;
+    S.sales.rows.forEach(function (r) {
+      var cur = r[2] >= start, old = cmp && r[2] >= start - len && r[2] <= now - len;
+      if (!cur && !old) return;
+      S.sales.baskets[r[5]].forEach(function (l) {
+        var k = bookKey(l), b = m[k] || (m[k] = { name: bookName(l), n: 0, old: 0, Kannada: 0, English: 0, Bilingual: 0 });
+        if (cur) { b.n += l.qty; b[langOf(l)] += l.qty; } else b.old += l.qty;
+      });
+    });
+    var a = Object.keys(m).map(function (k) { return m[k]; }).sort(function (x, y) { return y.n - x.n || x.name.localeCompare(y.name); });
+    if (!a.length) return '<div class="card"><h3>Best-selling books</h3><p>No sales in these days.</p></div>';
+    var max = Math.max(1, a[0].n), langs = ["Kannada", "English", "Bilingual"].filter(function (g) { return a.some(function (b) { return b[g]; }); });
+    return '<div class="card"><h3>Best-selling books</h3><p style="margin:0">Copies sold in the chosen days' + (cmp ? ", compared with the " + S.range + " days before" : "") + '.</p><div class="key">' + langs.map(function (g) { return '<span><i style="background:' + TINT[g] + '"></i>' + g + "</span>"; }).join("") + '</div><div class="rank">' +
+      a.map(function (b) {
+        var parts = langs.filter(function (g) { return b[g]; }), diff = b.n - b.old;
+        return '<div class="nm">' + esc(b.name) + "<small>" + parts.map(function (g) { return g + " " + b[g]; }).join(" · ") + (cmp ? (parts.length ? " · " : "") + (diff > 0 ? "▲ " + diff + " more" : diff < 0 ? "▼ " + -diff + " fewer" : "same as before") : "") + '</small></div><div class="br">' +
+          parts.map(function (g, i) { return '<span title="' + g + ": " + b[g] + '" class="' + (i === parts.length - 1 ? "end" : "") + '" style="background:' + TINT[g] + ";width:calc((100% - 52px) * " + b[g] / max + ')"></span>'; }).join("") + "<b>" + b.n + "</b></div>";
+      }).join("") + "</div></div>";
+  }
+  function dayTable() {
+    var s = series();
+    return '<details id="dt"' + (S.tbl ? " open" : "") + "><summary>Show the numbers as a table</summary><table><thead><tr><th>" + (s.week ? "Week" : "Day") + '</th><th class="n">Orders</th><th class="n">Books</th><th class="n">Sales</th></tr></thead><tbody>' +
+      s.rows.slice().reverse().map(function (x) { return "<tr><td>" + label(x, true) + (x.to === s.today ? " (so far)" : "") + '</td><td class="n">' + x.orders + '</td><td class="n">' + x.books + '</td><td class="n">' + rs(x.money) + "</td></tr>"; }).join("") + "</tbody></table></details>";
+  }
+  function viewTabs() {
+    return '<div class="views"><button data-view="orders" class="' + (S.view === "orders" ? "on" : "") + '">Orders</button><button data-view="sales" class="' + (S.view === "sales" ? "on" : "") + '">Sales graphs</button></div>';
+  }
+  function bindViews() {
+    root.querySelectorAll("[data-view]").forEach(function (b) {
+      b.onclick = function () { if ($("#paste")) S.paste = $("#paste").value; S.view = b.getAttribute("data-view"); S.editing = false; if (S.view === "sales") { render(); loadSales(); } else load(); };
+    });
+  }
+  function renderSales() {
+    var seg = function (key, list) { return '<div class="tabs">' + list.map(function (x) { return '<button data-set="' + key + '" data-v="' + x[0] + '" aria-pressed="' + (S[key] === x[0]) + '" class="' + (S[key] === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div>"; };
+    var body;
+    if (!S.sales) body = '<div class="empty">' + (S.salesErr ? "Could not load the sales: " + esc(S.salesErr) : "Loading…") + "</div>";
+    else {
+      var p = span(), sum = series().rows.reduce(function (t, x) { t.o += x.orders; t.b += x.books; t.m += x.money; return t; }, { o: 0, b: 0, m: 0 });
+      body = '<div class="two">' + goal(true) + waiting() + '</div><div class="scope">' + seg("range", [[7, "Last 7 days"], [30, "Last 30 days"], [0, "All time"]]) + seg("metric", [["orders", "Orders"], ["books", "Books"], ["money", "₹ Sales"]]) + "</div>" +
+        '<div class="card" style="margin-bottom:14px"><h3>Daily sales</h3><p style="margin:0">' + dayName(p.from) + " to today: <b>" + many(sum.o, "order") + "</b> · <b>" + many(sum.b, "book") + "</b> · <b>" + rs(sum.m) + '</b> (without cancelled and refunded orders)</p><div class="chart" id="chart"></div><div class="key" id="key"></div>' + dayTable() + "</div>" + ranking();
+    }
+    root.innerHTML = '<div class="page">' + viewTabs() + body + "</div>";
+    bindViews();
+    if (!S.sales) return;
+    bindGoal(); draw();
+    root.querySelectorAll("[data-set]").forEach(function (b) { b.onclick = function () { var k = b.getAttribute("data-set"), v = b.getAttribute("data-v"); S[k] = k === "range" ? Number(v) : v; render(); }; });
+    root.querySelectorAll("[data-find]").forEach(function (b) { b.onclick = function () { S.view = "orders"; S.tab = "all"; S.q = b.getAttribute("data-find"); S.book = S.lang = ""; S.page = 1; load(); }; });
+    $("#dt").ontoggle = function () { S.tbl = this.open; };
+  }
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(draw, 150); });
+  // a screen left open on the graphs stays up to date
+  setInterval(function () { if (S.view === "sales" && !document.hidden && !S.editing) loadSales(); }, 120000);
+
   load();
 })();
 </script>

@@ -316,7 +316,7 @@
     });
     var say = !B[0].n && !B[2].n ? "" : B[0].k.W >= 3 && B[0].k.W / B[0].n > .4 ? L("ಬೇಗ ಉತ್ತರಿಸಿದ " + B[0].n + " ಪ್ರಶ್ನೆಗಳಲ್ಲಿ " + B[0].k.W + " ತಪ್ಪಾಗಿವೆ. ಇವುಗಳಲ್ಲಿ ಪ್ರಶ್ನೆಯನ್ನು ಎರಡು ಬಾರಿ ಓದಿ.", B[0].k.W + " of your " + B[0].n + " quick answers were wrong. Read such questions twice.") :
       B[2].k.W >= 3 && B[2].k.W / B[2].n > .4 ? L("ಹೆಚ್ಚು ಸಮಯ ಕೊಟ್ಟ " + B[2].n + " ಪ್ರಶ್ನೆಗಳಲ್ಲಿ " + B[2].k.W + " ತಪ್ಪಾಗಿವೆ. ಆ ವಿಷಯಗಳನ್ನು ಮತ್ತೆ ಓದಿ.", B[2].k.W + " of the " + B[2].n + " questions you spent long on were wrong. Study those topics again.") : "";
-    app.innerHTML = '<div class="sr-res">' + G.result(E, n, x) + '<div class="sr-card sr-hero' + (secs.length > 1 ? " hf" : "") + '"><div class="big"><small>' + L("ನಿಮ್ಮ ಅಂಕ", "Your marks") + "</small><b>" + num(mk) + "</b><span>/ " + P.n + "</span>" + (prev ? "<em>" + (dl > 0 ? "▲ +" : dl < 0 ? "▼ " : "") + (dl ? num(dl) : L("ಬದಲಾವಣೆ ಇಲ್ಲ", "No change")) + " · " + L("ಹಿಂದಿನದಕ್ಕೆ (ಟೆಸ್ಟ್ " + prev.no + ") ಹೋಲಿಸಿದರೆ", "compared with your last one (Test " + prev.no + ")") + "</em>" : "") + "</div>" +
+    app.innerHTML = '<div class="sr-res">' + G.result(E, n, x, function (go, k, note) { return nextCard(E, TT, go, k, note); }) + '<div class="sr-card sr-hero' + (secs.length > 1 ? " hf" : "") + '"><div class="big"><small>' + L("ನಿಮ್ಮ ಅಂಕ", "Your marks") + "</small><b>" + num(mk) + "</b><span>/ " + P.n + "</span>" + (prev ? "<em>" + (dl > 0 ? "▲ +" : dl < 0 ? "▼ " : "") + (dl ? num(dl) : L("ಬದಲಾವಣೆ ಇಲ್ಲ", "No change")) + " · " + L("ಹಿಂದಿನದಕ್ಕೆ (ಟೆಸ್ಟ್ " + prev.no + ") ಹೋಲಿಸಿದರೆ", "compared with your last one (Test " + prev.no + ")") + "</em>" : "") + "</div>" +
       '<div class="kpis">' + kpi(c.R, L("ಸರಿ", "Right")) + kpi(c.W, L("ತಪ್ಪು", "Wrong")) + kpi(c.S + c.B, L("ಉತ್ತರಿಸದ್ದು", "Not answered")) + kpi(c.R + c.W ? pct(c.R, c.R + c.W) + "%" : "–", L("ನಿಖರತೆ", "Accuracy")) + "</div>" + stack(c, c.n, nm(P)) + keyRow() +
       '<p class="sr-sub">' + (lost ? L("ತಪ್ಪು ಉತ್ತರಗಳಿಂದ " + num(c.W * E.neg) + " ಅಂಕ ಕಡಿತ" + (c.B ? ", ಖಾಲಿ ಬಿಟ್ಟದ್ದರಿಂದ " + num(c.B * E.neg) : "") + ". ", num(c.W * E.neg) + " marks lost to wrong answers" + (c.B ? " and " + num(c.B * E.neg) + " to blanks" : "") + ". ") : "") + L("ಬಳಸಿದ ಸಮಯ ", "Time used ") + mmss(x.s) + " / " + mmss(limit(E, P.n)) + "</p></div>" +
       (secs.length > 1 ? card(L("ವಿಭಾಗವಾರು", "By section"), "", keyRow() + secs.map(function (s) {
@@ -333,6 +333,15 @@
     G.afterResult();
     var rl = document.getElementById("rl"), fl = document.getElementById("flt"), my = location.hash;
     load(E, n).then(function (all) { if (location.hash === my) review(E, x, all.slice(P.from, P.from + P.n), rl, fl); }, function () { rl.innerHTML = '<div class="empty">' + L("ವಿವರಣೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಈ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.", "The explanations did not load. Open this page again when you are online.") + "</div>"; });
+  }
+  /* your next step: the mistakes below -> the weakest topic of this test (chapter PDF, or the free book of the exam) -> the next test */
+  function nextCard(E, TT, go, k, note) {
+    var miss = k.W + k.S + k.B, w = rank(TT).weak[0], x = w && topic(w.ch), f = w && (x.file || NEXT.book(E.id, skOf(w.ch))), a = [], tn = go && tname(E, go[0]);
+    var low = w && !f ? L(" · ದುರ್ಬಲ ವಿಷಯ: ", " · Weakest topic: ") + x.name : "";
+    if (miss) a.push({ kind: "mistakes", h: "#", a: ' data-to="rvw"', t: k.W ? L(k.W + " ತಪ್ಪುಗಳನ್ನು ನೋಡಿ", "See your " + k.W + (k.W === 1 ? " mistake" : " mistakes")) : L("ಉತ್ತರಿಸದ " + miss + " ಪ್ರಶ್ನೆ ನೋಡಿ", "See the " + miss + (miss === 1 ? " question" : " questions") + " you left"), s: L("ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಇದೇ ಪುಟದಲ್ಲಿ", "Answers and explanations, on this page") + low });
+    if (f) a.push({ kind: "weak", h: f, tab: !!x.file, t: L("ಓದಿ: ", "Read: ") + x.name, s: L("ಈ ಟೆಸ್ಟ್‌ನ ದುರ್ಬಲ ವಿಷಯ, " + w.n + "ರಲ್ಲಿ " + w.R + " ಸರಿ", "Your weakest topic here, " + w.R + " of " + w.n + " right") + (x.file ? "" : L(" · ಉಚಿತ ಪುಸ್ತಕ", " · free book")) });
+    a.push(go ? { kind: "test", h: "#" + E.id + "/t" + go[0], t: go[1], s: tn || nm(E) } : { kind: "test", h: "#" + E.id, t: L("ಶಿಖರ ನೋಡಿ", "See your summit"), s: L("ಈ ಸರಣಿಯ ಎಲ್ಲ ಟೆಸ್ಟ್ ಮುಗಿದಿವೆ", "You have finished every test of this series") });
+    return NEXT.html(a, true, note);
   }
   function review(E, x, qs, rl, fl) {
     var c = tally(x.r), F = [["W", L("ತಪ್ಪು", "Wrong"), c.W], ["S", L("ಉತ್ತರಿಸದ್ದು", "Not answered"), c.S + c.B], ["R", L("ಸರಿ", "Right"), c.R], ["", L("ಎಲ್ಲಾ", "All"), c.n]].filter(function (f) { return f[2]; }), on = F[0][0], shown = 20;

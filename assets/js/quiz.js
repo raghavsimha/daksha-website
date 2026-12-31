@@ -524,12 +524,25 @@
     else if (N && /\.pdf$/.test(pdf(N.ch))) a.push([pdf(N.ch), "next", num(N.ch) + ". " + L(N.title, N.en || N.title), bookOf(t.ch) === "lr" ? L("ಮುಂದಿನ ಭಾಗ ಓದಿ", "Read the next part") : L("ಮುಂದಿನ ಅಧ್ಯಾಯ ಓದಿ", "Read the next chapter")]);
     else if (N) a.push(["#ch-" + N.ch, "set", num(N.ch) + ". " + L(N.title, N.en || N.title), L("ಮುಂದಿನ ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್", "Take the next chapter's test")]);
     else a.push(["#" + BK[bookOf(t.ch)].mix, "set", L("ಮಿಶ್ರ ಮಾಕ್ ಟೆಸ್ಟ್", "Mixed mock test"), L("ಇಡೀ ಪುಸ್ತಕದಿಂದ ಪ್ರಶ್ನೆಗಳು", "Questions from the whole book")]);
-    return '<div class="lp-steps" data-noi18n>' + a.map(function (x, i) {
-      return '<a' + (i ? "" : ' class="on"') + ' href="' + esc(x[0]) + '" data-step="' + x[1] + '"' + (x[1] === "next" ? ' data-nx="' + N.ch + '" target="_blank" rel="noopener"' : "") + "><span><b>" + esc(x[2]) + "</b><small>" + esc(x[3]) + "</small></span><em aria-hidden=\"true\">→</em></a>";
-    }).join("") + "</div>";
+    return NEXT.html(a.map(function (x) { return { h: x[0], kind: x[1], t: x[2], s: x[3], tab: x[1] === "next", a: x[1] === "next" ? ' data-nx="' + N.ch + '"' : "" }; }));
+  }
+  /* every other test (daily, PYQ, mixed, revision, saved, maps, extra): mistakes -> weakest chapter of this test -> next test */
+  function steps2(c, miss) {
+    var L = NEXT.L, a = [], by = {}, W = null;
+    if (miss) a.push({ kind: "mistakes", h: "#", a: ' data-to="nx-rev"', t: L("ತಪ್ಪಾದ ಅಥವಾ ಬಿಟ್ಟ " + miss + " ಪ್ರಶ್ನೆ ನೋಡಿ", miss === 1 ? "See the question you missed" : "See the " + miss + " questions you missed"), s: L("ಸರಿ ಉತ್ತರ ಮತ್ತು ವಿವರಣೆಯೊಂದಿಗೆ, ಇದೇ ಪುಟದಲ್ಲಿ", "With answers and explanations, on this page") });
+    c.qs.forEach(function (q, j) { var t = q.ch && chap(q.ch); if (!t || bookOf(q.ch) === "up") return; var b = by[q.ch] || (by[q.ch] = { t: t, n: 0, w: 0 }); b.n++; if (!ok(q, c.ans[j])) b.w++; });
+    Object.keys(by).forEach(function (k) { var b = by[k]; if (b.w && (!W || b.w > W.w || (b.w === W.w && b.w / b.n > W.w / W.n))) W = b; });
+    if (W) {
+      var n = W.t.ch, f = pdf(n), read = /\.pdf$/.test(f), nm = num(n) + ". " + L(W.t.title, W.t.en || W.t.title);
+      a.push({ kind: "weak", h: read ? f : "#ch-" + n, tab: read, a: read ? ' data-nx="' + n + '"' : "", t: nm, s: W.n === 1 ? L(read ? "ಈ ಅಧ್ಯಾಯ ಓದಿ: ಇದರ ಪ್ರಶ್ನೆ ತಪ್ಪಾಗಿದೆ ಅಥವಾ ಬಿಟ್ಟಿದೆ" : "ಈ ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ: ಇದರ ಪ್ರಶ್ನೆ ತಪ್ಪಾಗಿದೆ ಅಥವಾ ಬಿಟ್ಟಿದೆ", read ? "Read this chapter: you missed its question" : "Take this chapter's test: you missed its question") : L((read ? "ಈ ಅಧ್ಯಾಯ ಓದಿ" : "ಈ ಅಧ್ಯಾಯದ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ") + ": ಇಲ್ಲಿ " + W.n + "ರಲ್ಲಿ " + W.w + " ತಪ್ಪಾಗಿದೆ ಅಥವಾ ಬಿಟ್ಟಿದೆ", (read ? "Read this chapter" : "Take this chapter's test") + ": you missed " + W.w + " of " + W.n + " here") });
+    }
+    a.push(NEXT.after(c.id));
+    return NEXT.html(a);
   }
   app.addEventListener("click", function (e) {
     var s = e.target.closest && e.target.closest("[data-step]"); if (!s || !window.D || !D.track) return;
+    if (s.dataset.step === "weak" && s.dataset.nx) opened(+s.dataset.nx);
+    if (s.dataset.step === "again" && location.hash === s.getAttribute("href")) { e.preventDefault(); route(); top(); }
     if (s.dataset.step === "revise") D.track("loop-5-revise", "Study loop 5: opened the mistakes after a test");
     if (s.dataset.step === "next") { D.track("loop-6-next", "Study loop 6: opened the next chapter after a test"); opened(+s.dataset.nx); }
   });
@@ -572,7 +585,7 @@
 
     var msg = pct >= 80 ? "ಅದ್ಭುತ! ತಪ್ಪಾದವನ್ನು ಒಮ್ಮೆ ನೋಡಿ, ನಂತರ ಮುಂದಿನ ಅಧ್ಯಾಯ." : pct >= 50 ? "ಚೆನ್ನಾಗಿದೆ. ತಪ್ಪಾದ ಪ್ರಶ್ನೆಗಳನ್ನು ಪುನರಾವರ್ತಿಸಿ." : "ಪುನರಾವರ್ತನೆ ಮಾಡಿ, ಅಧ್ಯಾಯ ಮತ್ತೆ ಓದಿ, ನಂತರ ಮರುಪ್ರಯತ್ನಿಸಿ.";
     var html = '<div class="player"><div class="result"><div class="ring" style="--p:' + pct + '"><div>' + pct + "%</div></div>" +
-      "<h2>" + right + " / " + n + " ಸರಿ</h2><p>" + msg + "</p>" + (isCh ? steps(cur.t, n - right) : "") +
+      "<h2>" + right + " / " + n + " ಸರಿ</h2><p>" + msg + "</p>" + (isCh ? steps(cur.t, n - right) : steps2(cur, n - right)) +
       '<div class="kpis"><div><b style="color:var(--forest)">' + right + "</b><span>ಸರಿ</span></div><div><b style=\"color:var(--red)\">" + wrong + "</b><span>ತಪ್ಪು</span></div>" +
       "<div><b>" + (n - right - wrong) + "</b><span>ಬಿಟ್ಟದ್ದು</span></div><div><b>" + mmss(secs) + "</b><span>ಸಮಯ · ಸರಾಸರಿ " + Math.round(secs / n) + " ಸೆ/ಪ್ರಶ್ನೆ</span></div></div>" +
       (cur.exam && cur.neg ? '<div class="netscore">ಋಣಾತ್ಮಕ ಅಂಕದ ನಂತರ (ಪ್ರತಿ ತಪ್ಪಿಗೆ ' + negLbl(cur.neg).split(" ")[0] + '): <b>' + net + " / " + n + "</b><br><small>" + right + " ಸರಿ − " +
@@ -591,7 +604,7 @@
       "</div>" +
       (isDaily || !(window.D && D.shareRow) ? "" : D.shareRow("ಸ್ನೇಹಿತರಿಗೆ ಸವಾಲು ಹಾಕಿ:",
         "ದಕ್ಷ ಉಚಿತ ಟೆಸ್ಟ್ · " + testName() + "\nನನಗೆ " + right + "/" + n + " (" + pct + "%) ಬಂತು. ನೀವೂ ಉಚಿತವಾಗಿ ಬರೆಯಿರಿ 👇", inviteUrl())) + "</div>";
-    if (!isCh) html += '<h2 style="font-size:1.4rem">ಉತ್ತರಗಳ ವಿಮರ್ಶೆ</h2><div class="rev">' + cards(cur.qs, cur.ans, false) + "</div>";
+    if (!isCh) html += '<h2 id="nx-rev" style="font-size:1.4rem;scroll-margin-top:84px">ಉತ್ತರಗಳ ವಿಮರ್ಶೆ</h2><div class="rev">' + cards(cur.qs, cur.ans, false) + "</div>";
     html += "</div>";
     app.innerHTML = html;
     var keep = cur;

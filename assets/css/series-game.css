@@ -51,18 +51,17 @@ html main .sg-card { padding: 20px; margin: 0; } html main .sg-hud, html main .s
 .sg-lap { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 10px 0 2px; font-size: .82rem; font-weight: 600; color: var(--muted); } .sg-lap > div { flex: 1; display: flex; gap: 4px; } .sg-lap i { flex: 1; height: 8px; border-radius: 99px; background: var(--g-trk); overflow: hidden; } .sg-lap i b { display: block; height: 100%; background: var(--g-a); transition: width .3s; } .sg-lap i.ok b { background: var(--g-hi); } .sg-lap i.now { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3.5px var(--g-a); } .sg-lap span { white-space: nowrap; }
 
 /* after a test */
-.sg-win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 30px; align-items: center; } .sg-win .t { text-align: center; } .sg-win p { margin: 4px 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); } .sg-win h2 { font-size: 1.3rem; }
+.sg-win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px 30px; align-items: center; } .sg-win .t { text-align: center; } .sg-win p { margin: 4px 0 0; font-size: .9rem; line-height: 1.55; color: var(--muted); } .sg-win h2 { font-size: 1.3rem; }
 .sg-big { color: var(--g-trk); font-size: 2.7rem; line-height: 1.1; } .sg-big .on { color: var(--g-hi); } .sg-big i:nth-child(2) { transform: translateY(-7px); } .sg-big.one { color: var(--g-hi); }
 .sg-win.fresh .sg-big .on .sg-i, .sg-win.fresh .sg-big.one .sg-i { animation: sg-pop .55s cubic-bezier(.2, 1.6, .4, 1) backwards; } .sg-win.fresh .sg-big i:nth-child(2) .sg-i { animation-delay: .25s; } .sg-win.fresh .sg-big i:nth-child(3) .sg-i { animation-delay: .5s; } @keyframes sg-pop { from { transform: scale(0) rotate(-40deg); } }
 .sg-win .g { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: .9rem; } .sg-win .g b { font-size: 1.35rem; color: var(--g-hi-d); white-space: nowrap; } .sg-win .x small { font-size: .82rem; color: var(--muted); }
 .sg-win .ch { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; } .sg-win .ch li { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; background: var(--g-trk); font-size: .83rem; font-weight: 600; } .sg-win .ch .nw { background: var(--g-hi-s); color: var(--g-hi-d); }
-.sg-win .b { display: grid; gap: 10px; justify-items: start; } .sg-win .b p { margin: 0; font-size: .84rem; }
 .sg-conf { position: fixed; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; } .sg-conf i { position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 2px; animation: sg-fall 2.4s cubic-bezier(.3, .2, .6, 1) both; } @keyframes sg-fall { to { transform: translateY(105vh) rotate(680deg); opacity: .5; } }
 
 @media (max-width: 960px) {
   .sg-hub, .sg-exam, .sg-win { grid-template-columns: minmax(0, 1fr); } .sg-side { display: contents; } .sg-hub .sg-ms { order: 1; } .sg-hub .sg-exs { order: 2; } .sg-hub .sg-badges { order: 3; } .sg-hub > .sg-hud { order: 0; }
   .sg-hub.fresh .sg-exs { order: 0; } .sg-hub.fresh > .sg-hud { order: 1; } .sg-hub.fresh .sg-ms { order: 2; }      /* a new student sees the exams first */
-  .sg-win .b { grid-template-columns: 1fr; justify-items: stretch; }
+  
 }
 @media (min-width: 620px) and (max-width: 960px) { .sg-badges ul { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .sg-hud { grid-template-columns: minmax(0, 1fr); gap: 14px; } html main .sg-hud, html main .sg-card, html main .sg-next, html main .sg-win { padding: 16px; } .sg-hub, .sg-exs, .sg-exam, .sg-exam .a, .sg-exam .z { gap: 14px; } .sg-ex .pic { height: 88px; } .sg-next { gap: 12px; } .sg-week { gap: 4px; } }

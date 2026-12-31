@@ -83,8 +83,9 @@
     while ((m = r.exec(t))) { x = t.slice(m.index + 1); if (TAIL.test(x) && (/[?:]\s*$/.test(x) || /^[A-Z]/.test(x)) && x.length < t.length - 2) return [t.slice(0, m.index), x]; }
     return [t, ""];
   }
-  function paper(q, s, H) {
-    if (!s || /[⟦⟪\n]|<br|&lt;br/.test(s) || (q && q.m)) return null;
+  function trim(x) { return x.replace(/(?:[\s;,—–‖\/]|\s\|+)+$/, "").trim() || x.trim(); }      // separators after an item; |b| and an item that is itself a sign stay
+  function paper(q, s, H, whole) {      // whole: the closing question is known, the last item stays as it is
+    if (!s || /[⟦⟪\n]|<br|&lt;br/.test(s)) return null;
     /* error spotting: "part (1) / part (2) / … No error (4)" → one part per line */
     if (/\((?:1|a|A)\)\s*\/[\s\S]*\((?:2|b|B)\)/.test(s)) {
       var ps = s.replace(/(\((?:\d|[a-eA-E])\))\s*\/\s*/g, "$1\u0001").split("\u0001"), ld = "";
@@ -124,13 +125,13 @@
       nx = f === "a" ? String.fromCharCode(97 + nx) : f === "A" ? String.fromCharCode(65 + nx) : f === "n" ? String(nx + 1) : f === "r" ? RL[nx] : f === "R" ? RL[nx].toUpperCase() : "";
       if (nx && new RegExp("\\s\\(?" + nx + "[.)]['\"‘’“”.)\\s]*$").test(last[1])) trail = 1;   // "The bad (A) habits (B) … (D)." labels after words
       if (r + 1 < pick.length) {                          // "… (d) X — List-II:" → item X, header of the next list
-        var sp = last[1].match(/^([\s\S]*?)\s*(?:[—‖|]\s*|\s(?=(?:List|ಪಟ್ಟಿ)))([^—‖|]*)$/);
+        var sp = last[1].match(/^([\s\S]*?)\s*(?:[—‖]\s*|\s\|+\s*|\s(?=(?:List|ಪಟ್ಟಿ)))([^—‖|]*)$/);
         if (sp) { last[1] = sp[1]; hd[r + 1] = sp[2].trim(); }
         if (!hd[r + 1]) {                                 // "… Achievement. ಲೇಖಕರು:" / "… ರೋಸ್; ವಶಪಡಿಸಿಕೊಂಡ ಸ್ಥಳ"
           sp = last[1].match(/^([\s\S]*?)[.;]\s+([^.;:—‖|()]{1,30}:)\s*$/) || last[1].match(/^([\s\S]*?);\s+([^.;:—‖|()]{1,30}?)\s*$/);
           if (sp) { last[1] = sp[1]; hd[r + 1] = sp[2].trim(); }
         }
-      } else { var tl = tail(last[1]); last[1] = tl[0]; end = tl[1]; }
+      } else if (!whole) { var tl = tail(last[1]); last[1] = tl[0]; end = tl[1]; }
       cols.push(items);
     });
     if (trail) return null;
@@ -144,16 +145,64 @@
       }
       lead = lead.replace(/\s*[—–:]\s*$/, function (x) { return /:/.test(x) ? ":" : ""; });
     }
-    function it(x) { return '<span class="qp-i"><b>' + H(x[0]) + "</b><span>" + H(x[1].replace(/[\s;,—–‖|\/]+$/, "").trim()) + "</span></span>"; }
+    function it(x) { return '<span class="qp-i"><b>' + H(x[0]) + "</b><span>" + H(trim(x[1])) + "</span></span>"; }
     var out = lead.trim() ? '<span class="qp-lead">' + H(lead.trim()) + "</span>" : "";
     if (pick.length === 1) out += '<span class="qp-l">' + cols[0].map(it).join("") + "</span>";
     else {
       var n = Math.max(cols[0].length, cols[1].length), g = "";
-      if (hd[0] || hd[1]) g += '<span class="qp-h">' + H((hd[0] || "").replace(/:$/, "")) + '</span><span class="qp-h">' + H((hd[1] || "").replace(/:$/, "")) + "</span>";
+      if (hd[0] || hd[1]) g += '<span class="qp-h">' + H((hd[0] || "").replace(/[\s:–-]+$/, "")) + '</span><span class="qp-h">' + H((hd[1] || "").replace(/[\s:–-]+$/, "")) + "</span>";
       for (var k = 0; k < n; k++) g += (cols[0][k] ? it(cols[0][k]) : "<span></span>") + (cols[1][k] ? it(cols[1][k]) : "<span></span>");
-      out += '<span class="qp-m">' + g + "</span>";
+      out += qpGrid(g);
     }
     return out + (end.trim() ? '<span class="qp-t">' + H(end.trim()) + "</span>" : "");
+  }
+  /* stems with line breaks, and "Statement I: … Statement II: …" / "Assertion (A): … Reason (R): …": every statement on its own line,
+     "(a) X (i) Y" lines as two columns, a list written on one line one under the other. null = shown as it is written */
+  var SW = /(^|\n|[.:?!;,'"’”)]\s+)((?:ಹೇಳಿಕೆ|ತೀರ್ಮಾನ|Statement|Conclusion|ಪ್ರತಿಪಾದನೆ|ಸಮರ್ಥನೆ|Assertion|ಕಾರಣ|Reason)(?:\s?[-–]?\s?(?:\((?:[A-Z]|[IV]{1,3}|\d)\)|[IV]{1,3}|\d|[A-E]))?\s?[:–-])(?=\s)/g;
+  function qpGrid(g) {
+    var W = [1, 1], i = 0;
+    g.replace(/<span class="qp-i">[\s\S]*?<\/b><span>([\s\S]*?)<\/span><\/span>|<span><\/span>/g, function (_, t) {
+      var x = (t || "").replace(/<[^>]+>/g, "").replace(/&[^;\s]+;/g, "x").replace(/[\u200b-\u200d]|\p{M}/gu, "").replace(/[\u0c80-\u0cff]{2}/g, "$&x"), k = i++ % 2;
+      W[k] = Math.max(W[k], 1.6 * Math.sqrt(x.length), Math.max.apply(null, x.split(/[\s\/-]+/).map(function (y) { return y.length; })));
+    });
+    var a = Math.min(2, Math.max(.5, (W[0] + 4) / (W[1] + 4)));
+    return '<span class="qp-m" style="--qa:' + a.toFixed(2) + 'fr">' + g + "</span>";
+  }
+  function stack(q, s, H) {
+    if (!s || /[⟦⟪]|<(?:table|svg|div)/.test(s)) return null;
+    if (q && q.m) s = s.replace(/<br\s*\/?>/g, "\n");
+    var n = 0, lead = function (t) { return '<span class="qp-lead">' + H(t) + "</span>"; }, end = function (t) { return '<span class="qp-t">' + H(t) + "</span>"; };
+    var z = s.replace(SW, function (_, a, b) { n++; return a + "\u0003" + b + "\u0004"; });
+    if (n >= 2) {
+      var P = z.split("\u0003"), out = P[0].split("\n").filter(function (x) { return x.trim(); }).map(function (x) { return lead(x.trim()); }).join("");
+      P.slice(1).forEach(function (x, i) {
+        var y = x.split("\u0004"), b = y[1].trim(), e = "", k = b.indexOf("\n");
+        if (i === P.length - 2) { if (k >= 0) { e = b.slice(k + 1).trim(); b = b.slice(0, k); } else { k = tail(b); b = k[0]; e = k[1]; } }
+        out += '<span class="qp-s"><b>' + H(y[0].trim()) + "</b> " + H(b.trim()) + "</span>" + (e ? end(e) : "");
+      });
+      return out;
+    }
+    if (s.indexOf("\n") < 0) return null;
+    var L = s.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    function marks(x) { var A = [], m; MK.lastIndex = 0; while ((m = MK.exec(x))) { var c = mark(m[2]); c.at = m.index + m[1].length; c.e = c.at + m[2].length; c.m = m[2]; A.push(c); MK.lastIndex = c.e; } return A; }
+    var M = L.map(marks), a = -1, z1 = -1;
+    M.forEach(function (c, i) { if (c.length && (c[0].at === 0 || c.length > 1 && c[0].k === 0 && c[1].k === 1)) { if (a < 0) a = i; z1 = i; } });
+    if (a < 0) return null;
+    var T = L.slice(z1 + 1).join("\n"), bold = /<\/?b>/g, two = 0;
+    for (var i = a; i <= z1; i++) if (M[i].length === 2 && M[i][0].at === 0 && M[i][0].f !== M[i][1].f && M[i][0].k === i - a && M[i][1].k === i - a) two++;
+    for (var x2 = z1; two > 1 && x2 > a && M[x2].length === 1 && M[x2][0].at === 0 && M[x2][0].f === M[a][1].f; x2--);      // list II is longer than list I
+    var more = two > 1 && two === x2 - a + 1 && M.slice(x2 + 1, z1 + 1).every(function (c, i) { return c[0].k === two + i; }) ? z1 - x2 : 0;
+    var top = L.slice(0, a), h = top[top.length - 1] || "", LH = /^(?:<b>)?(?:ಪಟ್ಟಿ|List)\s*[-–]?\s*(?:I|1|A)(?!\w)/;
+    if (two > 1 && two + more === z1 - a + 1) {
+      var hd = h.match(/^((?:<b>)?(?:ಪಟ್ಟಿ|List)\s*[-–]?\s*(?:I|1|A)(?!\w)[\s\S]*?)\s+((?:<b>)?(?:ಪಟ್ಟಿ|List)\s*[-–]?\s*(?:II|2|B)(?!\w)[^\n]*)$/), g = "";
+      if (hd && top.length > 1) { top.pop(); g = '<span class="qp-h">' + H(hd[1].replace(bold, "").replace(/[\s:–|]+$/, "")) + '</span><span class="qp-h">' + H(hd[2].replace(bold, "").replace(/[\s:]+$/, "")) + "</span>"; }
+      for (i = a; i <= z1; i++) g += (M[i].length < 2 ? "<span></span>" : "") + (M[i].length < 2 ? [L[i].slice(M[i][0].e)] : [L[i].slice(M[i][0].e, M[i][1].at), L[i].slice(M[i][1].e)]).map(function (x, k) { return '<span class="qp-i"><b>' + H(M[i][k].m) + "</b><span>" + H(trim(x)) + "</span></span>"; }).join("");
+      return top.map(lead).join("") + qpGrid(g) + (T ? end(T) : "");
+    }
+    for (i = a + 1; i < z1; i++) if (!M[i].length && L[i].length > 30 && /[?.:]\s*(?:<\/b>)?$/.test(L[i])) return null;      // two lists with a question between them: not a match table
+    if (top.length > 1 && LH.test(h)) a--;
+    var B = paper(null, L.slice(a, z1 + 1).join(" ").replace(/<b>((?:ಪಟ್ಟಿ|List)[^<]*)<\/b>/g, "$1"), H, !!T);
+    return B && L.slice(0, a).map(lead).join("") + B + (T ? end(T) : "");
   }
   function mcss() {      // styles of fractions, roots and tables: the maths test files bring them, a series page has none of those files
     if (document.getElementById("ma-css")) return;
@@ -174,7 +223,7 @@
     if (q && /^gc\d/.test(q.qid)) return code(s);
     if (q && q.h && typeof s === "string" && s.indexOf('<span class="mah">') === 0) { mcss(); return s; }   // Mental Ability book: figures, tables, maths (tests-ma.js)
     if (q && s != null && (s === q.q || s === q.q_en || s === q.q_kn)) {
-      try { var p = paper(q, flat(s), function (t) { return rich0(q, t); }); if (p) return p; } catch (e) {}
+      try { var f = flat(s), F = function (t) { return rich0(q, t); }, p = stack(q, f, F) || paper(q, f, F); if (p) return p; } catch (e) {}
     }
     return rich0(q, s);
   }

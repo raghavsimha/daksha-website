@@ -1,6 +1,27 @@
 {
   "items": [
     {
+      "title": "KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO): 25 ಉಚಿತ ಟೆಸ್ಟ್",
+      "title_en": "KEA Industrial Extension Officer (IEO): 25 Free Tests (Kannada Edition)",
+      "category": "ಕೈಗಾರಿಕೆ ಇಲಾಖೆ",
+      "description": "156 ಪುಟ, 25 ಟೆಸ್ಟ್, 500 ಪ್ರಶ್ನೆಗಳು: KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ ಪರೀಕ್ಷೆಯ ಪತ್ರಿಕೆ 2ಕ್ಕಾಗಿ. 22 ಅಧ್ಯಾಯವಾರು ಟೆಸ್ಟ್ ಮತ್ತು 3 ಮಿಶ್ರ ಟೆಸ್ಟ್. ಪ್ರತಿ ಟೆಸ್ಟ್‌ನಲ್ಲಿ 20 ಪ್ರಶ್ನೆಗಳಿವೆ; ಸಮಯ 25 ನಿಮಿಷ. ಪ್ರತಿ ಉತ್ತರಕ್ಕೂ ವಿವರಣೆ ಇದೆ. ದಕ್ಷ IEO ಮುದ್ರಿತ ಪುಸ್ತಕದಲ್ಲಿ ಓದಬೇಕಾದ ಭಾಗ ಮತ್ತು ಪುಟವನ್ನೂ ತೋರಿಸಲಾಗಿದೆ. ಇವು ದಕ್ಷ ತಂಡ ಬರೆದ ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು; KEA ಪತ್ರಿಕೆಗಳ ಪ್ರಶ್ನೆಗಳಲ್ಲ.",
+      "size": "14 MB",
+      "date": "2026-12-31",
+      "cover": "/assets/covers/ieo-25-tests.webp",
+      "slug": "ieo-25-tests",
+      "file": "/assets/pdf/daksha-ieo-25-tests.pdf"
+    },
+    {
+      "title": "KEA Industrial Extension Officer (IEO): 25 Free Tests (English Edition)",
+      "category": "ಕೈಗಾರಿಕೆ ಇಲಾಖೆ",
+      "description": "156 pages, 25 tests, 500 questions for Paper 2 of the KEA Industrial Extension Officer exam. 22 chapter tests and 3 mixed tests, each with 20 questions for 25 minutes. Every answer has an explanation and shows the section and page to read in the Daksha IEO printed book. These are practice questions written by the Daksha team, not questions from KEA papers.",
+      "size": "13 MB",
+      "date": "2026-12-31",
+      "cover": "/assets/covers/ieo-25-tests-en.webp",
+      "slug": "ieo-25-tests-english",
+      "file": "/assets/pdf/daksha-ieo-25-tests-english.pdf"
+    },
+    {
       "title": "KEA Junior Engineer (Electrical): Specific Paper",
       "title_en": "KEA Junior Engineer (Electrical): Specific Paper",
       "category": "ಎಂಜಿನಿಯರಿಂಗ್",

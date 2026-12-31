@@ -152,6 +152,10 @@
     var X = S.exams.filter(function (e) { return e.id === (E.of || E.id) || e.of === (E.of || E.id); }); if (X.length < 2) return "";
     return '<nav class="sr-pair" aria-label="' + L("ಟೆಸ್ಟ್ ಸರಣಿ ಆರಿಸಿ", "Choose a series") + '">' + X.map(function (e) { return '<a href="#' + e.id + '"' + (e === E ? ' aria-current="page"' : "") + "><b>" + (e.per ? L(e.tests.length + " ಅಧ್ಯಾಯವಾರು ಕಠಿಣ ಟೆಸ್ಟ್", e.tests.length + " hard chapter tests") : L(e.tests.length + " ಪೂರ್ಣ ಟೆಸ್ಟ್", e.tests.length + " full tests")) + "</b><small>" + per(e) + L(" ಪ್ರಶ್ನೆ · ", " questions · ") + e.mins + L(" ನಿಮಿಷ", " minutes") + "</small></a>"; }).join("") + "</nav>";
   }
+  function pdfCard(E) {                                           /* E.pdf: the same tests as a free PDF in the Library */
+    if (!E.pdf) return ""; var b = L(E.pdf.kn, E.pdf.en);
+    return '<div class="sr-cta sr-pdf" data-noi18n><div><b>' + b[1] + "</b><span>" + b[2] + '</span></div><a class="btn btn-line" href="' + D.safe(b[0]) + '">' + b[3] + " →</a></div>";
+  }
   function bookCard(E) {
     if (!E.book || APP) return ""; var b = L(E.book.kn, E.book.en);
     return '<div class="sr-cta sr-book" data-noi18n><div><b>' + b[1] + "</b><span>" + b[2] + '</span></div><a class="btn btn-navy" href="' + D.safe(b[0]) + '">' + b[3] + " →</a></div>";
@@ -181,7 +185,7 @@
     });
     var rep = any ? '<div class="sr-cta"><div><b>' + L("ನನ್ನ ಬಲ–ದೌರ್ಬಲ್ಯ ವರದಿ", "My strengths and weaknesses") + "</b><span>" + L("ಎಲ್ಲಾ ಟೆಸ್ಟ್‌ಗಳ ವಿಷಯವಾರು ಗ್ರಾಫ್ ಮತ್ತು ಪ್ರಗತಿ", "Topic graphs and progress over all your tests") + '</span></div><a class="btn btn-line" href="#' + E.id + '/report">' + L("ವರದಿ ನೋಡಿ →", "See report →") + "</a></div>" : "";
     var list = '<details class="sg-card sg-list' + (E.per ? ' all" open style="margin-top:20px"' : '"') + "><summary>" + (E.per ? L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ, ಅಧ್ಯಾಯದ ಹೆಸರಿನೊಂದಿಗೆ", "List of all tests with their chapters") : L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ, ವಿಭಾಗವಾರು ಅಂಕಗಳೊಂದಿಗೆ", "List of all tests with section scores")) + '</summary><div class="sr-tests">' + h + "</div></details>";
-    app.innerHTML = pair(E) + G.tests(E, G.state(), rep + bookCard(E) + (E.per ? "" : list), resumeCard()) + (E.per ? list : "") +
+    app.innerHTML = pair(E) + G.tests(E, G.state(), rep + bookCard(E) + pdfCard(E) + (E.per ? "" : list), resumeCard()) + (E.per ? list : "") +
       '<p class="note">' + (E.note ? nm(E.note) : L("ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳೂ 2011–2026ರ ನೈಜ KEA ಮತ್ತು KPSC ಪತ್ರಿಕೆಗಳಿಂದ. 20 ಟೆಸ್ಟ್‌ಗಳಲ್ಲಿ ಯಾವ ಪ್ರಶ್ನೆಯೂ ಪುನರಾವರ್ತನೆಯಾಗುವುದಿಲ್ಲ. ವಿಷಯಗಳ ಹಂಚಿಕೆ KEA ಪತ್ರಿಕೆಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ.", "All questions come from real KEA and KPSC papers, 2011–2026. No question repeats across the 20 tests. Topics are shared out as in the KEA papers.")) + ' <a href="#">' + L("ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳು", "All exams") + "</a></p>";
     wireResume();
   }

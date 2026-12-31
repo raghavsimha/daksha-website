@@ -162,7 +162,7 @@
   }
   function partHTML(p) {
     var b = edition(p, pick[p.kind]), chs = (cur.tb || cur.cb) && b === chBook(cur, 1) && (b.chapters || []).some(function (c) { return c.file; }), d = T(b.description || "");
-    return '<article class="pt" data-part="' + p.kind + '"><div class="im">' + cover(b, 176) + '</div><div class="inf"><h3>' + part(cur, p) + '</h3><p class="d">' + LINES[p.kind] + '</p><div class="eds" role="radiogroup" aria-label="' + L("ಆವೃತ್ತಿ", "Edition") + '">' + edRow(p, "kn") + edRow(p, "en") + '</div><div class="ac">' +
+    return '<article class="pt" data-part="' + p.kind + '"><div class="im">' + cover(b, 176) + '</div><div class="inf"><h3>' + part(cur, p) + '</h3><p class="d">' + (cur.line_en ? esc(L(cur.line_kn, cur.line_en)) : LINES[p.kind]) + '</p><div class="eds" role="radiogroup" aria-label="' + L("ಆವೃತ್ತಿ", "Edition") + '">' + edRow(p, "kn") + edRow(p, "en") + '</div><div class="ac">' +
       (b.file ? '<button type="button" class="vs-b" data-read="' + esc(slug(b)) + '">' + ic("book") + L("ಓದಿ", "Read") + "</button>" : chs ? '<button type="button" class="vs-b" data-to="chapters">' + ic("book") + NAMES.read + "</button>" : "") +
       '<a class="vs-b o" href="' + safe(url(b)) + '"' + (b.file ? " download" : ' target="_blank" rel="noopener"') + ' data-dl="' + esc(slug(b)) + '">' + ic("dl") + L("ಡೌನ್‌ಲೋಡ್", "Download") + '</a><button type="button" class="vs-b o sq" data-share="' + esc(slug(b)) + '" aria-label="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '" title="' + L("ಹಂಚಿಕೊಳ್ಳಿ", "Share") + '">' + ic("send") + "</button></div>" +
       (d ? "<details><summary>" + L("ಈ ಪುಸ್ತಕದಲ್ಲಿ ಏನಿದೆ", "What is in this book") + "</summary><p>" + esc(d) + "</p></details>" : "") + "</div></article>";
@@ -208,14 +208,16 @@
   var STORE = null;
   fetch("/data/store.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { STORE = s; }, function () {});
   function setPrint(s) {                                          /* first book of the set that has a printed edition on sale */
+    if (s.print) return printStrip("", s);                         /* free tests: the printed book of the same exam */
     var h = ""; s.parts.forEach(function (p) { [p.kn, p.en].forEach(function (b) { if (b && !h) h = printStrip(slug(b)); }); }); return h;
   }
-  function printStrip(slug) {
-    var it = STORE && (STORE.items || []).filter(function (i) { return i.pdf === slug && i.status === "available"; })[0];
+  function printStrip(slug, s) {
+    var o = s && s.print, id = o && (edition(s.parts[0], pick[s.parts[0].kind]) === s.parts[0].en ? o.en : o.kn);
+    var it = STORE && (STORE.items || []).filter(function (i) { return (o ? i.id === id : i.pdf === slug) && i.status === "available"; })[0];
     if (!it) return "";
     return '<a data-noi18n href="/store/#b/' + esc(it.id) + '" style="display:flex;align-items:center;gap:12px;margin:18px 0 4px;background:#17142A;color:#E9DDB0;border-radius:14px;padding:12px 14px;text-decoration:none;font-size:.8rem;line-height:1.4">' +
       '<span style="font-size:.56rem;font-weight:800;letter-spacing:.08em;border:1px solid #C9A84C;color:#E3C66E;border-radius:7px;padding:5px 6px;text-align:center;line-height:1.2">PRINT<br>EDITION</span>' +
-      '<span style="flex:1"><b style="color:#fff;font-size:.86rem">' + L("ಕಾಗದದಲ್ಲಿ ಬೇಕೇ?", "Want it on paper?") + "</b><br>" + L("ಪ್ರತ್ಯೇಕ, ನವೀಕರಿಸಿದ ಪ್ರೀಮಿಯಂ ಮುದ್ರಿತ ಆವೃತ್ತಿ", "A separate, updated, premium printed edition") + '</span><span style="font-weight:800">›</span></a>';
+      '<span style="flex:1"><b style="color:#fff;font-size:.86rem">' + (o ? esc(L(o.t_kn, o.t_en)) : L("ಕಾಗದದಲ್ಲಿ ಬೇಕೇ?", "Want it on paper?")) + "</b><br>" + (o ? esc(L(o.s_kn, o.s_en)) : L("ಪ್ರತ್ಯೇಕ, ನವೀಕರಿಸಿದ ಪ್ರೀಮಿಯಂ ಮುದ್ರಿತ ಆವೃತ್ತಿ", "A separate, updated, premium printed edition")) + '</span><span style="font-weight:800">›</span></a>';
   }
   function close() {
     if (pan.hidden) return;

@@ -14,7 +14,7 @@
     var a = ready ? DY.qotdAnswer() : (D.get("daksha-qotd")[DY.today()] || null), d = DY.done(), rows = [
       ["#qotd-sec", "ಇಂದಿನ ಪ್ರಶ್ನೆ", a != null ? "ಉತ್ತರಿಸಿದ್ದೀರಿ" : "ಒಂದು PYQ · 1 ನಿಮಿಷ", a != null],
       ["/tests#daily", "ದೈನಂದಿನ ಟೆಸ್ಟ್", d ? "ಅಂಕ " + d.r + "/" + d.n : DY.N + " ಪ್ರಶ್ನೆ · 10 ನಿಮಿಷ", !!d],
-      due ? ["/revise/", "ಪುನರಾವರ್ತನೆ", due + " ಪ್ರಶ್ನೆ ಇಂದು ಬಾಕಿ", false] : R.all ? ["/revise/", "ಪುನರಾವರ್ತನೆ", "ಇಂದು ಬಾಕಿ ಇಲ್ಲ", true] : ["/library/", "ಒಂದು ಅಧ್ಯಾಯ ಓದಿ", "ಪುಸ್ತಕ ಆರಿಸಿ", false]];
+      due ? ["/revise/", "ಪುನರಾವರ್ತನೆ", due + " ಪ್ರಶ್ನೆ ಇಂದು ಬಾಕಿ", false] : R.all ? ["/revise/", "ಪುನರಾವರ್ತನೆ", "ಇಂದು ಬಾಕಿ ಇಲ್ಲ", true] : [mine() ? "#vh-shelf" : "/library/", "ಒಂದು ಅಧ್ಯಾಯ ಓದಿ", mine() ? L("ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಪುಸ್ತಕಗಳಿಂದ", "From the books for your exam") : "ಪುಸ್ತಕ ಆರಿಸಿ", false]];
     var nx = rows.filter(function (r) { return !r[3]; })[0];
     return '<ol class="vh-plan">' + rows.map(function (r, i) {
       return '<li><a href="' + r[0] + '" class="' + (r[3] ? "done" : r === nx ? "now" : "") + '"><i>' + (r[3] ? ic("check") : i + 1) + "</i><span><b>" + r[1] + "</b><small>" + r[2] + "</small></span>" + ic("next") + "</a></li>";
@@ -78,44 +78,130 @@
     return { url: "/store/" + (n ? "#b/" + n.i.id : ""), html: '<span class="pe-mk">' + (n ? L("ಹೊಸ<br>ಪುಸ್ತಕ", "NEW<br>BOOK") : L("ದಕ್ಷ<br>ಪುಸ್ತಕ", "DAKSHA<br>BOOKS")) + "</span><span><b>" + t + "</b><small>" + d.join(" · ") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em>" };
   }
 
-  /* FDA and SDA countdown (KEA: FDA 9 and 10 January 2027, SDA 16 and 17 January; the first day is Kalyana Karnataka, the second RPC).
-     Day 1-9 of the series = 1-9 January, day 10-14 = 11-15 January. Nothing is shown after 17 January. */
-  function examBanner() {
-    var t = DY.today(), F = "2027-01-09", X = "2027-01-16", day = +t.slice(8), sv = LN.get("daksha-series");
-    if (t > "2027-01-17") return "";
-    function left(d) { return Math.round((Date.parse(d) - Date.parse(t)) / 864e5); }
-    var f = left(F), s = left(X), early = t < "2027-01-01", now = f <= 0 && f > -2 ? "FDA" : s <= 0 ? "SDA" : "", n = early ? 1 : s <= 0 ? 0 : day < 10 ? day : day === 10 ? 10 : day - 1;
-    function tile(nm, d, when) {
-      return '<div class="ve-n' + (d <= 0 ? " on" : "") + '"><small>' + nm + "</small>" + (d <= 0 ? "<b class=\"w\">" + L("ಇಂದು", "Today") + "</b>" : "<b>" + d + "</b><i>" + (d === 1 ? L("ದಿನ ಬಾಕಿ", "day left") : L("ದಿನ ಬಾಕಿ", "days left")) + "</i>") + "<em>" + when + "</em></div>";
-    }
-    function test(p, nm) {
-      var id = "kea-fda-sda-" + p, o = (sv[id] || {})[n] || {}, a = Object.keys(o).map(function (k) { return o[k]; }).filter(function (x) { return x.m === "all"; }).sort(function (x, y) { return x.at - y.at; })[0], mk = 0;
-      if (a) a.r.split("").forEach(function (c) { mk += c === "R" ? 1 : c === "W" || c === "B" ? -.25 : 0; });
-      return '<a class="ve-t' + (a ? " done" : "") + '" href="/series/#' + id + "/t" + n + '"><i>' + (a ? ic("check") : p) + "</i><span><b>" + L("ಪತ್ರಿಕೆ " + p + " · ಟೆಸ್ಟ್ " + n, "Paper " + p + " · Test " + n) + "</b><small>" + nm + "</small></span><em>" + (a ? String(mk).replace("-", "−") + "/100" : L("ಬರೆಯಿರಿ", "Start")) + "</em></a>";
-    }
-    return '<section class="ve" id="vh-exam" data-noi18n aria-label="' + L("FDA ಮತ್ತು SDA ಪರೀಕ್ಷೆ", "FDA and SDA exam") + '"><div class="ve-h"><p>' + L("KEA FDA ಮತ್ತು SDA 2027", "KEA FDA and SDA 2027") + "</p><h2>" +
-      (now ? L("ಇಂದು " + now + " ಪರೀಕ್ಷೆ. ಶುಭವಾಗಲಿ!", now + " exam today. All the best!") : f > 0 ? L("ಪರೀಕ್ಷೆಯವರೆಗೆ ಪ್ರತಿದಿನ ಎರಡು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Write two full tests every day till the exam") : L("SDA ಪರೀಕ್ಷೆಯವರೆಗೆ ಪ್ರತಿದಿನ ಎರಡು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Write two full tests every day till the SDA exam")) + "</h2><span>" +
-      (now ? L("ಪತ್ರಿಕೆ 1 ಬೆಳಿಗ್ಗೆ 10:30ಕ್ಕೆ, ಪತ್ರಿಕೆ 2 ಮಧ್ಯಾಹ್ನ 2:30ಕ್ಕೆ.", "Paper 1 at 10:30 am, Paper 2 at 2:30 pm.") : L("100 ಪ್ರಶ್ನೆ, 2 ಗಂಟೆ, KEA ಪತ್ರಿಕೆಯ ಮಾದರಿ. ಸಂಪೂರ್ಣ ಉಚಿತ.", "100 questions, 2 hours, like the KEA paper. Completely free.")) + "</span></div>" +
-      '<div class="ve-c">' + (f > -2 ? tile("FDA", f, L("ಜನವರಿ 9, 10", "9 and 10 January")) : "") + tile("SDA", s, L("ಜನವರಿ 16, 17", "16 and 17 January")) + "</div>" +
-      '<div class="ve-d">' + (n ? "<p>" + (early ? L("ಇಂದೇ ಆರಂಭಿಸಿ", "Start today") : day === 10 ? L("SDA ತಯಾರಿ: ಮುಂದಿನ ಟೆಸ್ಟ್‌ಗಳು", "For SDA: the next tests") : L("ಇಂದಿನ ಟೆಸ್ಟ್‌ಗಳು", "Today's tests")) + "</p>" + test(1, L("ಸಾಮಾನ್ಯ ಜ್ಞಾನ", "General Knowledge")) + test(2, L("ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಕಂಪ್ಯೂಟರ್", "Kannada, English, Computer")) : "") +
-      '<a class="ve-a" href="/series/#fdasda">' + L("ಎಲ್ಲ 28 ಟೆಸ್ಟ್‌ಗಳನ್ನು ನೋಡಿ", "See all 28 tests") + " " + ic("next") + "</a></div></section>";
+  /* ---------- my exam ----------
+     The student picks an exam once (daksha-prefs "exam", synced with the account; "all" = no single exam). To add an exam, add one line to EX:
+     s = test series [id, tests, name kn, name en] · x = other rows [address, icon, title kn, title en, note kn, note en] · b = books (slug of the Kannada edition), best first
+     q = exam name in the PYQ bank · d = exam days, only from an official notice · w = what to say when there is no fixed day.
+     Test: tools\website\my_exam_test.mjs (checks every series, book and PYQ name against the site's data). */
+  var GKB = ["gk-book", "static-gk-book", "current-affairs-2026", "mental-ability-book"], P1 = ["kea-fda-sda-1", 14, "GK ಅಭ್ಯಾಸ (FDA/SDA ಪತ್ರಿಕೆ 1)", "GK practice (FDA/SDA Paper 1)"];
+  var T1 = ["gpstr-1", 25, "ಪತ್ರಿಕೆ 1: ಸಾಮಾನ್ಯ ಪತ್ರಿಕೆ", "Paper 1: General"], TW = ["ಪರೀಕ್ಷೆ ಫೆಬ್ರವರಿ 15ರಿಂದ. ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ಬಂದಿಲ್ಲ.", "Exams from 15 February. The timetable is not out yet."], NW = ["ಪರೀಕ್ಷೆಯ ದಿನಾಂಕ ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ.", "The exam date is not announced yet."];
+  var EX = [
+    { id: "fda-sda", i: "test", c: "lav", kn: "FDA ಮತ್ತು SDA", en: "FDA and SDA", s: [["kea-fda-sda-1", 14, "ಪತ್ರಿಕೆ 1: ಸಾಮಾನ್ಯ ಜ್ಞಾನ", "Paper 1: General Knowledge"], ["kea-fda-sda-2", 14, "ಪತ್ರಿಕೆ 2: ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಕಂಪ್ಯೂಟರ್", "Paper 2: Kannada, English, Computer"]], url: "/series/#fdasda", d: ["2027-01-09", "2027-01-10"], q: "KPSC FDA", b: ["gk-book", "general-kannada-pyq-book", "general-english-pyq-book", "computer-knowledge-pyq-book", "current-affairs-2026", "static-gk-book", "mental-ability-book", "comm-solved-papers-vol1"] },
+    { id: "gpstr-ms", i: "book", c: "sky", kn: "GPSTR ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ", en: "GPSTR Maths and Science", s: [T1, ["gpstr-2", 25, "ಪತ್ರಿಕೆ 2: ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ", "Paper 2: Maths and Science"]], w: TW, b: ["gpstr-paper-1", "gpstr-paper-2", "gensci-pyq-vol1", "gensci-pyq-vol2", "gensci-pyq-vol3"].concat(GKB) },
+    { id: "gpstr-kn", i: "book", c: "rose", kn: "GPSTR ಕನ್ನಡ", en: "GPSTR Kannada", s: [T1, ["gpstr-kannada", 25, "ಪತ್ರಿಕೆ 2: ಕನ್ನಡ", "Paper 2: Kannada"]], w: TW, b: ["gpstr-paper-1", "gpstr-kannada", "general-kannada-pyq-book"].concat(GKB) },
+    { id: "gpstr-cs", i: "book", c: "teal", kn: "GPSTR ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್", en: "GPSTR Computer Science", s: [T1, ["gpstr-cst", 25, "ಪತ್ರಿಕೆ 2: Computer Science", "Paper 2: Computer Science"]], w: TW, b: ["gpstr-paper-1", "gpstr-cst", "computer-knowledge-pyq-book"].concat(GKB) },
+    { id: "ao-aao", i: "steps", c: "mint", kn: "ಕೃಷಿ ಅಧಿಕಾರಿ (AO/AAO)", en: "Agriculture Officer (AO/AAO)", s: [["kea-aao", 25, "ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ", "Specific Paper"], P1], d: ["2027-01-23", "2027-01-24"], b: ["agriculture-officer"].concat(GKB) },
+    { id: "je-civil", i: "layers", c: "peach", kn: "ಜೂನಿಯರ್ ಎಂಜಿನಿಯರ್ (ಸಿವಿಲ್)", en: "Junior Engineer (Civil)", s: [["kea-je-civil", 25, "ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ", "Specific Paper"], P1], d: ["2027-01-23", "2027-01-24"], b: ["je-civil"].concat(GKB) },
+    { id: "je-electrical", i: "layers", c: "sky", kn: "ಜೂನಿಯರ್ ಎಂಜಿನಿಯರ್ (ಎಲೆಕ್ಟ್ರಿಕಲ್)", en: "Junior Engineer (Electrical)", s: [P1], x: [["/library/#je-electrical-english", "book", "ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆಯ ಪುಸ್ತಕ", "Specific Paper book", "54 ಅಧ್ಯಾಯ · ಉಚಿತ PDF", "54 chapters · free PDF"]], w: NW, b: ["je-electrical"].concat(GKB) },
+    { id: "ieo", i: "news", c: "lav", kn: "ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO)", en: "Industrial Extension Officer (IEO)", s: [["kea-ieo", 20, "ಪತ್ರಿಕೆ 2: ಪೂರ್ಣ ಟೆಸ್ಟ್", "Paper 2: full test"], ["kea-ieo-hard", 25, "ಪತ್ರಿಕೆ 2: ಅಧ್ಯಾಯವಾರು ಕಠಿಣ ಟೆಸ್ಟ್", "Paper 2: hard chapter test"], P1], w: ["ಪರೀಕ್ಷೆ ಫೆಬ್ರವರಿಯಲ್ಲಿ. ದಿನಾಂಕ ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ.", "Exam planned for February. The date is not announced yet."], b: ["ieo-25-tests"].concat(GKB) },
+    { id: "beat-forester", i: "map", c: "mint", kn: "ಬೀಟ್ ಫಾರೆಸ್ಟರ್", en: "Beat Forester", s: [["kea-beat-forester", 20, "ಪೂರ್ಣ ಟೆಸ್ಟ್", "Full test"]], w: NW, b: ["mental-ability-book", "gk-book", "karnataka-geography-book", "static-gk-book", "current-affairs-2026"] },
+    { id: "group-c", i: "test", c: "peach", kn: "KEA / KPSC ಗ್ರೂಪ್-ಸಿ", en: "KEA / KPSC Group-C", s: [["kea-gc-comm", 20, "ಪತ್ರಿಕೆ 2: ಸಂವಹನ", "Paper 2: Communication"], P1], q: "KPSC Group-C GK Paper-1", b: ["gk-book", "general-kannada-pyq-book", "general-english-pyq-book", "computer-knowledge-pyq-book", "comm-solved-papers-vol1", "comm-solved-papers-vol2", "current-affairs-2026"] },
+    { id: "police", i: "star", c: "sky", kn: "PSI ಮತ್ತು ಕಾನ್‌ಸ್ಟೇಬಲ್", en: "PSI and Constable", s: [], x: [["/pyq/#ex=KSP%20PSI", "pyq", "PSI ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು", "PSI past questions", "ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಸಹಿತ", "With answers and explanations"], ["/pyq/#ex=KSP%20Civil%20PC", "pyq", "ಕಾನ್‌ಸ್ಟೇಬಲ್ ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು", "Constable past questions", "ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಸಹಿತ", "With answers and explanations"]], q: "KSP PSI", b: GKB.concat("karnataka-history-book", "polity-book") },
+    { id: "kas-upsc", i: "steps", c: "rose", kn: "KAS ಮತ್ತು UPSC", en: "KAS and UPSC", s: [], x: [["/pyq/#ex=UPSC%20CSE%20Prelims", "pyq", "UPSC ಪ್ರಿಲಿಮ್ಸ್ ಪ್ರಶ್ನೆಗಳು", "UPSC Prelims questions", "ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಸಹಿತ", "With answers and explanations"], ["/pyq/#ex=KAS%20Prelims", "pyq", "KAS ಪ್ರಿಲಿಮ್ಸ್ ಪ್ರಶ್ನೆಗಳು", "KAS Prelims questions", "ಉತ್ತರ ಮತ್ತು ವಿವರಣೆ ಸಹಿತ", "With answers and explanations"]], q: "UPSC CSE Prelims", b: ["polity-book", "modern-india-book", "economy-book", "indian-geography-book", "atlas-book", "ancient-india-book", "science-technology-book", "current-affairs-2026"] }
+  ];
+  if (window.DUI) DUI.exams = EX;      /* for the test */
+  function mine() { var id = LN.prefs().exam; return EX.filter(function (e) { return e.id === id; })[0] || null; }
+  function left(d) { return Math.round((Date.parse(d) - Date.parse(DY.today())) / 864e5); }
+  function full(id, n) {      /* first full attempt of a test */
+    var o = (LN.get("daksha-series")[id] || {})[n] || {};
+    return Object.keys(o).map(function (k) { return o[k]; }).filter(function (x) { return x.m === "all"; }).sort(function (x, y) { return x.at - y.at; })[0];
   }
+  function doneOf(s) { for (var n = 1, c = 0; n <= s[1]; n++) if (full(s[0], n)) c++; return c; }
+  function total(e) { return e.s.reduce(function (a, s) { return a + (s === P1 ? 0 : s[1]); }, 0); }      /* the borrowed GK tests are not counted as this exam's tests */
+  function days(d) { return d > 0 ? L(d + " ದಿನ ಬಾಕಿ", d + (d === 1 ? " day left" : " days left")) : L("ಇಂದು", "today"); }
+  function tile(nm, d, when) {
+    return '<div class="ve-n' + (d <= 0 ? " on" : "") + '"><small>' + nm + "</small>" + (d <= 0 ? '<b class="w">' + L("ಇಂದು", "Today") + "</b>" : "<b>" + d + "</b><i>" + L("ದಿನ ಬಾಕಿ", d === 1 ? "day left" : "days left") + "</i>") + "<em>" + when + "</em></div>";
+  }
+  function row(u, mark, t, s, em, done) { return '<a class="ve-t' + (done ? " done" : "") + '" href="' + u + '"><i>' + mark + "</i><span><b>" + t + "</b><small>" + s + "</small></span><em>" + em + "</em></a>"; }
+  function more(u, t) { return '<a class="ve-a" href="' + u + '">' + t + " " + ic("next") + "</a>"; }
+  function monthDays(d) { var m = +d[0].slice(5, 7) - 1, a = +d[0].slice(8), z = +d[1].slice(8); return L(["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್"][m] + " " + a + ", " + z, a + " and " + z + " " + ["January", "February", "March"][m]); }
 
-  /* phones only: the banner is below the news card there, so the welcome panel gets a small link to it */
-  function examPill() {
-    var t = DY.today(), x = t < "2027-01-11" ? ["FDA", "2027-01-09"] : ["SDA", "2027-01-16"], d = Math.round((Date.parse(x[1]) - Date.parse(t)) / 864e5);
-    return t > "2027-01-17" ? "" : '<a class="vh-xl" data-noi18n href="#vh-exam">' + x[0] + ": " + (d > 0 ? L(d + " ದಿನ ಬಾಕಿ", d + (d === 1 ? " day left" : " days left")) : L("ಇಂದು", "today")) + ic("next") + "</a>";
+  /* FDA and SDA (KEA: FDA 9 and 10 January 2027, SDA 16 and 17 January; the first day is Kalyana Karnataka, the second RPC).
+     Day 1-9 of the series = 1-9 January, day 10-14 = 11-15 January. After 17 January only students who chose this exam see a panel. */
+  function fda(e) {
+    var t = DY.today(), day = +t.slice(8), f = left("2027-01-09"), s = left("2027-01-16"), early = t < "2027-01-01", now = f <= 0 && f > -2 ? "FDA" : s <= 0 ? "SDA" : "", n = early ? 1 : s <= 0 ? 0 : day < 10 ? day : day === 10 ? 10 : day - 1;
+    function test(p, nm) {
+      var id = "kea-fda-sda-" + p, a = full(id, n), mk = 0;
+      if (a) a.r.split("").forEach(function (c) { mk += c === "R" ? 1 : c === "W" || c === "B" ? -.25 : 0; });
+      return row("/series/#" + id + "/t" + n, a ? ic("check") : p, L("ಪತ್ರಿಕೆ " + p + " · ಟೆಸ್ಟ್ " + n, "Paper " + p + " · Test " + n), nm, a ? String(mk).replace("-", "−") + "/100" : L("ಬರೆಯಿರಿ", "Start"), a);
+    }
+    return { tiles: (f > -2 ? tile("FDA", f, monthDays(["2027-01-09", "2027-01-10"])) : "") + tile("SDA", s, monthDays(["2027-01-16", "2027-01-17"])),
+      h: now ? L("ಇಂದು " + now + " ಪರೀಕ್ಷೆ. ಶುಭವಾಗಲಿ!", now + " exam today. All the best!") : f > 0 ? L("ಪರೀಕ್ಷೆಯವರೆಗೆ ಪ್ರತಿದಿನ ಎರಡು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Write two full tests every day till the exam") : L("SDA ಪರೀಕ್ಷೆಯವರೆಗೆ ಪ್ರತಿದಿನ ಎರಡು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Write two full tests every day till the SDA exam"),
+      sub: now ? L("ಪತ್ರಿಕೆ 1 ಬೆಳಿಗ್ಗೆ 10:30ಕ್ಕೆ, ಪತ್ರಿಕೆ 2 ಮಧ್ಯಾಹ್ನ 2:30ಕ್ಕೆ.", "Paper 1 at 10:30 am, Paper 2 at 2:30 pm.") : L("100 ಪ್ರಶ್ನೆ, 2 ಗಂಟೆ, KEA ಪತ್ರಿಕೆಯ ಮಾದರಿ. ಸಂಪೂರ್ಣ ಉಚಿತ.", "100 questions, 2 hours, like the KEA paper. Completely free."),
+      lead: early ? L("ಇಂದೇ ಆರಂಭಿಸಿ", "Start today") : day === 10 ? L("SDA ತಯಾರಿ: ಮುಂದಿನ ಟೆಸ್ಟ್‌ಗಳು", "For SDA: the next tests") : L("ಇಂದಿನ ಟೆಸ್ಟ್‌ಗಳು", "Today's tests"),
+      rows: n ? test(1, L("ಸಾಮಾನ್ಯ ಜ್ಞಾನ", "General Knowledge")) + test(2, L("ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಕಂಪ್ಯೂಟರ್", "Kannada, English, Computer")) : "" };
   }
+  function panel(id, kick, o, foot) {
+    return '<section class="ve' + (o.tiles ? "" : " nt") + '" id="' + id + '" data-noi18n aria-label="' + L("ಪರೀಕ್ಷೆ", "Exam") + '"><div class="ve-h">' + kick + "<h2>" + o.h + "</h2>" + (o.sub ? "<span>" + o.sub + "</span>" : "") + (o.bar || "") + "</div>" + (o.tiles ? '<div class="ve-c">' + o.tiles + "</div>" : "") +
+      '<div class="ve-d">' + (o.rows ? "<p>" + o.lead + "</p>" + o.rows : "") + '<div class="ve-f">' + foot + "</div></div></section>";
+  }
+  function myPanel(e) {
+    var o, all = total(e), got = 0, open = DY.today() <= "2027-01-17" && e.id === "fda-sda";
+    e.s.forEach(function (s) { if (s !== P1) got += doneOf(s); });
+    if (open) { o = fda(e); o.sub = (o.rows ? o.h : o.h + " " + o.sub); }
+    else {
+      var d = e.d && e.d[1] >= DY.today() ? e.d : null, n = d ? left(d[0]) : 0;
+      o = { tiles: d ? tile(L("ಪರೀಕ್ಷೆ", "Exam"), n, monthDays(d)) : "", sub: e.w ? L(e.w[0], e.w[1]) : "", lead: e.s.length ? L("ಮುಂದಿನ ಹೆಜ್ಜೆ", "Your next step") : L("ಇಲ್ಲಿಂದ ಆರಂಭಿಸಿ", "Start here") };
+      o.rows = (e.x || []).map(function (x) { return row(x[0], ic(x[1]), L(x[2], x[3]), L(x[4], x[5]), L("ತೆರೆಯಿರಿ", "Open")); }).join("");
+      o.rows = e.s.map(function (s) {
+        for (var k = 1; k <= s[1] && full(s[0], k);) k++;
+        return k > s[1] ? row("/series/#" + s[0], ic("check"), L(s[2], s[3]), L("ಎಲ್ಲ " + s[1] + " ಟೆಸ್ಟ್ ಮುಗಿದಿವೆ", "All " + s[1] + " tests finished"), L("ನೋಡಿ", "See"), true) : row("/series/#" + s[0] + "/t" + k, k, L(s[2], s[3]), L(s[1] + "ರಲ್ಲಿ ಟೆಸ್ಟ್ " + k, "Test " + k + " of " + s[1]), L("ಬರೆಯಿರಿ", "Start"));
+      }).join("") + o.rows;
+    }
+    o.h = L(e.kn, e.en);
+    if (all) o.bar = '<div class="ve-b"><i style="width:' + Math.round(100 * got / all) + '%"></i></div><span class="ve-g">' + L(all + "ರಲ್ಲಿ " + got + " ಟೆಸ್ಟ್ ಮುಗಿದಿವೆ", got + " of " + all + " tests finished") + "</span>";
+    return panel("vh-exam", '<p class="ve-k">' + L("ನನ್ನ ಪರೀಕ್ಷೆ", "My exam") + '<button type="button" data-pick>' + L("ಬದಲಿಸಿ", "Change") + "</button></p>", o,
+      (e.s.length ? more(e.url || (e.id.indexOf("gpstr") ? "/series/#" + e.s[0][0] : "/series/#gpstr"), L("ಎಲ್ಲ ಟೆಸ್ಟ್", "All tests")) : "") + more(e.q ? "/pyq/#ex=" + encodeURIComponent(e.q) : "/pyq/", L("ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು", "Past questions")) + '<a class="ve-a" href="#vh-shelf">' + L("ಪುಸ್ತಕಗಳು", "Books") + " " + ic("next") + "</a>");
+  }
+  function picker(cur) {
+    return '<section class="vx" id="vh-pick" data-noi18n><div class="vx-h"><div><h2 tabindex="-1">' + L("ನೀವು ಯಾವ ಪರೀಕ್ಷೆಗೆ ಓದುತ್ತಿದ್ದೀರಿ?", "Which exam are you preparing for?") + "</h2><p>" + L("ಒಮ್ಮೆ ಆರಿಸಿ. ನಂತರ ನಿಮ್ಮ ಪರೀಕ್ಷೆಯ ಟೆಸ್ಟ್, ಪುಸ್ತಕ ಮತ್ತು ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು ಮೊದಲು ಕಾಣಿಸುತ್ತವೆ.", "Choose once. The tests, books and past questions for your exam will then come first.") + "</p></div>" +
+      '<button type="button" class="vx-no" data-ex="all">' + L("ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ", "Show me everything") + '</button></div><div class="vx-g">' + EX.map(function (e) {
+        var n = total(e), d = e.d && e.d[1] >= DY.today() ? left(e.d[0]) : null;
+        return '<button type="button" data-ex="' + e.id + '" aria-pressed="' + (e === cur) + '"><i class="v-tile ' + e.c + '">' + ic(e.i) + "</i><span><b>" + L(e.kn, e.en) + "</b><small>" + (n ? L(n + " ಉಚಿತ ಟೆಸ್ಟ್", n + " free tests") : e.x[0][1] === "book" ? L("ಉಚಿತ ಪುಸ್ತಕ", "Free book") : L("ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳು", "Past questions")) + (d == null ? "" : " · <u>" + days(d) + "</u>") + "</small></span></button>";
+      }).join("") + "</div></section>";
+  }
+  function examPart(open) {
+    var e = mine(), ch = LN.prefs().exam, o;
+    if (open) return picker(e);
+    if (e) return myPanel(e);
+    var h = ch === "all" ? "" : picker(null);
+    if (DY.today() <= "2027-01-17") { o = fda(); h += panel("vh-exam", "<p>" + L("KEA FDA ಮತ್ತು SDA 2027", "KEA FDA and SDA 2027") + "</p>", o, more("/series/#fdasda", L("ಎಲ್ಲ 28 ಟೆಸ್ಟ್‌ಗಳನ್ನು ನೋಡಿ", "See all 28 tests"))); }
+    return h + (ch === "all" ? '<p class="vx-l" data-noi18n><button type="button" data-pick>' + L("ನನ್ನ ಪರೀಕ್ಷೆ ಆರಿಸಿ", "Choose my exam") + "</button></p>" : "");
+  }
+  /* phones only: this part is below the news card there, so the welcome panel gets a small link to it */
+  function examPill() {
+    var e = mine(), t = DY.today(), d, nm;
+    if (!e && LN.prefs().exam !== "all") return '<a class="vh-xl" data-noi18n href="#vh-pick">' + L("ಪರೀಕ್ಷೆ ಆರಿಸಿ", "Choose your exam") + ic("next") + "</a>";
+    if (!e || e.id === "fda-sda") { if (t > "2027-01-17") d = null; else { nm = t < "2027-01-11" ? "FDA" : "SDA"; d = left(nm === "FDA" ? "2027-01-09" : "2027-01-16"); } }
+    else if (e.d && e.d[1] >= t) { nm = L("ಪರೀಕ್ಷೆ", "Exam"); d = left(e.d[0]); }
+    return d == null ? e ? '<a class="vh-xl" data-noi18n href="#vh-exam">' + L("ನನ್ನ ಪರೀಕ್ಷೆ", "My exam") + ic("next") + "</a>" : "" : '<a class="vh-xl" data-noi18n href="#vh-exam">' + nm + ": " + days(d) + ic("next") + "</a>";
+  }
+  /* the student's edition of a book: English site = English edition first */
+  function edition(items, slug) {
+    function by(s) { return items.filter(function (b) { return LIB.slugOf(b) === s; })[0]; }
+    return UI.lang === "kn" ? by(slug) || by(slug + "-english") : by(slug + "-english") || by(slug);
+  }
+  var CAT = { "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ": "Teacher exams", "ಕೃಷಿ": "Agriculture", "ಎಂಜಿನಿಯರಿಂಗ್": "Engineering", "ಕೈಗಾರಿಕೆ ಇಲಾಖೆ": "Industries Department", "ಸಾಮಾನ್ಯ ಜ್ಞಾನ": "General Knowledge", "ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ": "Mental Ability" };      /* the other names are in the site's translation table */
+  function shelf(items) {
+    var e = mine(), l = e ? e.b.map(function (s) { return edition(items, s); }).filter(Boolean) : [];
+    items.forEach(function (b) { if (l.length < 8 && l.indexOf(b) < 0 && edition(items, LIB.slugOf(b).replace(/-english$/, "")) === b && (!e || !/^(ieo|je|agri|gpstr)/.test(LIB.slugOf(b)))) l.push(b); });
+    document.getElementById("vh-shelf-h").innerHTML = e ? L(e.kn + ": ಉಚಿತ ಪುಸ್ತಕಗಳು", "Free books for " + e.en) : "ಉಚಿತ ಪುಸ್ತಕಗಳು";
+    document.getElementById("vh-books").innerHTML = l.slice(0, 8).map(function (b) {
+      var fresh = b.date && Date.now() - new Date(b.date) < 21 * 864e5;
+      return '<a class="v-book" href="/library/#' + esc(LIB.slugOf(b)) + '"><span class="cv"><img src="' + D.safe(b.cover) + '" alt="" loading="lazy" width="300" height="425">' + (fresh ? "<em>ಹೊಸದು</em>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + (b.chapters && b.chapters.length ? b.chapters.length + " ಅಧ್ಯಾಯ" : esc(L(b.category, CAT[b.category] || b.category))) + " · " + L("ಉಚಿತ", "Free") + "</small></a>";
+    }).join("");
+  }
+  function pyqUrl() { var e = mine(); return e && e.q ? "/pyq/#ex=" + encodeURIComponent(e.q) : "/pyq/"; }
 
   main.innerHTML = '<div class="v-wrap vh">' +
     '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><a class="vh-map" id="vh-map" href="/maps/pro/" tabindex="-1" aria-hidden="true"></a>' +
-    '<div class="vh-glass">' + examPill() + '<p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
-    '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' + examBanner() +
-    '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
+    '<div class="vh-glass"><span id="vh-pill">' + examPill() + '</span><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
+    '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section><div id="vh-ex">' + examPart() + "</div>" +
+    '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + (q[1] === "pyq" ? pyqUrl() : q[0]) + '"' + (q[1] === "pyq" ? ' id="vh-pyq"' : "") + '><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
     '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>ಹೊಸದು: FDA ಮತ್ತು SDA 2027, ಪ್ರತಿದಿನ 2 ಪೂರ್ಣ ಟೆಸ್ಟ್ (ಒಟ್ಟು 28) · GPSTR 100 ಟೆಸ್ಟ್ · ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO) 45 · KEA ಜೂನಿಯರ್ ಎಂಜಿನಿಯರ್ (ಸಿವಿಲ್) 25 · KEA ಕೃಷಿ ಅಧಿಕಾರಿ (AO/AAO) 25 · ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
     '<a class="print-link" id="vh-new" data-noi18n href="/store/">' + banner().html + "</a>" +
     '<div class="vh-two"><section id="qotd-sec" class="vh-q" aria-labelledby="qotd-h"></section><div class="vh-side">' + progress() + cont() + "</div></div>" +
-    '<section class="vh-sec"><div class="v-ch"><h2>ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +
+    '<section class="vh-sec" id="vh-shelf"><div class="v-ch"><h2 id="vh-shelf-h">ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +
     '<div class="vh-two b"><section class="v-card"><div class="v-ch"><h2>ದಕ್ಷ ಮ್ಯಾಪ್ ಪ್ರೊ</h2><a href="/maps/pro/">ನಕ್ಷೆ ತೆರೆಯಿರಿ</a></div><div class="v-list">' +
     item("/maps/pro/#in/nm,riv", "map", "sky", "ಭಾರತದ ನದಿಗಳು", "ರಾಜ್ಯಗಳ ಹೆಸರು + ನದಿಗಳು") + item("/maps/pro/#in/nm,t-ashoka", "star", "peach", "ಅಶೋಕನ ಸಾಮ್ರಾಜ್ಯ", "ಇತಿಹಾಸ ನಕ್ಷೆ · ಶಾಸನ ತಾಣಗಳು") +
     item("/maps/pro/#ka/dams,riv,nm", "layers", "teal", "ಕರ್ನಾಟಕದ ಅಣೆಕಟ್ಟುಗಳು", "ನದಿ ಮತ್ತು ಜಿಲ್ಲೆಗಳೊಂದಿಗೆ") + item("/maps/pro/#w/news,nm", "news", "rose", "ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "ವಿಶ್ವ ನಕ್ಷೆ · ಏಕೆ ಸುದ್ದಿಯಲ್ಲಿದೆ?") + "</div></section>" +
@@ -125,17 +211,24 @@
   document.getElementById("qotd-sec").appendChild(qotd);
   qotd.addEventListener("click", function () { setTimeout(function () { document.getElementById("vh-plan").innerHTML = plan(); }, 0); });
   main.querySelector(".vh-dp").addEventListener("click", function () { if (D.track) D.track("home-plan", "Home page: My Day Plan opened"); });
-  var xb = document.getElementById("vh-exam"); if (xb) xb.addEventListener("click", function (e) { if (e.target.closest("a") && D.track) D.track("home-exam", "Home page: FDA and SDA banner opened"); });
+  var xb = document.getElementById("vh-ex"), books = null;
+  function again(open, to) {
+    xb.innerHTML = examPart(open); document.getElementById("vh-pill").innerHTML = examPill(); document.getElementById("vh-plan").innerHTML = plan(); document.getElementById("vh-pyq").href = pyqUrl(); if (books) shelf(books);
+    var g = to && document.getElementById(to); if (g) { g.scrollIntoView({ block: "start", behavior: "smooth" }); g = g.querySelector("h2"); g.tabIndex = -1; g.focus({ preventScroll: true }); }
+  }
+  xb.addEventListener("click", function (e) {
+    var p = e.target.closest("[data-ex]");
+    if (p) { LN.prefs({ exam: p.dataset.ex }); if (D.track) D.track("my-exam/" + p.dataset.ex, "Home page: exam chosen"); again(false, p.dataset.ex === "all" ? "" : "vh-exam"); }
+    else if (e.target.closest("[data-pick]")) again(true, "vh-pick");
+    else if (e.target.closest("a") && D.track) D.track("home-exam", "Home page: exam panel opened");
+  });
   UI.ready();
   document.addEventListener("daksha-qotd", function () { ready = true; document.getElementById("vh-plan").innerHTML = plan(); });
 
   D.json("/data/store.json").then(function (C) { var b = banner(C), a = document.getElementById("vh-new"); a.href = b.url; a.innerHTML = b.html; }).catch(function () {});      /* the plain text stays */
 
   LIB.load().then(function (items) {
-    document.getElementById("vh-books").innerHTML = items.slice(0, 8).map(function (b) {
-      var fresh = b.date && Date.now() - new Date(b.date) < 21 * 864e5;
-      return '<a class="v-book" href="/library/#' + esc(LIB.slugOf(b)) + '"><span class="cv"><img src="' + D.safe(b.cover) + '" alt="" loading="lazy" width="300" height="425">' + (fresh ? "<em>ಹೊಸದು</em>" : "") + "</span><b>" + esc(b.title) + "</b><small>" + (b.chapters ? b.chapters.length + " ಅಧ್ಯಾಯ" : esc(b.category)) + " · ಉಚಿತ</small></a>";
-    }).join("");
+    books = items; shelf(items);
   }).catch(function () { document.getElementById("vh-books").innerHTML = '<p class="v-empty">ಪುಸ್ತಕಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟ ಮತ್ತೆ ತೆರೆಯಿರಿ.</p>'; });
 
   /* current affairs = the latest monthly magazine and its test (data/current-affairs.json "issues" + its library entry) */

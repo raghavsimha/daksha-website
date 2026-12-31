@@ -149,3 +149,13 @@ html[data-theme="dark"] { --s-ja: #FDBA74; --s-jb: #4ADE80; --s-jc: #C4B5FD; --s
 .dot.jx, .sr-key .jx, .sr-bar.jx i { background: var(--s-jx); } .sr-chart .l.jx { stroke: var(--s-jx); } .sr-chart .p.jx { fill: var(--s-jx); }
 .dot.jt, .sr-key .jt, .sr-bar.jt i { background: var(--s-jt); } .sr-chart .l.jt { stroke: var(--s-jt); } .sr-chart .p.jt { fill: var(--s-jt); }
 @media (max-width: 640px) { .sr-tabs button.t-ja { border-top-color: var(--s-ja); } .sr-tabs button.t-jb { border-top-color: var(--s-jb); } .sr-tabs button.t-jc { border-top-color: var(--s-jc); } .sr-tabs button.t-jd { border-top-color: var(--s-jd); } .sr-tabs button.t-jw { border-top-color: var(--s-jw); } .sr-tabs button.t-jh { border-top-color: var(--s-jh); } .sr-tabs button.t-ji { border-top-color: var(--s-ji); } .sr-tabs button.t-jx { border-top-color: var(--s-jx); } .sr-tabs button.t-jt { border-top-color: var(--s-jt); } }
+
+/* GPSTR Paper 2 Kannada (/series/#gpstr-kannada): the colours of its five sections */
+:root { --s-kl: #9D174D; --s-kp: #B45309; --s-kg: #1D4ED8; --s-kc: #7E22CE; --s-kt: #15803D; }
+html[data-theme="dark"] { --s-kl: #F9A8D4; --s-kp: #FDBA74; --s-kg: #93C5FD; --s-kc: #C4B5FD; --s-kt: #4ADE80; }
+.dot.kl, .sr-key .kl, .sr-bar.kl i { background: var(--s-kl); } .sr-chart .l.kl { stroke: var(--s-kl); } .sr-chart .p.kl { fill: var(--s-kl); }
+.dot.kp, .sr-key .kp, .sr-bar.kp i { background: var(--s-kp); } .sr-chart .l.kp { stroke: var(--s-kp); } .sr-chart .p.kp { fill: var(--s-kp); }
+.dot.kg, .sr-key .kg, .sr-bar.kg i { background: var(--s-kg); } .sr-chart .l.kg { stroke: var(--s-kg); } .sr-chart .p.kg { fill: var(--s-kg); }
+.dot.kc, .sr-key .kc, .sr-bar.kc i { background: var(--s-kc); } .sr-chart .l.kc { stroke: var(--s-kc); } .sr-chart .p.kc { fill: var(--s-kc); }
+.dot.kt, .sr-key .kt, .sr-bar.kt i { background: var(--s-kt); } .sr-chart .l.kt { stroke: var(--s-kt); } .sr-chart .p.kt { fill: var(--s-kt); }
+@media (max-width: 640px) { .sr-tabs button.t-kl { border-top-color: var(--s-kl); } .sr-tabs button.t-kp { border-top-color: var(--s-kp); } .sr-tabs button.t-kg { border-top-color: var(--s-kg); } .sr-tabs button.t-kc { border-top-color: var(--s-kc); } .sr-tabs button.t-kt { border-top-color: var(--s-kt); } }

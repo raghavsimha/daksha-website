@@ -135,7 +135,7 @@
   /* ---------- exams ---------- */
   function hub(grp) {
     var X = S.exams.filter(function (E) { return !grp || E.grp === grp; });
-    if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 50 ಟೆಸ್ಟ್", "GPSTR free test series · 50 tests"), L("ಪತ್ರಿಕೆ 1 ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1 and Paper 2 (Maths & Science): 25 full tests each. Choose your paper."));
+    if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 75 ಟೆಸ್ಟ್", "GPSTR free test series · 75 tests"), L("ಪತ್ರಿಕೆ 1, ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ) ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಕನ್ನಡ): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1, Paper 2 (Maths & Science) and Paper 2 (Kannada): 25 full tests each. Choose your paper."));
     else head(L("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series"), L("ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಆರಿಸಿ. ನೈಜ ಮಾದರಿಯಲ್ಲಿ ಬರೆಯಿರಿ, ನಿಮ್ಮ ಬಲ ಮತ್ತು ದೌರ್ಬಲ್ಯವನ್ನು ಗ್ರಾಫ್‌ನಲ್ಲಿ ನೋಡಿ.", "Choose your exam, write in the real pattern and see your strengths and weaknesses in graphs."));
     app.innerHTML = resumeCard() + '<div class="sr-exams">' + X.map(function (E) {
       var done = E.tests.filter(function (_, i) { return attempts(E, i + 1).length; }).length;

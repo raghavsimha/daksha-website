@@ -34,7 +34,7 @@
   };
   /* UI.path = this page's address without /kn (use it instead of location.pathname to know which page this is).
      UI.to("/tests#ch-5") = the same address in the visitor's language: in Kannada "/kn/tests#ch-5". Files, /store/ and /app/ stay as they are. */
-  var KN_PAGES = ["/", "/tests", "/library/", "/series/", "/pyq/", "/maps/", "/maps/pro/", "/mind/", "/current-affairs/", "/videos/", "/about/", "/progress/", "/revise/", "/plan/", "/privacy/", "/disclaimer/"];
+  var KN_PAGES = ["/", "/tests", "/library/", "/series/", "/pyq/", "/maps/", "/maps/pro/", "/mind/", "/current-affairs/", "/videos/", "/about/", "/progress/", "/revise/", "/plan/", "/privacy/", "/disclaimer/", "/exams/", "/exams/fda-sda/", "/exams/gpstr-maths-science/", "/exams/gpstr-kannada/", "/exams/gpstr-computer-science/", "/exams/agriculture-officer/", "/exams/je-civil/", "/exams/je-electrical/", "/exams/ieo/", "/exams/beat-forester/", "/exams/kea-group-c/", "/exams/psi-constable/", "/exams/kas-upsc/"];
   UI.path = location.pathname.replace(/^\/kn(?=\/)/, "");
   UI.to = function (u) {
     if (UI.lang !== "kn" || !u) return u;

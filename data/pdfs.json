@@ -1896,6 +1896,16 @@
       "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-comm-solved-vol2.pdf"
     },
     {
+      "title": "GPSTR Paper 2 – Computer Science (English Edition)",
+      "category": "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ",
+      "description": "Full book in English for Computer Science Teacher (CST) posts. 667 pages, 49 chapters, 518 exam questions, 421 practice questions and 3 full mock tests, for the Graduate Primary School Teacher (Classes 6 to 8) examination of 2026-27. Follows the department's 10 units: computer basics, discrete mathematics, computer architecture, C, C++ and web programming, databases, operating systems, software engineering, data structures and algorithms, networks and security, and artificial intelligence. Every chapter has notes, figures, solved examples, Traps and a one-page revision; with a 15-day plan and a paper index. The questions come from the department's 2026 model paper, four KEA papers of 2026 and UGC NET 2018, and each carries its paper's name. Where no official key was found, the answer is worked out by the Daksha team and marked so.",
+      "size": "41 MB",
+      "date": "2026-12-31",
+      "cover": "/assets/covers/gpstr-cst-en.webp",
+      "slug": "gpstr-cst-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-gpstr-paper-2-computer-science.pdf"
+    },
+    {
       "title": "GPSTR ಪತ್ರಿಕೆ 2: ಕನ್ನಡ ಭಾಷೆ (6 ರಿಂದ 8ನೇ ತರಗತಿ)",
       "title_en": "GPSTR Paper 2 – Kannada Language (Classes 6 to 8)",
       "category": "ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ",

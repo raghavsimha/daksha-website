@@ -120,15 +120,22 @@
   /* place of the day: a real map behind the welcome panel; a tap on it opens Map Pro, like the link in the card (box.href). Loaded after everything else.
      A date listed in data/place-day.json shows that day's news places; any other day shows a Karnataka place, picked by date. */
   function js(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/assets/js/" + f + ".js" + UI.tag; s.onload = ok; s.onerror = no; document.body.appendChild(s); }); }
+  function get(u) {      /* no answer in 4 seconds: ask once more, the first answer wins */
+    return new Promise(function (ok, no) {
+      var n = 0, t = setTimeout(go, 4000);
+      function go() { n++; D.json(u).then(function (d) { clearTimeout(t); ok(d); }, function (e) { if (!--n) { clearTimeout(t); no(e); } }); }
+      go();
+    });
+  }
   function mapWindow() {
     var box = document.getElementById("vh-map"), M, p, was = 0, geo = {};
-    D.json("/data/place-day.json").then(function (d) { return (d.days || {})[DY.today()]; }).catch(function () {}).then(function (l) { return l && l.length ? news(l) : auto(); }).catch(function () {});   /* decoration: the dashboard works without it */
+    get("/data/place-day.json").then(function (d) { return (d.days || {})[DY.today()]; }).catch(function () {}).then(function (l) { return l && l.length ? news(l) : auto(); }).catch(function () {});   /* decoration: the dashboard works without it */
     function show() { was = 0; draw(); if (window.ResizeObserver && !show.on) { show.on = new ResizeObserver(draw); show.on.observe(box); } box.classList.add("on"); }
     function news(list) {
       var a = document.getElementById("vh-place"), c = document.createElement("div"); c.className = "vh-place news"; c.id = "vh-place"; a.replaceWith(c);
       function pick(i) {
         var q = list[i];
-        return (geo[q.map] = geo[q.map] || D.json("/data/mappro-" + q.map + ".json")).then(function (m) {
+        return (geo[q.map] = geo[q.map] || get("/data/mappro-" + q.map + ".json")).then(function (m) {
           M = m; p = q;
           c.innerHTML = '<small>' + L("ಇಂದಿನ ಸ್ಥಳ · ಸುದ್ದಿಯಲ್ಲಿ", "Place of the day · In the news") + "</small><b>" + esc(L(q.kn, q.en)) + '</b><div class="tb" role="group">' + [["n", L("ಸುದ್ದಿ", "News")], ["x", L("ಪರೀಕ್ಷೆಗೆ", "For the exam")]].map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (t[0] === "n") + '">' + t[1] + "</button>"; }).join("") + '</div><div class="tx"><p class="n">' + esc(L(q.news_kn, q.news_en)) + '</p><p class="x"><strong>' + L("ಪರೀಕ್ಷೆಗೆ:", "For the exam:") + "</strong> " + esc(L(q.exam_kn, q.exam_en)) + '</p></div><a href="/maps/pro/' + esc(q.open) + '">' + L("ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ", "See on the map") + " " + ic("next") + "</a>" +
             (list.length > 1 ? '<small class="s2">' + L("ಇಂದು ಸುದ್ದಿಯಲ್ಲಿರುವ ಸ್ಥಳಗಳು", "Places in the news today") + '</small><div class="pl">' + list.map(function (o, n) { return '<button type="button" data-i="' + n + '" aria-pressed="' + (n === i) + '">' + esc(L(o.kn, o.en)) + "</button>"; }).join("") + "</div>" : "");
@@ -163,6 +170,6 @@
     }
   }
   var net = navigator.connection || {}; if (net.saveData || /2g/.test(net.effectiveType || "")) return;      /* about 370 KB (before gzip): not on data saver or 2G */
-  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(mapWindow); }
-  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+  function later() { if (later.on) return; later.on = 1; if (window.requestIdleCallback) requestIdleCallback(mapWindow, { timeout: 1000 }); else setTimeout(mapWindow, 300); }
+  if (document.readyState === "complete") later(); else { window.addEventListener("load", later); setTimeout(later, 1500); }      /* one slow image or counter must not hold the card back */
 })();

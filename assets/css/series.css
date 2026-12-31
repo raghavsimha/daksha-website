@@ -159,3 +159,12 @@ html[data-theme="dark"] { --s-kl: #F9A8D4; --s-kp: #FDBA74; --s-kg: #93C5FD; --s
 .dot.kc, .sr-key .kc, .sr-bar.kc i { background: var(--s-kc); } .sr-chart .l.kc { stroke: var(--s-kc); } .sr-chart .p.kc { fill: var(--s-kc); }
 .dot.kt, .sr-key .kt, .sr-bar.kt i { background: var(--s-kt); } .sr-chart .l.kt { stroke: var(--s-kt); } .sr-chart .p.kt { fill: var(--s-kt); }
 @media (max-width: 640px) { .sr-tabs button.t-kl { border-top-color: var(--s-kl); } .sr-tabs button.t-kp { border-top-color: var(--s-kp); } .sr-tabs button.t-kg { border-top-color: var(--s-kg); } .sr-tabs button.t-kc { border-top-color: var(--s-kc); } .sr-tabs button.t-kt { border-top-color: var(--s-kt); } }
+
+/* KEA IEO: switch between the full tests and the 25 hard chapter tests; the book card and book reference of the short tests */
+:root { --s-ra: #0F766E; } html[data-theme="dark"] { --s-ra: #5EEAD4; }
+.dot.ra, .sr-key .ra, .sr-bar.ra i { background: var(--s-ra); } .sr-chart .l.ra { stroke: var(--s-ra); } .sr-chart .p.ra { fill: var(--s-ra); }
+.sr-pair { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; } .sr-pair a { padding: 10px 18px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--paper); color: var(--ink); text-decoration: none; line-height: 1.45; } .sr-pair b, .sr-pair small { display: block; } .sr-pair b { font-size: .98rem; } .sr-pair small { font-size: .82rem; color: var(--muted); }
+.sr-pair a[aria-current] { border-color: var(--s-ra); box-shadow: inset 0 0 0 1px var(--s-ra); } .sr-pair a[aria-current] b { color: var(--s-ra); }
+html main .sg-list.all .sr-tests { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.sr-test .tn { margin: 2px 0 10px; font-size: .9rem; line-height: 1.5; color: var(--ink); } .bk-at { display: block; margin-top: 8px; font-size: .88rem; font-weight: 600; color: var(--muted); }
+@media (max-width: 560px) { .sr-pair a { flex: 1 1 140px; padding: 9px 12px; } .sr-pair b { font-size: .9rem; } }

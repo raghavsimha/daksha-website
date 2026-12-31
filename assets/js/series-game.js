@@ -28,7 +28,9 @@ window.SGAME = function (c) {
   function level(xp) { var l = 1; while (xp >= need(l + 1)) l++; return l; }
   function lname(l) { var n = NAMES[Math.min(l, NAMES.length) - 1]; return L(n[0], n[1]); }
   function int(n) { return Math.round(n).toLocaleString("en-IN"); }
-  function starsOf(E, r) { var m = c.net(E, c.tally(r)); return m >= STAR[2] ? 3 : m >= STAR[1] ? 2 : 1; }
+  function per(E) { return E.per || 100; }                                                        // questions in one test; short tests (E.per = 20) take the same share of marks for a star
+  function star(E, i) { return STAR[i] * per(E) / 100; }
+  function starsOf(E, r) { var m = c.net(E, c.tally(r)); return m >= star(E, 2) ? 3 : m >= star(E, 1) ? 2 : 1; }
 
   /* ---------- the three missions of a day (the same for every student) ---------- */
   function missions(date, d) {
@@ -72,14 +74,14 @@ window.SGAME = function (c) {
         A.forEach(function (x) {
           var p = c.part(E, x.m), k = c.tally(x.r), R = 0, m = c.net(E, k);
           for (var j = 0; j < p.n; j++) if (!had[p.from + j]) { had[p.from + j] = 1; if (x.r[j] === "R") R++; }
-          var g = R * 10 + (x.m === "all" ? (seen.all ? 40 : 100) : (seen[x.m] ? 10 : 30)); seen[x.m] = 1;
+          var g = R * 10 + (x.m === "all" && !E.per ? (seen.all ? 40 : 100) : (seen[x.m] ? 10 : 30)); seen[x.m] = 1;
           s.xp += g; s.gain[x.at] = g; s.right += R; s.any++; e.last = Math.max(e.last, x.at);
-          var d = day(dayOf(x.at)); d.ans += k.R + k.W; d.list.push({ m: x.m, k: k });
-          if (x.m === "all") { s.full++; T.best = T.best == null ? m : Math.max(T.best, m); T.stars = Math.max(T.stars, starsOf(E, x.r)); order.push({ at: x.at, m: m }); E.secs.forEach(function (z) { T.secs[z.k] = 1; if (z.n >= 10 && c.tally(x.r.slice(z.from, z.from + z.n)).R / z.n >= .9) s.sec90 = 1; }); }
+          var d = day(dayOf(x.at)); d.ans += k.R + k.W; d.list.push({ m: E.per ? "short" : x.m, k: k });
+          if (x.m === "all") { if (!E.per) s.full++; T.best = T.best == null ? m : Math.max(T.best, m); T.stars = Math.max(T.stars, starsOf(E, x.r)); if (!E.per) order.push({ at: x.at, m: m }); E.secs.forEach(function (z) { T.secs[z.k] = 1; if (z.n >= 10 && c.tally(x.r.slice(z.from, z.from + z.n)).R / z.n >= .9) s.sec90 = 1; }); }
           else { T.secs[x.m] = 1; if (p.n >= 10 && k.R / k.n >= .9) s.sec90 = 1; }
         });
         T.part = Object.keys(T.secs).length / E.secs.length; T.done = T.part >= 1;
-        if (T.done) { e.done++; s.tests++; } e.stars += T.stars; if (T.stars === 3) s.max3 = 1;
+        if (T.done) { e.done++; s.tests++; } e.stars += T.stars; if (T.stars === 3 && !E.per) s.max3 = 1;
       });
       order.sort(function (a, b) { return a.at - b.at; }).forEach(function (o) { if (prev && o.m - prev.m >= 10) s.back = 1; prev = o; });
       if (e.done === E.tests.length) s.whole = 1;
@@ -142,12 +144,12 @@ window.SGAME = function (c) {
   }
 
   /* ---------- exam cards on the first page ---------- */
-  var HUE = { "kea-je-civil": 205, "kea-aao": 142, "gpstr-1": 250, "gpstr-2": 275, "gpstr-kannada": 330, "kea-gc-comm": 185, "kea-beat-forester": 158, "kea-ieo": 22 };
+  var HUE = { "kea-je-civil": 205, "kea-aao": 142, "gpstr-1": 250, "gpstr-2": 275, "gpstr-kannada": 330, "kea-gc-comm": 185, "kea-beat-forester": 158, "kea-ieo": 22, "kea-ieo-hard": 352 };
   function starRow(n) { return '<span class="sg-st" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? "on" : "") + '">' + ic("star") + "</i>"; }).join("") + "</span>"; }
   function examCard(E, s) {
     var e = s.ex[E.id], N = E.tests.length, p = e.done / N, x = 8 + 42 * p, y = (80 - 1.28 * x) / .84;       // the flag climbs the left slope
     return '<a class="sg-ex" href="#' + E.id + '" style="--h:' + (HUE[E.id] == null ? 235 : HUE[E.id]) + '"><div class="pic"><svg viewBox="0 0 100 84" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 84V50L16 34l12 12L42 28l14 14 18-22 14 18 12-10v56z"/><path class="f" d="M0 84V80L50 16l50 64v4z"/><path class="s" d="M50 16 60.500 29.500 55.500 33 51 28l-5 6-5.500-5.500z"/></svg>' +
-      '<span class="fg" style="left:' + x + "%;top:" + y + '%">' + ic("flag") + '</span><span class="bd">' + E.body + "</span></div><div class=\"tx\"><h2>" + c.nm(E) + "</h2><p>" + E.secs.map(c.nm).join(" · ") + '</p><div class="sg-bar"><i style="width:' + 100 * p + '%"></i></div><div class="ft"><span>' + (e.last ? L(e.done + "/" + N + " ಟೆಸ್ಟ್ ಪೂರ್ಣ", e.done + "/" + N + " tests done") + (e.stars ? " · " + e.stars + " ★" : "") : N + L(" ಟೆಸ್ಟ್ · ", " tests · ") + int(N * 100) + (E.mixed ? L(" ಪ್ರಶ್ನೆ · ಉಚಿತ", " questions · free") : L(" ನೈಜ PYQ · ಉಚಿತ", " real PYQs · free"))) + "</span><b>" + (e.last ? L("ಮುಂದುವರಿಸಿ", "Continue") : L("ಆರಂಭಿಸಿ", "Start")) + " →</b></div></div></a>";
+      '<span class="fg" style="left:' + x + "%;top:" + y + '%">' + ic("flag") + '</span><span class="bd">' + E.body + "</span></div><div class=\"tx\"><h2>" + c.nm(E) + "</h2><p>" + (E.about ? c.nm(E.about) : E.secs.map(c.nm).join(" · ")) + '</p><div class="sg-bar"><i style="width:' + 100 * p + '%"></i></div><div class="ft"><span>' + (e.last ? L(e.done + "/" + N + " ಟೆಸ್ಟ್ ಪೂರ್ಣ", e.done + "/" + N + " tests done") + (e.stars ? " · " + e.stars + " ★" : "") : N + L(" ಟೆಸ್ಟ್ · ", " tests · ") + int(N * per(E)) + (E.mixed ? L(" ಪ್ರಶ್ನೆ · ಉಚಿತ", " questions · free") : L(" ನೈಜ PYQ · ಉಚಿತ", " real PYQs · free"))) + "</span><b>" + (e.last ? L("ಮುಂದುವರಿಸಿ", "Continue") : L("ಆರಂಭಿಸಿ", "Start")) + " →</b></div></div></a>";
   }
   function hub(X, s) {
     X = X.map(function (E, i) { return { E: E, i: i, l: s.ex[E.id].last }; }).sort(function (a, b) { return b.l - a.l || a.i - b.i; }).map(function (o) { return o.E; });      // the exam written last comes first
@@ -170,7 +172,7 @@ window.SGAME = function (c) {
       '<path class="tr" d="' + path(N) + '"/><path class="go" d="' + path(all ? N : upto) + '"/></svg><span class="sg-top' + (all ? " on" : "") + '">' + ic("flag") + "</span>" +
       P.map(function (p, i) {
         var n = i + 1, T = e.t[n], next = n === e.next, camp = n % 5 === 0;
-        var say = L("ಟೆಸ್ಟ್ ", "Test ") + n + ", " + (T && T.best != null ? L("ಅತ್ಯುತ್ತಮ ಅಂಕ ", "best score ") + c.num(T.best) + ", " + T.stars + L(" ನಕ್ಷತ್ರ", T.stars === 1 ? " star" : " stars") : T ? Object.keys(T.secs).length + "/" + E.secs.length + L(" ವಿಭಾಗ ಪೂರ್ಣ", " sections done") : L("ಇನ್ನೂ ಆರಂಭಿಸಿಲ್ಲ", "not started"));
+        var say = L("ಟೆಸ್ಟ್ ", "Test ") + n + ", " + (E.names ? L(E.names[i][0], E.names[i][1]) + ", " : "") + (T && T.best != null ? L("ಅತ್ಯುತ್ತಮ ಅಂಕ ", "best score ") + c.num(T.best) + ", " + T.stars + L(" ನಕ್ಷತ್ರ", T.stars === 1 ? " star" : " stars") : T ? Object.keys(T.secs).length + "/" + E.secs.length + L(" ವಿಭಾಗ ಪೂರ್ಣ", " sections done") : L("ಇನ್ನೂ ಆರಂಭಿಸಿಲ್ಲ", "not started"));
         return '<a class="sg-n' + (T && T.done ? " done" : T ? " part" : "") + (next ? " next" : "") + (camp ? " camp" : "") + (p.x > 80 ? " er" : p.x < 20 ? " el" : "") + '" href="#' + E.id + "/t" + n + '" style="left:' + p.x.toFixed(2) + "%;top:" + p.y + "px;--p:" + (T ? Math.round(100 * T.part) : 0) + '%" aria-label="' + c.esc(say) + '">' + (next ? '<em>' + (T ? L("ಮುಂದುವರಿಸಿ", "Continue") : n === 1 ? L("ಆರಂಭ", "Start") : L("ಮುಂದಿನದು", "Next")) + "</em>" : camp ? "<em>" + L("ಶಿಬಿರ ", "Camp ") + n / 5 + "</em>" : "") + "<b>" + n + "</b>" + (T && T.stars ? starRow(T.stars) : "") + "</a>";
       }).join("") + "</div>";
   }
@@ -179,20 +181,22 @@ window.SGAME = function (c) {
     A.sort(function (a, b) { return b.at - a.at; });
     var T = s.ex[E.id].t[n];
     if (T && !T.done) { var l = E.secs.length - Object.keys(T.secs).length; return L("ಈ ಟೆಸ್ಟ್ ಪೂರ್ಣಗೊಳಿಸಲು ಇನ್ನೂ " + l + " ವಿಭಾಗ ಬಾಕಿ.", l + (l === 1 ? " section" : " sections") + " left to complete this test."); }
+    if (!A.length && E.per) return L(E.per + " ಪ್ರಶ್ನೆ, " + E.mins + " ನಿಮಿಷ. ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲಿಸಿ ನಂತರ ಮುಂದುವರಿಸಬಹುದು.", E.per + " questions, " + E.mins + " minutes. You can stop midway and continue later.");
     if (!A.length) return L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಥವಾ ಒಂದು ಚಿಕ್ಕ ವಿಭಾಗದಿಂದ ಆರಂಭಿಸಿ. ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲಿಸಿ ನಂತರ ಮುಂದುವರಿಸಬಹುದು.", "Start with the full test or one short section. You can stop midway and continue later.");
-    var m = c.net(E, c.tally(A[0].r)); return m >= 100 ? L("ಕಳೆದ ಬಾರಿ 100 ಅಂಕ! ಅದನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳಿ.", "You scored 100 last time. Hold it there.") : L("ಕಳೆದ ಪೂರ್ಣ ಟೆಸ್ಟ್: " + c.num(m) + " ಅಂಕ. ಈ ಬಾರಿಯ ಗುರಿ: " + Math.min(100, Math.floor(m) + 5) + ".", "Your last full test: " + c.num(m) + " marks. This time, aim for " + Math.min(100, Math.floor(m) + 5) + ".");
+    var m = c.net(E, c.tally(A[0].r)), up = E.per ? 2 : 5; if (E.per) return L("ಕಳೆದ ಟೆಸ್ಟ್: " + c.num(m) + "/" + E.per + " ಅಂಕ. ಈ ಬಾರಿಯ ಗುರಿ: " + Math.min(E.per, Math.max(1, Math.floor(m) + up)) + ".", "Your last test: " + c.num(m) + "/" + E.per + " marks. This time, aim for " + Math.min(E.per, Math.max(1, Math.floor(m) + up)) + ".");
+    return m >= 100 ? L("ಕಳೆದ ಬಾರಿ 100 ಅಂಕ! ಅದನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳಿ.", "You scored 100 last time. Hold it there.") : L("ಕಳೆದ ಪೂರ್ಣ ಟೆಸ್ಟ್: " + c.num(m) + " ಅಂಕ. ಈ ಬಾರಿಯ ಗುರಿ: " + Math.min(100, Math.floor(m) + 5) + ".", "Your last full test: " + c.num(m) + " marks. This time, aim for " + Math.min(100, Math.floor(m) + 5) + ".");
   }
   function tests(E, s, list, resume) {
     var e = s.ex[E.id], N = E.tests.length, n = e.next;
-    var cta = n ? '<div class="sg-next"><div><small>' + L("ನಿಮ್ಮ ಮುಂದಿನ ಹೆಜ್ಜೆ", "Your next step") + "</small><h2>" + L("ಟೆಸ್ಟ್ ", "Test ") + n + "</h2><p>" + goalText(E, n, s) + '</p></div><a class="btn btn-gold" href="#' + E.id + "/t" + n + '">' + (e.t[n] ? L("ಮುಂದುವರಿಸಿ", "Continue") : L("ಆರಂಭಿಸಿ", "Start")) + " →</a></div>"
+    var cta = n ? '<div class="sg-next"><div><small>' + L("ನಿಮ್ಮ ಮುಂದಿನ ಹೆಜ್ಜೆ", "Your next step") + "</small><h2>" + L("ಟೆಸ್ಟ್ ", "Test ") + n + (E.names ? ": " + L(E.names[n - 1][0], E.names[n - 1][1]) : "") + "</h2><p>" + goalText(E, n, s) + '</p></div><a class="btn btn-gold" href="#' + E.id + "/t" + n + '">' + (e.t[n] ? L("ಮುಂದುವರಿಸಿ", "Continue") : L("ಆರಂಭಿಸಿ", "Start")) + " →</a></div>"
       : '<div class="sg-next"><div><small>' + L("ಶಿಖರ ತಲುಪಿದ್ದೀರಿ", "You reached the summit") + "</small><h2>" + L("ಎಲ್ಲಾ " + N + " ಟೆಸ್ಟ್ ಪೂರ್ಣ", "All " + N + " tests done") + "</h2><p>" + L("ಕಡಿಮೆ ನಕ್ಷತ್ರ ಇರುವ ಟೆಸ್ಟ್‌ಗಳನ್ನು ಮತ್ತೆ ಬರೆದು ಮೂರು ನಕ್ಷತ್ರ ಪಡೆಯಿರಿ.", "Write the tests with fewer stars again and take them to three.") + "</p></div></div>";
-    return '<div class="sg-exam"><div class="a">' + (resume || cta) + '<div class="sg-sum"><span><b>' + e.done + "/" + N + "</b> " + L("ಟೆಸ್ಟ್ ಪೂರ್ಣ", "tests done") + "</span><span><b>" + e.stars + "/" + N * 3 + "</b> " + L("ನಕ್ಷತ್ರ", "stars") + "</span><span>" + L("★ ಮುಗಿಸಿದರೆ · ★★ 50 ಅಂಕ · ★★★ 75 ಅಂಕ", "★ finished · ★★ 50 marks · ★★★ 75 marks") + "</span></div>" + trail(E, s) + '</div><div class="z">' + hud(s) + missionCard(s) + list + "</div></div>";
+    return '<div class="sg-exam"><div class="a">' + (resume || cta) + '<div class="sg-sum"><span><b>' + e.done + "/" + N + "</b> " + L("ಟೆಸ್ಟ್ ಪೂರ್ಣ", "tests done") + "</span><span><b>" + e.stars + "/" + N * 3 + "</b> " + L("ನಕ್ಷತ್ರ", "stars") + "</span><span>" + L("★ ಮುಗಿಸಿದರೆ · ★★ " + star(E, 1) + " ಅಂಕ · ★★★ " + star(E, 2) + " ಅಂಕ", "★ finished · ★★ " + star(E, 1) + " marks · ★★★ " + star(E, 2) + " marks") + "</span></div>" + trail(E, s) + '</div><div class="z">' + hud(s) + missionCard(s) + list + "</div></div>";
   }
 
   /* before a test: what the stars need, and the best score so far */
   function goal(E, n) {
     var s = state(), T = s.ex[E.id].t[n], best = T && T.best;
-    return '<div class="sg-card sg-goal"><ol>' + [L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಮುಗಿಸಿ", "Finish the full test"), L("50 ಅಂಕ", "50 marks"), L("75 ಅಂಕ", "75 marks")].map(function (t, i) { return '<li class="' + (T && T.stars > i ? "on" : "") + '"><span>' + new Array(i + 2).join(ic("star")) + "</span>" + t + "</li>"; }).join("") + "</ol><p>" + (best != null ? L("ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಅಂಕ: ", "Your best score: ") + "<b>" + c.num(best) + "</b>" : goalText(E, n, s)) + "</p></div>";
+    return '<div class="sg-card sg-goal"><ol>' + [E.per ? L("ಟೆಸ್ಟ್ ಮುಗಿಸಿ", "Finish the test") : L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಮುಗಿಸಿ", "Finish the full test"), L(star(E, 1) + " ಅಂಕ", star(E, 1) + " marks"), L(star(E, 2) + " ಅಂಕ", star(E, 2) + " marks")].map(function (t, i) { return '<li class="' + (T && T.stars > i ? "on" : "") + '"><span>' + new Array(i + 2).join(ic("star")) + "</span>" + t + "</li>"; }).join("") + "</ol><p>" + (best != null ? L("ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಅಂಕ: ", "Your best score: ") + "<b>" + c.num(best) + "</b>" : goalText(E, n, s)) + "</p></div>";
   }
 
   /* ---------- while writing: stages of 10 questions, and the day's count ---------- */
@@ -222,7 +226,7 @@ window.SGAME = function (c) {
   function result(E, n, x) {
     var fresh = Date.now() - x.at < 6e4 && !result[x.at], s = state(), k = c.tally(x.r), m = c.net(E, k), full = x.m === "all", st = full ? starsOf(E, x.r) : 0; result[x.at] = 1;
     var b4 = fresh ? state(x.at) : null, gain = b4 ? s.xp - b4.xp : s.gain[x.at] || 0, up = b4 && s.lv > b4.lv, T = s.ex[E.id].t[n], nx = s.ex[E.id].next, left = E.secs.filter(function (z) { return !T.secs[z.k]; });
-    var had = b4 ? badges(b4) : [], won = b4 ? badges(s).filter(function (b, i) { return b.ok && !had[i].ok; }) : [], goalN = st === 1 ? STAR[1] : st === 2 ? STAR[2] : 0;
+    var had = b4 ? badges(b4) : [], won = b4 ? badges(s).filter(function (b, i) { return b.ok && !had[i].ok; }) : [], goalN = st === 1 ? star(E, 1) : st === 2 ? star(E, 2) : 0;
     var line = full ? (goalN ? L((st + 1) + " ನಕ್ಷತ್ರಕ್ಕೆ ಇನ್ನೂ " + c.num(goalN - m) + " ಅಂಕ ಬೇಕು.", c.num(goalN - m) + " more marks for " + (st + 1) + " stars.") : L("ಅತ್ಯುತ್ತಮ! ಮೂರೂ ನಕ್ಷತ್ರ ನಿಮ್ಮದು.", "Excellent. All three stars are yours.")) : left.length ? L("ಟೆಸ್ಟ್ " + n + " ಪೂರ್ಣಗೊಳಿಸಲು ಇನ್ನೂ " + left.length + " ವಿಭಾಗ ಬಾಕಿ.", left.length + (left.length === 1 ? " section" : " sections") + " left to complete Test " + n + ".") : L("ಟೆಸ್ಟ್ " + n + "ರ ಎಲ್ಲಾ ವಿಭಾಗಗಳೂ ಪೂರ್ಣ.", "Every section of Test " + n + " is done.");
     var go = !full && left.length ? [n, L("ಮುಂದಿನ ವಿಭಾಗ", "Next section")] : nx ? [nx, L("ಟೆಸ್ಟ್ " + nx + " ಕ್ಕೆ ಹೋಗಿ", "Go to Test " + nx)] : null, rev = D.APP ? "/app/#revise" : "/revise/";
     return '<div class="sg-win' + (fresh ? " fresh" : "") + '"><div class="t">' + (full ? '<div class="sg-big" role="img" aria-label="' + st + L(" ನಕ್ಷತ್ರ", " of 3 stars") + '">' + starRow(st) + "</div>" : '<div class="sg-big one" aria-hidden="true">' + ic("flag") + "</div>") + "<h2>" + (up ? L("ಹಂತ " + s.lv + " ತಲುಪಿದ್ದೀರಿ!", "You reached Level " + s.lv + "!") : full ? L("ಟೆಸ್ಟ್ " + n + " ಪೂರ್ಣ", "Test " + n + " complete") : L("ವಿಭಾಗ ಪೂರ್ಣ", "Section complete")) + "</h2><p>" + line + "</p></div>" +

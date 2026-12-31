@@ -155,7 +155,7 @@
   function needSeries(h) {
     if (!LN || !/^(srs(-\d+)?|bm)$/.test(h)) return [];
     var R = LN.revision();
-    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^(bf|ie|ga|gb|gk|ao|je)\d/.test(id) && !(id in SQ); });
+    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^(bf|ie|ih|ga|gb|gk|ao|je)\d/.test(id) && !(id in SQ); });
   }
   var turn = 0;
   function route() {

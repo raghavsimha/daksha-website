@@ -159,7 +159,8 @@
     if (document.getElementById("ma-css")) return;
     var l = document.createElement("link"); l.id = "ma-css"; l.rel = "stylesheet"; l.href = "/assets/css/maths.css"; document.head.appendChild(l);
   }
-  function rich(q, s) {
+  function rich(q, s) { return q && /^gk\d/.test(q.qid) ? '<span data-noi18n>' + rich1(q, s) + "</span>" : rich1(q, s); }      // GPSTR Paper 2 Kannada: a language paper, never translated in English mode
+  function rich1(q, s) {
     if (q && q.h && typeof s === "string" && s.indexOf('<span class="mah">') === 0) { mcss(); return s; }   // Mental Ability book: figures, tables, maths (tests-ma.js)
     if (q && s != null && (s === q.q || s === q.q_en || s === q.q_kn)) {
       try { var p = paper(q, flat(s), function (t) { return rich0(q, t); }); if (p) return p; } catch (e) {}

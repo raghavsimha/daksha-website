@@ -83,7 +83,7 @@
     '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
     '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
-    '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>ಹೊಸದು: ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO), 25 ಅಧ್ಯಾಯವಾರು ಕಠಿಣ ಟೆಸ್ಟ್ ಮತ್ತು 20 ಪೂರ್ಣ ಟೆಸ್ಟ್ · GPSTR 75 ಟೆಸ್ಟ್ · KEA ಜೂನಿಯರ್ ಎಂಜಿನಿಯರ್ (ಸಿವಿಲ್) 25 · KEA ಕೃಷಿ ಅಧಿಕಾರಿ (AO/AAO) 25 · ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
+    '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>ಹೊಸದು: GPSTR ಪತ್ರಿಕೆ 2 Computer Science, 25 ಪೂರ್ಣ ಟೆಸ್ಟ್ (GPSTR ಒಟ್ಟು 100) · ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO) 45 ಟೆಸ್ಟ್ · KEA ಜೂನಿಯರ್ ಎಂಜಿನಿಯರ್ (ಸಿವಿಲ್) 25 · KEA ಕೃಷಿ ಅಧಿಕಾರಿ (AO/AAO) 25 · ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
     '<a class="print-link" id="vh-new" data-noi18n href="/store/">' + banner().html + "</a>" +
     '<div class="vh-two"><section id="qotd-sec" class="vh-q" aria-labelledby="qotd-h"></section><div class="vh-side">' + progress() + cont() + "</div></div>" +
     '<section class="vh-sec"><div class="v-ch"><h2>ಉಚಿತ ಪುಸ್ತಕಗಳು</h2><a href="/library/">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</a></div><div class="v-shelf" id="vh-books"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>' +

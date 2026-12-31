@@ -142,7 +142,7 @@
   /* ---------- exams ---------- */
   function hub(grp) {
     var X = S.exams.filter(function (E) { return !grp || E.grp === grp; });
-    if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 75 ಟೆಸ್ಟ್", "GPSTR free test series · 75 tests"), L("ಪತ್ರಿಕೆ 1, ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ) ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಕನ್ನಡ): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1, Paper 2 (Maths & Science) and Paper 2 (Kannada): 25 full tests each. Choose your paper."));
+    if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 100 ಟೆಸ್ಟ್", "GPSTR free test series · 100 tests"), L("ಪತ್ರಿಕೆ 1 ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ, ಕನ್ನಡ, Computer Science): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1 and Paper 2 (Maths & Science, Kannada, Computer Science): 25 full tests each. Choose your paper."));
     else head(L("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series"), L("ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಆರಿಸಿ. ಪ್ರತಿ ಟೆಸ್ಟ್ ಶಿಖರದತ್ತ ಒಂದು ಹೆಜ್ಜೆ: ನಕ್ಷತ್ರ, XP ಮತ್ತು ಪದಕ ಗಳಿಸಿ.", "Choose your exam. Every test is one step up the mountain: earn stars, XP and badges."));
     app.innerHTML = resumeCard() + G.hub(X, G.state()) + '<p class="note">' + L("ಇತರ ಪರೀಕ್ಷೆಗಳ ಸರಣಿಗಳು ಸಿದ್ಧವಾದಂತೆ ಇಲ್ಲಿ ಸೇರುತ್ತವೆ. ಅಧ್ಯಾಯವಾರು ಅಭ್ಯಾಸಕ್ಕೆ ", "Series for other exams will be added here as they are ready. For chapter practice, see ") + '<a href="/tests">' + L("ಅಧ್ಯಾಯ ಟೆಸ್ಟ್ ನೋಡಿ →", "chapter tests →") + "</a></p>" + (grp ? '<p class="note"><a href="#">← ' + L("ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳು", "All exams") + "</a></p>" : "");
     wireResume();

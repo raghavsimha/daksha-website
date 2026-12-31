@@ -168,3 +168,18 @@ html[data-theme="dark"] { --s-kl: #F9A8D4; --s-kp: #FDBA74; --s-kg: #93C5FD; --s
 html main .sg-list.all .sr-tests { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 .sr-test .tn { margin: 2px 0 10px; font-size: .9rem; line-height: 1.5; color: var(--ink); } .bk-at { display: block; margin-top: 8px; font-size: .88rem; font-weight: 600; color: var(--muted); }
 @media (max-width: 560px) { .sr-pair a { flex: 1 1 140px; padding: 9px 12px; } .sr-pair b { font-size: .9rem; } }
+
+/* GPSTR Paper 2 Computer Science (/series/#gpstr-cst): the colours of its ten sections; program code in questions */
+:root { --s-xa: #B45309; --s-xb: #7E22CE; --s-xc: #0F766E; --s-xd: #1D4ED8; --s-xe: #B91C1C; --s-xf: #475569; --s-xg: #BE185D; --s-xh: #15803D; --s-xi: #0891B2; --s-xj: #6D28D9; }
+html[data-theme="dark"] { --s-xa: #FDBA74; --s-xb: #D8B4FE; --s-xc: #5EEAD4; --s-xd: #93C5FD; --s-xe: #FCA5A5; --s-xf: #CBD5E1; --s-xg: #F9A8D4; --s-xh: #4ADE80; --s-xi: #67E8F9; --s-xj: #C4B5FD; }
+.dot.xa, .sr-key .xa, .sr-bar.xa i { background: var(--s-xa); } .sr-chart .l.xa { stroke: var(--s-xa); } .sr-chart .p.xa { fill: var(--s-xa); }
+.dot.xb, .sr-key .xb, .sr-bar.xb i { background: var(--s-xb); } .sr-chart .l.xb { stroke: var(--s-xb); } .sr-chart .p.xb { fill: var(--s-xb); }
+.dot.xc, .sr-key .xc, .sr-bar.xc i { background: var(--s-xc); } .sr-chart .l.xc { stroke: var(--s-xc); } .sr-chart .p.xc { fill: var(--s-xc); }
+.dot.xd, .sr-key .xd, .sr-bar.xd i { background: var(--s-xd); } .sr-chart .l.xd { stroke: var(--s-xd); } .sr-chart .p.xd { fill: var(--s-xd); }
+.dot.xe, .sr-key .xe, .sr-bar.xe i { background: var(--s-xe); } .sr-chart .l.xe { stroke: var(--s-xe); } .sr-chart .p.xe { fill: var(--s-xe); }
+.dot.xf, .sr-key .xf, .sr-bar.xf i { background: var(--s-xf); } .sr-chart .l.xf { stroke: var(--s-xf); } .sr-chart .p.xf { fill: var(--s-xf); }
+.dot.xg, .sr-key .xg, .sr-bar.xg i { background: var(--s-xg); } .sr-chart .l.xg { stroke: var(--s-xg); } .sr-chart .p.xg { fill: var(--s-xg); }
+.dot.xh, .sr-key .xh, .sr-bar.xh i { background: var(--s-xh); } .sr-chart .l.xh { stroke: var(--s-xh); } .sr-chart .p.xh { fill: var(--s-xh); }
+.dot.xi, .sr-key .xi, .sr-bar.xi i { background: var(--s-xi); } .sr-chart .l.xi { stroke: var(--s-xi); } .sr-chart .p.xi { fill: var(--s-xi); }
+.dot.xj, .sr-key .xj, .sr-bar.xj i { background: var(--s-xj); } .sr-chart .l.xj { stroke: var(--s-xj); } .sr-chart .p.xj { fill: var(--s-xj); }
+@media (max-width: 640px) { .sr-tabs button.t-xa { border-top-color: var(--s-xa); } .sr-tabs button.t-xb { border-top-color: var(--s-xb); } .sr-tabs button.t-xc { border-top-color: var(--s-xc); } .sr-tabs button.t-xd { border-top-color: var(--s-xd); } .sr-tabs button.t-xe { border-top-color: var(--s-xe); } .sr-tabs button.t-xf { border-top-color: var(--s-xf); } .sr-tabs button.t-xg { border-top-color: var(--s-xg); } .sr-tabs button.t-xh { border-top-color: var(--s-xh); } .sr-tabs button.t-xi { border-top-color: var(--s-xi); } .sr-tabs button.t-xj { border-top-color: var(--s-xj); } }

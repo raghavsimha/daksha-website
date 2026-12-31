@@ -144,7 +144,7 @@ window.SGAME = function (c) {
   }
 
   /* ---------- exam cards on the first page ---------- */
-  var HUE = { "kea-je-civil": 205, "kea-aao": 142, "gpstr-1": 250, "gpstr-2": 275, "gpstr-kannada": 330, "kea-gc-comm": 185, "kea-beat-forester": 158, "kea-ieo": 22, "kea-ieo-hard": 352 };
+  var HUE = { "kea-je-civil": 205, "kea-aao": 142, "gpstr-1": 250, "gpstr-2": 275, "gpstr-kannada": 330, "gpstr-cst": 220, "kea-gc-comm": 185, "kea-beat-forester": 158, "kea-ieo": 22, "kea-ieo-hard": 352 };
   function starRow(n) { return '<span class="sg-st" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? "on" : "") + '">' + ic("star") + "</i>"; }).join("") + "</span>"; }
   function examCard(E, s) {
     var e = s.ex[E.id], N = E.tests.length, p = e.done / N, x = 8 + 42 * p, y = (80 - 1.28 * x) / .84;       // the flag climbs the left slope

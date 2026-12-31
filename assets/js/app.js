@@ -120,7 +120,7 @@
     }
 
     /* exam-wise test series (/series/) */
-    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>GPSTR · KEA</small><b>' + T("GPSTR 75 ಟೆಸ್ಟ್ · IEO 45 · JE ಸಿವಿಲ್ 25 · ಕೃಷಿ ಅಧಿಕಾರಿ 25", "GPSTR 75 tests · IEO 45 · JE Civil 25 · Agriculture Officer 25") +
+    html += sec("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series") + '<a class="acard chal" href="/series/"><div><small>GPSTR · KEA</small><b>' + T("GPSTR 100 ಟೆಸ್ಟ್ · IEO 45 · JE ಸಿವಿಲ್ 25 · ಕೃಷಿ ಅಧಿಕಾರಿ 25", "GPSTR 100 tests · IEO 45 · JE Civil 25 · Agriculture Officer 25") +
       "</b><span>" + Tp("ಬಲ–ದೌರ್ಬಲ್ಯ ಗ್ರಾಫ್ ಸಹಿತ", "With strength and weakness graphs") + '</span></div><div class="cr"><span class="btn btn-gold btn-sm">' + Tp("ತೆರೆಯಿರಿ", "Open") + " →</span></div></a>";
 
     /* Mind Gym: a short memory game on exam facts (/mind/, assets/js/mind.js) */
@@ -505,6 +505,7 @@
     var m;
     if ((m = /^ch-(\d+)(?:-(\d+))?$/.exec(id))) return chName(+m[1]) + (m[2] ? Tp(" · ಸೆಟ್ ", " · Set ") + m[2] : "");
     if ((m = /^s-kea-gc-comm-(\d+)-(\w+)$/.exec(id))) return Tp("KEA ಸಂವಹನ · ಟೆಸ್ಟ್ ", "KEA Communication · Test ") + m[1] + ({ kn: Tp(" · ಕನ್ನಡ", " · Kannada"), en: Tp(" · ಇಂಗ್ಲಿಷ್", " · English"), cs: Tp(" · ಕಂಪ್ಯೂಟರ್", " · Computer") }[m[2]] || "");
+    if ((m = /^s-gpstr-cst-(\d+)-(\w+)$/.exec(id))) return Tp("GPSTR Computer Science · ಟೆಸ್ಟ್ ", "GPSTR Computer Science · Test ") + m[1] + ({ xa: Tp(" · ಮೂಲಾಂಶ", " · Basics"), xb: " · Discrete", xc: " · Architecture", xd: " · Programming", xe: " · DBMS", xf: " · OS", xg: " · Software Engg.", xh: " · Algorithms", xi: " · Networks", xj: " · AI" }[m[2]] || "");
     if ((m = /^s-gpstr-kannada-(\d+)-(\w+)$/.exec(id))) return Tp("GPSTR ಕನ್ನಡ · ಟೆಸ್ಟ್ ", "GPSTR Kannada · Test ") + m[1] + ({ kl: Tp(" · ಸಾಹಿತ್ಯ", " · Literature"), kp: Tp(" · ಕಾವ್ಯಮೀಮಾಂಸೆ", " · Poetics"), kg: Tp(" · ವ್ಯಾಕರಣ", " · Grammar"), kc: Tp(" · ಛಂದಸ್ಸು", " · Prosody"), kt: Tp(" · ಭಾಷಾ ಬೋಧನೆ", " · Teaching") }[m[2]] || "");
     if ((m = /^s-kea-je-civil-(\d+)-(\w+)$/.exec(id))) return Tp("JE ಸಿವಿಲ್ · ಟೆಸ್ಟ್ ", "JE Civil · Test ") + m[1] + ({ ja: Tp(" · ಸಾಮಗ್ರಿ", " · Materials"), jb: " · Surveying", jc: " · Strength", jd: Tp(" · ನಿರ್ಮಾಣ", " · Construction"), jw: Tp(" · ನೀರು ಪೂರೈಕೆ", " · Water supply"), jh: " · Hydraulics", ji: Tp(" · ನೀರಾವರಿ", " · Irrigation"), jx: " · RCC, Steel", jt: Tp(" · ರಸ್ತೆ, Estimation", " · Transport") }[m[2]] || "");
     if ((m = /^s-kea-aao-(\d+)-(\w+)$/.exec(id))) return Tp("ಕೃಷಿ ಅಧಿಕಾರಿ · ಟೆಸ್ಟ್ ", "Agriculture Officer · Test ") + m[1] + ({ ag: " · Agronomy", sl: Tp(" · ಮಣ್ಣು", " · Soil"), bt: Tp(" · ತಳಿ, ಬೀಜ", " · Breeding"), mb: " · Physiology", pp: Tp(" · ಕೀಟ, ರೋಗ", " · Pests"), hf: Tp(" · ತೋಟಗಾರಿಕೆ", " · Horticulture"), ex: Tp(" · ಅರ್ಥಶಾಸ್ತ್ರ", " · Economics"), an: " · Engineering" }[m[2]] || "");

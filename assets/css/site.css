@@ -1211,3 +1211,10 @@ html.v2 .jr-rank { background: linear-gradient(140deg, #4F46E5, #272361); } html
 /* matrices and determinants in questions (LEARN.rich) */
 .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 2px 14px; vertical-align: middle; margin: 4px 3px; padding: 3px 9px; position: relative; font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.5; text-align: center; white-space: nowrap; } .mx i { font-style: normal; }
 .mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border: 1.5px solid currentColor; } .mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; } .mx.det::before, .mx.det::after { width: 0; border-width: 0 0 0 1.5px; }
+
+/* program code in the questions of the GPSTR Computer Science tests (learn.js code()) */
+code.cb, code.ci { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", Menlo, monospace; font-weight: 500; letter-spacing: 0; }
+code.cb { display: block; white-space: pre; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; box-sizing: border-box; margin: 10px 0; padding: 12px 14px; border-radius: 10px; background: #0F172A; color: #E2E8F0; font-size: .86rem; line-height: 1.55; tab-size: 4; }
+code.ci { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93em; padding: .05em .32em; border-radius: 5px; background: rgba(100, 116, 139, .16); color: inherit; }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
+@media (max-width: 480px) { code.cb { font-size: .76rem; padding: 10px; } } @media (max-width: 400px) { code.cb { font-size: .69rem; padding: 9px; } }

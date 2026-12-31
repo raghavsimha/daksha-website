@@ -155,13 +155,13 @@
   function needSeries(h) {
     if (!LN || !/^(srs(-\d+)?|bm)$/.test(h)) return [];
     var R = LN.revision();
-    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^(bf|ie|ih|ga|gb|gk|ao|je)\d/.test(id) && !(id in SQ); });
+    return (h === "bm" ? Object.keys(LN.get("daksha-bm")) : R.overdue.concat(R.due, h === "srs" ? [] : R.later).map(function (x) { return x.id; })).filter(function (id) { return /^(bf|ie|ih|ga|gb|gk|gc|ao|je)\d/.test(id) && !(id in SQ); });
   }
   var turn = 0;
   function route() {
     stopTick();
     var h = location.hash.replace("#", ""), m, my = ++turn, nd = need(h), sq = needSeries(h);
-    if (/^(ch|rev)-[34]\d{3}$/.test(h)) { location.replace(DUI.to("/series/#") + (+h.slice(-4) > 4100 ? "gpstr-kannada" : +h.slice(-4) > 4000 ? "kea-je-civil" : +h.slice(-4) > 3900 ? "kea-aao" : +h.slice(-4) > 3800 ? "gpstr-2" : +h.slice(-4) > 3700 ? "gpstr-1" : +h.slice(-4) > 3600 ? "kea-ieo" : "kea-beat-forester")); return; }      // topics of the test series have no chapter test
+    if (/^(ch|rev)-[34]\d{3}$/.test(h)) { location.replace(DUI.to("/series/#") + (+h.slice(-4) > 4200 ? "gpstr-cst" : +h.slice(-4) > 4100 ? "gpstr-kannada" : +h.slice(-4) > 4000 ? "kea-je-civil" : +h.slice(-4) > 3900 ? "kea-aao" : +h.slice(-4) > 3800 ? "gpstr-2" : +h.slice(-4) > 3700 ? "gpstr-1" : +h.slice(-4) > 3600 ? "kea-ieo" : "kea-beat-forester")); return; }      // topics of the test series have no chapter test
     if (nd.length || sq.length) {
       cur = null; title.textContent = nd.length ? BK[BANKS.of(nd[0])].name : "ಟೆಸ್ಟ್ ಸರಣಿ"; sub.textContent = "ಪ್ರಶ್ನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…";
       app.innerHTML = '<div class="skel" style="height:260px"></div>';

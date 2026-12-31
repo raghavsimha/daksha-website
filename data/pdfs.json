@@ -1,6 +1,27 @@
 {
   "items": [
     {
+      "title": "KAS ಮುಖ್ಯ ಪರೀಕ್ಷೆ · GS ಪತ್ರಿಕೆ 1: ಉತ್ತರ ಬರೆಯುವ ಕಲೆ",
+      "title_en": "KAS Mains GS Paper 1: The Answer Book (Kannada Edition)",
+      "category": "KAS Mains",
+      "description": "582 ಪುಟ. KAS ಮುಖ್ಯ ಪರೀಕ್ಷೆಯ ಸಾಮಾನ್ಯ ಅಧ್ಯಯನ ಪತ್ರಿಕೆ 1ರಲ್ಲಿ ಉತ್ತರ ಬರೆಯುವುದನ್ನು ಕಲಿಸುವ ಪುಸ್ತಕ. ಒಟ್ಟು 268 ಹಿಂದಿನ ಪ್ರಶ್ನೆಗಳಿವೆ: KPSC 171 (1999 ರಿಂದ 2025) ಮತ್ತು UPSC 97 (2016 ರಿಂದ 2026). ಅವುಗಳಲ್ಲಿ 135ಕ್ಕೆ ಪೂರ್ಣ ಮಾದರಿ ಉತ್ತರ, 133ಕ್ಕೆ ಉತ್ತರದ ಯೋಜನೆ ಇದೆ. 22 Theme, 116 ಒಂದು ಪುಟದ notes ಮತ್ತು 4 ಅಣಕು ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳಿವೆ. ಪಠ್ಯಕ್ರಮ, KAS ಮತ್ತು UPSC ಪಠ್ಯಕ್ರಮದ ಹೋಲಿಕೆ, ಸಮಯ ನಿರ್ವಹಣೆ, ಪೀಠಿಕೆ ಮತ್ತು ಉಪಸಂಹಾರ ಬರೆಯುವ ವಿಧಾನವನ್ನೂ ವಿವರಿಸಲಾಗಿದೆ. ಮಾದರಿ ಉತ್ತರಗಳನ್ನು ದಕ್ಷ ತಂಡ ಬರೆದಿದೆ. ಆಯೋಗಗಳು ಅಧಿಕೃತ ಮಾದರಿ ಉತ್ತರ ಪ್ರಕಟಿಸುವುದಿಲ್ಲ. ಡಿಸೆಂಬರ್ 2026ರವರೆಗಿನ ಮಾಹಿತಿ.",
+      "size": "59 MB",
+      "date": "2026-12-31",
+      "cover": "/assets/covers/kas-mains-gs1.webp",
+      "slug": "kas-mains-gs1",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-kas-mains-gs1-kannada.pdf"
+    },
+    {
+      "title": "KAS Mains GS Paper 1: The Answer Book (English Edition)",
+      "category": "KAS Mains",
+      "description": "582 pages. A book that teaches you to write answers for General Studies Paper 1 of the KAS Mains. It has 268 past questions: 171 of KPSC (1999 to 2025) and 97 of UPSC (2016 to 2026). 135 of them have a full model answer and 133 have an answer plan. There are 22 themes, 116 one-page notes for revision and 4 mock papers. The book also gives the syllabus, the link between the KAS and UPSC syllabus, time management, and how to write an introduction and a conclusion. The model answers are written by the Daksha team; the commissions do not publish official ones. Facts up to December 2026.",
+      "size": "47 MB",
+      "date": "2026-12-31",
+      "cover": "/assets/covers/kas-mains-gs1-en.webp",
+      "slug": "kas-mains-gs1-english",
+      "link": "https://github.com/raghavsimha/daksha-website/releases/download/books/daksha-kas-mains-gs1-english.pdf"
+    },
+    {
       "title": "KEA ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO): 25 ಉಚಿತ ಟೆಸ್ಟ್",
       "title_en": "KEA Industrial Extension Officer (IEO): 25 Free Tests (Kannada Edition)",
       "category": "ಕೈಗಾರಿಕೆ ಇಲಾಖೆ",

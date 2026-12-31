@@ -188,6 +188,24 @@ html.v2 .vh-glass h1 { font-size: 1.5rem; line-height: 1.45; margin: 2px 0 14px;
     .v-hdr, .vh-glass, .vh-place { background: var(--v-glass); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
   }
 }
+/* FDA and SDA countdown (examBanner in home.js) */
+html.v2 .v-wrap .ve { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(290px, 340px); align-items: center; gap: 30px; padding: 28px 30px; overflow: hidden; border-radius: var(--r-xl); color: #fff; background: radial-gradient(620px 320px at 46% 0, rgba(91, 82, 224, .5), transparent 70%), linear-gradient(115deg, #14122C, #272361); }
+.vh-xl { display: none; align-items: center; gap: 3px; position: absolute; top: 13px; right: 14px; padding: 4px 8px 4px 11px; border-radius: 99px; background: #272361; color: #F2DC98; font-size: .8rem; font-weight: 700; line-height: 1.5; text-decoration: none; } .vh-xl .vi { width: 14px; height: 14px; }
+.ve { scroll-margin-top: 80px; }
+.ve::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #C9A84C, #F2DC98 45%, transparent 92%); }
+.ve-h p { margin: 0 0 8px; font-size: .84rem; font-weight: 700; color: #E9CE7E; } html.v2 .v-wrap .ve h2 { margin: 0 0 10px; font-size: 1.62rem; line-height: 1.35; font-weight: 800; color: #fff; text-wrap: balance; } .ve-h span { display: block; font-size: .92rem; line-height: 1.6; color: #D3D0F0; }
+.ve-c { display: flex; gap: 12px; } .ve-n { min-width: 128px; padding: 14px 14px 13px; border: 1px solid rgba(233, 206, 126, .38); border-radius: var(--r-l); background: rgba(255, 255, 255, .06); text-align: center; }
+.ve-n > * { display: block; font-style: normal; } .ve-n small { font-size: .86rem; font-weight: 700; color: #fff; } .ve-n b { font-size: 3.1rem; line-height: 1.12; font-weight: 800; color: #F2DC98; font-variant-numeric: tabular-nums; } .ve-n b.w { padding: 12px 0; font-size: 1.7rem; line-height: 1.5; } .ve-n i { font-size: .82rem; font-weight: 600; color: #F2DC98; } .ve-n em { margin-top: 7px; font-size: .78rem; white-space: nowrap; color: #D3D0F0; }
+.ve-n.on { background: rgba(233, 206, 126, .16); border-color: #E9CE7E; }
+.ve-d > p { margin: 0 0 8px; font-size: .86rem; font-weight: 700; color: #fff; }
+.ve-t { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 10px 10px 10px 12px; border-radius: var(--r-m); background: #fff; color: #172033; text-decoration: none; transition: transform .15s; } .ve-t:hover { transform: translateY(-1px); }
+.ve-t > i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #EDE9FE; color: #4338CA; font-style: normal; font-weight: 800; } .ve-t > i .vi { width: 17px; height: 17px; } .ve-t.done > i { background: #D1FAE5; color: #047857; }
+.ve-t span { flex: 1; min-width: 0; } .ve-t b { display: block; font-size: .92rem; line-height: 1.45; } .ve-t small { display: block; font-size: .78rem; line-height: 1.45; color: #55627A; }
+.ve-t em { flex: none; padding: 7px 14px; border-radius: 10px; background: #F0D68A; color: #211B08; font-size: .84rem; font-weight: 700; font-style: normal; } .ve-t.done em { padding: 7px 4px; background: none; color: #047857; }
+.ve-a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: #F2DC98; font-size: .86rem; font-weight: 600; text-decoration: none; } .ve-a:hover { color: #fff; text-decoration: underline; } .ve-a .vi { width: 16px; height: 16px; }
+.ve a:focus-visible { outline: 3px solid #F2DC98; outline-offset: 2px; }
+@media (max-width: 1100px) { html.v2 .v-wrap .ve { grid-template-columns: minmax(0, 1fr) auto; } .ve-d { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .vh-glass { position: relative; } .vh-xl { display: inline-flex; } html.v2 .v-wrap .ve { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 16px 14px; } html.v2 .v-wrap .ve h2 { font-size: 1.28rem; } .ve-h span { font-size: .86rem; } .ve-n { flex: 1; min-width: 0; padding: 11px 6px; } .ve-n b { font-size: 2.5rem; } .ve-n b.w { padding: 8px 0; font-size: 1.4rem; } }
 .vh-quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .vh-quick a { display: flex; align-items: center; gap: 11px; padding: 10px; border-radius: var(--r-m); text-decoration: none; color: var(--v-ink); font-size: var(--t-sm); line-height: 1.45; transition: background .15s; }
 .vh-quick a:hover { background: var(--v-soft); } .vh-quick b { font-weight: 600; }

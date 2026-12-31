@@ -78,10 +78,39 @@
     return { url: "/store/" + (n ? "#b/" + n.i.id : ""), html: '<span class="pe-mk">' + (n ? L("ಹೊಸ<br>ಪುಸ್ತಕ", "NEW<br>BOOK") : L("ದಕ್ಷ<br>ಪುಸ್ತಕ", "DAKSHA<br>BOOKS")) + "</span><span><b>" + t + "</b><small>" + d.join(" · ") + "</small></span><em>" + L("ನೋಡಿ →", "See →") + "</em>" };
   }
 
+  /* FDA and SDA countdown (KEA: FDA 9 and 10 January 2027, SDA 16 and 17 January; the first day is Kalyana Karnataka, the second RPC).
+     Day 1-9 of the series = 1-9 January, day 10-14 = 11-15 January. Nothing is shown after 17 January. */
+  function examBanner() {
+    var t = DY.today(), F = "2027-01-09", X = "2027-01-16", day = +t.slice(8), sv = LN.get("daksha-series");
+    if (t > "2027-01-17") return "";
+    function left(d) { return Math.round((Date.parse(d) - Date.parse(t)) / 864e5); }
+    var f = left(F), s = left(X), early = t < "2027-01-01", now = f <= 0 && f > -2 ? "FDA" : s <= 0 ? "SDA" : "", n = early ? 1 : s <= 0 ? 0 : day < 10 ? day : day === 10 ? 10 : day - 1;
+    function tile(nm, d, when) {
+      return '<div class="ve-n' + (d <= 0 ? " on" : "") + '"><small>' + nm + "</small>" + (d <= 0 ? "<b class=\"w\">" + L("ಇಂದು", "Today") + "</b>" : "<b>" + d + "</b><i>" + (d === 1 ? L("ದಿನ ಬಾಕಿ", "day left") : L("ದಿನ ಬಾಕಿ", "days left")) + "</i>") + "<em>" + when + "</em></div>";
+    }
+    function test(p, nm) {
+      var id = "kea-fda-sda-" + p, o = (sv[id] || {})[n] || {}, a = Object.keys(o).map(function (k) { return o[k]; }).filter(function (x) { return x.m === "all"; }).sort(function (x, y) { return x.at - y.at; })[0], mk = 0;
+      if (a) a.r.split("").forEach(function (c) { mk += c === "R" ? 1 : c === "W" || c === "B" ? -.25 : 0; });
+      return '<a class="ve-t' + (a ? " done" : "") + '" href="/series/#' + id + "/t" + n + '"><i>' + (a ? ic("check") : p) + "</i><span><b>" + L("ಪತ್ರಿಕೆ " + p + " · ಟೆಸ್ಟ್ " + n, "Paper " + p + " · Test " + n) + "</b><small>" + nm + "</small></span><em>" + (a ? String(mk).replace("-", "−") + "/100" : L("ಬರೆಯಿರಿ", "Start")) + "</em></a>";
+    }
+    return '<section class="ve" id="vh-exam" data-noi18n aria-label="' + L("FDA ಮತ್ತು SDA ಪರೀಕ್ಷೆ", "FDA and SDA exam") + '"><div class="ve-h"><p>' + L("KEA FDA ಮತ್ತು SDA 2027", "KEA FDA and SDA 2027") + "</p><h2>" +
+      (now ? L("ಇಂದು " + now + " ಪರೀಕ್ಷೆ. ಶುಭವಾಗಲಿ!", now + " exam today. All the best!") : f > 0 ? L("ಪರೀಕ್ಷೆಯವರೆಗೆ ಪ್ರತಿದಿನ ಎರಡು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Write two full tests every day till the exam") : L("SDA ಪರೀಕ್ಷೆಯವರೆಗೆ ಪ್ರತಿದಿನ ಎರಡು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ", "Write two full tests every day till the SDA exam")) + "</h2><span>" +
+      (now ? L("ಪತ್ರಿಕೆ 1 ಬೆಳಿಗ್ಗೆ 10:30ಕ್ಕೆ, ಪತ್ರಿಕೆ 2 ಮಧ್ಯಾಹ್ನ 2:30ಕ್ಕೆ.", "Paper 1 at 10:30 am, Paper 2 at 2:30 pm.") : L("100 ಪ್ರಶ್ನೆ, 2 ಗಂಟೆ, KEA ಪತ್ರಿಕೆಯ ಮಾದರಿ. ಸಂಪೂರ್ಣ ಉಚಿತ.", "100 questions, 2 hours, like the KEA paper. Completely free.")) + "</span></div>" +
+      '<div class="ve-c">' + (f > -2 ? tile("FDA", f, L("ಜನವರಿ 9, 10", "9 and 10 January")) : "") + tile("SDA", s, L("ಜನವರಿ 16, 17", "16 and 17 January")) + "</div>" +
+      '<div class="ve-d">' + (n ? "<p>" + (early ? L("ಇಂದೇ ಆರಂಭಿಸಿ", "Start today") : day === 10 ? L("SDA ತಯಾರಿ: ಮುಂದಿನ ಟೆಸ್ಟ್‌ಗಳು", "For SDA: the next tests") : L("ಇಂದಿನ ಟೆಸ್ಟ್‌ಗಳು", "Today's tests")) + "</p>" + test(1, L("ಸಾಮಾನ್ಯ ಜ್ಞಾನ", "General Knowledge")) + test(2, L("ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಕಂಪ್ಯೂಟರ್", "Kannada, English, Computer")) : "") +
+      '<a class="ve-a" href="/series/#fdasda">' + L("ಎಲ್ಲ 28 ಟೆಸ್ಟ್‌ಗಳನ್ನು ನೋಡಿ", "See all 28 tests") + " " + ic("next") + "</a></div></section>";
+  }
+
+  /* phones only: the banner is below the news card there, so the welcome panel gets a small link to it */
+  function examPill() {
+    var t = DY.today(), x = t < "2027-01-11" ? ["FDA", "2027-01-09"] : ["SDA", "2027-01-16"], d = Math.round((Date.parse(x[1]) - Date.parse(t)) / 864e5);
+    return t > "2027-01-17" ? "" : '<a class="vh-xl" data-noi18n href="#vh-exam">' + x[0] + ": " + (d > 0 ? L(d + " ದಿನ ಬಾಕಿ", d + (d === 1 ? " day left" : " days left")) : L("ಇಂದು", "today")) + ic("next") + "</a>";
+  }
+
   main.innerHTML = '<div class="v-wrap vh">' +
     '<section class="vh-hero" aria-label="ಇಂದಿನ ಯೋಜನೆ"><a class="vh-map" id="vh-map" href="/maps/pro/" tabindex="-1" aria-hidden="true"></a>' +
-    '<div class="vh-glass"><p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
-    '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' +
+    '<div class="vh-glass">' + examPill() + '<p class="vh-date">' + DY.prettyDate(DY.today()) + "</p><h1>" + hi + ". ಇಂದು ಏನು ಓದೋಣ?</h1><div id=\"vh-plan\">" + plan() + "</div>" + dayPlan() + "</div>" +
+    '<a class="vh-place" id="vh-place" href="/maps/pro/" hidden></a></section>' + examBanner() +
     '<nav class="vh-quick" aria-label="ತ್ವರಿತ ಪ್ರವೇಶ">' + QK.map(function (q) { return '<a href="' + q[0] + '"><i class="v-tile ' + q[2] + '">' + ic(q[1]) + "</i><b>" + q[3] + "</b></a>"; }).join("") + "</nav>" +
     '<a class="series-link" href="/series/"><span><b>ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ</b><small>ಹೊಸದು: FDA ಮತ್ತು SDA 2027, ಪ್ರತಿದಿನ 2 ಪೂರ್ಣ ಟೆಸ್ಟ್ (ಒಟ್ಟು 28) · GPSTR 100 ಟೆಸ್ಟ್ · ಕೈಗಾರಿಕಾ ವಿಸ್ತರಣಾಧಿಕಾರಿ (IEO) 45 · KEA ಜೂನಿಯರ್ ಎಂಜಿನಿಯರ್ (ಸಿವಿಲ್) 25 · KEA ಕೃಷಿ ಅಧಿಕಾರಿ (AO/AAO) 25 · ಬೀಟ್ ಫಾರೆಸ್ಟರ್ ಮತ್ತು ಗ್ರೂಪ್-ಸಿ</small></span><em>ತೆರೆಯಿರಿ →</em></a>' +
     '<a class="print-link" id="vh-new" data-noi18n href="/store/">' + banner().html + "</a>" +
@@ -96,6 +125,7 @@
   document.getElementById("qotd-sec").appendChild(qotd);
   qotd.addEventListener("click", function () { setTimeout(function () { document.getElementById("vh-plan").innerHTML = plan(); }, 0); });
   main.querySelector(".vh-dp").addEventListener("click", function () { if (D.track) D.track("home-plan", "Home page: My Day Plan opened"); });
+  var xb = document.getElementById("vh-exam"); if (xb) xb.addEventListener("click", function (e) { if (e.target.closest("a") && D.track) D.track("home-exam", "Home page: FDA and SDA banner opened"); });
   UI.ready();
   document.addEventListener("daksha-qotd", function () { ready = true; document.getElementById("vh-plan").innerHTML = plan(); });
 

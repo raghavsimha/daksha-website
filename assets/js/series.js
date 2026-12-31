@@ -142,7 +142,8 @@
   /* ---------- exams ---------- */
   function hub(grp) {
     var X = S.exams.filter(function (E) { return !grp || E.grp === grp; });
-    if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 100 ಟೆಸ್ಟ್", "GPSTR free test series · 100 tests"), L("ಪತ್ರಿಕೆ 1 ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ, ಕನ್ನಡ, Computer Science): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1 and Paper 2 (Maths & Science, Kannada, Computer Science): 25 full tests each. Choose your paper."));
+    if (grp === "fdasda") head(L("FDA ಮತ್ತು SDA 2027 ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 28 ಟೆಸ್ಟ್", "FDA and SDA 2027 free test series · 28 tests"), L("ಜನವರಿ 1ರಿಂದ ಪ್ರತಿದಿನ ಪತ್ರಿಕೆ 1 ಮತ್ತು ಪತ್ರಿಕೆ 2ರ ಒಂದೊಂದು ಪೂರ್ಣ ಟೆಸ್ಟ್. FDA ಪರೀಕ್ಷೆ ಜನವರಿ 9 ಮತ್ತು 10, SDA ಪರೀಕ್ಷೆ ಜನವರಿ 16 ಮತ್ತು 17.", "From 1 January, one full test of Paper 1 and one of Paper 2 every day. FDA exam: 9 and 10 January. SDA exam: 16 and 17 January."));
+    else if (grp) head(L("GPSTR ಉಚಿತ ಟೆಸ್ಟ್ ಸರಣಿ · 100 ಟೆಸ್ಟ್", "GPSTR free test series · 100 tests"), L("ಪತ್ರಿಕೆ 1 ಮತ್ತು ಪತ್ರಿಕೆ 2 (ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ, ಕನ್ನಡ, Computer Science): ತಲಾ 25 ಪೂರ್ಣ ಟೆಸ್ಟ್. ನಿಮ್ಮ ಪತ್ರಿಕೆ ಆರಿಸಿ.", "Paper 1 and Paper 2 (Maths & Science, Kannada, Computer Science): 25 full tests each. Choose your paper."));
     else head(L("ಪರೀಕ್ಷಾವಾರು ಟೆಸ್ಟ್ ಸರಣಿ", "Exam-wise test series"), L("ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಆರಿಸಿ. ಪ್ರತಿ ಟೆಸ್ಟ್ ಶಿಖರದತ್ತ ಒಂದು ಹೆಜ್ಜೆ: ನಕ್ಷತ್ರ, XP ಮತ್ತು ಪದಕ ಗಳಿಸಿ.", "Choose your exam. Every test is one step up the mountain: earn stars, XP and badges."));
     app.innerHTML = resumeCard() + G.hub(X, G.state()) + '<p class="note">' + L("ಇತರ ಪರೀಕ್ಷೆಗಳ ಸರಣಿಗಳು ಸಿದ್ಧವಾದಂತೆ ಇಲ್ಲಿ ಸೇರುತ್ತವೆ. ಅಧ್ಯಾಯವಾರು ಅಭ್ಯಾಸಕ್ಕೆ ", "Series for other exams will be added here as they are ready. For chapter practice, see ") + '<a href="/tests">' + L("ಅಧ್ಯಾಯ ಟೆಸ್ಟ್ ನೋಡಿ →", "chapter tests →") + "</a></p>" + (grp ? '<p class="note"><a href="#">← ' + L("ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳು", "All exams") + "</a></p>" : "");
     wireResume();
@@ -173,18 +174,19 @@
   /* ---------- tests of one exam ---------- */
   function tests(E) {
     if (E.per) head(nm(E), L(E.tests.length + " ಟೆಸ್ಟ್ · ಪ್ರತಿ ಟೆಸ್ಟ್ " + E.per + " ಪ್ರಶ್ನೆ · " + E.mins + " ನಿಮಿಷ. ಒಂದು ಅಧ್ಯಾಯ ಓದಿ, ಅದರ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.", E.tests.length + " tests · " + E.per + " questions each · " + E.mins + " minutes. Read a chapter, then write its test."));
+    else if (E.full) head(nm(E), L(E.tests.length + " ಪೂರ್ಣ ಟೆಸ್ಟ್ · ಪ್ರತಿ ಟೆಸ್ಟ್ 100 ಪ್ರಶ್ನೆ · 2 ಗಂಟೆ. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಬರೆಯುವಂತೆಯೇ ಬರೆಯಿರಿ.", E.tests.length + " full tests · 100 questions each · 2 hours. Write each one as you will write the exam."));
     else head(nm(E), L(E.tests.length + " ಟೆಸ್ಟ್ · ಪ್ರತಿ ಟೆಸ್ಟ್ 100 ಪ್ರಶ್ನೆ · 120 ನಿಮಿಷ. ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಥವಾ ಒಂದೇ ವಿಭಾಗ ಬರೆಯಬಹುದು.", E.tests.length + " tests · 100 questions each · 120 minutes. Write the full test or one section at a time."));
     var next = 0, any = false, h = "";
     E.tests.forEach(function (_, i) {
       var n = i + 1, A = attempts(E, n), r = firstResults(E, n), f = firstOf(E, n, "all"); if (A.length) any = true; else if (!next) next = n;
       h += '<a class="sr-test' + (A.length ? " done" : n === next ? " next" : "") + '" href="#' + E.id + "/t" + n + '"><div class="hd"><b>' + L("ಟೆಸ್ಟ್ ", "Test ") + n + "</b><span>" + (f ? num(net(E, tally(f.r))) + " / " + per(E) : A.length ? L("ವಿಭಾಗ ಮಾತ್ರ", "Sections only") : n === next ? L("ಮುಂದಿನದು", "Next") : "") + "</span></div>" + (E.names ? '<p class="tn">' + tname(E, n) + "</p>" : "") +
-        E.secs.map(function (s) {
+        (E.full ? [] : E.secs).map(function (s) {
           var c = r ? tally(r.slice(s.from, s.from + s.n)) : { n: 0 };
           return '<div class="mn"><span>' + sh(s) + '</span><div class="sr-bar ' + s.k + '"><i style="width:' + pct(c.R, c.n) + '%"></i></div><em>' + (c.n ? pct(c.R, c.n) + "%" : "–") + "</em></div>";
         }).join("") + "</a>";
     });
     var rep = any ? '<div class="sr-cta"><div><b>' + L("ನನ್ನ ಬಲ–ದೌರ್ಬಲ್ಯ ವರದಿ", "My strengths and weaknesses") + "</b><span>" + L("ಎಲ್ಲಾ ಟೆಸ್ಟ್‌ಗಳ ವಿಷಯವಾರು ಗ್ರಾಫ್ ಮತ್ತು ಪ್ರಗತಿ", "Topic graphs and progress over all your tests") + '</span></div><a class="btn btn-line" href="#' + E.id + '/report">' + L("ವರದಿ ನೋಡಿ →", "See report →") + "</a></div>" : "";
-    var list = '<details class="sg-card sg-list' + (E.per ? ' all" open style="margin-top:20px"' : '"') + "><summary>" + (E.per ? L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ, ಅಧ್ಯಾಯದ ಹೆಸರಿನೊಂದಿಗೆ", "List of all tests with their chapters") : L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ, ವಿಭಾಗವಾರು ಅಂಕಗಳೊಂದಿಗೆ", "List of all tests with section scores")) + '</summary><div class="sr-tests">' + h + "</div></details>";
+    var list = '<details class="sg-card sg-list' + (E.per ? ' all" open style="margin-top:20px"' : '"') + "><summary>" + (E.per ? L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ, ಅಧ್ಯಾಯದ ಹೆಸರಿನೊಂದಿಗೆ", "List of all tests with their chapters") : E.full ? L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ", "List of all tests") : L("ಎಲ್ಲಾ ಟೆಸ್ಟ್ ಪಟ್ಟಿ, ವಿಭಾಗವಾರು ಅಂಕಗಳೊಂದಿಗೆ", "List of all tests with section scores")) + '</summary><div class="sr-tests">' + h + "</div></details>";
     app.innerHTML = pair(E) + G.tests(E, G.state(), rep + bookCard(E) + pdfCard(E) + (E.per ? "" : list), resumeCard()) + (E.per ? list : "") +
       '<p class="note">' + (E.note ? nm(E.note) : L("ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳೂ 2011–2026ರ ನೈಜ KEA ಮತ್ತು KPSC ಪತ್ರಿಕೆಗಳಿಂದ. 20 ಟೆಸ್ಟ್‌ಗಳಲ್ಲಿ ಯಾವ ಪ್ರಶ್ನೆಯೂ ಪುನರಾವರ್ತನೆಯಾಗುವುದಿಲ್ಲ. ವಿಷಯಗಳ ಹಂಚಿಕೆ KEA ಪತ್ರಿಕೆಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ.", "All questions come from real KEA and KPSC papers, 2011–2026. No question repeats across the 20 tests. Topics are shared out as in the KEA papers.")) + ' <a href="#">' + L("ಎಲ್ಲಾ ಪರೀಕ್ಷೆಗಳು", "All exams") + "</a></p>";
     wireResume();
@@ -193,7 +195,7 @@
   /* ---------- before a test ---------- */
   function intro(E, n) {
     head(L("ಟೆಸ್ಟ್ ", "Test ") + n + (E.names ? ": " + tname(E, n) : ""), nm(E));
-    var A = attempts(E, n), P = [["all", part(E, "all")]].concat(E.per ? [] : E.secs.map(function (s) { return [s.k, s]; }));
+    var A = attempts(E, n), P = [["all", part(E, "all")]].concat(E.per || E.full ? [] : E.secs.map(function (s) { return [s.k, s]; }));
     app.innerHTML = '<div class="sr-narrow sr-intro">' + resumeCard() + G.goal(E, n) + card(L("ಏನು ಬರೆಯುತ್ತೀರಿ?", "What will you write?"), "", '<div class="sr-modes">' + P.map(function (p) {
       var f = firstOf(E, n, p[0]);
       return '<button type="button" data-m="' + p[0] + '" class="' + (p[0] === "all" ? "full" : "") + '"><i class="dot ' + p[0] + '"></i><span><b>' + nm(p[1]) + "</b><small>" + p[1].n + L(" ಪ್ರಶ್ನೆ · ", " questions · ") + limit(E, p[1].n) / 60 + L(" ನಿಮಿಷ", " minutes") + (f ? L(" · ಮೊದಲ ಅಂಕ ", " · first score ") + num(net(E, tally(f.r))) : "") + "</small></span><em>" + (f ? L("ಮತ್ತೆ", "Again") : L("ಆರಂಭಿಸಿ", "Start")) + " →</em></button>";
@@ -246,7 +248,7 @@
   }
   function go(i) { clock(); cur.i = i; cur.fin = false; passOpen = true; keep(); ask(); var q = document.getElementById("qb"); if (q && q.getBoundingClientRect().top < 0) q.scrollIntoView(); }
   function tabs() {
-    if (cur.m !== "all" || cur.E.per) return "";
+    if (cur.m !== "all" || cur.E.per || cur.E.full) return "";
     var here = secOf(cur.E, cur.i);
     return '<div class="sr-tabs" role="group" aria-label="' + L("ವಿಭಾಗಗಳು", "Sections") + '">' + cur.E.secs.map(function (s) {
       var d = cur.a.slice(s.from, s.from + s.n).filter(function (x) { return x !== "-"; }).length;
@@ -254,7 +256,7 @@
     }).join("") + "</div>";
   }
   function ask() {
-    var c = cur, q = c.qs[c.i], a = c.a[c.i], n = c.qs.length, s = c.m === "all" ? secOf(c.E, c.i) : { from: 0, n: n }, dots = "";
+    var c = cur, q = c.qs[c.i], a = c.a[c.i], n = c.qs.length, s = c.m === "all" && !c.E.full ? secOf(c.E, c.i) : { from: 0, n: n }, dots = "";
     for (var j = s.from; j < s.from + s.n; j++) dots += '<button type="button" data-go="' + j + '" class="' + (c.a[j] === "5" ? "s" : c.a[j] !== "-" ? "a" : "") + (c.mk[j] ? " m" : "") + (j === c.i ? " cur" : "") + '" aria-label="' + L("ಪ್ರಶ್ನೆ ", "Question ") + (j + 1) + '">' + (j + 1) + "</button>";
     var P = LN.passage(q, !passOpen);
     app.innerHTML = '<div class="sr-play"><div class="sr-top"><span>' + L("ಪ್ರಶ್ನೆ ", "Question ") + "<b>" + (c.i + 1) + "</b> / " + n + '</span><span class="sr-tm" role="timer"><small>' + L("ಉಳಿದ ಸಮಯ", "Time left") + '</small> <b id="tmr">' + mmss(left()) + "</b></span></div>" + tabs() + G.stages(c) +
@@ -272,7 +274,7 @@
     app.querySelectorAll(".fin").forEach(function (b) { b.onclick = function () { keep(); cur.fin = true; finish(); top(); }; });
   }
   function finish() {                                                  // last look before submitting, and the screen shown when time is up
-    var c = cur, blank = c.a.filter(function (x) { return x === "-"; }).length, secs = c.m === "all" && !c.E.per ? c.E.secs : [{ kn: c.P.kn, en: c.P.en, k: c.m, from: 0, n: c.P.n }];
+    var c = cur, blank = c.a.filter(function (x) { return x === "-"; }).length, secs = c.m === "all" && !c.E.per && !c.E.full ? c.E.secs : [{ kn: c.P.kn, en: c.P.en, k: c.m, from: 0, n: c.P.n }];
     var fm = c.a.indexOf("-"), mk = Object.keys(c.mk).map(Number).sort(function (a, b) { return a - b; });
     app.innerHTML = '<div class="sr-narrow sr-fin">' + card(c.over ? L("ಸಮಯ ಮುಗಿದಿದೆ", "Time is up") : L("ಸಲ್ಲಿಸುವ ಮೊದಲು", "Before you submit"), c.over ? L("ನಿಮ್ಮ ಉತ್ತರಗಳು ಉಳಿದಿವೆ.", "Your answers are saved.") : L("ಉಳಿದ ಸಮಯ ", "Time left ") + '<b id="tmr">' + mmss(left()) + "</b>",
       '<table class="sr-tb"><thead><tr><th>' + L("ವಿಭಾಗ", "Section") + "</th><th>" + L("ಉತ್ತರ", "Answered") + (c.E.neg ? "</th><th>" + L("5 · ಗೊತ್ತಿಲ್ಲ", "5 · Don't know") : "") + "</th><th>" + L("ಖಾಲಿ", "Blank") + "</th></tr></thead><tbody>" + secs.map(function (s) {
@@ -366,7 +368,7 @@
     var avg = full.length ? full.reduce(function (a, f) { return a + f.v; }, 0) / full.length * per(E) / 100 : null;
     app.innerHTML = '<div class="sr-res"><div class="sr-card"><div class="kpis">' + kpi(rows.length + " / " + E.tests.length, L("ಬರೆದ ಟೆಸ್ಟ್", "Tests written")) + kpi(avg == null ? "–" : num(Math.round(avg * 10) / 10) + (E.per ? " / " + E.per : ""), E.per ? L("ಸರಾಸರಿ ಅಂಕ", "Average marks") : L("ಸರಾಸರಿ ಅಂಕ (ಪೂರ್ಣ ಟೆಸ್ಟ್)", "Average marks (full tests)")) + kpi(tot.R + tot.W ? pct(tot.R, tot.R + tot.W) + "%" : "–", L("ನಿಖರತೆ", "Accuracy")) + kpi(num(E.neg * (tot.W + tot.B)), L("ಕಡಿತವಾದ ಅಂಕ", "Marks lost to penalties")) + "</div>" +
       '<p class="sr-sub">' + L("ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ ನಿಮ್ಮ ಮೊದಲ ಉತ್ತರ ಮಾತ್ರ ಲೆಕ್ಕಕ್ಕೆ. ಅದೇ ಟೆಸ್ಟ್ ಮತ್ತೆ ಬರೆದರೆ ಈ ವರದಿ ಬದಲಾಗುವುದಿಲ್ಲ.", "Only your first answer to each question counts. Writing the same test again does not change this report.") + "</p></div>" +
-      card(E.per ? L("ಟೆಸ್ಟ್‌ನಿಂದ ಟೆಸ್ಟ್‌ಗೆ ಪ್ರಗತಿ", "Progress from test to test") : L("ವಿಭಾಗವಾರು ಪ್ರಗತಿ", "Progress by section"), L("ಪ್ರತಿ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಸರಿಯಾದ ಉತ್ತರಗಳ ಶೇಕಡಾವಾರು (%)", "Percentage of right answers in each test"), '<div class="sr-key">' + E.secs.map(function (s) { return '<span><i class="' + s.k + '"></i>' + nm(s) + "</span>"; }).join("") + '</div><div class="sr-chart" id="c1"></div><div class="sr-x">' + L("ಟೆಸ್ಟ್ ಸಂಖ್ಯೆ", "Test number") + "</div>", full.length ? "hf" : "") +
+      card(E.per || E.full ? L("ಟೆಸ್ಟ್‌ನಿಂದ ಟೆಸ್ಟ್‌ಗೆ ಪ್ರಗತಿ", "Progress from test to test") : L("ವಿಭಾಗವಾರು ಪ್ರಗತಿ", "Progress by section"), L("ಪ್ರತಿ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಸರಿಯಾದ ಉತ್ತರಗಳ ಶೇಕಡಾವಾರು (%)", "Percentage of right answers in each test"), '<div class="sr-key">' + E.secs.map(function (s) { return '<span><i class="' + s.k + '"></i>' + nm(s) + "</span>"; }).join("") + '</div><div class="sr-chart" id="c1"></div><div class="sr-x">' + L("ಟೆಸ್ಟ್ ಸಂಖ್ಯೆ", "Test number") + "</div>", full.length ? "hf" : "") +
       (full.length ? card(E.per ? L("ಟೆಸ್ಟ್ ಅಂಕಗಳು", "Test marks") : L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಂಕಗಳು", "Full test marks"), (E.per ? L("ಶೇಕಡಾವಾರು (%), ಕಡಿತದ ನಂತರ", "In per cent, after penalties") : E.neg ? L("100ಕ್ಕೆ, ಕಡಿತದ ನಂತರ", "Out of 100, after penalties") : L("100ಕ್ಕೆ", "Out of 100")), '<div class="sr-chart" id="c2"></div><div class="sr-x">' + L("ಟೆಸ್ಟ್ ಸಂಖ್ಯೆ", "Test number") + "</div>", "hf") : "") +
       swCards(TT) + card(L("ಎಲ್ಲಾ ವಿಷಯಗಳು", "All topics"), L("▲ 75%+ · ● 50–74% · ▼ 50%ಕ್ಕಿಂತ ಕಡಿಮೆ. 3ಕ್ಕಿಂತ ಕಡಿಮೆ ಪ್ರಶ್ನೆ ಬಂದ ವಿಷಯಕ್ಕೆ ತೀರ್ಪು ಇಲ್ಲ.", "▲ 75%+ · ● 50–74% · ▼ below 50%. Topics with fewer than 3 questions are not judged."), topicCards(E, TT)) +
       '<details class="sr-card sr-data"><summary>' + L("ಅಂಕಗಳನ್ನು ಪಟ್ಟಿಯಾಗಿ ನೋಡಿ", "See the scores as a table") + '</summary><table class="sr-tb"><thead><tr><th>' + L("ಟೆಸ್ಟ್", "Test") + "</th>" + E.secs.map(function (s) { return "<th>" + nm(s) + "</th>"; }).join("") + "<th>" + L("ಅಂಕ", "Marks") + "</th></tr></thead><tbody>" + rows.map(function (r) { return '<tr><td><a href="#' + E.id + "/t" + r.n + '">' + r.n + "</a></td>" + E.secs.map(function (s) { return "<td>" + (r[s.k] == null ? "–" : r[s.k] + "%") + "</td>"; }).join("") + "<td>" + (r.net == null ? "–" : num(r.net)) + "</td></tr>"; }).join("") + "</tbody></table></details>" +

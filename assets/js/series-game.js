@@ -144,7 +144,7 @@ window.SGAME = function (c) {
   }
 
   /* ---------- exam cards on the first page ---------- */
-  var HUE = { "kea-je-civil": 205, "kea-aao": 142, "gpstr-1": 250, "gpstr-2": 275, "gpstr-kannada": 330, "gpstr-cst": 220, "kea-gc-comm": 185, "kea-beat-forester": 158, "kea-ieo": 22, "kea-ieo-hard": 352 };
+  var HUE = { "kea-fda-sda-1": 160, "kea-fda-sda-2": 212, "kea-je-civil": 205, "kea-aao": 142, "gpstr-1": 250, "gpstr-2": 275, "gpstr-kannada": 330, "gpstr-cst": 220, "kea-gc-comm": 185, "kea-beat-forester": 158, "kea-ieo": 22, "kea-ieo-hard": 352 };
   function starRow(n) { return '<span class="sg-st" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? "on" : "") + '">' + ic("star") + "</i>"; }).join("") + "</span>"; }
   function examCard(E, s) {
     var e = s.ex[E.id], N = E.tests.length, p = e.done / N, x = 8 + 42 * p, y = (80 - 1.28 * x) / .84;       // the flag climbs the left slope
@@ -182,6 +182,7 @@ window.SGAME = function (c) {
     var T = s.ex[E.id].t[n];
     if (T && !T.done) { var l = E.secs.length - Object.keys(T.secs).length; return L("ಈ ಟೆಸ್ಟ್ ಪೂರ್ಣಗೊಳಿಸಲು ಇನ್ನೂ " + l + " ವಿಭಾಗ ಬಾಕಿ.", l + (l === 1 ? " section" : " sections") + " left to complete this test."); }
     if (!A.length && E.per) return L(E.per + " ಪ್ರಶ್ನೆ, " + E.mins + " ನಿಮಿಷ. ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲಿಸಿ ನಂತರ ಮುಂದುವರಿಸಬಹುದು.", E.per + " questions, " + E.mins + " minutes. You can stop midway and continue later.");
+    if (!A.length && E.full) return L("100 ಪ್ರಶ್ನೆ, 2 ಗಂಟೆ. ಒಂದೇ ಬಾರಿಗೆ ಕುಳಿತು ಪೂರ್ಣ ಟೆಸ್ಟ್ ಬರೆಯಿರಿ.", "100 questions, 2 hours. Sit once and write the whole paper.");
     if (!A.length) return L("ಪೂರ್ಣ ಟೆಸ್ಟ್ ಅಥವಾ ಒಂದು ಚಿಕ್ಕ ವಿಭಾಗದಿಂದ ಆರಂಭಿಸಿ. ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲಿಸಿ ನಂತರ ಮುಂದುವರಿಸಬಹುದು.", "Start with the full test or one short section. You can stop midway and continue later.");
     var m = c.net(E, c.tally(A[0].r)), up = E.per ? 2 : 5; if (E.per) return L("ಕಳೆದ ಟೆಸ್ಟ್: " + c.num(m) + "/" + E.per + " ಅಂಕ. ಈ ಬಾರಿಯ ಗುರಿ: " + Math.min(E.per, Math.max(1, Math.floor(m) + up)) + ".", "Your last test: " + c.num(m) + "/" + E.per + " marks. This time, aim for " + Math.min(E.per, Math.max(1, Math.floor(m) + up)) + ".");
     return m >= 100 ? L("ಕಳೆದ ಬಾರಿ 100 ಅಂಕ! ಅದನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳಿ.", "You scored 100 last time. Hold it there.") : L("ಕಳೆದ ಪೂರ್ಣ ಟೆಸ್ಟ್: " + c.num(m) + " ಅಂಕ. ಈ ಬಾರಿಯ ಗುರಿ: " + Math.min(100, Math.floor(m) + 5) + ".", "Your last full test: " + c.num(m) + " marks. This time, aim for " + Math.min(100, Math.floor(m) + 5) + ".");

@@ -183,3 +183,8 @@ html[data-theme="dark"] { --s-xa: #FDBA74; --s-xb: #D8B4FE; --s-xc: #5EEAD4; --s
 .dot.xi, .sr-key .xi, .sr-bar.xi i { background: var(--s-xi); } .sr-chart .l.xi { stroke: var(--s-xi); } .sr-chart .p.xi { fill: var(--s-xi); }
 .dot.xj, .sr-key .xj, .sr-bar.xj i { background: var(--s-xj); } .sr-chart .l.xj { stroke: var(--s-xj); } .sr-chart .p.xj { fill: var(--s-xj); }
 @media (max-width: 640px) { .sr-tabs button.t-xa { border-top-color: var(--s-xa); } .sr-tabs button.t-xb { border-top-color: var(--s-xb); } .sr-tabs button.t-xc { border-top-color: var(--s-xc); } .sr-tabs button.t-xd { border-top-color: var(--s-xd); } .sr-tabs button.t-xe { border-top-color: var(--s-xe); } .sr-tabs button.t-xf { border-top-color: var(--s-xf); } .sr-tabs button.t-xg { border-top-color: var(--s-xg); } .sr-tabs button.t-xh { border-top-color: var(--s-xh); } .sr-tabs button.t-xi { border-top-color: var(--s-xi); } .sr-tabs button.t-xj { border-top-color: var(--s-xj); } }
+
+/* KEA FDA + SDA Paper 1 (/series/#kea-fda-sda-1): one colour, its subjects are mixed */
+:root { --s-fx: #15803D; }
+html[data-theme="dark"] { --s-fx: #4ADE80; }
+.dot.fx, .sr-key .fx, .sr-bar.fx i { background: var(--s-fx); } .sr-chart .l.fx { stroke: var(--s-fx); } .sr-chart .p.fx { fill: var(--s-fx); }

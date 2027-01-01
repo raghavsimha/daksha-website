@@ -154,13 +154,14 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const t = await D.prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(amount),0) AS amt FROM orders WHERE ${paidish} AND paid_at >= ?1`).bind(day).first();
   const y = await D.prepare(`SELECT COUNT(*) AS n FROM orders WHERE ${paidish} AND paid_at >= ?1 AND paid_at < ?2`).bind(day - 86400e3, day).first();
   const m = await D.prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(amount),0) AS amt, COALESCE(SUM(books),0) AS books FROM orders WHERE ${paidish} AND paid_at >= ?1`).bind(month).first();
+  const all = await D.prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(amount),0) AS amt, COALESCE(SUM(books),0) AS books FROM orders WHERE ${paidish}`).first();
 
   return json({
     orders: results.map((o) => ({ ...o, items: JSON.parse(o.items || "[]") })),   // k is kept: the owner sends students their tracking link
     counts,
     sold: sold.results.map((r) => ({ items: JSON.parse(r.items || "[]"), status: r.status, n: r.n })),
     more: results.length === MAX_LIST,
-    stats: { today: t.n, today_amt: t.amt, yesterday: y.n, month: m.n, month_amt: m.amt, month_books: m.books },
+    stats: { today: t.n, today_amt: t.amt, yesterday: y.n, month: m.n, month_amt: m.amt, month_books: m.books, total: all.n, total_amt: all.amt, total_books: all.books },
   });
 }
 

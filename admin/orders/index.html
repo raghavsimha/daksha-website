@@ -28,7 +28,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .btn.g { background: var(--soft); color: var(--ink); }
 .btn.r { background: #fff; color: var(--bad); border: 1.5px solid #FBCFE8; }
 .btn:disabled { opacity: .5; cursor: default; }
-.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 4px 0 16px; }
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 4px 0 16px; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 .kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--d1); }
 .kpi small { color: var(--ink2); font-weight: 600; font-size: .72rem; }
@@ -208,7 +208,8 @@ details table { box-shadow: none; margin-top: 8px; } details td, details th { pa
       '<div class="kpi"><small>Today\'s sales</small><b>' + rs(st.today_amt) + "</b><span>before Razorpay fee (~2%)</span></div>" +
       '<div class="kpi"><small>New: send to printer</small><b style="color:var(--warn)">' + nNew + "</b><span>waiting for you</span></div>" +
       '<div class="kpi"><small>With printer / shipped</small><b>' + (nPrint + nShip) + "</b><span>" + nPrint + " printing · " + nShip + " shipped</span></div>" +
-      '<div class="kpi"><small>This month</small><b>' + rs(st.month_amt) + "</b><span>" + st.month + " orders · " + st.month_books + " books</span></div></div>" +
+      '<div class="kpi"><small>This month</small><b>' + rs(st.month_amt) + "</b><span>" + st.month + " orders · " + st.month_books + " books</span></div>" +
+      '<div class="kpi"><small>Total sales till date</small><b>' + rs(st.total_amt) + "</b><span>" + st.total + " orders · " + st.total_books + " books</span></div></div>" +
       (rows.length ? soldTable(rows) : "") +
       '<div class="tools"><div class="tabs">' + TABS.map(function (t) {
         var n = t[0] === "unpaid" ? (c.created || 0) + (c.failed || 0) : t[0] === "all" ? "" : c[t[0]] || 0;

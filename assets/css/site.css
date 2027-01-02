@@ -1218,3 +1218,10 @@ code.cb { display: block; white-space: pre; overflow-x: auto; -webkit-overflow-s
 code.ci { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93em; padding: .05em .32em; border-radius: 5px; background: rgba(100, 116, 139, .16); color: inherit; }
 .ov { text-decoration: overline; text-decoration-thickness: 1.5px; }
 @media (max-width: 480px) { code.cb { font-size: .76rem; padding: 10px; } } @media (max-width: 400px) { code.cb { font-size: .69rem; padding: 9px; } }
+
+/* tables in the reading questions of the GPSTR English tests (learn.js passage()) */
+.pas-t { overflow-x: auto; margin: 10px 0; }
+.pas-t table { border-collapse: collapse; width: 100%; font-size: .92em; line-height: 1.45; }
+.pas-t th, .pas-t td { border: 1px solid rgba(100, 116, 139, .35); padding: 6px 9px; text-align: left; vertical-align: top; }
+.pas-t th { background: rgba(100, 116, 139, .14); font-weight: 700; }
+@media (max-width: 420px) { .pas-t th, .pas-t td { padding: 5px 6px; font-size: .9em; } }

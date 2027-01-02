@@ -188,3 +188,13 @@ html[data-theme="dark"] { --s-xa: #FDBA74; --s-xb: #D8B4FE; --s-xc: #5EEAD4; --s
 :root { --s-fx: #15803D; }
 html[data-theme="dark"] { --s-fx: #4ADE80; }
 .dot.fx, .sr-key .fx, .sr-bar.fx i { background: var(--s-fx); } .sr-chart .l.fx { stroke: var(--s-fx); } .sr-chart .p.fx { fill: var(--s-fx); }
+
+/* GPSTR Paper 2 English (/series/#gpstr-eng): the colours of its five sections */
+:root { --s-qa: #0F766E; --s-qb: #B45309; --s-qc: #7D3388; --s-qd: #1D4ED8; --s-qe: #BE185D; }
+html[data-theme="dark"] { --s-qa: #5EEAD4; --s-qb: #FDBA74; --s-qc: #E0A8EA; --s-qd: #93C5FD; --s-qe: #F9A8D4; }
+.dot.qa, .sr-key .qa, .sr-bar.qa i { background: var(--s-qa); } .sr-chart .l.qa { stroke: var(--s-qa); } .sr-chart .p.qa { fill: var(--s-qa); }
+.dot.qb, .sr-key .qb, .sr-bar.qb i { background: var(--s-qb); } .sr-chart .l.qb { stroke: var(--s-qb); } .sr-chart .p.qb { fill: var(--s-qb); }
+.dot.qc, .sr-key .qc, .sr-bar.qc i { background: var(--s-qc); } .sr-chart .l.qc { stroke: var(--s-qc); } .sr-chart .p.qc { fill: var(--s-qc); }
+.dot.qd, .sr-key .qd, .sr-bar.qd i { background: var(--s-qd); } .sr-chart .l.qd { stroke: var(--s-qd); } .sr-chart .p.qd { fill: var(--s-qd); }
+.dot.qe, .sr-key .qe, .sr-bar.qe i { background: var(--s-qe); } .sr-chart .l.qe { stroke: var(--s-qe); } .sr-chart .p.qe { fill: var(--s-qe); }
+@media (max-width: 640px) { .sr-tabs button.t-qa { border-top-color: var(--s-qa); } .sr-tabs button.t-qb { border-top-color: var(--s-qb); } .sr-tabs button.t-qc { border-top-color: var(--s-qc); } .sr-tabs button.t-qd { border-top-color: var(--s-qd); } .sr-tabs button.t-qe { border-top-color: var(--s-qe); } }

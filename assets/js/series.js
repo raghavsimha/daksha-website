@@ -192,6 +192,9 @@
     wireResume();
   }
 
+  /* GoatCounter: series/<series id>/t<test>/start and /finish, so each test is counted on its own (filter "series/kea-fda") */
+  function count(E, n, what) { D.track("series/" + E.id + "/t" + n + "/" + what, (E.en || E.id) + " · Test " + n + " · " + what); }
+
   /* ---------- before a test ---------- */
   function intro(E, n) {
     head(L("ಟೆಸ್ಟ್ ", "Test ") + n + (E.names ? ": " + tname(E, n) : ""), nm(E));
@@ -214,7 +217,7 @@
           load(E, n).then(function () {
             var k = part(E, m).n; cur = null;
             LN.put(NOW, { e: E.id, n: n, m: m, i: 0, a: new Array(k + 1).join("-"), mk: "", t: new Array(k).fill(0), el: 0 });
-            D.track("series-start", "ಟೆಸ್ಟ್ ಸರಣಿ ಆರಂಭ"); location.hash = E.id + "/write";
+            D.track("series-start", "ಟೆಸ್ಟ್ ಸರಣಿ ಆರಂಭ"); count(E, n, "start"); location.hash = E.id + "/write";
           }, function () { failed(function () { intro(E, n); }); });
         }; go();
       };
@@ -299,7 +302,7 @@
     hist.list = (hist.list || []).concat([{ id: "s-" + E.id + "-" + c.n + "-" + c.m, pct: pct(k.R, k.n), at: at, secs: Math.round(c.el), n: k.n, r: k.R, w: k.W, exam: 1, neg: E.neg, net: net(E, k) }]).slice(-200); LN.put("daksha-hist", hist);
     LN.recordTest(c.qs, ans, c.t);                                     // wrong answers go to Smart Revision
     LN.recent({ k: "test", id: "s-" + E.id + "-" + c.n, title: nm(E) + " · " + L("ಟೆಸ್ಟ್ ", "Test ") + c.n, url: "/series/#" + E.id + "/t" + c.n });
-    D.track("series-finish", "ಟೆಸ್ಟ್ ಸರಣಿ ಮುಗಿಸಿದರು"); drop(); location.replace("#" + E.id + "/t" + c.n + "/r" + at);
+    D.track("series-finish", "ಟೆಸ್ಟ್ ಸರಣಿ ಮುಗಿಸಿದರು"); count(E, c.n, "finish"); drop(); location.replace("#" + E.id + "/t" + c.n + "/r" + at);
   }
 
   /* ---------- result of one attempt ---------- */

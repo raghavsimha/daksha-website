@@ -15,7 +15,7 @@
   };
   var NAME = {
     "kea-fda-sda-1": ["FDA/SDA ಪತ್ರಿಕೆ 1", "FDA/SDA Paper 1"], "kea-fda-sda-2": ["FDA/SDA ಪತ್ರಿಕೆ 2", "FDA/SDA Paper 2"], "gpstr-1": ["GPSTR ಪತ್ರಿಕೆ 1", "GPSTR Paper 1"], "gpstr-2": ["GPSTR ಗಣಿತ ಮತ್ತು ವಿಜ್ಞಾನ", "GPSTR Maths and Science"],
-    "gpstr-kannada": ["GPSTR ಕನ್ನಡ", "GPSTR Kannada"], "gpstr-cst": ["GPSTR Computer Science", "GPSTR Computer Science"], "gpstr-eng": ["GPSTR English", "GPSTR English"], "kea-aao": ["AO/AAO ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ", "AO/AAO Specific Paper"], "kea-je-civil": ["JE ಸಿವಿಲ್ ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ", "JE Civil Specific Paper"],
+    "gpstr-kannada": ["GPSTR ಕನ್ನಡ", "GPSTR Kannada"], "gpstr-cst": ["GPSTR Computer Science", "GPSTR Computer Science"], "gpstr-eng": ["GPSTR English", "GPSTR English"], "kea-aao": ["AO/AAO ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ", "AO/AAO Specific Paper"], "kea-je-civil": ["JE ಸಿವಿಲ್ ನಿರ್ದಿಷ್ಟ ಪತ್ರಿಕೆ", "JE Civil Specific Paper"], "kea-women-supervisor": ["ಮಹಿಳಾ ಮೇಲ್ವಿಚಾರಕಿ ಪತ್ರಿಕೆ 2", "Women Supervisor Paper 2"],
     "kea-ieo": ["IEO ಪತ್ರಿಕೆ 2", "IEO Paper 2"], "kea-ieo-hard": ["IEO ಕಠಿಣ ಟೆಸ್ಟ್", "IEO hard tests"], "kea-beat-forester": ["ಬೀಟ್ ಫಾರೆಸ್ಟರ್", "Beat Forester"], "kea-gc-comm": ["ಗ್ರೂಪ್-ಸಿ ಸಂವಹನ", "Group-C Communication"]
   };
   /* [Kannada site, English site], or by section of the test */

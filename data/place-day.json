@@ -126,6 +126,48 @@
         "exam_kn": "ಗದಾರಿಫ್ ಪೂರ್ವ ಸುಡಾನ್‌ನ ನಗರ. ಇದು ಇಥಿಯೋಪಿಯಾ ಗಡಿಯ ಹತ್ತಿರವಿದೆ. ಈ ಪ್ರದೇಶ ಜೋಳ (Sorghum) ಮತ್ತು ಎಳ್ಳು (Sesame) ಬೆಳೆಗೆ ಹೆಸರಾಗಿದೆ.",
         "exam_en": "Gadarif is a city in eastern Sudan, near the border with Ethiopia. The region is known for growing sorghum and sesame."
       }
+    ],
+    "2027-01-02": [
+      {
+        "map": "in", "lat": 34.63, "lon": 74.83, "open": "#in/nm/Jammu%20and%20Kashmir",
+        "kn": "ಗುರೇಜ್", "en": "Gurez",
+        "news_kn": "2026ರ ಡಿಸೆಂಬರ್ 25ರ ನಂತರ ಗುರೇಜ್ ಮತ್ತು ತುಲೈಲ್ (Tulail) ಕಣಿವೆಗಳಲ್ಲಿ ಸಂಭವಿಸಿದ ಹಿಮಕುಸಿತಗಳಲ್ಲಿ (Avalanche) 72 ಜನರು ಮೃತಪಟ್ಟಿದ್ದಾರೆ. 2027ರ ಜನವರಿ 1ರ ಅಧಿಕೃತ ಮಾಹಿತಿಯಂತೆ ಇನ್ನೂ 10 ಜನರು ಕಾಣೆಯಾಗಿದ್ದಾರೆ.",
+        "news_en": "Avalanches in the Gurez and Tulail valleys since 25 December 2026 have killed 72 people. Officials said on 1 January 2027 that 10 people were still missing.",
+        "exam_kn": "ಗುರೇಜ್ ಜಮ್ಮು ಮತ್ತು ಕಾಶ್ಮೀರದ ಬಂಡಿಪೋರಾ ಜಿಲ್ಲೆಯಲ್ಲಿ, ನಿಯಂತ್ರಣ ರೇಖೆಯ (Line of Control) ಹತ್ತಿರವಿದೆ. ಕಿಶನ್‌ಗಂಗಾ ನದಿ ಈ ಕಣಿವೆಯಲ್ಲಿ ಹರಿಯುತ್ತದೆ. ರಾಜ್ದಾನ್ ಕಣಿವೆ ಮಾರ್ಗ (Razdan Pass) ಇದನ್ನು ಬಂಡಿಪೋರಾಕ್ಕೆ ಸೇರಿಸುತ್ತದೆ.",
+        "exam_en": "Gurez is in Bandipora district of Jammu and Kashmir, near the Line of Control. The Kishanganga river flows through the valley. The Razdan Pass links it to Bandipora."
+      },
+      {
+        "map": "w", "region": "Iran", "lat": 36.3, "lon": 59.61, "open": "#w/nm,t-ca-w_asia",
+        "kn": "ಮಶ್ಹದ್", "en": "Mashhad",
+        "news_kn": "ಇರಾನ್‌ನ ಸರ್ವೋಚ್ಚ ನಾಯಕ ಮೊಜ್ತಬಾ ಖಮೇನಿ ಅವರನ್ನು ಗುರಿಯಾಗಿಸಿ ಮಶ್ಹದ್ ಮೇಲೆ ದಾಳಿ ನಡೆಸಿದ್ದೇವೆ ಎಂದು ಇಸ್ರೇಲ್ ಸೇನೆ 2027ರ ಜನವರಿ 2ರಂದು ಹೇಳಿದೆ. ಅವರ ಸ್ಥಿತಿ ಏನಾಗಿದೆ ಎಂಬುದು ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ. ಅಮೆರಿಕ ಮತ್ತು ಇಸ್ರೇಲ್ ಇರಾನ್ ಮೇಲೆ ಹೊಸದಾಗಿ ದಾಳಿ ಆರಂಭಿಸಿವೆ.",
+        "news_en": "Israel's military said on 2 January 2027 that it struck Mashhad to target Iran's Supreme Leader, Mojtaba Khamenei. What happened to him is not yet clear. The US and Israel have begun new strikes on Iran.",
+        "exam_kn": "ಮಶ್ಹದ್ ಇರಾನ್‌ನ ಎರಡನೇ ಅತಿ ದೊಡ್ಡ ನಗರ. ಇದು ದೇಶದ ಈಶಾನ್ಯ ಭಾಗದಲ್ಲಿದೆ. ಶಿಯಾ ಮುಸ್ಲಿಮರ ಪವಿತ್ರ ಕ್ಷೇತ್ರವಾದ ಇಮಾಮ್ ರೆಜಾ ದರ್ಗಾ (Imam Reza Shrine) ಇಲ್ಲಿದೆ.",
+        "exam_en": "Mashhad is the second-largest city of Iran. It is in the north-east of the country. The Imam Reza Shrine, a holy place for Shia Muslims, is here."
+      },
+      {
+        "map": "w", "region": "Iran", "lat": 37.7, "lon": 45.37, "open": "#w/nm/Iran",
+        "kn": "ಉರ್ಮಿಯಾ ಸರೋವರ", "en": "Lake Urmia",
+        "news_kn": "ವಾಯುದಾಳಿಯಿಂದಾಗಿ ಈ ಸರೋವರದ ಮೇಲಿನ ಸೇತುವೆಯ ಬಳಿ ತಬ್ರೀಜ್–ಉರ್ಮಿಯಾ ಹೆದ್ದಾರಿ ಕಡಿತಗೊಂಡಿದೆ ಎಂದು ಇರಾನ್ ಪೊಲೀಸರು 2027ರ ಜನವರಿ 2ರಂದು ಹೇಳಿದ್ದಾರೆ.",
+        "news_en": "Iranian police said on 2 January 2027 that an air strike had cut the Tabriz–Urmia highway at the bridge over this lake.",
+        "exam_kn": "ಇದು ವಾಯುವ್ಯ ಇರಾನ್‌ನಲ್ಲಿರುವ ಉಪ್ಪುನೀರಿನ ಸರೋವರ. ಇದು ರಾಮ್ಸಾರ್ ತಾಣ (Ramsar Site) ಮತ್ತು ಯುನೆಸ್ಕೋ ಜೀವಗೋಳ ಮೀಸಲು ಪ್ರದೇಶ (Biosphere Reserve). ಕಳೆದ ಕೆಲವು ದಶಕಗಳಲ್ಲಿ ಇದು ಬಹಳಷ್ಟು ಬತ್ತಿದೆ.",
+        "exam_en": "This is a salt lake in north-west Iran. It is a Ramsar Site and a UNESCO Biosphere Reserve. It has shrunk greatly in recent decades."
+      },
+      {
+        "map": "w", "region": "Bangladesh", "lat": 22.9, "lon": 89.9, "open": "#w/nm/Bangladesh",
+        "kn": "ತುಂಗಿಪಾರಾ", "en": "Tungipara",
+        "news_kn": "2027ರ ಜನವರಿ 1ರಂದು ಇಲ್ಲಿ ಅವಾಮಿ ಲೀಗ್ ಬೆಂಬಲಿಗರು ಮತ್ತು ಭದ್ರತಾ ಪಡೆಗಳ ನಡುವೆ ಘರ್ಷಣೆ ನಡೆಯಿತು. ಆರು ಜನರು ಮೃತಪಟ್ಟರು ಎಂದು ಆಸ್ಪತ್ರೆಯ ಅಧಿಕಾರಿಗಳು ಹೇಳಿದ್ದಾರೆ. ಗೋಪಾಲ್‌ಗಂಜ್ ಜಿಲ್ಲೆಯಾದ್ಯಂತ ಸೆಕ್ಷನ್ 144 ಜಾರಿಯಾಗಿದೆ.",
+        "news_en": "Awami League supporters and security forces clashed here on 1 January 2027. Hospital officials said six people died. Section 144 is in force across Gopalganj district.",
+        "exam_kn": "ತುಂಗಿಪಾರಾ ಬಾಂಗ್ಲಾದೇಶದ ಗೋಪಾಲ್‌ಗಂಜ್ ಜಿಲ್ಲೆಯಲ್ಲಿದೆ. ಇದು ಬಾಂಗ್ಲಾದೇಶದ ಸ್ಥಾಪಕ ನಾಯಕ ಶೇಖ್ ಮುಜಿಬುರ್ ರೆಹಮಾನ್ ಅವರ ಜನ್ಮಸ್ಥಳ. ಅವರ ಸಮಾಧಿಯೂ ಇಲ್ಲಿದೆ.",
+        "exam_en": "Tungipara is in Gopalganj district of Bangladesh. Sheikh Mujibur Rahman, the founding leader of Bangladesh, was born here. His tomb is also here."
+      },
+      {
+        "map": "w", "region": "Colombia", "lat": 11.54, "lon": -72.91, "open": "#w/nm/Colombia",
+        "kn": "ಲಾ ಗುವಾಹಿರಾ", "en": "La Guajira",
+        "news_kn": "2027ರ ಜನವರಿ 1ರಂದು ಕೊಲಂಬಿಯಾ ಸೇನೆ ಇಲ್ಲಿನ ಸಶಸ್ತ್ರ ಗುಂಪೊಂದರ ಶಿಬಿರದ ಮೇಲೆ ಬಾಂಬ್ ದಾಳಿ ನಡೆಸಿತು. ಕನಿಷ್ಠ 31 ಜನರು ಮೃತಪಟ್ಟರು ಎಂದು ಅಧ್ಯಕ್ಷರು ಹೇಳಿದ್ದಾರೆ.",
+        "news_en": "Colombia's military bombed the camp of an armed group here on 1 January 2027. The President said at least 31 people were killed.",
+        "exam_kn": "ಲಾ ಗುವಾಹಿರಾ ಕೊಲಂಬಿಯಾದ ಒಂದು ಪ್ರಾಂತ್ಯ. ಇದು ಕೆರಿಬಿಯನ್ ಸಮುದ್ರದ ತೀರದಲ್ಲಿದ್ದು, ವೆನೆಜುವೆಲಾ ಗಡಿಗೆ ಹೊಂದಿಕೊಂಡಿದೆ. ದಕ್ಷಿಣ ಅಮೆರಿಕ ಮುಖ್ಯ ಭೂಭಾಗದ ಉತ್ತರದ ತುದಿ ಇಲ್ಲಿದೆ.",
+        "exam_en": "La Guajira is a department (province) of Colombia. It lies on the Caribbean Sea, next to Venezuela. The northernmost point of mainland South America is here."
+      }
     ]
   }
 }
